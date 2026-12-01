@@ -1,3 +1,49 @@
+# SOVEN
+### Personal AI Companion & Multi-Model Command System
+
+## Mission
+SOVEN is an expandable personal AI companion and command system designed to coordinate multiple AI models, agents, tools, and automated workflows.
+
+## Core Principles
+- Human authority and oversight
+- Model independence
+- Modular architecture
+- Responsible automation
+- Security and privacy
+- Cost-efficient operations
+- Continuous learning and improvement
+
+## Intelligence Network
+- OpenAI — Reasoning and coordination
+- Claude — Software engineering and code review
+- Gemini — Research and multimodal analysis
+- Grok — Social intelligence and trend research
+
+## Departments
+1. Content Operations
+2. Research and Intelligence
+3. Software Development
+4. Business Operations
+5. Finance and Resource Management
+
+## First Project: Content Operations
+Build an automated content-production system for:
+- Motivation and philosophy
+- Christianity and scripture
+- Streamer clips and commentary
+
+Initial target: 5–10 quality-controlled videos daily across supported platforms.
+
+## Development Philosophy
+SOVEN will be developed incrementally using no-code tools, programming, cloud services, and AI APIs.
+
+Every component must have a defined purpose, documented behavior, and appropriate permissions.
+
+## Human Authority
+SOVEN may research, recommend, create, and execute approved tasks. Financial commitments, sensitive actions, and consequential decisions remain under human control.
+
+## Current Development Stage
+Foundation and education.
 
 # SOVEN
 
