@@ -1,7 +1,8 @@
 
 """
 SOVEN OpenAI Provider
-First real AI provider using the OpenAI Responses API.
+
+Real AI integration using the OpenAI Responses API.
 """
 
 from openai import OpenAI
@@ -10,15 +11,24 @@ from soven.settings import settings
 
 
 class OpenAIProvider(BaseProvider):
+
     def __init__(self, model: str = "gpt-6-luna"):
-        super().__init__("openai")
+        super().__init__(
+            provider_name="openai",
+            model=model,
+            capabilities=[
+                "text",
+                "reasoning",
+                "coding",
+                "research",
+            ],
+        )
 
         if not settings.OPENAI_API_KEY:
             raise RuntimeError(
-                "OPENAI_API_KEY is missing. Check the project root .env file."
+                "OPENAI_API_KEY is missing. "
+                "Check the project root .env file."
             )
-
-        self.model = model
 
         self.client = OpenAI(
             api_key=settings.OPENAI_API_KEY,
@@ -27,6 +37,7 @@ class OpenAIProvider(BaseProvider):
         )
 
     def generate_response(self, prompt: str) -> str:
+
         if not prompt or not prompt.strip():
             raise ValueError("Prompt cannot be empty.")
 

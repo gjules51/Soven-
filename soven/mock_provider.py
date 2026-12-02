@@ -1,3 +1,4 @@
+
 """
 SOVEN Mock Provider
 
@@ -11,7 +12,11 @@ class MockProvider(BaseProvider):
     """A simulated AI provider."""
 
     def __init__(self):
-        super().__init__("mock")
+        super().__init__(
+            provider_name="mock",
+            model="mock-simulator",
+            capabilities=["text"],
+        )
 
     def generate_response(self, prompt: str) -> str:
         return f"[MOCK AI RESPONSE] I received your prompt: {prompt}"

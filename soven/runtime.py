@@ -1,56 +1,89 @@
-
 """
 SOVEN Runtime
-Connects providers, routing, persistent memory, and memory lifecycle.
+
+Connects AI providers, configuration, intelligent routing,
+persistent memory, and memory lifecycle management.
 """
 
 from soven.provider_manager import ProviderManager
 from soven.provider_health import ProviderHealth
+from soven.provider_config import ProviderConfig
 from soven.model_router import ModelRouter
 from soven.memory_manager import MemoryManager
 from soven.memory_lifecycle import MemoryLifecycle
 
 from soven.openai_provider import OpenAIProvider
+from soven.anthropic_provider import AnthropicProvider
+from soven.gemini_provider import GeminiProvider
 from soven.mock_provider import MockProvider
 from soven.backup_provider import BackupProvider
 
+from soven.settings import settings
+
 
 class SovenRuntime:
+
     def __init__(self):
         self.manager = ProviderManager()
         self.health = ProviderHealth()
-        self.memory = MemoryManager()
+        self.provider_config = ProviderConfig()
 
-        # Connect memory lifecycle management to the main runtime.
+        self.memory = MemoryManager()
         self.memory_lifecycle = MemoryLifecycle(self.memory)
 
         self._register_providers()
-        self.router = ModelRouter(self.manager, self.health)
 
-        self.router.routing_rules = {
-            "reasoning": "openai",
-            "coding": "openai",
-            "research": "openai",
-            "multimodal": "openai",
-            "social": "openai",
-        }
+        self.router = ModelRouter(
+            manager=self.manager,
+            health=self.health,
+            config=self.provider_config,
+        )
 
         self.router.fallback_rules = {
-            "openai": "mock",
+            "openai": "anthropic",
+            "anthropic": "google",
+            "google": "mock",
             "mock": "backup",
         }
 
     def _register_providers(self):
+        """Register providers whose credentials are configured."""
+
         self.manager.register_provider(OpenAIProvider())
+        self.health.mark_available("openai")
+
+        if settings.ANTHROPIC_API_KEY:
+            anthropic_model = self.provider_config.get_provider(
+                "anthropic"
+            )["default_model"]
+
+            self.manager.register_provider(
+                AnthropicProvider(model=anthropic_model)
+            )
+
+            self.provider_config.enable_provider("anthropic")
+            self.health.mark_available("anthropic")
+
+        if settings.GEMINI_API_KEY:
+            gemini_model = self.provider_config.get_provider(
+                "google"
+            )["default_model"]
+
+            self.manager.register_provider(
+                GeminiProvider(model=gemini_model)
+            )
+
+            self.provider_config.enable_provider("google")
+            self.health.mark_available("google")
+
         self.manager.register_provider(MockProvider())
         self.manager.register_provider(BackupProvider())
 
-        self.health.mark_available("openai")
         self.health.mark_available("mock")
         self.health.mark_available("backup")
 
     def ask(self, task_type, prompt, use_memory=True):
-        """Retrieve relevant memories and send the enriched request."""
+        """Retrieve relevant memories and route a request."""
 
         if use_memory:
             context = self.memory.build_context(prompt)
@@ -64,19 +97,28 @@ class SovenRuntime:
         return self.router.route(task_type, prompt)
 
     def review_memories(self, limit=500):
-        """Review stored memories for duplicates and outdated entries."""
         return self.memory_lifecycle.review(limit=limit)
 
     def preview_memory_deletion(self, memory_id):
-        """Preview a memory before requesting its deletion."""
         return self.memory_lifecycle.preview_deletion(memory_id)
 
     def delete_memory(self, memory_id, approved=False):
-        """Delete a memory only when approval is explicitly supplied."""
         return self.memory_lifecycle.delete_approved(
             memory_id,
             approved=approved,
         )
+
+    def list_providers(self):
+        return self.manager.list_providers()
+
+    def get_provider_information(self):
+        return self.manager.get_provider_info()
+
+    def get_enabled_providers(self):
+        return self.provider_config.get_enabled_providers()
+
+    def get_routing_history(self):
+        return self.router.routing_history.copy()
 
 
 def create_runtime():
