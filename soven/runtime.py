@@ -1,13 +1,14 @@
 
 """
 SOVEN Runtime
-Connects providers, routing, and persistent memory.
+Connects providers, routing, persistent memory, and memory lifecycle.
 """
 
 from soven.provider_manager import ProviderManager
 from soven.provider_health import ProviderHealth
 from soven.model_router import ModelRouter
 from soven.memory_manager import MemoryManager
+from soven.memory_lifecycle import MemoryLifecycle
 
 from soven.openai_provider import OpenAIProvider
 from soven.mock_provider import MockProvider
@@ -19,6 +20,9 @@ class SovenRuntime:
         self.manager = ProviderManager()
         self.health = ProviderHealth()
         self.memory = MemoryManager()
+
+        # Connect memory lifecycle management to the main runtime.
+        self.memory_lifecycle = MemoryLifecycle(self.memory)
 
         self._register_providers()
         self.router = ModelRouter(self.manager, self.health)
@@ -58,6 +62,21 @@ class SovenRuntime:
                 )
 
         return self.router.route(task_type, prompt)
+
+    def review_memories(self, limit=500):
+        """Review stored memories for duplicates and outdated entries."""
+        return self.memory_lifecycle.review(limit=limit)
+
+    def preview_memory_deletion(self, memory_id):
+        """Preview a memory before requesting its deletion."""
+        return self.memory_lifecycle.preview_deletion(memory_id)
+
+    def delete_memory(self, memory_id, approved=False):
+        """Delete a memory only when approval is explicitly supplied."""
+        return self.memory_lifecycle.delete_approved(
+            memory_id,
+            approved=approved,
+        )
 
 
 def create_runtime():
