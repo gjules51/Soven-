@@ -1,3 +1,4 @@
+
 """
 SOVEN Provider Configuration
 
@@ -13,50 +14,48 @@ class ProviderConfig:
             "enabled": True,
             "default_model": "gpt-6-luna",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "anthropic": {
             "enabled": False,
             "default_model": "claude-sonnet-4-6",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "google": {
             "enabled": False,
             "default_model": "gemini-3.8-flash",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "xai": {
             "enabled": False,
-            "default_model": "grok",
+            "default_model": "grok-4.7",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
     }
 
     DEFAULT_TASK_PREFERENCES = {
-        "reasoning": ["openai", "anthropic", "google", "xai"],
-        "coding": ["openai", "anthropic", "google", "xai"],
-        "research": ["google", "openai", "xai", "anthropic"],
-        "multimodal": ["google", "openai"],
-        "social": ["xai", "openai", "anthropic", "google"],
+        "reasoning": [
+            "openai", "anthropic", "google", "xai"
+        ],
+        "coding": [
+            "openai", "anthropic", "google", "xai"
+        ],
+        "research": [
+            "google", "openai", "xai", "anthropic"
+        ],
+        "multimodal": [
+            "google", "openai"
+        ],
+        "social": [
+            "xai", "openai", "anthropic", "google"
+        ],
     }
 
     def __init__(self):

@@ -1,197 +1,291 @@
 """
 SOVEN Model Router
 
-Routes tasks using provider preferences, capabilities,
-availability, fallback relationships, and persistent logging.
+Routes tasks between providers, handles fallback,
+records routing decisions, and measures provider performance.
 """
+
+from time import perf_counter
 
 from soven.provider_manager import ProviderManager
 from soven.provider_health import ProviderHealth
-from soven.provider_config import ProviderConfig
 from soven.routing_log import RoutingLog
+from soven.model_selector import ModelSelector
+from soven.routing_metrics import RoutingMetrics
 
 
 class ModelRouter:
 
     def __init__(
         self,
-        manager: ProviderManager,
-        health: ProviderHealth,
-        config: ProviderConfig = None,
-        routing_log: RoutingLog = None,
+        provider_manager=None,
+        provider_health=None,
+        config=None,
+        routing_log=None,
+        selector=None,
+        manager=None,
+        health=None,
+        metrics=None,
     ):
-        self.manager = manager
-        self.health = health
+        self.provider_manager = provider_manager or manager
+        self.provider_health = provider_health or health
+
+        if self.provider_manager is None:
+            raise ValueError("A provider manager is required.")
+
+        if self.provider_health is None:
+            raise ValueError("A provider health manager is required.")
+
         self.config = config
-        self.routing_history = []
         self.routing_log = routing_log or RoutingLog()
+        self.metrics = metrics or RoutingMetrics()
+        self.selector = selector
+
+        if self.selector is None and self.config is not None:
+            self.selector = ModelSelector(
+                manager=self.provider_manager,
+                health=self.provider_health,
+                config=self.config,
+            )
 
         self.routing_rules = {
             "reasoning": "mock",
             "coding": "mock",
             "research": "mock",
-            "multimodal": "mock",
             "social": "mock",
+            "multimodal": "mock",
         }
 
-        self.capability_rules = {
-            "reasoning": "text",
-            "coding": "text",
-            "research": "text",
-            "social": "text",
-            "multimodal": "vision",
-        }
+        if self.selector is not None or self.config is not None:
+            self.capability_rules = {
+                "reasoning": "text",
+                "coding": "coding",
+                "research": "research",
+                "social": "text",
+                "multimodal": "vision",
+            }
+        else:
+            self.capability_rules = {
+                task: "text" for task in self.routing_rules
+            }
 
         self.fallback_rules = {
             "mock": "backup",
         }
 
-    def _record(
-        self,
-        task_type,
-        provider,
-        capability,
-        status,
-        error=None,
-    ):
-        entry = {
-            "task_type": task_type,
-            "provider": provider,
-            "capability": capability,
-            "status": status,
-        }
+        self.routing_history = []
 
-        if error is not None:
-            entry["error"] = str(error)
-
+    def _record(self, entry):
         self.routing_history.append(entry)
 
-        self.routing_log.record(
-            task=task_type,
-            provider=provider or "none",
-            reason=status if error is None else f"{status}: {error}",
-        )
+        if self.routing_log is not None:
+            task = entry.get("task_type", "unknown")
+            provider = entry.get("provider", "unknown")
+            status = entry.get("status", "unknown")
+            reason = entry.get("reason")
+
+            if reason is None:
+                reason = entry.get("error", status)
+
+            self.routing_log.record(
+                task,
+                provider,
+                f"{status}: {reason}",
+            )
+
+    def _record_metric(
+        self,
+        task,
+        provider,
+        success,
+        latency,
+        source="production",
+        error=None,
+    ):
+        try:
+            self.metrics.record_attempt(
+                task=task,
+                provider=provider,
+                success=success,
+                latency_seconds=latency,
+                error=error,
+                source=source,
+            )
+        except Exception as metric_error:
+            self._record({
+                "task_type": task,
+                "provider": provider,
+                "status": "metrics_error",
+                "reason": str(metric_error),
+            })
 
     def _get_provider_chain(self, task_type):
-        """Build preferred providers followed by fallbacks."""
+        if self.selector is not None:
+            selection = self.selector.select(task_type)
+            ranked_providers = selection.get(
+                "ranked_providers",
+                [],
+            )
 
-        if self.config is not None:
-            preferred = self.config.get_task_preferences(task_type)
+            preferred = []
+
+            for item in ranked_providers:
+                if isinstance(item, dict):
+                    provider_name = item.get("provider")
+                else:
+                    provider_name = item
+
+                if (
+                    isinstance(provider_name, str)
+                    and provider_name.strip()
+                ):
+                    preferred.append(provider_name.strip())
+
+        elif self.config is not None:
+            preferred = self.config.get_task_preferences(
+                task_type
+            )
+
         else:
             preferred = [self.routing_rules[task_type]]
 
         chain = []
         visited = set()
 
-        def add(name):
-            if not name or name in visited:
+        def add_provider(provider_name):
+            if provider_name in visited:
                 return
 
-            visited.add(name)
-            chain.append(name)
+            visited.add(provider_name)
+            chain.append(provider_name)
 
-        # Add configured preferred providers.
-        for name in preferred:
-            if self.config is not None:
-                provider_config = self.config.get_provider(name)
-
-                if not provider_config["enabled"]:
-                    continue
-
-            add(name)
-
-        # Add fallback providers without assuming they exist
-        # in the external provider configuration.
-        index = 0
-
-        while index < len(chain):
-            name = chain[index]
-            fallback = self.fallback_rules.get(name)
+            fallback = self.fallback_rules.get(provider_name)
 
             if fallback:
-                if (
-                    self.config is not None
-                    and fallback in self.config.providers
-                ):
-                    fallback_config = self.config.get_provider(fallback)
+                add_provider(fallback)
 
-                    if not fallback_config["enabled"]:
-                        index += 1
-                        continue
-
-                add(fallback)
-
-            index += 1
+        for provider_name in preferred:
+            add_provider(provider_name)
 
         return chain
 
-    def route(self, task_type: str, prompt: str) -> str:
-        """Select a suitable provider and execute a request."""
-
-        if task_type not in self.capability_rules:
+    def route(self, task_type, prompt):
+        if task_type not in self.routing_rules:
             raise ValueError(f"Unknown task type: {task_type}")
 
-        if not prompt or not prompt.strip():
+        if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("Prompt cannot be empty.")
 
         required_capability = self.capability_rules[task_type]
         provider_chain = self._get_provider_chain(task_type)
 
-        for index, provider_name in enumerate(provider_chain):
-
-            if not self.health.is_available(provider_name):
-                self._record(
-                    task_type,
-                    provider_name,
-                    required_capability,
-                    "unavailable",
-                )
-                continue
+        for provider_name in provider_chain:
+            generation_started = None
+            provider = None
 
             try:
-                provider = self.manager.get_provider(provider_name)
+                provider = self.provider_manager.get_provider(
+                    provider_name
+                )
+
+                if not self.provider_health.is_available(provider_name):
+                    self._record({
+                        "task_type": task_type,
+                        "provider": provider_name,
+                        "status": "skipped",
+                        "reason": "Provider unavailable",
+                    })
+                    continue
 
                 if not provider.supports(required_capability):
-                    self._record(
-                        task_type,
-                        provider_name,
-                        required_capability,
-                        "unsupported_capability",
-                    )
+                    self._record({
+                        "task_type": task_type,
+                        "provider": provider_name,
+                        "status": "skipped",
+                        "reason": (
+                            f"Missing capability: {required_capability}"
+                        ),
+                    })
                     continue
+
+                generation_started = perf_counter()
 
                 response = provider.generate_response(prompt)
 
-                self.health.mark_available(provider_name)
+                latency = perf_counter() - generation_started
 
-                self._record(
-                    task_type,
-                    provider_name,
-                    required_capability,
-                    "success" if index == 0 else "fallback_success",
+                measurement_source = getattr(
+                    provider,
+                    "measurement_source",
+                    "production",
                 )
+
+                self._record_metric(
+                    task=task_type,
+                    provider=provider_name,
+                    success=True,
+                    latency=latency,
+                    source=measurement_source,
+                )
+
+                self.provider_health.mark_available(provider_name)
+
+                self._record({
+                    "task_type": task_type,
+                    "provider": provider_name,
+                    "status": "success",
+                    "reason": "Response generated",
+                    "latency_seconds": round(latency, 4),
+                })
 
                 return response
 
             except Exception as error:
-                self.health.mark_unavailable(provider_name)
+                self.provider_health.mark_unavailable(provider_name)
 
-                self._record(
-                    task_type,
-                    provider_name,
-                    required_capability,
-                    "failed",
-                    error,
-                )
+                if generation_started is not None:
+                    latency = perf_counter() - generation_started
 
-        self._record(
-            task_type,
-            None,
-            required_capability,
-            "no_provider_available",
-        )
+                    measurement_source = getattr(
+                        provider,
+                        "measurement_source",
+                        "production",
+                    )
+
+                    self._record_metric(
+                        task=task_type,
+                        provider=provider_name,
+                        success=False,
+                        latency=latency,
+                        source=measurement_source,
+                        error=str(error),
+                    )
+
+                self._record({
+                    "task_type": task_type,
+                    "provider": provider_name,
+                    "status": "failed",
+                    "error": str(error),
+                })
 
         return "No available provider could handle this request."
 
     def get_persistent_history(self):
+        if self.routing_log is None:
+            return []
+
         return self.routing_log.get_entries()
+
+    def get_provider_stats(self, provider, task=None):
+        return self.metrics.get_provider_stats(
+            provider,
+            task=task,
+        )
+
+    def get_all_provider_stats(self, task=None):
+        return self.metrics.get_all_provider_stats(
+            task=task,
+        )
+
+    def get_task_stats(self):
+        return self.metrics.get_task_stats()
