@@ -3,7 +3,7 @@ SOVEN Daily Run
 
 The whole daily job, start to finish:
 
-    calendar -> scripts (Claude) -> safety -> voice (OpenAI) -> visuals
+    calendar -> scripts (Claude) -> safety -> voice (OpenAI, Kokoro backup) -> visuals
     -> video (FFmpeg) -> YouTube upload, scheduled through the day
 
 Usage:
@@ -26,7 +26,7 @@ from pathlib import Path
 from soven.content.pipeline import ContentPipeline, OUTPUT_DIR, is_paused
 from soven.content.video_builder import LONG, SHORT, build_video
 from soven.content.visuals import VisualFinder
-from soven.content.voice import OpenAIVoice
+from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
 from soven.logger import logger
 
 VIDEO_DIR = OUTPUT_DIR.parent / "videos"
@@ -100,7 +100,8 @@ def main(argv=None):
     pipeline = ContentPipeline(create_runtime().router)
     packages = pipeline.run_day(day, include_long=True if args.long else None)
 
-    voice, finder = OpenAIVoice(), VisualFinder()
+    voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
+    finder = VisualFinder()
     uploader = None
     if not args.no_upload:
         from soven.content.youtube_uploader import YouTubeUploader
