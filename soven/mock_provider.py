@@ -1,4 +1,3 @@
-
 """
 SOVEN Mock Provider
 
@@ -17,6 +16,8 @@ class MockProvider(BaseProvider):
             model="mock-simulator",
             capabilities=["text"],
         )
+
+        self.measurement_source = "synthetic"
 
     def generate_response(self, prompt: str) -> str:
         return f"[MOCK AI RESPONSE] I received your prompt: {prompt}"
