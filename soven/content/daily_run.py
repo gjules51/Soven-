@@ -1,0 +1,144 @@
+"""
+SOVEN Daily Run
+
+The whole daily job, start to finish:
+
+    calendar -> scripts (Claude) -> safety -> voice (OpenAI) -> visuals
+    -> video (FFmpeg) -> YouTube upload, scheduled through the day
+
+Usage:
+    python -m soven.content.daily_run                    # today, upload
+    python -m soven.content.daily_run --no-upload        # build videos only
+    python -m soven.content.daily_run --date 2026-12-06 --long
+
+Settings (environment variables):
+    SOVEN_CONTENT_PAUSED=1        kill switch, nothing runs
+    SOVEN_PUBLISH_HOURS_UTC       when the 3 Shorts go live, default "13,18,23"
+    SOVEN_LONG_PUBLISH_HOUR_UTC   when the Sunday video goes live, default "16"
+"""
+
+import argparse
+import os
+import sys
+from datetime import date as date_type, datetime, timedelta, timezone
+from pathlib import Path
+
+from soven.content.pipeline import ContentPipeline, OUTPUT_DIR, is_paused
+from soven.content.video_builder import LONG, SHORT, build_video
+from soven.content.visuals import VisualFinder
+from soven.content.voice import OpenAIVoice
+from soven.logger import logger
+
+VIDEO_DIR = OUTPUT_DIR.parent / "videos"
+
+
+def publish_time(day: date_type, hour: int) -> str | None:
+    """RFC 3339 publish time, or None if that hour already passed."""
+
+    moment = datetime(day.year, day.month, day.day, hour, tzinfo=timezone.utc)
+
+    if moment <= datetime.now(timezone.utc) + timedelta(minutes=15):
+        return None
+
+    return moment.isoformat().replace("+00:00", "Z")
+
+
+def schedule_for(package: dict, short_index: int) -> str | None:
+    day = date_type.fromisoformat(package["date"])
+
+    if package["format"] == "long":
+        hour = int(os.getenv("SOVEN_LONG_PUBLISH_HOUR_UTC", "16"))
+    else:
+        hours = [int(h) for h in os.getenv(
+            "SOVEN_PUBLISH_HOURS_UTC", "13,18,23").split(",")]
+        hour = hours[short_index % len(hours)]
+
+    return publish_time(day, hour)
+
+
+def produce(package: dict, voice, finder, workroot: Path) -> Path:
+    """Build the MP4 for one approved package."""
+
+    script = package["script"]
+    long_form = package["format"] == "long"
+    layout = LONG if long_form else SHORT
+    work = workroot / package["id"]
+
+    spoken = f"{script['hook']} {script['narration']}".strip()
+    audio = voice.synthesize(spoken, work / "voice.mp3")
+
+    visuals = finder.gather(script, work / "visuals",
+                            portrait=not long_form, long_form=long_form)
+    package["credits"] = [v.credit for v in visuals if v.credit]
+
+    out = VIDEO_DIR / f"{package['id']}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    return build_video(audio, visuals, spoken, out, layout, work / "build")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="SOVEN daily content run")
+    parser.add_argument("--date", help="YYYY-MM-DD, default today (UTC)")
+    parser.add_argument("--long", action="store_true",
+                        help="also make the long video even if not Sunday")
+    parser.add_argument("--no-upload", action="store_true")
+    parser.add_argument("--privacy", default="public",
+                        choices=["public", "unlisted", "private"])
+    args = parser.parse_args(argv)
+
+    if is_paused():
+        print("Paused (SOVEN_CONTENT_PAUSED).")
+        return 0
+
+    from soven.runtime import create_runtime
+
+    day = (date_type.fromisoformat(args.date) if args.date
+           else datetime.now(timezone.utc).date())
+
+    pipeline = ContentPipeline(create_runtime().router)
+    packages = pipeline.run_day(day, include_long=True if args.long else None)
+
+    voice, finder = OpenAIVoice(), VisualFinder()
+    uploader = None
+    if not args.no_upload:
+        from soven.content.youtube_uploader import YouTubeUploader
+        uploader = YouTubeUploader()
+
+    workroot = OUTPUT_DIR.parent / "work"
+    failures = 0
+    short_index = 0
+
+    for package in packages:
+        if package["status"] != "approved":
+            print(f"[skip] {package['id']}: {package['status']} {package.get('problems')}")
+            failures += 1
+            continue
+
+        try:
+            video = produce(package, voice, finder, workroot)
+            package["video_path"] = str(video)
+            print(f"[built] {package['id']}: {video}")
+
+            if uploader:
+                publish_at = schedule_for(package, short_index)
+                video_id = uploader.upload(
+                    video, package, privacy=args.privacy, publish_at=publish_at,
+                )
+                package.update(youtube_id=video_id, publish_at=publish_at)
+                print(f"[uploaded] {package['id']}: https://youtu.be/{video_id}"
+                      f" (goes live {publish_at or 'now'})")
+        except Exception as error:
+            logger.error(f"{package['id']} failed: {error}")
+            package["error"] = str(error)
+            failures += 1
+        finally:
+            if package["format"] == "short":
+                short_index += 1
+            pipeline.save(package)
+
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

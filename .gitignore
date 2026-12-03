@@ -8,4 +8,5 @@ venv/
 !.env.example
 .DS_Store
 data/
-logs/
+logs/client_secret*.json
+youtube_token.json

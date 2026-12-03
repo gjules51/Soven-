@@ -10,7 +10,7 @@ class ProviderConfig:
 
     DEFAULT_PROVIDERS = {
         "openai": {
-            "enabled": True,
+            "enabled": False,
             "default_model": "gpt-6-luna",
             "capabilities": [
                 "text",
@@ -20,8 +20,8 @@ class ProviderConfig:
             ],
         },
         "anthropic": {
-            "enabled": False,
-            "default_model": "claude-sonnet-4-6",
+            "enabled": True,
+            "default_model": "claude-opus-5-5",
             "capabilities": [
                 "text",
                 "reasoning",
@@ -51,12 +51,14 @@ class ProviderConfig:
         },
     }
 
+    # Claude is the primary provider; others are fallbacks.
     DEFAULT_TASK_PREFERENCES = {
-        "reasoning": ["openai", "anthropic", "google", "xai"],
-        "coding": ["openai", "anthropic", "google", "xai"],
-        "research": ["google", "openai", "xai", "anthropic"],
+        "reasoning": ["anthropic", "openai", "google", "xai"],
+        "coding": ["anthropic", "openai", "google", "xai"],
+        "research": ["anthropic", "google", "openai", "xai"],
         "multimodal": ["google", "openai"],
-        "social": ["xai", "openai", "anthropic", "google"],
+        "social": ["anthropic", "xai", "openai", "google"],
+        "content": ["anthropic", "openai", "google", "xai"],
     }
 
     def __init__(self):

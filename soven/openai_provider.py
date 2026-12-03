@@ -12,7 +12,11 @@ from soven.settings import settings
 
 class OpenAIProvider(BaseProvider):
 
-    def __init__(self, model: str = "gpt-6-luna"):
+    def __init__(
+        self,
+        model: str = "gpt-6-luna",
+        max_output_tokens: int = 300,
+    ):
         super().__init__(
             provider_name="openai",
             model=model,
@@ -23,6 +27,8 @@ class OpenAIProvider(BaseProvider):
                 "research",
             ],
         )
+
+        self.max_output_tokens = max_output_tokens
 
         if not settings.OPENAI_API_KEY:
             raise RuntimeError(
@@ -44,7 +50,7 @@ class OpenAIProvider(BaseProvider):
         response = self.client.responses.create(
             model=self.model,
             input=prompt,
-            max_output_tokens=300,
+            max_output_tokens=self.max_output_tokens,
         )
 
         return response.output_text

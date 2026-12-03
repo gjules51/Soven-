@@ -1,0 +1,223 @@
+"""
+SOVEN YouTube Uploader
+
+Uploads finished Shorts to YouTube with the official YouTube Data API v3.
+
+One-time login (run on your own computer, opens a browser):
+    python -m soven.content.youtube_uploader login
+
+That saves youtube_token.json in the project root (never commit it).
+For GitHub Actions, put these three values in repository secrets instead:
+    YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN
+(`login` prints them for you.)
+
+Upload a video by hand:
+    python -m soven.content.youtube_uploader upload video.mp4 data/content/2026-12-06.json
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+CLIENT_SECRET_FILE = PROJECT_ROOT / "client_secret.json"
+TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+TOKEN_URI = "https://oauth2.googleapis.com/token"
+
+# 27 = Education. Change to 22 (People & Blogs) if you prefer.
+DEFAULT_CATEGORY_ID = "27"
+MAX_TITLE_CHARS = 100
+MAX_DESCRIPTION_CHARS = 5000
+
+
+def build_metadata(package: dict, privacy: str = "private", publish_at=None) -> dict:
+    """Turn a content package into a YouTube video resource.
+
+    publish_at (RFC 3339) schedules the video: YouTube requires it to be
+    uploaded as private, then it goes public at that time.
+    """
+
+    script = package.get("script") or {}
+    title = (script.get("title") or "").strip()
+    is_short = package.get("format", "short") == "short"
+
+    if (is_short and "#shorts" not in title.lower()
+            and len(title) + 8 <= MAX_TITLE_CHARS):
+        title = f"{title} #Shorts"
+
+    lines = [script.get("description", "").strip()]
+
+    if script.get("scripture_quote"):
+        lines.append(
+            f"\n\"{script['scripture_quote']}\" — {script.get('scripture_reference', '')}"
+        )
+
+    lines.append(
+        "\nThis video was made with the help of AI. Scripture and the lives "
+        "of the saints are taken from the Orthodox Church calendar."
+    )
+
+    credits = package.get("credits") or []
+
+    if credits:
+        lines.append("\nImage and video credits:\n" + "\n".join(credits))
+
+    hashtags = " ".join(
+        "#" + tag.replace(" ", "") for tag in script.get("tags", [])[:5]
+    )
+
+    if hashtags:
+        lines.append("\n" + hashtags)
+
+    status = {
+        "privacyStatus": "private" if publish_at else privacy,
+        "selfDeclaredMadeForKids": False,
+        # YouTube's altered/synthetic content disclosure.
+        "containsSyntheticMedia": True,
+    }
+
+    if publish_at:
+        status["publishAt"] = publish_at
+
+    return {
+        "snippet": {
+            "title": title[:MAX_TITLE_CHARS],
+            "description": "\n".join(lines)[:MAX_DESCRIPTION_CHARS],
+            "tags": script.get("tags", []),
+            "categoryId": DEFAULT_CATEGORY_ID,
+        },
+        "status": status,
+    }
+
+
+def load_credentials():
+    """Load OAuth credentials from env vars (CI) or youtube_token.json."""
+
+    from google.oauth2.credentials import Credentials
+    from google.auth.transport.requests import Request
+
+    refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN")
+
+    if refresh_token:
+        creds = Credentials(
+            token=None,
+            refresh_token=refresh_token,
+            client_id=os.environ["YOUTUBE_CLIENT_ID"],
+            client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+            token_uri=TOKEN_URI,
+            scopes=SCOPES,
+        )
+    elif TOKEN_FILE.exists():
+        creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
+    else:
+        raise RuntimeError(
+            "No YouTube login found. Run: "
+            "python -m soven.content.youtube_uploader login"
+        )
+
+    if not creds.valid:
+        creds.refresh(Request())
+
+    return creds
+
+
+def login():
+    """One-time browser login. Saves a refresh token."""
+
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    if not CLIENT_SECRET_FILE.exists():
+        raise RuntimeError(
+            f"Put your OAuth client file at {CLIENT_SECRET_FILE} "
+            "(Google Cloud > Credentials > OAuth client > Download JSON)."
+        )
+
+    flow = InstalledAppFlow.from_client_secrets_file(
+        str(CLIENT_SECRET_FILE), SCOPES
+    )
+    creds = flow.run_local_server(port=0, prompt="consent")
+
+    TOKEN_FILE.write_text(creds.to_json())
+
+    print(f"Saved login to {TOKEN_FILE}")
+    print("\nFor GitHub Actions, add these repository secrets:")
+    print(f"  YOUTUBE_CLIENT_ID     = {creds.client_id}")
+    print("  YOUTUBE_CLIENT_SECRET = (client_secret from client_secret.json)")
+    print("  YOUTUBE_REFRESH_TOKEN = (refresh_token from youtube_token.json)")
+
+
+class YouTubeUploader:
+
+    def __init__(self, service=None):
+        self._service = service
+
+    @property
+    def service(self):
+        if self._service is None:
+            from googleapiclient.discovery import build
+
+            self._service = build(
+                "youtube", "v3", credentials=load_credentials(),
+                cache_discovery=False,
+            )
+        return self._service
+
+    def upload(self, video_path, package: dict, privacy="private",
+               publish_at=None) -> str:
+        """Upload a video and return its YouTube video ID."""
+
+        from googleapiclient.http import MediaFileUpload
+
+        if package.get("status") != "approved":
+            raise ValueError(
+                f"Refusing to upload content with status "
+                f"'{package.get('status')}'."
+            )
+
+        video_path = Path(video_path)
+
+        if not video_path.exists():
+            raise FileNotFoundError(video_path)
+
+        media = MediaFileUpload(
+            str(video_path), mimetype="video/mp4",
+            chunksize=-1, resumable=True,
+        )
+
+        request = self.service.videos().insert(
+            part="snippet,status",
+            body=build_metadata(package, privacy=privacy, publish_at=publish_at),
+            media_body=media,
+        )
+
+        response = None
+
+        while response is None:
+            _, response = request.next_chunk()
+
+        return response["id"]
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+
+    if argv[:1] == ["login"]:
+        login()
+        return 0
+
+    if argv[:1] == ["upload"] and len(argv) >= 3:
+        package = json.loads(Path(argv[2]).read_text())
+        privacy = argv[3] if len(argv) > 3 else "private"
+        video_id = YouTubeUploader().upload(argv[1], package, privacy)
+        print(f"Uploaded: https://youtube.com/shorts/{video_id}")
+        return 0
+
+    print(__doc__)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

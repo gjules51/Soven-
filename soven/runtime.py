@@ -40,17 +40,17 @@ class SovenRuntime:
         )
 
         self.router.fallback_rules = {
-            "openai": "anthropic",
-            "anthropic": "google",
+            "anthropic": "openai",
+            "openai": "google",
             "google": "mock",
             "mock": "backup",
         }
 
     def _register_providers(self):
-        """Register providers whose credentials are configured."""
+        """Register providers whose credentials are configured.
 
-        self.manager.register_provider(OpenAIProvider())
-        self.health.mark_available("openai")
+        Claude (Anthropic) is the primary provider.
+        """
 
         if settings.ANTHROPIC_API_KEY:
             anthropic_model = self.provider_config.get_provider(
@@ -63,6 +63,16 @@ class SovenRuntime:
 
             self.provider_config.enable_provider("anthropic")
             self.health.mark_available("anthropic")
+        else:
+            self.provider_config.disable_provider("anthropic")
+
+        if settings.OPENAI_API_KEY:
+            # Long-form scripts need room: allow long outputs.
+            self.manager.register_provider(
+                OpenAIProvider(max_output_tokens=16000)
+            )
+            self.provider_config.enable_provider("openai")
+            self.health.mark_available("openai")
 
         if settings.GEMINI_API_KEY:
             gemini_model = self.provider_config.get_provider(

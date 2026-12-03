@@ -1,0 +1,7 @@
+anthropic>=2.16
+openai
+google-genai
+python-dotenv
+pytest
+google-api-python-client
+google-auth-oauthlib

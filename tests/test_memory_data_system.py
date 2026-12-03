@@ -1,3 +1,6 @@
+import os
+
+import pytest
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,6 +10,10 @@ from soven.data_backup import MemoryBackup
 from soven.data_integrity import DataIntegrity
 
 
+@pytest.mark.skipif(
+    not os.getenv("OPENAI_API_KEY"),
+    reason="Needs a real OpenAI key for embeddings.",
+)
 def test_complete_memory_data_system():
     with TemporaryDirectory() as folder:
         root = Path(folder)

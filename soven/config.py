@@ -12,8 +12,8 @@ HUMAN_APPROVAL_REQUIRED = True
 
 # AI providers (not connected yet)
 AI_PROVIDERS = [
-    "openai",
     "anthropic",
+    "openai",
     "google",
     "xai"
 ]
