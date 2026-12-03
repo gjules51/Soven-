@@ -11,6 +11,9 @@ For GitHub Actions, put these three values in repository secrets instead:
     YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN
 (`login` prints them for you.)
 
+Test the login (prints nothing secret):
+    python -m soven.content.youtube_uploader check
+
 Upload a video by hand:
     python -m soven.content.youtube_uploader upload video.mp4 data/content/2026-12-06.json
 """
@@ -93,20 +96,52 @@ def build_metadata(package: dict, privacy: str = "private", publish_at=None) -> 
     }
 
 
+CREDENTIAL_NAMES = (
+    "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN",
+)
+
+
+def _env(name: str) -> str:
+    """Read a setting, dropping stray spaces, line breaks and quotes that
+    often sneak in when pasting into GitHub secrets or .env."""
+
+    return (os.getenv(name) or "").strip().strip("\"'").strip()
+
+
+def fingerprint(value: str) -> str:
+    """Safe-to-print summary of a secret: its length and a short hash.
+    Compare fingerprints between your Mac and the GitHub log to spot a
+    mismatched or mis-pasted secret, without revealing it."""
+
+    import hashlib
+
+    if not value:
+        return "MISSING"
+    digest = hashlib.sha256(value.encode()).hexdigest()[:8]
+    return f"len={len(value)} sha={digest}"
+
+
+def credential_fingerprints() -> dict:
+    import soven.settings  # noqa: F401  loads .env when present
+
+    return {name: fingerprint(_env(name)) for name in CREDENTIAL_NAMES}
+
+
 def load_credentials():
     """Load OAuth credentials from env vars (CI) or youtube_token.json."""
 
+    import soven.settings  # noqa: F401  loads .env when present
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
 
-    refresh_token = os.getenv("YOUTUBE_REFRESH_TOKEN")
+    refresh_token = _env("YOUTUBE_REFRESH_TOKEN")
 
     if refresh_token:
         creds = Credentials(
             token=None,
             refresh_token=refresh_token,
-            client_id=os.environ["YOUTUBE_CLIENT_ID"],
-            client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],
+            client_id=_env("YOUTUBE_CLIENT_ID"),
+            client_secret=_env("YOUTUBE_CLIENT_SECRET"),
             token_uri=TOKEN_URI,
             scopes=SCOPES,
         )
@@ -201,8 +236,31 @@ class YouTubeUploader:
         return response["id"]
 
 
+def check() -> bool:
+    """Test the YouTube login with Google. Prints nothing secret."""
+
+    print("YouTube login check")
+    for name, fp in credential_fingerprints().items():
+        print(f"  {name}: {fp}")
+
+    try:
+        load_credentials()
+    except Exception as error:
+        print(f"FAILED: {error}")
+        print("  invalid_grant = Google rejected the refresh token: it was")
+        print("  copied wrong, revoked, or made with a different OAuth client")
+        print("  than YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET.")
+        return False
+
+    print("OK: Google accepted the YouTube login.")
+    return True
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+
+    if argv[:1] == ["check"]:
+        return 0 if check() else 1
 
     if argv[:1] == ["login"]:
         login()
