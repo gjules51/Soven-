@@ -65,8 +65,9 @@ def concat_audio(parts: list, out_path: Path):
 class OpenAIVoice:
 
     def __init__(self, client=None, model=None, voice=None):
-        self.model = model or os.getenv("SOVEN_TTS_MODEL", "gpt-4o-mini-tts")
-        self.voice = voice or os.getenv("SOVEN_TTS_VOICE", "cedar")
+        # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
+        self.model = model or os.getenv("SOVEN_TTS_MODEL") or "gpt-4o-mini-tts"
+        self.voice = voice or os.getenv("SOVEN_TTS_VOICE") or "cedar"
         self._client = client
 
     @property

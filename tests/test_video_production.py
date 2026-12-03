@@ -101,3 +101,20 @@ def test_real_render_mixes_icon_and_video(tmp_path):
 
     assert out.exists()
     assert abs(media_duration(out) - 3.0) < 0.3
+
+
+def test_empty_settings_fall_back_to_defaults(monkeypatch):
+    from soven.content.daily_run import schedule_for
+    from soven.content.voice import OpenAIVoice
+
+    monkeypatch.setenv("SOVEN_TTS_MODEL", "")
+    monkeypatch.setenv("SOVEN_TTS_VOICE", "")
+    monkeypatch.setenv("SOVEN_PUBLISH_HOURS_UTC", "")
+    monkeypatch.setenv("SOVEN_LONG_PUBLISH_HOUR_UTC", "")
+
+    voice = OpenAIVoice(client=object())
+    assert voice.model == "gpt-4o-mini-tts"
+    assert voice.voice == "cedar"
+
+    assert schedule_for({"date": "2999-01-01", "format": "short"}, 1) == "2999-01-01T18:00:00Z"
+    assert schedule_for({"date": "2999-01-01", "format": "long"}, 0) == "2999-01-01T16:00:00Z"
