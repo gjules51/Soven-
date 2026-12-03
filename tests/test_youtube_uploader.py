@@ -68,3 +68,35 @@ def test_upload_refuses_unapproved(tmp_path):
         YouTubeUploader(FakeService()).upload(
             video, {**PACKAGE, "status": "blocked"}
         )
+
+
+def test_env_strips_pasted_spaces_newlines_and_quotes(monkeypatch):
+    from soven.content.youtube_uploader import _env
+
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN", ' "1//abc123"\n')
+
+    assert _env("YOUTUBE_REFRESH_TOKEN") == "1//abc123"
+
+
+def test_fingerprint_reveals_nothing_but_matches():
+    from soven.content.youtube_uploader import fingerprint
+
+    assert fingerprint("") == "MISSING"
+    assert fingerprint("secret-value") == fingerprint("secret-value")
+    assert "secret" not in fingerprint("secret-value")
+
+
+def test_check_reports_failure_without_secrets(monkeypatch, capsys):
+    import soven.content.youtube_uploader as yt
+
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN", "1//super-secret-token")
+
+    def bad_login():
+        raise RuntimeError("invalid_grant: Bad Request")
+
+    monkeypatch.setattr(yt, "load_credentials", bad_login)
+
+    assert yt.check() is False
+    output = capsys.readouterr().out
+    assert "FAILED" in output
+    assert "super-secret-token" not in output
