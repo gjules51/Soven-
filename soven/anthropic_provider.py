@@ -1,8 +1,8 @@
-
 """
 SOVEN Anthropic Provider
 
 Real Claude integration using the official Anthropic Python SDK.
+Claude is SOVEN's primary provider.
 """
 
 from anthropic import Anthropic
@@ -10,10 +10,17 @@ from anthropic import Anthropic
 from soven.base_provider import BaseProvider
 from soven.settings import settings
 
+DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
+
 
 class AnthropicProvider(BaseProvider):
 
-    def __init__(self, model: str = "claude-sonnet-4-6"):
+    def __init__(
+        self,
+        model: str = DEFAULT_CLAUDE_MODEL,
+        max_tokens: int = 16000,
+        effort: str = "medium",
+    ):
         if not settings.ANTHROPIC_API_KEY:
             raise RuntimeError(
                 "ANTHROPIC_API_KEY is missing. "
@@ -31,19 +38,28 @@ class AnthropicProvider(BaseProvider):
             ],
         )
 
+        self.max_tokens = max_tokens
+        self.effort = effort
+
+        # The SDK retries transient errors (rate limits, overload) itself.
         self.client = Anthropic(
             api_key=settings.ANTHROPIC_API_KEY,
-            timeout=30.0,
-            max_retries=0,
+            timeout=120.0,
+            max_retries=2,
         )
 
     def generate_response(self, prompt: str) -> str:
         if not prompt or not prompt.strip():
             raise ValueError("Prompt cannot be empty.")
 
-        response = self.client.messages.create(
+        # Server-side fallback: if Claude declines on a safety classifier,
+        # the API re-runs the request on a fallback Claude model.
+        response = self.client.beta.messages.create(
             model=self.model,
-            max_tokens=500,
+            max_tokens=self.max_tokens,
+            output_config={"effort": self.effort},
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
             messages=[
                 {
                     "role": "user",
@@ -51,6 +67,9 @@ class AnthropicProvider(BaseProvider):
                 }
             ],
         )
+
+        if response.stop_reason == "refusal":
+            raise RuntimeError("Claude declined this request.")
 
         text_blocks = [
             block.text

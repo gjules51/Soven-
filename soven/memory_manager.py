@@ -8,6 +8,7 @@ security validation, and memory lifecycle operations.
 from soven.memory import SovenMemory
 from soven.memory_security import MemorySecurity
 from soven.semantic_memory import SemanticMemory
+from soven.settings import settings
 
 
 class MemoryManager:
@@ -15,7 +16,7 @@ class MemoryManager:
         self,
         database_path=None,
         max_context_chars=6000,
-        semantic_enabled=True,
+        semantic_enabled=None,
     ):
         if database_path is None:
             self.memory = SovenMemory()
@@ -24,6 +25,11 @@ class MemoryManager:
 
         self.max_context_chars = max_context_chars
         self.security = MemorySecurity()
+
+        # Semantic search uses OpenAI embeddings; on by default only
+        # when an OpenAI key is configured.
+        if semantic_enabled is None:
+            semantic_enabled = bool(settings.OPENAI_API_KEY)
 
         self.semantic_enabled = semantic_enabled
         self.semantic_memory = None

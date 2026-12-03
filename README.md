@@ -14,8 +14,8 @@ SOVEN is an expandable personal AI companion and command system designed to coor
 - Continuous learning and improvement
 
 ## Intelligence Network
-- OpenAI — Reasoning and coordination
-- Claude — Software engineering and code review
+- Claude — Primary model: reasoning, coordination, content, and code
+- OpenAI — Fallback and embeddings for semantic memory
 - Gemini — Research and multimodal analysis
 - Grok — Social intelligence and trend research
 
@@ -61,8 +61,8 @@ Build an expandable AI system that coordinates multiple AI models, agents, tools
 - Cost control
 
 ## Intelligence Network
-- OpenAI — Reasoning and coordination
-- Claude — Software engineering and code review
+- Claude — Primary model: reasoning, coordination, content, and code
+- OpenAI — Fallback and embeddings for semantic memory
 - Gemini — Research and multimodal analysis
 - Grok — Social intelligence and trends
 

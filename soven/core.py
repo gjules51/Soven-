@@ -17,7 +17,9 @@ from soven.provider_manager import ProviderManager
 from soven.provider_health import ProviderHealth
 from soven.model_router import ModelRouter
 
+from soven.anthropic_provider import AnthropicProvider
 from soven.openai_provider import OpenAIProvider
+from soven.settings import settings
 from soven.mock_provider import MockProvider
 from soven.backup_provider import BackupProvider
 
@@ -28,10 +30,14 @@ def build_system():
     manager = ProviderManager()
     health = ProviderHealth()
 
-    # Register real OpenAI provider.
-    openai_provider = OpenAIProvider()
-    manager.register_provider(openai_provider)
-    health.mark_available("openai")
+    # Claude is the primary provider; OpenAI is optional.
+    if settings.ANTHROPIC_API_KEY:
+        manager.register_provider(AnthropicProvider())
+        health.mark_available("anthropic")
+
+    if settings.OPENAI_API_KEY:
+        manager.register_provider(OpenAIProvider())
+        health.mark_available("openai")
 
     # Register testing providers.
     manager.register_provider(MockProvider())

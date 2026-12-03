@@ -32,6 +32,7 @@ class ModelRouter:
             "research": "mock",
             "multimodal": "mock",
             "social": "mock",
+            "content": "mock",
         }
 
         self.capability_rules = {
@@ -39,6 +40,7 @@ class ModelRouter:
             "coding": "text",
             "research": "text",
             "social": "text",
+            "content": "text",
             "multimodal": "vision",
         }
 

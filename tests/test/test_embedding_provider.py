@@ -1,7 +1,14 @@
+import os
+
+import pytest
 
 from soven.openai_embedding_provider import OpenAIEmbeddingProvider
 
 
+@pytest.mark.skipif(
+    not os.getenv("OPENAI_API_KEY"),
+    reason="Needs a real OpenAI key for embeddings.",
+)
 def test_openai_embedding_generation():
     provider = OpenAIEmbeddingProvider()
 
