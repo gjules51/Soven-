@@ -38,6 +38,16 @@ class ProviderConfig:
                 "text", "reasoning", "coding", "research"
             ],
         },
+        "mock": {
+            "enabled": False,
+            "default_model": "mock-simulator",
+            "capabilities": ["text"],
+        },
+        "backup": {
+            "enabled": False,
+            "default_model": "backup-simulator",
+            "capabilities": ["text"],
+        },
     }
 
     DEFAULT_TASK_PREFERENCES = {

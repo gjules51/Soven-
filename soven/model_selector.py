@@ -38,11 +38,15 @@ class ModelSelector:
         health: ProviderHealth,
         config: ProviderConfig,
         metrics=None,
+        capability_requirements=None,
     ):
         self.manager = manager
         self.health = health
         self.config = config
         self.metrics = metrics
+        self.capability_requirements = dict(
+            capability_requirements or self.CAPABILITY_REQUIREMENTS
+        )
 
     def _performance_adjustment(self, provider_name, task_type):
 
@@ -102,12 +106,12 @@ class ModelSelector:
 
     def select(self, task_type):
 
-        if task_type not in self.CAPABILITY_REQUIREMENTS:
+        if task_type not in self.capability_requirements:
             raise ValueError(
                 f"Unknown task type: {task_type}"
             )
 
-        required_capability = self.CAPABILITY_REQUIREMENTS[
+        required_capability = self.capability_requirements[
             task_type
         ]
 

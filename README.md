@@ -45,6 +45,28 @@ SOVEN may research, recommend, create, and execute approved tasks. Financial com
 ## Current Development Stage
 Foundation and education.
 
+## Offline Mock Runtime
+
+For local routing and agent-flow checks without provider credentials or
+embedding requests, initialize the runtime explicitly in mock-only mode:
+
+```python
+from soven.runtime import create_runtime
+
+runtime = create_runtime(mock_only=True)
+response = runtime.ask(
+    task_type="reasoning",
+    prompt="Check the offline runtime",
+    use_memory=False,
+)
+print(response)
+```
+
+Mock responses are synthetic and are not model-generated answers. Mock-only
+mode supports text prompts; multimodal requests return an unsupported-capability
+message. The default runtime mode continues to use the configured live-provider
+path.
+
 # SOVEN
 
 Personal AI Companion & Multi-Model Command System

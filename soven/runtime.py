@@ -35,7 +35,11 @@ from soven.settings import settings
 
 class SovenRuntime:
 
-    def __init__(self):
+    def __init__(self, mock_only=False):
+        if not isinstance(mock_only, bool):
+            raise TypeError("mock_only must be a boolean.")
+
+        self.mock_only = mock_only
 
         # Core infrastructure
         self.manager = ProviderManager()
@@ -43,7 +47,9 @@ class SovenRuntime:
         self.provider_config = ProviderConfig()
 
         # Persistent memory
-        self.memory = MemoryManager()
+        self.memory = MemoryManager(
+            semantic_enabled=not self.mock_only,
+        )
         self.memory_lifecycle = MemoryLifecycle(self.memory)
 
         # Task classification
@@ -57,6 +63,17 @@ class SovenRuntime:
             manager=self.manager,
             health=self.health,
             config=self.provider_config,
+            capability_requirements=(
+                {
+                    "reasoning": "text",
+                    "coding": "text",
+                    "research": "text",
+                    "social": "text",
+                    "multimodal": "vision",
+                }
+                if self.mock_only
+                else None
+            ),
         )
 
         # Intelligent routing
@@ -67,16 +84,25 @@ class SovenRuntime:
             selector=self.model_selector,
         )
 
+        if self.mock_only:
+            self.router.capability_rules = dict(
+                self.model_selector.capability_requirements
+            )
+
         self.model_selector.metrics = self.router.metrics
 
         # Provider fallback chain
-        self.router.fallback_rules = {
-            "openai": "anthropic",
-            "anthropic": "google",
-            "google": "xai",
-            "xai": "mock",
-            "mock": "backup",
-        }
+        self.router.fallback_rules = (
+            {"mock": "backup"}
+            if self.mock_only
+            else {
+                "openai": "anthropic",
+                "anthropic": "google",
+                "google": "xai",
+                "xai": "mock",
+                "mock": "backup",
+            }
+        )
 
         # Shared agent context
         self.agent_context = AgentContextManager()
@@ -101,6 +127,25 @@ class SovenRuntime:
 
     def _register_providers(self):
         """Register providers whose credentials are configured."""
+
+        if self.mock_only:
+            for provider_name in ("openai", "anthropic", "google", "xai"):
+                self.provider_config.disable_provider(provider_name)
+
+            self.manager.register_provider(MockProvider())
+            self.manager.register_provider(BackupProvider())
+            self.health.mark_available("mock")
+            self.health.mark_available("backup")
+
+            for provider_name in ("mock", "backup"):
+                self.provider_config.enable_provider(provider_name)
+
+            for task_type in ("reasoning", "coding", "research", "social"):
+                self.provider_config.set_task_preferences(
+                    task_type,
+                    ["mock", "backup"],
+                )
+            return
 
         self.manager.register_provider(OpenAIProvider())
         self.health.mark_available("openai")
@@ -167,6 +212,14 @@ class SovenRuntime:
     # --------------------------------------------------
 
     def ask(self, task_type, prompt, use_memory=True):
+
+        if self.mock_only and task_type == "multimodal":
+            if not isinstance(prompt, str) or not prompt.strip():
+                raise ValueError("Prompt cannot be empty.")
+            return (
+                "Unsupported capability: mock-only mode provides text "
+                "responses only; multimodal input is not available."
+            )
 
         if use_memory:
             prompt = self._add_memory_context(prompt)
@@ -503,5 +556,5 @@ class SovenRuntime:
 # RUNTIME FACTORY
 # ------------------------------------------------------
 
-def create_runtime():
-    return SovenRuntime()
+def create_runtime(mock_only=False):
+    return SovenRuntime(mock_only=mock_only)
