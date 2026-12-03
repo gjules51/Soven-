@@ -1,0 +1,12 @@
+2026-12-03 04:34:25,286 | INFO | soven | Content for 2026-12-06: approved
+2026-12-03 04:34:25,287 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 04:34:25,289 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 04:34:36,878 | INFO | soven | Content for 2026-12-06: approved
+2026-12-03 04:34:36,880 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 04:34:36,881 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 04:34:50,416 | INFO | soven | Content for 2026-12-06: approved
+2026-12-03 04:34:50,420 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 04:34:50,422 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 05:19:40,294 | INFO | soven | Content for 2026-12-06: approved
+2026-12-03 05:19:40,297 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:19:40,298 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
