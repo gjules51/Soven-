@@ -1,0 +1,198 @@
+"""
+SOVEN Video Builder
+
+Assembles narration audio, visuals, and burned-in captions into an MP4
+with FFmpeg.
+
+    Shorts:    1080x1920 vertical, big centered captions
+    Long-form: 1920x1080 horizontal, bottom subtitles
+"""
+
+import itertools
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+FPS = 30
+BACKGROUND_COLOR = "0x1a1410"  # warm dark brown, like candlelight
+
+
+@dataclass
+class Layout:
+    width: int
+    height: int
+    segment_seconds: float
+    words_per_caption: int
+    font_size: int
+    caption_margin: int
+    caption_alignment: int  # ASS numpad alignment: 2 bottom, 5 middle
+
+
+SHORT = Layout(1080, 1920, 5.0, 4, 82, 560, 2)
+LONG = Layout(1920, 1080, 9.0, 9, 52, 70, 2)
+
+
+def run(cmd, cwd=None):
+    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if result.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {' '.join(map(str, cmd[:6]))} ...\n"
+                           f"{result.stderr[-1500:]}")
+    return result
+
+
+def media_duration(path) -> float:
+    result = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                  "-of", "csv=p=0", str(path)])
+    return float(result.stdout.strip())
+
+
+# ---------- captions ----------
+
+def caption_chunks(text: str, words_per_chunk: int) -> list:
+    words = text.split()
+    return [
+        " ".join(words[i:i + words_per_chunk])
+        for i in range(0, len(words), words_per_chunk)
+    ]
+
+
+def _ass_time(seconds: float) -> str:
+    seconds = max(0.0, seconds)
+    hours = int(seconds // 3600)
+    minutes = int(seconds % 3600 // 60)
+    secs = seconds % 60
+    return f"{hours}:{minutes:02d}:{secs:05.2f}"
+
+
+def build_ass(text: str, duration: float, layout: Layout) -> str:
+    """Captions timed in proportion to each chunk's length."""
+
+    chunks = caption_chunks(text, layout.words_per_caption)
+    weights = [len(chunk) + 4 for chunk in chunks]
+    total = sum(weights) or 1
+
+    header = f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {layout.width}
+PlayResY: {layout.height}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,{layout.font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,{layout.caption_alignment},80,80,{layout.caption_margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+    lines, start = [], 0.0
+
+    for chunk, weight in zip(chunks, weights):
+        end = start + duration * weight / total
+        safe = chunk.replace("{", "(").replace("}", ")").replace("\\", "/")
+        lines.append(
+            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{safe}"
+        )
+        start = end
+
+    return header + "\n".join(lines) + "\n"
+
+
+# ---------- clips ----------
+
+def image_clip(image, out, seconds, layout: Layout):
+    w, h = layout.width, layout.height
+    frames = max(1, int(seconds * FPS))
+    # Blurred fill behind the full icon, then a slow zoom (Ken Burns).
+    graph = (
+        f"[0:v]split[a][b];"
+        f"[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+        f"boxblur=30:5[bg];"
+        f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+        f"zoompan=z='min(zoom+0.0007,1.15)':d={frames}"
+        f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={FPS},"
+        f"format=yuv420p[v]"
+    )
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(image),
+         "-filter_complex", graph, "-map", "[v]", "-frames:v", str(frames),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-r", str(FPS), str(out)])
+
+
+def video_clip(video, out, seconds, layout: Layout):
+    w, h = layout.width, layout.height
+    run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1",
+         "-i", str(video), "-t", f"{seconds:.3f}",
+         "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,"
+                f"crop={w}:{h},fps={FPS},format=yuv420p",
+         "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         str(out)])
+
+
+def color_clip(out, seconds, layout: Layout):
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+         "-i", f"color=c={BACKGROUND_COLOR}:s={layout.width}x{layout.height}"
+               f":r={FPS}:d={seconds:.3f}",
+         "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+         str(out)])
+
+
+# ---------- assembly ----------
+
+def plan_segments(duration: float, visual_count: int, layout: Layout) -> list:
+    """Split the narration into roughly equal on-screen segments."""
+
+    count = max(1, round(duration / layout.segment_seconds))
+    if visual_count == 0:
+        count = 1
+    length = duration / count
+    return [length] * count
+
+
+def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) -> Path:
+    """visuals: list of objects with .path and .kind ('image' or 'video')."""
+
+    workdir = Path(workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    out_path = Path(out_path)
+
+    duration = media_duration(audio)
+    segments = plan_segments(duration, len(visuals), layout)
+    clips = []
+
+    source = itertools.cycle(visuals) if visuals else None
+
+    for index, seconds in enumerate(segments):
+        clip = workdir / f"clip{index:03d}.mp4"
+        # Pad each clip slightly so the joined video never ends early.
+        padded = seconds + 0.1
+
+        if source is None:
+            color_clip(clip, padded, layout)
+        else:
+            visual = next(source)
+            if visual.kind == "video":
+                video_clip(visual.path, clip, padded, layout)
+            else:
+                image_clip(visual.path, clip, padded, layout)
+
+        clips.append(clip)
+
+    concat_list = workdir / "clips.txt"
+    concat_list.write_text("".join(f"file '{c.name}'\n" for c in clips))
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+         "-i", "clips.txt", "-c", "copy", "silent.mp4"], cwd=workdir)
+
+    (workdir / "captions.ass").write_text(build_ass(narration, duration, layout))
+
+    run(["ffmpeg", "-y", "-loglevel", "error",
+         "-i", "silent.mp4", "-i", str(Path(audio).resolve()),
+         "-vf", "subtitles=captions.ass",
+         "-map", "0:v", "-map", "1:a",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-c:a", "aac", "-b:a", "192k",
+         "-shortest", "-movflags", "+faststart",
+         str(out_path.resolve())], cwd=workdir)
+
+    return out_path

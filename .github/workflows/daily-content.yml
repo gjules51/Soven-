@@ -1,0 +1,84 @@
+name: Daily content
+
+# Every day: 3 Shorts, uploaded and scheduled to go live through the day.
+# Sundays: plus one 8-12 minute video.
+# Pause everything: Settings > Secrets and variables > Actions > Variables,
+# set SOVEN_CONTENT_PAUSED to 1.
+
+on:
+  schedule:
+    - cron: "17 9 * * *"  # 09:17 UTC daily
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date (YYYY-MM-DD), blank for today"
+        required: false
+      long:
+        description: "Also make the long video"
+        type: boolean
+        default: false
+      no_upload:
+        description: "Build only, don't upload"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-content
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install FFmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Make and upload today's videos
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          SOVEN_CONTENT_PAUSED: ${{ vars.SOVEN_CONTENT_PAUSED }}
+          SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
+          SOVEN_PUBLISH_HOURS_UTC: ${{ vars.SOVEN_PUBLISH_HOURS_UTC }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
+          if [ "${{ inputs.long }}" = "true" ]; then ARGS="$ARGS --long"; fi
+          if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
+          python -m soven.content.daily_run $ARGS
+
+      - name: Save scripts and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-${{ github.run_id }}
+          path: |
+            data/content/*.json
+            logs/
+          retention-days: 14
+
+      - name: Save videos (manual build-only runs)
+        if: always() && inputs.no_upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_id }}
+          path: data/videos/*.mp4
+          retention-days: 7

@@ -33,13 +33,19 @@ MAX_TITLE_CHARS = 100
 MAX_DESCRIPTION_CHARS = 5000
 
 
-def build_metadata(package: dict, privacy: str = "private") -> dict:
-    """Turn a content package into a YouTube video resource."""
+def build_metadata(package: dict, privacy: str = "private", publish_at=None) -> dict:
+    """Turn a content package into a YouTube video resource.
+
+    publish_at (RFC 3339) schedules the video: YouTube requires it to be
+    uploaded as private, then it goes public at that time.
+    """
 
     script = package.get("script") or {}
     title = (script.get("title") or "").strip()
+    is_short = package.get("format", "short") == "short"
 
-    if "#shorts" not in title.lower() and len(title) + 8 <= MAX_TITLE_CHARS:
+    if (is_short and "#shorts" not in title.lower()
+            and len(title) + 8 <= MAX_TITLE_CHARS):
         title = f"{title} #Shorts"
 
     lines = [script.get("description", "").strip()]
@@ -54,12 +60,27 @@ def build_metadata(package: dict, privacy: str = "private") -> dict:
         "of the saints are taken from the Orthodox Church calendar."
     )
 
+    credits = package.get("credits") or []
+
+    if credits:
+        lines.append("\nImage and video credits:\n" + "\n".join(credits))
+
     hashtags = " ".join(
         "#" + tag.replace(" ", "") for tag in script.get("tags", [])[:5]
     )
 
     if hashtags:
         lines.append("\n" + hashtags)
+
+    status = {
+        "privacyStatus": "private" if publish_at else privacy,
+        "selfDeclaredMadeForKids": False,
+        # YouTube's altered/synthetic content disclosure.
+        "containsSyntheticMedia": True,
+    }
+
+    if publish_at:
+        status["publishAt"] = publish_at
 
     return {
         "snippet": {
@@ -68,12 +89,7 @@ def build_metadata(package: dict, privacy: str = "private") -> dict:
             "tags": script.get("tags", []),
             "categoryId": DEFAULT_CATEGORY_ID,
         },
-        "status": {
-            "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False,
-            # YouTube's altered/synthetic content disclosure.
-            "containsSyntheticMedia": True,
-        },
+        "status": status,
     }
 
 
@@ -149,7 +165,8 @@ class YouTubeUploader:
             )
         return self._service
 
-    def upload(self, video_path, package: dict, privacy="private") -> str:
+    def upload(self, video_path, package: dict, privacy="private",
+               publish_at=None) -> str:
         """Upload a video and return its YouTube video ID."""
 
         from googleapiclient.http import MediaFileUpload
@@ -172,7 +189,7 @@ class YouTubeUploader:
 
         request = self.service.videos().insert(
             part="snippet,status",
-            body=build_metadata(package, privacy=privacy),
+            body=build_metadata(package, privacy=privacy, publish_at=publish_at),
             media_body=media,
         )
 

@@ -12,6 +12,30 @@ from dataclasses import dataclass, field, asdict
 from soven.content.orthodox_calendar import CalendarDay
 
 MAX_STORY_CHARS = 2500
+MAX_STORY_CHARS_LONG = 12000
+
+# One Short per angle each day, so the three videos never repeat.
+SHORT_ANGLES = {
+    "saint": "Tell the life of ONE saint commemorated today: who they were "
+             "and one moment from their life that teaches us something.",
+    "scripture": "Reflect on ONE of today's scripture readings: what it says "
+                 "and how to live it today.",
+    "practice": "Explain today's feast or fasting rule, or a short prayer "
+                "fitting the day, and how Orthodox Christians keep it.",
+}
+
+LONG_BRIEF = (
+    "Write an 8-12 minute long-form video. Explain the Gospel reading of "
+    "this day in depth, verse by verse, connect it to the saints "
+    "commemorated today, and end with a practical application and a short "
+    "prayer. Structure it with a strong opening, 4-6 clear sections, and a "
+    "closing. Draw only on the texts provided."
+)
+
+WORD_TARGETS = {
+    "short": "110-160 words",
+    "long": "1300-1700 words",
+}
 
 
 @dataclass
@@ -23,6 +47,10 @@ class Script:
     scripture_reference: str = ""
     description: str = ""
     tags: list = field(default_factory=list)
+    visual_keywords: list = field(default_factory=list)
+    icon_subject: str = ""
+    format: str = "short"
+    angle: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -32,18 +60,32 @@ class ScriptParseError(ValueError):
     pass
 
 
-def build_prompt(day: CalendarDay) -> str:
+def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint") -> str:
+    if fmt == "long":
+        brief = LONG_BRIEF
+        story_limit = MAX_STORY_CHARS_LONG
+        title_rule = "title: under 90 characters, compelling, no clickbait."
+    else:
+        brief = (
+            "Write one 45-60 second vertical video script. "
+            + SHORT_ANGLES[angle]
+        )
+        story_limit = MAX_STORY_CHARS
+        title_rule = "title: under 70 characters."
+
     readings = "\n\n".join(
         f"[{r.reference}]\n{r.text}" for r in day.readings
     ) or "(none provided)"
 
     stories = "\n\n".join(
         f"{s['title']}:\n{s['story']}" for s in day.stories
-    )[:MAX_STORY_CHARS] or "(none provided)"
+    )[:story_limit] or "(none provided)"
 
     return f"""You write scripts for a respectful Eastern Orthodox Christian
-YouTube Shorts and TikTok channel. Write one 45-60 second vertical video
-script for {day.date}.
+YouTube channel. Date: {day.date}.
+
+TASK
+{brief}
 
 TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
@@ -65,14 +107,25 @@ RULES
 - Faithful to Orthodox teaching, reverent tone, no sensationalism,
   no attacks on other Christians or other faiths.
 - hook: one short opening line that makes people keep watching.
-- narration: 110-160 words, spoken aloud, simple and warm.
-- title: under 70 characters. description: 2-3 sentences.
+- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
+  Plain sentences only: no headings, stage directions, or brackets.
+- {title_rule} description: 2-3 sentences.
 - tags: 5-8 lowercase tags without '#'.
+- icon_subject: the name of the saint or feast to search icons for
+  (for example "Saint Nicholas of Myra").
+- visual_keywords: 4-6 short English stock-footage searches that fit the
+  narration (for example "church candles", "monastery", "sunrise").
 
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags
+description, tags, icon_subject, visual_keywords
 """
+
+
+def _str_list(value) -> list:
+    if not isinstance(value, list):
+        return []
+    return [str(v).strip() for v in value if str(v).strip()]
 
 
 def parse_script(text: str) -> Script:
@@ -95,10 +148,7 @@ def parse_script(text: str) -> Script:
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ScriptParseError(f"Missing required field: {key}")
 
-    tags = data.get("tags") or []
-
-    if not isinstance(tags, list):
-        tags = []
+    tags = _str_list(data.get("tags"))
 
     return Script(
         title=data["title"].strip(),
@@ -107,7 +157,9 @@ def parse_script(text: str) -> Script:
         scripture_quote=str(data.get("scripture_quote") or "").strip(),
         scripture_reference=str(data.get("scripture_reference") or "").strip(),
         description=str(data.get("description") or "").strip(),
-        tags=[str(t).strip().lstrip("#").lower() for t in tags if str(t).strip()],
+        tags=[t.lstrip("#").lower() for t in tags],
+        visual_keywords=_str_list(data.get("visual_keywords"))[:6],
+        icon_subject=str(data.get("icon_subject") or "").strip(),
     )
 
 
@@ -118,15 +170,18 @@ class ScriptWriter:
         self.task_type = task_type
         self.attempts = attempts
 
-    def write(self, day: CalendarDay) -> Script:
-        prompt = build_prompt(day)
+    def write(self, day: CalendarDay, fmt="short", angle="saint") -> Script:
+        prompt = build_prompt(day, fmt=fmt, angle=angle)
         last_error = None
 
         for _ in range(self.attempts):
             response = self.router.route(self.task_type, prompt)
 
             try:
-                return parse_script(response)
+                script = parse_script(response)
+                script.format = fmt
+                script.angle = angle if fmt == "short" else "gospel"
+                return script
             except ScriptParseError as error:
                 last_error = error
 

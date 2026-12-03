@@ -119,26 +119,48 @@ def test_safety_blocks_short_narration():
     assert not ContentSafety().review(script, day).approved
 
 
-def test_pipeline_approves_good_script(tmp_path):
-    router = FakeRouter([make_script_json()])
+def test_pipeline_makes_three_distinct_shorts(tmp_path):
+    router = FakeRouter([make_script_json()] * 3)
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
-    result = pipeline.run(DAY)
+    packages = pipeline.run_day(DAY, include_long=False)
 
-    assert result["status"] == "approved", result["problems"]
-    assert result["ai_generated"] is True
-    saved = json.loads((tmp_path / "2026-12-06.json").read_text())
+    assert [p["angle"] for p in packages] == ["saint", "scripture", "practice"]
+    assert all(p["status"] == "approved" for p in packages), packages
+    saved = json.loads((tmp_path / "2026-12-06-short-1.json").read_text())
     assert saved["script"]["scripture_reference"] == "Hebrews 13:17"
+    assert saved["ai_generated"] is True
+
+
+def test_sunday_adds_long_video(tmp_path):
+    long_script = json.loads(make_script_json())
+    long_script["narration"] = " ".join(["The Gospel teaches us mercy."] * 260)
+    router = FakeRouter([make_script_json()] * 3 + [json.dumps(long_script)])
+    pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
+
+    packages = pipeline.run_day(date(2026, 12, 6))  # a Sunday
+
+    assert packages[-1]["format"] == "long"
+    assert packages[-1]["status"] == "approved", packages[-1]["problems"]
+
+
+def test_long_script_too_short_is_blocked(tmp_path):
+    router = FakeRouter([make_script_json()] * 4)
+    pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
+
+    packages = pipeline.run_day(DAY, include_long=True)
+
+    assert packages[-1]["status"] == "blocked"
 
 
 def test_pipeline_retries_then_fails_on_bad_ai_output(tmp_path):
-    router = FakeRouter(["No available provider", "still not json"])
+    router = FakeRouter(["No available provider", "still not json"] * 3)
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
-    result = pipeline.run(DAY)
+    packages = pipeline.run_day(DAY, include_long=False)
 
-    assert router.calls == 2
-    assert result["status"] == "failed"
+    assert router.calls == 6
+    assert all(p["status"] == "failed" for p in packages)
 
 
 def test_kill_switch(tmp_path, monkeypatch):
@@ -146,5 +168,5 @@ def test_kill_switch(tmp_path, monkeypatch):
     router = FakeRouter([])
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
-    assert pipeline.run(DAY)["status"] == "paused"
+    assert pipeline.run_day(DAY) == []
     assert router.calls == 0

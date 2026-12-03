@@ -78,3 +78,20 @@ System 001 — Content Operations
 
 ## Development Status
 Foundation and Education
+
+## Content Operations — how it runs
+
+Every day GitHub Actions (`.github/workflows/daily-content.yml`) runs
+`python -m soven.content.daily_run`:
+
+1. Pulls the day's saints, feasts, fasting rule and readings (orthocal.info)
+2. Claude writes 3 Shorts (saint, scripture, practice) — plus an 8–12 minute
+   Gospel video on Sundays
+3. Safety review: scripture quotes must match the readings word-for-word
+4. OpenAI voice, Orthodox icons (Wikimedia Commons) + stock clips (Pexels)
+5. FFmpeg builds the video with captions
+6. Uploads to YouTube, scheduled through the day, marked as AI-assisted
+
+Repository secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `PEXELS_API_KEY`,
+`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`.
+Kill switch: repository variable `SOVEN_CONTENT_PAUSED=1`.

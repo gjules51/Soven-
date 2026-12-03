@@ -10,3 +10,36 @@
 2026-12-03 05:19:40,294 | INFO | soven | Content for 2026-12-06: approved
 2026-12-03 05:19:40,297 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
 2026-12-03 05:19:40,298 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 05:26:54,159 | INFO | soven | Content for 2026-12-06: approved
+2026-12-03 05:26:54,161 | ERROR | soven | Script generation failed for 2026-12-06: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:26:54,162 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 05:29:05,125 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:05,126 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:05,126 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:05,128 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:05,128 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:05,128 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:05,129 | INFO | soven | Content 2026-12-06-long: approved
+2026-12-03 05:29:05,130 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:05,130 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:05,130 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:05,131 | INFO | soven | Content 2026-12-06-long: blocked
+2026-12-03 05:29:05,132 | ERROR | soven | Script failed for 2026-12-06-short-1: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:05,132 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:05,132 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:05,133 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-03 05:29:49,208 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:49,208 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:49,208 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:49,210 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:49,210 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:49,210 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:49,211 | INFO | soven | Content 2026-12-06-long: approved
+2026-12-03 05:29:49,212 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-03 05:29:49,212 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-03 05:29:49,212 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-03 05:29:49,213 | INFO | soven | Content 2026-12-06-long: blocked
+2026-12-03 05:29:49,214 | ERROR | soven | Script failed for 2026-12-06-short-1: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:49,214 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:49,214 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-03 05:29:49,215 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.

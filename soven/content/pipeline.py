@@ -1,9 +1,12 @@
 """
 SOVEN Content Pipeline
 
-Runs the daily flow and saves a content package for the video builder:
+Writes the day's scripts and saves a content package for each one:
 
-    Orthodox calendar -> Claude script -> safety review -> data/content/<date>.json
+    Orthodox calendar -> Claude script -> safety review -> data/content/*.json
+
+Every day: 3 Shorts (saint, scripture, practice).
+Sundays:   plus 1 long-form video (8-12 minutes) on the Gospel.
 
 Usage:
     python -m soven.content.pipeline              # today
@@ -20,17 +23,27 @@ from pathlib import Path
 
 from soven.content.orthodox_calendar import OrthodoxCalendar
 from soven.content.safety import ContentSafety
-from soven.content.script_writer import ScriptWriter, ScriptParseError
+from soven.content.script_writer import (
+    SHORT_ANGLES,
+    ScriptParseError,
+    ScriptWriter,
+)
 from soven.logger import logger
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 OUTPUT_DIR = PROJECT_ROOT / "data" / "content"
+
+SUNDAY = 6
 
 
 def is_paused() -> bool:
     return os.getenv("SOVEN_CONTENT_PAUSED", "").strip().lower() in (
         "1", "true", "yes", "on",
     )
+
+
+def is_long_day(day: date_type) -> bool:
+    return day.weekday() == SUNDAY
 
 
 class ContentPipeline:
@@ -47,15 +60,37 @@ class ContentPipeline:
         self.safety = safety or ContentSafety()
         self.output_dir = Path(output_dir)
 
-    def run(self, day: date_type) -> dict:
+    def run_day(self, day: date_type, include_long=None) -> list:
+        """Write all of a day's videos. Returns one package per video."""
+
         if is_paused():
             logger.info("Content pipeline paused by SOVEN_CONTENT_PAUSED.")
-            return {"date": day.isoformat(), "status": "paused"}
+            return []
+
+        if include_long is None:
+            include_long = is_long_day(day)
 
         calendar_day = self.calendar.get_day(day)
+        packages = []
 
+        for slot, angle in enumerate(SHORT_ANGLES, start=1):
+            packages.append(
+                self._make(calendar_day, day, "short", angle, f"short-{slot}")
+            )
+
+        if include_long:
+            packages.append(
+                self._make(calendar_day, day, "long", "gospel", "long")
+            )
+
+        return packages
+
+    def _make(self, calendar_day, day, fmt, angle, slot) -> dict:
         package = {
+            "id": f"{day.isoformat()}-{slot}",
             "date": day.isoformat(),
+            "format": fmt,
+            "angle": angle,
             "calendar": {
                 "title": calendar_day.title,
                 "saints": calendar_day.saints,
@@ -67,11 +102,11 @@ class ContentPipeline:
         }
 
         try:
-            script = self.writer.write(calendar_day)
+            script = self.writer.write(calendar_day, fmt=fmt, angle=angle)
         except ScriptParseError as error:
-            logger.error(f"Script generation failed for {day}: {error}")
+            logger.error(f"Script failed for {package['id']}: {error}")
             package.update(status="failed", problems=[str(error)])
-            return self._save(package)
+            return self.save(package)
 
         review = self.safety.review(script, calendar_day)
 
@@ -81,15 +116,15 @@ class ContentPipeline:
             script=script.to_dict(),
         )
 
-        logger.info(f"Content for {day}: {package['status']}")
+        logger.info(f"Content {package['id']}: {package['status']}")
 
-        return self._save(package)
+        return self.save(package)
 
-    def _save(self, package: dict) -> dict:
+    def save(self, package: dict) -> dict:
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        path = self.output_dir / f"{package['date']}.json"
-        path.write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        path = self.output_dir / f"{package['id']}.json"
         package["path"] = str(path)
+        path.write_text(json.dumps(package, indent=2, ensure_ascii=False))
         return package
 
 
@@ -100,11 +135,15 @@ def main(argv=None):
     day = date_type.fromisoformat(argv[0]) if argv else date_type.today()
 
     runtime = create_runtime()
-    result = ContentPipeline(runtime.router).run(day)
+    packages = ContentPipeline(runtime.router).run_day(day)
 
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    for package in packages:
+        script = package.get("script", {})
+        print(f"[{package['status']}] {package['id']}: {script.get('title', '')}")
+        for problem in package.get("problems", []):
+            print(f"    - {problem}")
 
-    return 0 if result["status"] in ("approved", "paused") else 1
+    return 0 if all(p["status"] == "approved" for p in packages) else 1
 
 
 if __name__ == "__main__":

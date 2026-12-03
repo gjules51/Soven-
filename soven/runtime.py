@@ -67,7 +67,10 @@ class SovenRuntime:
             self.provider_config.disable_provider("anthropic")
 
         if settings.OPENAI_API_KEY:
-            self.manager.register_provider(OpenAIProvider())
+            # Long-form scripts need room: allow long outputs.
+            self.manager.register_provider(
+                OpenAIProvider(max_output_tokens=16000)
+            )
             self.provider_config.enable_provider("openai")
             self.health.mark_available("openai")
 

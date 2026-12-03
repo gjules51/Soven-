@@ -10,8 +10,11 @@ from dataclasses import dataclass, field
 from soven.content.orthodox_calendar import CalendarDay
 from soven.content.script_writer import Script
 
-MIN_WORDS = 60
-MAX_WORDS = 220
+# (min, max) narration words per format.
+WORD_LIMITS = {
+    "short": (60, 220),
+    "long": (1000, 2100),
+}
 MAX_TITLE_CHARS = 100
 
 BLOCKED_PATTERNS = [
@@ -41,11 +44,12 @@ class ContentSafety:
         problems = []
 
         words = len(script.narration.split())
+        min_words, max_words = WORD_LIMITS.get(script.format, WORD_LIMITS["short"])
 
-        if words < MIN_WORDS:
+        if words < min_words:
             problems.append(f"Narration too short ({words} words).")
 
-        if words > MAX_WORDS:
+        if words > max_words:
             problems.append(f"Narration too long ({words} words).")
 
         if len(script.title) > MAX_TITLE_CHARS:
