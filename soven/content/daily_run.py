@@ -47,10 +47,11 @@ def schedule_for(package: dict, short_index: int) -> str | None:
     day = date_type.fromisoformat(package["date"])
 
     if package["format"] == "long":
-        hour = int(os.getenv("SOVEN_LONG_PUBLISH_HOUR_UTC", "16"))
+        hour = int(os.getenv("SOVEN_LONG_PUBLISH_HOUR_UTC") or "16")
     else:
-        hours = [int(h) for h in os.getenv(
-            "SOVEN_PUBLISH_HOURS_UTC", "13,18,23").split(",")]
+        # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
+        hours = [int(h) for h in (
+            os.getenv("SOVEN_PUBLISH_HOURS_UTC") or "13,18,23").split(",")]
         hour = hours[short_index % len(hours)]
 
     return publish_time(day, hour)
