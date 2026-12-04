@@ -170,3 +170,22 @@ def test_kill_switch(tmp_path, monkeypatch):
 
     assert pipeline.run_day(DAY) == []
     assert router.calls == 0
+
+
+def test_later_shorts_are_told_what_earlier_ones_covered(tmp_path):
+    prompts = []
+
+    class RecordingRouter(FakeRouter):
+        def route(self, task_type, prompt):
+            prompts.append(prompt)
+            return super().route(task_type, prompt)
+
+    router = RecordingRouter([make_script_json()] * 3)
+    ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path
+                    ).run_day(DAY, include_long=False)
+
+    assert "ALREADY MADE TODAY" not in prompts[0]
+    assert "Saint Nicholas: the secret giver" in prompts[1]
+    assert "The real Saint Nicholas never wanted credit." in prompts[2]
+    assert prompts[2].count("ALREADY MADE TODAY") == 1
+    assert "not about a saint's life" in prompts[1]

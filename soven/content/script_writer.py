@@ -19,9 +19,12 @@ SHORT_ANGLES = {
     "saint": "Tell the life of ONE saint commemorated today: who they were "
              "and one moment from their life that teaches us something.",
     "scripture": "Reflect on ONE of today's scripture readings: what it says "
-                 "and how to live it today.",
+                 "and how to live it today. The video is about the reading "
+                 "itself, not about a saint's life.",
     "practice": "Explain today's feast or fasting rule, or a short prayer "
-                "fitting the day, and how Orthodox Christians keep it.",
+                "fitting the day, and how Orthodox Christians keep it. The "
+                "video is about the practice, not a retelling of a saint's "
+                "life.",
 }
 
 LONG_BRIEF = (
@@ -67,7 +70,26 @@ class ScriptParseError(ValueError):
     pass
 
 
-def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint") -> str:
+def earlier_note(earlier) -> str:
+    """What today's other videos already covered, so this one is different."""
+
+    if not earlier:
+        return ""
+
+    lines = "\n".join(
+        f"- \"{e.get('title', '')}\" (opening line: \"{e.get('hook', '')}\")"
+        for e in earlier
+    )
+    return f"""
+ALREADY MADE TODAY (do not repeat)
+{lines}
+This video must have a different subject, a different title and a
+completely different opening line. Do not retell the same story.
+"""
+
+
+def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
+                 earlier=None) -> str:
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -93,7 +115,7 @@ YouTube channel. Date: {day.date}.
 
 TASK
 {brief}
-
+{earlier_note(earlier)}
 TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
 Feast level: {day.feast_level or "n/a"}
@@ -191,8 +213,9 @@ class ScriptWriter:
         self.task_type = task_type
         self.attempts = attempts
 
-    def write(self, day: CalendarDay, fmt="short", angle="saint") -> Script:
-        prompt = build_prompt(day, fmt=fmt, angle=angle)
+    def write(self, day: CalendarDay, fmt="short", angle="saint",
+              earlier=None) -> Script:
+        prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier)
         last_error = None
 
         for _ in range(self.attempts):
