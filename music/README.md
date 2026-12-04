@@ -16,3 +16,10 @@ narrator speaks. With no files here, videos have no music.
 
 Only use music you are allowed to use on YouTube, e.g. the YouTube Audio
 Library (studio.youtube.com > Audio library).
+
+## Free tracks already picked
+
+`tracks.txt` lists free Orthodox choir recordings (plus one Bach organ
+piece) from Wikimedia Commons, all CC0 or public domain. To download them
+into this folder, open the repo's **Actions** tab, choose **Fetch music**,
+and press **Run workflow**. To remove a track, delete its file and its line.
