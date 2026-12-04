@@ -1,3 +1,4 @@
+
 """
 SOVEN Provider Configuration
 
@@ -13,41 +14,39 @@ class ProviderConfig:
             "enabled": False,
             "default_model": "gpt-6-luna",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "anthropic": {
             "enabled": True,
             "default_model": "claude-opus-5-5",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "google": {
             "enabled": False,
             "default_model": "gemini-3.8-flash",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
         },
         "xai": {
             "enabled": False,
-            "default_model": "grok",
+            "default_model": "grok-4.7",
             "capabilities": [
-                "text",
-                "reasoning",
-                "coding",
-                "research",
+                "text", "reasoning", "coding", "research"
             ],
+        },
+        "mock": {
+            "enabled": False,
+            "default_model": "mock-simulator",
+            "capabilities": ["text"],
+        },
+        "backup": {
+            "enabled": False,
+            "default_model": "backup-simulator",
+            "capabilities": ["text"],
         },
     }
 

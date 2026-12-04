@@ -92,6 +92,15 @@ def main(argv=None):
         print("Paused (SOVEN_CONTENT_PAUSED).")
         return 0
 
+    uploader = None
+    if not args.no_upload:
+        from soven.content.youtube_uploader import YouTubeUploader, check
+        # Test the YouTube login first, so a bad login stops the run before
+        # spending money on scripts, voices and videos.
+        if not check():
+            return 1
+        uploader = YouTubeUploader()
+
     from soven.runtime import create_runtime
 
     day = (date_type.fromisoformat(args.date) if args.date
@@ -102,10 +111,6 @@ def main(argv=None):
 
     voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
     finder = VisualFinder()
-    uploader = None
-    if not args.no_upload:
-        from soven.content.youtube_uploader import YouTubeUploader
-        uploader = YouTubeUploader()
 
     workroot = OUTPUT_DIR.parent / "work"
     failures = 0

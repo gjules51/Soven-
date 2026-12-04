@@ -1,4 +1,3 @@
-
 """
 SOVEN Backup Provider
 
@@ -17,6 +16,8 @@ class BackupProvider(BaseProvider):
             model="backup-simulator",
             capabilities=["text"],
         )
+
+        self.measurement_source = "synthetic"
 
     def generate_response(self, prompt: str) -> str:
         return f"[BACKUP RESPONSE] Alternative provider received: {prompt}"
