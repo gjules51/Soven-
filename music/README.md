@@ -1,0 +1,16 @@
+# Background music
+
+Put royalty-free music files here (.mp3, .m4a, .wav, .ogg). SOVEN plays
+one quietly under the narration of each video, and dips it while the
+narrator speaks. With no files here, videos have no music.
+
+- Each video always gets the same track; the day's videos get different
+  tracks when there are enough files.
+- If a track needs attribution, add a .txt file with the same name
+  (e.g. `Peaceful Hymn.mp3` + `Peaceful Hymn.txt`) containing the credit
+  line. It is added to the video description.
+- Loudness: GitHub variable `SOVEN_MUSIC_VOLUME` (default 0.12;
+  0 = off, 0.2 = louder).
+
+Only use music you are allowed to use on YouTube, e.g. the YouTube Audio
+Library (studio.youtube.com > Audio library).

@@ -150,7 +150,8 @@ def plan_segments(duration: float, visual_count: int, layout: Layout) -> list:
     return [length] * count
 
 
-def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) -> Path:
+def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
+                music=None) -> Path:
     """visuals: list of objects with .path and .kind ('image' or 'video')."""
 
     workdir = Path(workdir)
@@ -199,10 +200,20 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) ->
 
     (workdir / "captions.ass").write_text(build_ass(narration, duration, layout))
 
+    if music:
+        from soven.content.music import mix_filter, music_volume
+
+        inputs = ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
+        audio_map = ["-filter_complex",
+                     mix_filter(duration, music_volume()) + ";[0:v]subtitles=captions.ass[v]",
+                     "-map", "[v]", "-map", "[a]"]
+    else:
+        inputs = []
+        audio_map = ["-vf", "subtitles=captions.ass", "-map", "0:v", "-map", "1:a"]
+
     run(["ffmpeg", "-y", "-loglevel", "error",
-         "-i", "silent.mp4", "-i", str(Path(audio).resolve()),
-         "-vf", "subtitles=captions.ass",
-         "-map", "0:v", "-map", "1:a",
+         "-i", "silent.mp4", "-i", str(Path(audio).resolve()), *inputs,
+         *audio_map,
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-c:a", "aac", "-b:a", "192k",
          "-shortest", "-movflags", "+faststart",
