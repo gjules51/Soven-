@@ -1,0 +1,15 @@
+# Free tracks SOVEN downloads into this folder (CC0 / public domain, from
+# Wikimedia Commons, so no credit is needed). One per line:
+#   file name | license | download link
+# Run the "Fetch music" workflow on GitHub after adding a line.
+O Heavenly King - Znamenny chant - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/9/98/02_Carju_Nebesnyj_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg
+Rejoice O Virgin Theotokos - Znamenny chant - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/6/64/04_Bogorodice_Devo_radujsja_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg
+Behold the Bridegroom - Znamenny chant - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/0/03/05_Se_Zhenih_grjadet_v_polunowi_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg
+Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/8/8b/06_Dal_esi_ukrashenie_cerkvi_Tvoej_Gospodi_grind_Moscow_Patriarchal_Choir.ogg
+From My Youth - Demestvenny chant - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/d/d7/03_Ot_junosti_moeja_strochnoj_demestvennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg
+Magnification - Obikhod - Moscow Patriarchal Choir.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/5/50/01_Velichanie_Obihod_grind_Moscow_Patriarchal_Choir.ogg
+Russian Orthodox Christmas Hymn 1.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/f/f2/Russian_Orthodox_Christmas_Church_singing_1.ogg
+Russian Orthodox Christmas Hymn 2.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/2/25/Russian_Orthodox_Christmas_Church_singing_2.ogg
+Byzantine Hymn 1.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/4/46/Byzantine_Ecclesiastical_Hymn_part1.ogg
+Byzantine Hymn 2.ogg | CC0 | https://upload.wikimedia.org/wikipedia/commons/1/12/Byzantine_Ecclesiastical_Hymns_Part2.ogg
+Bach - Nun komm der Heiden Heiland - Organ.ogg | Public domain | https://upload.wikimedia.org/wikipedia/commons/9/97/Bach.Busoni.Nun.komm.der.Heiden.Heiland.BWV.659.mitteltoenig.ogg

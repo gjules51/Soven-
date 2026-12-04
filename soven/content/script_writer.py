@@ -19,9 +19,12 @@ SHORT_ANGLES = {
     "saint": "Tell the life of ONE saint commemorated today: who they were "
              "and one moment from their life that teaches us something.",
     "scripture": "Reflect on ONE of today's scripture readings: what it says "
-                 "and how to live it today.",
+                 "and how to live it today. The video is about the reading "
+                 "itself, not about a saint's life.",
     "practice": "Explain today's feast or fasting rule, or a short prayer "
-                "fitting the day, and how Orthodox Christians keep it.",
+                "fitting the day, and how Orthodox Christians keep it. The "
+                "video is about the practice, not a retelling of a saint's "
+                "life.",
 }
 
 LONG_BRIEF = (
@@ -37,6 +40,12 @@ WORD_TARGETS = {
     "long": "1300-1700 words",
 }
 
+# How many pictures each video gets (shown in order with the narration).
+SCENE_COUNTS = {
+    "short": "5-6",
+    "long": "12-16",
+}
+
 
 @dataclass
 class Script:
@@ -49,6 +58,7 @@ class Script:
     tags: list = field(default_factory=list)
     visual_keywords: list = field(default_factory=list)
     icon_subject: str = ""
+    scenes: list = field(default_factory=list)
     format: str = "short"
     angle: str = ""
 
@@ -60,7 +70,26 @@ class ScriptParseError(ValueError):
     pass
 
 
-def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint") -> str:
+def earlier_note(earlier) -> str:
+    """What today's other videos already covered, so this one is different."""
+
+    if not earlier:
+        return ""
+
+    lines = "\n".join(
+        f"- \"{e.get('title', '')}\" (opening line: \"{e.get('hook', '')}\")"
+        for e in earlier
+    )
+    return f"""
+ALREADY MADE TODAY (do not repeat)
+{lines}
+This video must have a different subject, a different title and a
+completely different opening line. Do not retell the same story.
+"""
+
+
+def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
+                 earlier=None) -> str:
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -86,7 +115,7 @@ YouTube channel. Date: {day.date}.
 
 TASK
 {brief}
-
+{earlier_note(earlier)}
 TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
 Feast level: {day.feast_level or "n/a"}
@@ -115,10 +144,23 @@ RULES
   (for example "Saint Nicholas of Myra").
 - visual_keywords: 4-6 short English stock-footage searches that fit the
   narration (for example "church candles", "monastery", "sunrise").
+- scenes: {SCENE_COUNTS[fmt]} picture descriptions, in the same order as
+  the narration, each showing exactly what is being said at that moment.
+  An illustrator will paint each one. Describe who is there, where, and
+  what they are doing, in one or two sentences.
+  For a saint, show them doing what they are known for, taken from the
+  life above (for example "Saint Nicholas at night, secretly dropping a
+  bag of gold coins through the window of a poor family's house").
+  For scripture, show the event or teaching of the passage (for example
+  "Jesus standing in a boat on the Sea of Galilee, calming the storm while
+  the frightened disciples hold on").
+  For a practice, show people doing it (for example "a family praying
+  before an icon corner lit by a vigil lamp").
+  No text, letters or words in the pictures.
 
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags, icon_subject, visual_keywords
+description, tags, icon_subject, visual_keywords, scenes
 """
 
 
@@ -160,6 +202,7 @@ def parse_script(text: str) -> Script:
         tags=[t.lstrip("#").lower() for t in tags],
         visual_keywords=_str_list(data.get("visual_keywords"))[:6],
         icon_subject=str(data.get("icon_subject") or "").strip(),
+        scenes=_str_list(data.get("scenes"))[:20],
     )
 
 
@@ -170,8 +213,9 @@ class ScriptWriter:
         self.task_type = task_type
         self.attempts = attempts
 
-    def write(self, day: CalendarDay, fmt="short", angle="saint") -> Script:
-        prompt = build_prompt(day, fmt=fmt, angle=angle)
+    def write(self, day: CalendarDay, fmt="short", angle="saint",
+              earlier=None) -> Script:
+        prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier)
         last_error = None
 
         for _ in range(self.attempts):

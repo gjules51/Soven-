@@ -75,7 +75,16 @@ def produce(package: dict, voice, finder, workroot: Path) -> Path:
     out = VIDEO_DIR / f"{package['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    return build_video(audio, visuals, spoken, out, layout, work / "build")
+    from soven.content.music import pick_track, track_credit
+
+    music = pick_track(package["id"])
+    if music:
+        package["music"] = music.name
+        if track_credit(music):
+            package["credits"].append(track_credit(music))
+
+    return build_video(audio, visuals, spoken, out, layout, work / "build",
+                       music=music)
 
 
 def main(argv=None):

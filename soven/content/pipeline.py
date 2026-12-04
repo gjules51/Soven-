@@ -74,8 +74,12 @@ class ContentPipeline:
         packages = []
 
         for slot, angle in enumerate(SHORT_ANGLES, start=1):
+            # Tell each Short what the earlier ones already covered, so the
+            # three videos never repeat the same story or opening line.
+            earlier = [p["script"] for p in packages if p.get("script")]
             packages.append(
-                self._make(calendar_day, day, "short", angle, f"short-{slot}")
+                self._make(calendar_day, day, "short", angle, f"short-{slot}",
+                           earlier=earlier)
             )
 
         if include_long:
@@ -85,7 +89,7 @@ class ContentPipeline:
 
         return packages
 
-    def _make(self, calendar_day, day, fmt, angle, slot) -> dict:
+    def _make(self, calendar_day, day, fmt, angle, slot, earlier=None) -> dict:
         package = {
             "id": f"{day.isoformat()}-{slot}",
             "date": day.isoformat(),
@@ -102,7 +106,8 @@ class ContentPipeline:
         }
 
         try:
-            script = self.writer.write(calendar_day, fmt=fmt, angle=angle)
+            script = self.writer.write(calendar_day, fmt=fmt, angle=angle,
+                                       earlier=earlier)
         except ScriptParseError as error:
             logger.error(f"Script failed for {package['id']}: {error}")
             package.update(status="failed", problems=[str(error)])

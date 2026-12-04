@@ -100,7 +100,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------- clips ----------
 
-def image_clip(image, out, seconds, layout: Layout):
+def image_clip(image, out, seconds, layout: Layout, zoom_step=0.0007):
     w, h = layout.width, layout.height
     frames = max(1, int(seconds * FPS))
     # Blurred fill behind the full icon, then a slow zoom (Ken Burns).
@@ -110,7 +110,7 @@ def image_clip(image, out, seconds, layout: Layout):
         f"boxblur=30:5[bg];"
         f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
         f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-        f"zoompan=z='min(zoom+0.0007,1.15)':d={frames}"
+        f"zoompan=z='min(zoom+{zoom_step:.6f},1.15)':d={frames}"
         f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={FPS},"
         f"format=yuv420p[v]"
     )
@@ -150,7 +150,8 @@ def plan_segments(duration: float, visual_count: int, layout: Layout) -> list:
     return [length] * count
 
 
-def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) -> Path:
+def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
+                music=None) -> Path:
     """visuals: list of objects with .path and .kind ('image' or 'video')."""
 
     workdir = Path(workdir)
@@ -158,10 +159,18 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) ->
     out_path = Path(out_path)
 
     duration = media_duration(audio)
-    segments = plan_segments(duration, len(visuals), layout)
     clips = []
 
-    source = itertools.cycle(visuals) if visuals else None
+    # Painted scenes follow the story: each one shows once, in order, for
+    # its share of the narration, with a slow zoom across the whole scene.
+    in_order = bool(visuals) and all(getattr(v, "scene", False) for v in visuals)
+
+    if in_order:
+        segments = [duration / len(visuals)] * len(visuals)
+        source = iter(visuals)
+    else:
+        segments = plan_segments(duration, len(visuals), layout)
+        source = itertools.cycle(visuals) if visuals else None
 
     for index, seconds in enumerate(segments):
         clip = workdir / f"clip{index:03d}.mp4"
@@ -174,6 +183,11 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) ->
             visual = next(source)
             if visual.kind == "video":
                 video_clip(visual.path, clip, padded, layout)
+            elif in_order:
+                # Spread the zoom over the whole scene so it keeps moving.
+                frames = max(1, int(padded * FPS))
+                image_clip(visual.path, clip, padded, layout,
+                           zoom_step=0.15 / frames)
             else:
                 image_clip(visual.path, clip, padded, layout)
 
@@ -186,10 +200,20 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir) ->
 
     (workdir / "captions.ass").write_text(build_ass(narration, duration, layout))
 
+    if music:
+        from soven.content.music import mix_filter, music_volume
+
+        inputs = ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
+        audio_map = ["-filter_complex",
+                     mix_filter(duration, music_volume()) + ";[0:v]subtitles=captions.ass[v]",
+                     "-map", "[v]", "-map", "[a]"]
+    else:
+        inputs = []
+        audio_map = ["-vf", "subtitles=captions.ass", "-map", "0:v", "-map", "1:a"]
+
     run(["ffmpeg", "-y", "-loglevel", "error",
-         "-i", "silent.mp4", "-i", str(Path(audio).resolve()),
-         "-vf", "subtitles=captions.ass",
-         "-map", "0:v", "-map", "1:a",
+         "-i", "silent.mp4", "-i", str(Path(audio).resolve()), *inputs,
+         *audio_map,
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-c:a", "aac", "-b:a", "192k",
          "-shortest", "-movflags", "+faststart",

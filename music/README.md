@@ -1,0 +1,25 @@
+# Background music
+
+Put royalty-free music files here (.mp3, .m4a, .wav, .ogg). SOVEN plays
+one quietly under the narration of each video, and dips it while the
+narrator speaks. With no files here, videos have no music.
+
+- Each video always gets the same track; the day's videos get different
+  tracks when there are enough files.
+- If a track needs attribution, add a .txt file with the same name
+  (e.g. `Peaceful Hymn.mp3` + `Peaceful Hymn.txt`) containing the credit
+  line. It is added to the video description.
+- Effect: `SOVEN_MUSIC_EFFECT` = `heavenly` (default, slowed + cathedral
+  reverb, like "slowed + reverb" organ edits) or `none`.
+- Loudness: GitHub variable `SOVEN_MUSIC_VOLUME` (default 0.12;
+  0 = off, 0.2 = louder).
+
+Only use music you are allowed to use on YouTube, e.g. the YouTube Audio
+Library (studio.youtube.com > Audio library).
+
+## Free tracks already picked
+
+`tracks.txt` lists free Orthodox choir recordings (plus one Bach organ
+piece) from Wikimedia Commons, all CC0 or public domain. To download them
+into this folder, open the repo's **Actions** tab, choose **Fetch music**,
+and press **Run workflow**. To remove a track, delete its file and its line.

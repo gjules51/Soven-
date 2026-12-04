@@ -12,6 +12,10 @@ Settings (environment variables):
                       OpenAI has announced this model shuts down 2027-01-06.
                       Set this to its replacement before then.
     SOVEN_TTS_VOICE   default "cedar"
+    SOVEN_VOICE_PITCH semitones to shift the voice, default "-2" (deeper).
+                      More negative = deeper, "0" = the voice as OpenAI made it.
+    SOVEN_VOICE_SMOOTH "1" (default) softens harsh sounds and adds warmth,
+                      "0" turns that off.
     SOVEN_BACKUP_VOICE  Kokoro voice, default "am_michael"
 """
 
@@ -24,9 +28,22 @@ from pathlib import Path
 MAX_CHARS_PER_REQUEST = 4000  # API limit is 4096
 
 VOICE_INSTRUCTIONS = (
-    "Speak as a calm, warm, reverent narrator for an Orthodox Christian "
-    "channel. Unhurried pace, gentle pauses between sentences. Pronounce "
-    "names of saints and biblical places carefully."
+    "Voice: a gentle, warm, masculine narrator for an Orthodox Christian "
+    "channel, like a kind priest speaking quietly to one person by "
+    "candlelight. Tone: soft, smooth and reassuring, never loud, harsh or "
+    "dramatic; keep the voice low and relaxed with a calm, steady flow. "
+    "Pacing: unhurried, with gentle pauses between sentences and soft "
+    "endings to each phrase. Pronounce names of saints and biblical places "
+    "carefully."
+)
+
+# Gentle polish after the pitch change: a touch of low warmth, softer
+# "s" and "t" sounds, and an even volume so nothing jumps out.
+SMOOTH_FILTER = (
+    "equalizer=f=160:t=q:w=1:g=2,"
+    "equalizer=f=3500:t=q:w=1.2:g=-2,"
+    "highshelf=f=7000:g=-4,"
+    "acompressor=threshold=-20dB:ratio=2.5:attack=15:release=250:makeup=2"
 )
 
 
@@ -65,6 +82,50 @@ def concat_audio(parts: list, out_path: Path):
         check=True,
     )
     os.unlink(list_file)
+
+
+DEFAULT_PITCH = -2.0
+
+
+def voice_pitch() -> float:
+    # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
+    try:
+        return float(os.getenv("SOVEN_VOICE_PITCH") or DEFAULT_PITCH)
+    except ValueError:
+        return DEFAULT_PITCH
+
+
+def voice_smooth() -> bool:
+    return (os.getenv("SOVEN_VOICE_SMOOTH") or "1").strip() not in ("0", "false", "no")
+
+
+def shift_pitch(path: Path, semitones: float, smooth: bool = False) -> Path:
+    """Make the voice deeper (negative) or higher (positive) without
+    changing its speed, and optionally smooth it."""
+
+    if not semitones and not smooth:
+        return path
+
+    path = Path(path)
+    rate = int(subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip() or 24000)
+    factor = 2 ** (semitones / 12)
+    tmp = path.with_name(f"{path.stem}.pitch{path.suffix}")
+
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path),
+         "-af", ",".join(
+             ([f"asetrate={rate * factor:.0f},aresample={rate},atempo={1 / factor:.6f}"]
+              if semitones else [])
+             + ([SMOOTH_FILTER] if smooth else [])),
+         str(tmp)],
+        check=True,
+    )
+    tmp.replace(path)
+    return path
 
 
 class OpenAIVoice:
@@ -112,7 +173,7 @@ class OpenAIVoice:
             for part in parts:
                 part.unlink()
 
-        return out_path
+        return shift_pitch(out_path, voice_pitch(), smooth=voice_smooth())
 
 
 class KokoroVoice:
