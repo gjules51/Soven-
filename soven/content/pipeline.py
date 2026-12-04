@@ -36,6 +36,10 @@ OUTPUT_DIR = PROJECT_ROOT / "data" / "content"
 SUNDAY = 6
 
 
+# How many times a blocked script is rewritten before giving up.
+REWRITES = 2
+
+
 def is_paused() -> bool:
     return os.getenv("SOVEN_CONTENT_PAUSED", "").strip().lower() in (
         "1", "true", "yes", "on",
@@ -105,15 +109,29 @@ class ContentPipeline:
             "ai_generated": True,
         }
 
-        try:
-            script = self.writer.write(calendar_day, fmt=fmt, angle=angle,
-                                       earlier=earlier)
-        except ScriptParseError as error:
-            logger.error(f"Script failed for {package['id']}: {error}")
-            package.update(status="failed", problems=[str(error)])
-            return self.save(package)
+        rejected = None
 
-        review = self.safety.review(script, calendar_day)
+        # A draft the fact-checker blocks is rewritten (told exactly what was
+        # wrong) up to REWRITES times, so a fixable mistake doesn't cost a
+        # video. The check itself never loosens.
+        for attempt in range(1 + REWRITES):
+            try:
+                script = self.writer.write(calendar_day, fmt=fmt, angle=angle,
+                                           earlier=earlier, rejected=rejected)
+            except ScriptParseError as error:
+                logger.error(f"Script failed for {package['id']}: {error}")
+                package.update(status="failed", problems=[str(error)])
+                return self.save(package)
+
+            review = self.safety.review(script, calendar_day)
+            if review.approved:
+                break
+
+            rejected = review.problems
+            logger.info(f"Content {package['id']}: draft {attempt + 1} "
+                        f"blocked {rejected}; rewriting")
+
+        package["drafts"] = attempt + 1
 
         package.update(
             status="approved" if review.approved else "blocked",
