@@ -97,6 +97,8 @@ def main(argv=None):
     parser.add_argument("--long", action="store_true",
                         help="also make the long video even if not Sunday")
     parser.add_argument("--no-upload", action="store_true")
+    parser.add_argument("--tiktok-only", action="store_true",
+                        help="test: make one Short and post it to TikTok only")
     parser.add_argument("--privacy", default="public",
                         choices=["public", "unlisted", "private"])
     args = parser.parse_args(argv)
@@ -106,7 +108,7 @@ def main(argv=None):
         return 0
 
     uploader = None
-    if not args.no_upload:
+    if not args.no_upload and not args.tiktok_only:
         from soven.content.youtube_uploader import YouTubeUploader, check
         # Test the YouTube login first, so a bad login stops the run before
         # spending money on scripts, voices and videos.
@@ -121,6 +123,8 @@ def main(argv=None):
         # TikTok problem never stops the YouTube uploads.
         if tiktok_uploader.enabled() and tiktok_uploader.check():
             tiktok = tiktok_uploader.TikTokUploader()
+        elif args.tiktok_only:
+            return 1
 
     from soven.runtime import create_runtime
 
@@ -129,6 +133,10 @@ def main(argv=None):
 
     pipeline = ContentPipeline(create_runtime().router)
     packages = pipeline.run_day(day, include_long=True if args.long else None)
+    if args.tiktok_only:
+        # One approved Short is enough for a test post.
+        packages = [p for p in packages
+                    if p["format"] == "short" and p["status"] == "approved"][:1]
 
     voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
     finder = VisualFinder()
