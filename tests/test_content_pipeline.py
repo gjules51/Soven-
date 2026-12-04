@@ -145,7 +145,7 @@ def test_sunday_adds_long_video(tmp_path):
 
 
 def test_long_script_too_short_is_blocked(tmp_path):
-    router = FakeRouter([make_script_json()] * 4)
+    router = FakeRouter([make_script_json()] * 6)  # 3 shorts + long draft and 2 rewrites
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
     packages = pipeline.run_day(DAY, include_long=True)
@@ -189,3 +189,37 @@ def test_later_shorts_are_told_what_earlier_ones_covered(tmp_path):
     assert "The real Saint Nicholas never wanted credit." in prompts[2]
     assert prompts[2].count("ALREADY MADE TODAY") == 1
     assert "not about a saint's life" in prompts[1]
+
+
+def test_blocked_script_is_rewritten_with_the_reason(tmp_path):
+    prompts = []
+
+    class RecordingRouter(FakeRouter):
+        def route(self, task_type, prompt):
+            prompts.append(prompt)
+            return super().route(task_type, prompt)
+
+    router = RecordingRouter([make_script_json(quote="Blessed are the bold."),
+                              make_script_json()])
+    pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
+
+    package = pipeline._make(fake_calendar().get_day(DAY), DAY, "short",
+                             "saint", "short-1")
+
+    assert package["status"] == "approved"
+    assert package["drafts"] == 2
+    assert "REJECTED BY THE FACT-CHECKER" not in prompts[0]
+    assert "word-for-word" in prompts[1].split("TODAY ON")[0]
+
+
+def test_still_blocked_after_rewrites_is_not_approved(tmp_path):
+    bad = make_script_json(quote="Blessed are the bold.")
+    router = FakeRouter([bad] * 3)
+    pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
+
+    package = pipeline._make(fake_calendar().get_day(DAY), DAY, "short",
+                             "saint", "short-1")
+
+    assert package["status"] == "blocked"
+    assert package["drafts"] == 3
+    assert router.calls == 3
