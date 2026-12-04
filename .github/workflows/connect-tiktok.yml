@@ -1,0 +1,39 @@
+name: Connect TikTok
+
+# One-time: turns the code from the TikTok sign-in page into a refresh
+# token. The token is put in a private download (kept 1 day) so you can
+# copy it into the TIKTOK_REFRESH_TOKEN secret. It is never printed in logs.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code shown on the sign-in page (expires in a few minutes)"
+        required: true
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Exchange code for tokens
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          CODE: ${{ inputs.code }}
+        run: |
+          python - <<'PY'
+          import os
+          from soven.content.tiktok_uploader import exchange_code
+          tokens = exchange_code(os.environ["CODE"])
+          open("tiktok_refresh_token.txt", "w").write(tokens["refresh_token"])
+          print("Connected. Scopes:", tokens.get("scope"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tiktok-refresh-token
+          path: tiktok_refresh_token.txt
+          retention-days: 1

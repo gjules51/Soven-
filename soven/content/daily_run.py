@@ -5,6 +5,7 @@ The whole daily job, start to finish:
 
     calendar -> scripts (Claude) -> safety -> voice (OpenAI, Kokoro backup) -> visuals
     -> video (FFmpeg) -> YouTube upload, scheduled through the day
+    -> TikTok post (when its secrets are set)
 
 Usage:
     python -m soven.content.daily_run                    # today, upload
@@ -113,6 +114,14 @@ def main(argv=None):
             return 1
         uploader = YouTubeUploader()
 
+    tiktok = None
+    if not args.no_upload:
+        from soven.content import tiktok_uploader
+        # TikTok is optional: only used once its secrets are set, and a
+        # TikTok problem never stops the YouTube uploads.
+        if tiktok_uploader.enabled() and tiktok_uploader.check():
+            tiktok = tiktok_uploader.TikTokUploader()
+
     from soven.runtime import create_runtime
 
     day = (date_type.fromisoformat(args.date) if args.date
@@ -147,6 +156,15 @@ def main(argv=None):
                 package.update(youtube_id=video_id, publish_at=publish_at)
                 print(f"[uploaded] {package['id']}: https://youtu.be/{video_id}"
                       f" (goes live {publish_at or 'now'})")
+
+            if tiktok and package["format"] == "short":
+                try:
+                    publish_id = tiktok.upload(video, package)
+                    package["tiktok_publish_id"] = publish_id
+                    print(f"[tiktok] {package['id']}: posted ({publish_id})")
+                except Exception as error:
+                    logger.error(f"{package['id']} TikTok failed: {error}")
+                    package["tiktok_error"] = str(error)
         except Exception as error:
             logger.error(f"{package['id']} failed: {error}")
             package["error"] = str(error)
