@@ -12,6 +12,9 @@ to the video description credits.
 Settings (environment variables):
     SOVEN_MUSIC_VOLUME   music loudness under the voice, default "0.12"
                          (0 = no music, 0.2 = louder)
+    SOVEN_MUSIC_EFFECT   "heavenly" (default): slowed down with a big
+                         cathedral reverb, like "slowed + reverb" organ
+                         edits. "none" plays tracks as they are.
 """
 
 import hashlib
@@ -30,6 +33,19 @@ def music_volume() -> float:
         return float(os.getenv("SOVEN_MUSIC_VOLUME") or DEFAULT_VOLUME)
     except ValueError:
         return DEFAULT_VOLUME
+
+
+def music_effect() -> str:
+    return (os.getenv("SOVEN_MUSIC_EFFECT") or "heavenly").strip().lower()
+
+
+# Slowed to 85% (deeper and dreamier, like "slowed" edits), then layered
+# echoes for a big stone-church reverb, gently low-passed to stay soft.
+HEAVENLY = (
+    "asetrate=44100*0.85,aresample=44100,"
+    "aecho=0.8:0.85:60|120|240|480:0.5|0.4|0.3|0.2,"
+    "lowpass=f=6000,"
+)
 
 
 def tracks(folder=MUSIC_DIR) -> list:
@@ -71,7 +87,8 @@ def mix_filter(duration: float, volume: float) -> str:
     fade_out = max(0.0, duration - 3)
     return (
         "[1:a]asplit=2[voice][key];"
-        f"[2:a]volume={volume:.3f},afade=t=in:d=2,"
+        f"[2:a]aresample=44100,{HEAVENLY if music_effect() == 'heavenly' else ''}"
+        f"volume={volume:.3f},afade=t=in:d=2,"
         f"afade=t=out:st={fade_out:.2f}:d=3[bed];"
         "[bed][key]sidechaincompress=threshold=0.03:ratio=4"
         ":attack=20:release=500[ducked];"

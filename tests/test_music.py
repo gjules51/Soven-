@@ -67,3 +67,12 @@ def test_real_render_mixes_music_under_voice(tmp_path):
                       music=music)
 
     assert abs(media_duration(out) - media_duration(voice)) < 0.4
+
+
+def test_heavenly_effect_is_default_and_can_be_turned_off(monkeypatch):
+    from soven.content.music import mix_filter
+
+    monkeypatch.delenv("SOVEN_MUSIC_EFFECT", raising=False)
+    assert "aecho" in mix_filter(30, 0.12)
+    monkeypatch.setenv("SOVEN_MUSIC_EFFECT", "none")
+    assert "aecho" not in mix_filter(30, 0.12)

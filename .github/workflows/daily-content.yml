@@ -79,6 +79,7 @@ jobs:
           SOVEN_VOICE_PITCH: ${{ vars.SOVEN_VOICE_PITCH }}
           SOVEN_VOICE_SMOOTH: ${{ vars.SOVEN_VOICE_SMOOTH }}
           SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME }}
+          SOVEN_MUSIC_EFFECT: ${{ vars.SOVEN_MUSIC_EFFECT }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
