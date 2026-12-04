@@ -29,6 +29,7 @@ class Visual:
     path: Path
     kind: str  # "image" or "video"
     credit: str = ""
+    scene: bool = False  # painted for a script scene: shown in order
 
 
 def _get_json(url: str, headers=None, timeout=30) -> dict:
@@ -115,9 +116,40 @@ def parse_pexels(data: dict, portrait: bool, limit: int) -> list:
 
 class VisualFinder:
 
-    def __init__(self, fetch_json=_get_json, download=_download):
+    def __init__(self, fetch_json=_get_json, download=_download, painter=None):
         self.fetch_json = fetch_json
         self.download = download
+        self._painter = painter
+
+    @property
+    def painter(self):
+        if self._painter is None:
+            from soven.content.pixel_art import PixelArtMaker
+            self._painter = PixelArtMaker()
+        return self._painter
+
+    def scenes(self, script: dict, folder: Path, portrait=True) -> list:
+        """Pixel-art pictures of what the narration says, in order."""
+
+        from soven.content.pixel_art import visual_style
+
+        scenes = script.get("scenes") or []
+
+        if visual_style() != "pixel" or not scenes:
+            return []
+
+        paths = self.painter.paint_all(scenes, folder / "scenes", portrait)
+
+        # Too many pictures missing would leave gaps in the story.
+        if len(paths) < max(1, len(scenes) // 2):
+            from soven.logger import logger
+            logger.warning(
+                f"Only {len(paths)}/{len(scenes)} pixel-art scenes worked, "
+                "using icons and stock footage instead."
+            )
+            return []
+
+        return [Visual(path, "image", "", scene=True) for path in paths]
 
     def icons(self, subject: str, folder: Path, limit=4) -> list:
         if not subject:
@@ -174,10 +206,16 @@ class VisualFinder:
         return visuals
 
     def gather(self, script: dict, folder, portrait=True, long_form=False) -> list:
-        """Icons and stock clips, interleaved so they alternate on screen."""
+        """Pixel-art scenes that follow the narration; if those can't be
+        made, icons and stock clips interleaved so they alternate on screen."""
 
         folder = Path(folder)
         folder.mkdir(parents=True, exist_ok=True)
+
+        painted = self._safe(self.scenes, script, folder, portrait=portrait)
+
+        if painted:
+            return painted
 
         icons = self._safe(self.icons, script.get("icon_subject", ""), folder,
                            limit=8 if long_form else 3)

@@ -73,6 +73,9 @@ jobs:
           SOVEN_CONTENT_PAUSED: ${{ vars.SOVEN_CONTENT_PAUSED }}
           SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
           SOVEN_PUBLISH_HOURS_UTC: ${{ vars.SOVEN_PUBLISH_HOURS_UTC }}
+          SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
+          SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
+          SOVEN_IMAGE_QUALITY: ${{ vars.SOVEN_IMAGE_QUALITY }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi

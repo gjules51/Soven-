@@ -37,6 +37,12 @@ WORD_TARGETS = {
     "long": "1300-1700 words",
 }
 
+# How many pictures each video gets (shown in order with the narration).
+SCENE_COUNTS = {
+    "short": "5-6",
+    "long": "12-16",
+}
+
 
 @dataclass
 class Script:
@@ -49,6 +55,7 @@ class Script:
     tags: list = field(default_factory=list)
     visual_keywords: list = field(default_factory=list)
     icon_subject: str = ""
+    scenes: list = field(default_factory=list)
     format: str = "short"
     angle: str = ""
 
@@ -115,10 +122,23 @@ RULES
   (for example "Saint Nicholas of Myra").
 - visual_keywords: 4-6 short English stock-footage searches that fit the
   narration (for example "church candles", "monastery", "sunrise").
+- scenes: {SCENE_COUNTS[fmt]} picture descriptions, in the same order as
+  the narration, each showing exactly what is being said at that moment.
+  An illustrator will paint each one. Describe who is there, where, and
+  what they are doing, in one or two sentences.
+  For a saint, show them doing what they are known for, taken from the
+  life above (for example "Saint Nicholas at night, secretly dropping a
+  bag of gold coins through the window of a poor family's house").
+  For scripture, show the event or teaching of the passage (for example
+  "Jesus standing in a boat on the Sea of Galilee, calming the storm while
+  the frightened disciples hold on").
+  For a practice, show people doing it (for example "a family praying
+  before an icon corner lit by a vigil lamp").
+  No text, letters or words in the pictures.
 
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags, icon_subject, visual_keywords
+description, tags, icon_subject, visual_keywords, scenes
 """
 
 
@@ -160,6 +180,7 @@ def parse_script(text: str) -> Script:
         tags=[t.lstrip("#").lower() for t in tags],
         visual_keywords=_str_list(data.get("visual_keywords"))[:6],
         icon_subject=str(data.get("icon_subject") or "").strip(),
+        scenes=_str_list(data.get("scenes"))[:20],
     )
 
 
