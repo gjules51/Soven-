@@ -184,3 +184,24 @@ def test_voice_pitch_goes_deeper_without_changing_length(tmp_path, monkeypatch):
     assert voice_pitch() == -2.0
     monkeypatch.setenv("SOVEN_VOICE_PITCH", "-3.5")
     assert voice_pitch() == -3.5
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_smoothing_keeps_length_and_can_be_turned_off(tmp_path, monkeypatch):
+    from soven.content.video_builder import media_duration
+    from soven.content.voice import shift_pitch, voice_smooth
+
+    audio = tmp_path / "voice.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
+                    "-i", "anoisesrc=d=3:c=pink:r=24000:a=0.3",
+                    str(audio)], check=True)
+    before = media_duration(audio)
+
+    shift_pitch(audio, -2, smooth=True)
+
+    assert abs(media_duration(audio) - before) < 0.15
+
+    monkeypatch.setenv("SOVEN_VOICE_SMOOTH", "")
+    assert voice_smooth() is True
+    monkeypatch.setenv("SOVEN_VOICE_SMOOTH", "0")
+    assert voice_smooth() is False
