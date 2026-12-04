@@ -16,12 +16,15 @@ PNG_1PX = base64.b64decode(
 
 
 class FakeImages:
-    def __init__(self, fail_on=()):
+    def __init__(self, fail_on=(), retired=()):
         self.prompts = []
         self.fail_on = fail_on
+        self.retired = retired
 
     def generate(self, **kwargs):
         self.prompts.append(kwargs)
+        if kwargs["model"] in self.retired:
+            raise RuntimeError(f"The model '{kwargs['model']}' does not exist.")
         if any(word in kwargs["prompt"] for word in self.fail_on):
             raise RuntimeError("image refused")
 
@@ -35,8 +38,8 @@ class FakeImages:
 
 
 class FakeClient:
-    def __init__(self, fail_on=()):
-        self.images = FakeImages(fail_on)
+    def __init__(self, fail_on=(), retired=()):
+        self.images = FakeImages(fail_on, retired)
 
 
 def test_parse_script_keeps_scenes_in_order():
@@ -140,3 +143,15 @@ def test_prompt_asks_for_scenes_matching_saint_and_scripture():
     assert "doing what they are known for" in prompt
     assert "event or teaching of the passage" in prompt
     assert build_prompt(day, fmt="long").count("12-16") == 1
+
+
+def test_retired_model_falls_through_to_next(tmp_path, monkeypatch):
+    monkeypatch.delenv("SOVEN_IMAGE_MODEL", raising=False)
+    client = FakeClient(retired=("gpt-image-2.5-flare",))
+    maker = PixelArtMaker(client=client, workers=1)
+
+    paths = maker.paint_all(["a", "b"], tmp_path)
+
+    assert len(paths) == 2
+    used = [p["model"] for p in client.images.prompts]
+    assert used == ["gpt-image-2.5-flare", "gpt-image-2", "gpt-image-2"]

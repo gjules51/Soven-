@@ -8,7 +8,9 @@ what the narrator is saying.
 
 Settings (environment variables):
     SOVEN_VISUAL_STYLE    "pixel" (default) or "classic" (icons + stock only)
-    SOVEN_IMAGE_MODEL     default "gpt-image-1"
+    SOVEN_IMAGE_MODEL     default: tries "gpt-image-2.5-flare", then the
+                          older names below, so a retired model can't stop
+                          the pictures (gpt-image-1 shut down 2026-10-23)
     SOVEN_IMAGE_QUALITY   "low", "medium" (default) or "high"
 """
 
@@ -27,6 +29,9 @@ STYLE = (
 )
 
 
+DEFAULT_MODELS = ("gpt-image-2.5-flare", "gpt-image-2", "gpt-image-1.5")
+
+
 def visual_style() -> str:
     # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
     return (os.getenv("SOVEN_VISUAL_STYLE") or "pixel").strip().lower()
@@ -41,7 +46,8 @@ def scene_prompt(scene: str, portrait: bool) -> str:
 class PixelArtMaker:
 
     def __init__(self, client=None, model=None, quality=None, workers=4):
-        self.model = model or os.getenv("SOVEN_IMAGE_MODEL") or "gpt-image-1"
+        chosen = model or os.getenv("SOVEN_IMAGE_MODEL")
+        self.models = [chosen] if chosen else list(DEFAULT_MODELS)
         self.quality = quality or os.getenv("SOVEN_IMAGE_QUALITY") or "medium"
         self.workers = workers
         self._client = client
@@ -60,15 +66,33 @@ class PixelArtMaker:
 
     def paint(self, scene: str, out_path, portrait=True) -> Path:
         out_path = Path(out_path)
-        response = self.client.images.generate(
-            model=self.model,
-            prompt=scene_prompt(scene, portrait),
-            size="1024x1536" if portrait else "1536x1024",
-            quality=self.quality,
-            n=1,
-        )
-        out_path.write_bytes(base64.b64decode(response.data[0].b64_json))
-        return out_path
+        last_error = None
+
+        for model in list(self.models):
+            try:
+                response = self.client.images.generate(
+                    model=model,
+                    prompt=scene_prompt(scene, portrait),
+                    size="1024x1536" if portrait else "1536x1024",
+                    quality=self.quality,
+                    n=1,
+                )
+            except Exception as error:
+                if "does not exist" in str(error) or "model_not_found" in str(error):
+                    # Retired or unknown name: stop trying it, use the next.
+                    if len(self.models) > 1:
+                        try:  # another thread may have removed it already
+                            self.models.remove(model)
+                        except ValueError:
+                            pass
+                    last_error = error
+                    continue
+                raise
+
+            out_path.write_bytes(base64.b64decode(response.data[0].b64_json))
+            return out_path
+
+        raise last_error or RuntimeError("No image model available.")
 
     def paint_all(self, scenes: list, folder, portrait=True) -> list:
         """Paint every scene. Returns paths in scene order; a scene that
