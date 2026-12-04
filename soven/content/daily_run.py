@@ -70,6 +70,9 @@ def produce(package: dict, voice, finder, workroot: Path) -> Path:
 
     visuals = finder.gather(script, work / "visuals",
                             portrait=not long_form, long_form=long_form)
+    if not visuals:
+        # Never post a black-screen video: fail this one instead.
+        raise RuntimeError("No pictures could be made, so this video was not posted.")
     package["credits"] = [v.credit for v in visuals if v.credit]
 
     out = VIDEO_DIR / f"{package['id']}.mp4"

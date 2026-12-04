@@ -205,3 +205,20 @@ def test_smoothing_keeps_length_and_can_be_turned_off(tmp_path, monkeypatch):
     assert voice_smooth() is True
     monkeypatch.setenv("SOVEN_VOICE_SMOOTH", "0")
     assert voice_smooth() is False
+
+
+def test_video_without_pictures_is_not_built(tmp_path):
+    from soven.content import daily_run
+
+    class Voice:
+        def synthesize(self, text, out):
+            return out
+
+    class NoPictures:
+        def gather(self, *args, **kwargs):
+            return []
+
+    package = {"id": "x-short-1", "format": "short",
+               "script": {"hook": "h", "narration": "n"}}
+    with pytest.raises(RuntimeError, match="No pictures"):
+        daily_run.produce(package, Voice(), NoPictures(), tmp_path)

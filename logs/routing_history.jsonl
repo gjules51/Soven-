@@ -40,3 +40,8 @@
 {"timestamp": "2026-12-03T05:29:49.264386+00:00", "task": "coding", "provider": "mock", "reason": "unavailable"}
 {"timestamp": "2026-12-03T05:29:49.264440+00:00", "task": "coding", "provider": "backup", "reason": "unavailable"}
 {"timestamp": "2026-12-03T05:29:49.264466+00:00", "task": "coding", "provider": "none", "reason": "no_provider_available"}
+{"timestamp": "2026-12-04T19:02:29.775545+00:00", "task": "coding", "provider": "mock", "reason": "success: Response generated"}
+{"timestamp": "2026-12-04T19:02:29.776377+00:00", "task": "coding", "provider": "mock", "reason": "failed: Provider 'mock' is not registered."}
+{"timestamp": "2026-12-04T19:02:29.776705+00:00", "task": "coding", "provider": "backup", "reason": "success: Response generated"}
+{"timestamp": "2026-12-04T19:02:29.779099+00:00", "task": "coding", "provider": "mock", "reason": "failed: Provider 'mock' is not registered."}
+{"timestamp": "2026-12-04T19:02:29.779181+00:00", "task": "coding", "provider": "backup", "reason": "failed: Provider 'backup' is not registered."}
