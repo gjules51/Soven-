@@ -88,8 +88,24 @@ completely different opening line. Do not retell the same story.
 """
 
 
+def rejected_note(problems) -> str:
+    """Why the fact-checker turned down the last draft, so it can be fixed."""
+
+    if not problems:
+        return ""
+
+    lines = "\n".join(f"- {problem}" for problem in problems)
+    return (
+        "\nYOUR LAST DRAFT WAS REJECTED BY THE FACT-CHECKER FOR:\n"
+        f"{lines}\n"
+        "Write a new draft that fixes this. Stay strictly truthful: if you\n"
+        "cannot quote scripture exactly from the readings below, leave\n"
+        "scripture_quote empty instead of guessing.\n"
+    )
+
+
 def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
-                 earlier=None) -> str:
+                 earlier=None, rejected=None) -> str:
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -115,7 +131,7 @@ YouTube channel. Date: {day.date}.
 
 TASK
 {brief}
-{earlier_note(earlier)}
+{earlier_note(earlier)}{rejected_note(rejected)}
 TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
 Feast level: {day.feast_level or "n/a"}
@@ -214,8 +230,9 @@ class ScriptWriter:
         self.attempts = attempts
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
-              earlier=None) -> Script:
-        prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier)
+              earlier=None, rejected=None) -> Script:
+        prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier,
+                              rejected=rejected)
         last_error = None
 
         for _ in range(self.attempts):
