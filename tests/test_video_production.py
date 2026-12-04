@@ -118,3 +118,52 @@ def test_empty_settings_fall_back_to_defaults(monkeypatch):
 
     assert schedule_for({"date": "2999-01-01", "format": "short"}, 1) == "2999-01-01T18:00:00Z"
     assert schedule_for({"date": "2999-01-01", "format": "long"}, 0) == "2999-01-01T16:00:00Z"
+
+
+def test_fallback_voice_uses_backup_when_primary_fails(tmp_path):
+    from soven.content.voice import FallbackVoice
+
+    class Broken:
+        def synthesize(self, text, out_path):
+            raise RuntimeError("401 missing scopes")
+
+    class Works:
+        def synthesize(self, text, out_path):
+            out_path.write_bytes(b"audio")
+            return out_path
+
+    out = FallbackVoice(Broken(), Works()).synthesize("Hi", tmp_path / "v.mp3")
+
+    assert out.read_bytes() == b"audio"
+
+
+def test_fallback_voice_reports_all_failures(tmp_path):
+    from soven.content.voice import FallbackVoice
+
+    class Broken:
+        def synthesize(self, text, out_path):
+            raise RuntimeError("down")
+
+    with pytest.raises(RuntimeError, match="All voices failed"):
+        FallbackVoice(Broken(), Broken()).synthesize("Hi", tmp_path / "v.mp3")
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_kokoro_voice_writes_mp3_from_pipeline(tmp_path):
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("soundfile")
+    from soven.content.voice import KokoroVoice
+
+    class FakeResult:
+        audio = np.zeros(24000, dtype="float32")  # one second of silence
+
+    class FakePipeline:
+        def __call__(self, text, voice, speed):
+            yield FakeResult()
+
+    out = KokoroVoice(pipeline=FakePipeline()).synthesize(
+        "Lord have mercy.", tmp_path / "voice.mp3"
+    )
+
+    assert out.exists() and out.stat().st_size > 0
+    assert not (tmp_path / "voice.wav").exists()

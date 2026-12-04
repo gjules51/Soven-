@@ -1,13 +1,18 @@
 """
 SOVEN Voice
 
-Turns narration into speech with OpenAI text-to-speech.
+Turns narration into speech.
+
+Primary: OpenAI text-to-speech.
+Backup:  Kokoro, a free open-source voice that runs on the machine itself
+         (no key). Used automatically if OpenAI fails.
 
 Settings (environment variables):
     SOVEN_TTS_MODEL   default "gpt-4o-mini-tts"
                       OpenAI has announced this model shuts down 2027-01-06.
                       Set this to its replacement before then.
     SOVEN_TTS_VOICE   default "cedar"
+    SOVEN_BACKUP_VOICE  Kokoro voice, default "am_michael"
 """
 
 import os
@@ -108,3 +113,81 @@ class OpenAIVoice:
                 part.unlink()
 
         return out_path
+
+
+class KokoroVoice:
+    """Free local voice. Needs: pip install -r requirements-voice.txt
+    and the espeak-ng system package."""
+
+    SAMPLE_RATE = 24000
+
+    def __init__(self, voice=None, pipeline=None):
+        self.voice = voice or os.getenv("SOVEN_BACKUP_VOICE") or "am_michael"
+        self._pipeline = pipeline
+
+    @property
+    def pipeline(self):
+        if self._pipeline is None:
+            from kokoro import KPipeline  # imported only when needed
+
+            self._pipeline = KPipeline(lang_code="a")  # American English
+        return self._pipeline
+
+    def synthesize(self, text: str, out_path) -> Path:
+        import numpy as np
+        import soundfile as sf
+
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        pieces = []
+
+        # One sentence-group at a time keeps memory low on long scripts.
+        for chunk in split_text(text, limit=500):
+            for result in self.pipeline(chunk, voice=self.voice, speed=0.95):
+                audio = getattr(result, "audio", None)
+                if audio is None:
+                    audio = result[2]
+                if audio is None:
+                    continue
+                if hasattr(audio, "detach"):
+                    audio = audio.detach().cpu().numpy()
+                pieces.append(np.asarray(audio, dtype="float32"))
+                # Short pause between sentences.
+                pieces.append(np.zeros(int(self.SAMPLE_RATE * 0.25), dtype="float32"))
+
+        if not pieces:
+            raise RuntimeError("Kokoro produced no audio.")
+
+        wav_path = out_path.with_suffix(".wav")
+        sf.write(str(wav_path), np.concatenate(pieces), self.SAMPLE_RATE)
+
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path),
+             "-b:a", "192k", str(out_path)],
+            check=True,
+        )
+        wav_path.unlink()
+
+        return out_path
+
+
+class FallbackVoice:
+    """Try each voice in order; use the first one that works."""
+
+    def __init__(self, *voices):
+        self.voices = voices
+
+    def synthesize(self, text: str, out_path) -> Path:
+        from soven.logger import logger
+
+        errors = []
+
+        for voice in self.voices:
+            try:
+                return voice.synthesize(text, out_path)
+            except Exception as error:
+                name = type(voice).__name__
+                logger.warning(f"Voice {name} failed, trying backup: {error}")
+                errors.append(f"{name}: {error}")
+
+        raise RuntimeError("All voices failed: " + " | ".join(errors))
