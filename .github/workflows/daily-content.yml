@@ -21,6 +21,10 @@ on:
         description: "Build only, don't upload"
         type: boolean
         default: false
+      tiktok_test:
+        description: "TikTok test: make 1 Short, post it to TikTok only (not YouTube)"
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-content
@@ -89,6 +93,7 @@ jobs:
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
           if [ "${{ inputs.long }}" = "true" ]; then ARGS="$ARGS --long"; fi
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ inputs.tiktok_test }}" = "true" ]; then ARGS="$ARGS --tiktok-only"; fi
           python -m soven.content.daily_run $ARGS
 
       - name: Save scripts and logs
