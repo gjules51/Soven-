@@ -43,3 +43,29 @@
 2026-12-03 05:29:49,214 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
 2026-12-03 05:29:49,214 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
 2026-12-03 05:29:49,215 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-04 19:02:29,718 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-04 19:02:29,720 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-04 19:02:29,720 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-04 19:02:29,722 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-04 19:02:29,722 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-04 19:02:29,722 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-04 19:02:29,723 | INFO | soven | Content 2026-12-06-long: approved
+2026-12-04 19:02:29,724 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-04 19:02:29,724 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-04 19:02:29,725 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-04 19:02:29,725 | INFO | soven | Content 2026-12-06-long: blocked
+2026-12-04 19:02:29,726 | ERROR | soven | Script failed for 2026-12-06-short-1: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-04 19:02:29,726 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-04 19:02:29,726 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-04 19:02:29,727 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-04 19:02:29,728 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-04 19:02:29,729 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-04 19:02:29,729 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-04 19:02:32,518 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-04 19:02:32,523 | WARNING | soven | Pixel art scene 0 failed: image refused
+2026-12-04 19:02:32,523 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-04 19:02:32,523 | WARNING | soven | Pixel art scene 2 failed: image refused
+2026-12-04 19:02:32,523 | WARNING | soven | Only 0/3 pixel-art scenes worked, using icons and stock footage instead.
+2026-12-04 19:02:36,762 | WARNING | soven | Voice Broken failed, trying backup: 401 missing scopes
+2026-12-04 19:02:36,763 | WARNING | soven | Voice Broken failed, trying backup: down
+2026-12-04 19:02:36,763 | WARNING | soven | Voice Broken failed, trying backup: down
