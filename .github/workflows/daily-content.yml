@@ -76,6 +76,7 @@ jobs:
           SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
           SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
           SOVEN_IMAGE_QUALITY: ${{ vars.SOVEN_IMAGE_QUALITY }}
+          SOVEN_VOICE_PITCH: ${{ vars.SOVEN_VOICE_PITCH }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi

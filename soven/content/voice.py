@@ -12,6 +12,8 @@ Settings (environment variables):
                       OpenAI has announced this model shuts down 2027-01-06.
                       Set this to its replacement before then.
     SOVEN_TTS_VOICE   default "cedar"
+    SOVEN_VOICE_PITCH semitones to shift the voice, default "-2" (deeper).
+                      More negative = deeper, "0" = the voice as OpenAI made it.
     SOVEN_BACKUP_VOICE  Kokoro voice, default "am_michael"
 """
 
@@ -67,6 +69,43 @@ def concat_audio(parts: list, out_path: Path):
     os.unlink(list_file)
 
 
+DEFAULT_PITCH = -2.0
+
+
+def voice_pitch() -> float:
+    # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
+    try:
+        return float(os.getenv("SOVEN_VOICE_PITCH") or DEFAULT_PITCH)
+    except ValueError:
+        return DEFAULT_PITCH
+
+
+def shift_pitch(path: Path, semitones: float) -> Path:
+    """Make the voice deeper (negative) or higher (positive) without
+    changing its speed."""
+
+    if not semitones:
+        return path
+
+    path = Path(path)
+    rate = int(subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0",
+         "-show_entries", "stream=sample_rate", "-of", "csv=p=0", str(path)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip() or 24000)
+    factor = 2 ** (semitones / 12)
+    tmp = path.with_name(f"{path.stem}.pitch{path.suffix}")
+
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path),
+         "-af", f"asetrate={rate * factor:.0f},aresample={rate},atempo={1 / factor:.6f}",
+         str(tmp)],
+        check=True,
+    )
+    tmp.replace(path)
+    return path
+
+
 class OpenAIVoice:
 
     def __init__(self, client=None, model=None, voice=None):
@@ -112,7 +151,7 @@ class OpenAIVoice:
             for part in parts:
                 part.unlink()
 
-        return out_path
+        return shift_pitch(out_path, voice_pitch())
 
 
 class KokoroVoice:
