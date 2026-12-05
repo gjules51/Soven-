@@ -25,6 +25,10 @@ on:
         description: "TikTok test: make 1 Short, post it to TikTok only (not YouTube)"
         type: boolean
         default: false
+      buffer_test:
+        description: "Buffer test: make 1 Short, post it to Buffer (TikTok/Instagram/Facebook) only"
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-content
@@ -78,6 +82,8 @@ jobs:
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_SERVICES: ${{ vars.BUFFER_SERVICES }}
           SOVEN_CONTENT_PAUSED: ${{ vars.SOVEN_CONTENT_PAUSED }}
           SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
           SOVEN_PUBLISH_HOURS_UTC: ${{ vars.SOVEN_PUBLISH_HOURS_UTC }}
@@ -94,6 +100,7 @@ jobs:
           if [ "${{ inputs.long }}" = "true" ]; then ARGS="$ARGS --long"; fi
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
           if [ "${{ inputs.tiktok_test }}" = "true" ]; then ARGS="$ARGS --tiktok-only"; fi
+          if [ "${{ inputs.buffer_test }}" = "true" ]; then ARGS="$ARGS --buffer-only"; fi
           python -m soven.content.daily_run $ARGS
 
       - name: Save scripts and logs
