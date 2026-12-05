@@ -1,14 +1,20 @@
 name: Trading backtest
 
-# Downloads 5-minute bars from Alpaca and backtests strategies at 1.5R, 2R
-# and 3R (SPY is always downloaded for the market filter). The combined table
-# is on the run's summary page; per-stock tables are in the log and the
-# attached backtest.txt / backtest.json.
+# Backtests strategies at 1.5R, 2R and 3R on Alpaca data.
+#   mode intraday: 5-minute bars, every trade closed the same day
+#   mode swing:    daily bars, trades held up to max_hold days
+# SPY is always downloaded for the market filter. The combined table is on the
+# run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "intraday (5-minute bars) or swing (daily bars)"
+        type: choice
+        options: [intraday, swing]
+        default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
         default: "active100"
@@ -16,11 +22,14 @@ on:
         description: "Extra stocks, space separated"
         default: ""
       strategies:
-        description: "Strategies, space separated (blank = all)"
+        description: "Strategies, space separated (blank = all for the mode)"
         default: ""
       days:
-        description: "Days of history"
-        default: "730"
+        description: "Calendar days of history (blank = 730 intraday, 2500 swing)"
+        default: ""
+      max_hold:
+        description: "Swing only: longest a trade is held, in trading days"
+        default: "15"
 
 jobs:
   backtest:
@@ -29,6 +38,9 @@ jobs:
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      SWING: ${{ inputs.mode == 'swing' && '1' || '' }}
+      UNIVERSE: ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
+      STRATEGIES: ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,21 +48,29 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Download bars
-        run: >
-          python -m soven.trading.fetch SPY ${{ inputs.symbols }}
-          ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
-          --days ${{ inputs.days }}
+        run: |
+          if [ -n "$SWING" ]; then
+            python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
+              --timeframe 1Day --days ${{ inputs.days || '2500' }} --out data/daily
+          else
+            python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
+              --days ${{ inputs.days || '730' }}
+          fi
       - name: Backtest
         run: |
-          python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
-            ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }} \
-            --json backtest.json | tee backtest.txt
+          if [ -n "$SWING" ]; then
+            python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv \
+              --max-hold ${{ inputs.max_hold }} $STRATEGIES --json backtest.json | tee backtest.txt
+          else
+            python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
+              $STRATEGIES --json backtest.json | tee backtest.txt
+          fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           awk '/^== / && !/ALL STOCKS/ {exit} {print}' backtest.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: backtest-results
+          name: backtest-results-${{ inputs.mode }}
           path: |
             backtest.txt
             backtest.json

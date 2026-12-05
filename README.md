@@ -159,7 +159,7 @@ exits are listed separately), and gives a luck check (t ≥ 2 means the average
 profit is unlikely to be chance). Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
 first when a bar touches both, flat by the close).
 
-**Swing test** — Actions > *Trading swing backtest* > Run. Daily bars, long
+**Swing test** — Actions > *Trading backtest* > Run with mode `swing`. Daily bars, long
 only, trades held up to 15 days (`--max-hold`), stop 2x ATR, targets 1.5R/2R/3R:
 - `pullback` — uptrend (above 50- and 200-day averages) with a sharp 2-day dip (RSI(2) < 10)
 - `breakout` — close at a new 20-day high on 1.5x volume, above the 200-day average
