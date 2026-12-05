@@ -141,15 +141,52 @@ def talk_clip(game="Just Chatting", cid="c1"):
     return cl.Clip(cid, "u", "t", "X", "x", game, 5000, 30, "")
 
 
-def test_split_only_for_talking_clips_by_default(monkeypatch):
+def test_split_on_every_clip_by_default(monkeypatch):
     monkeypatch.delenv("CLIPS_SPLIT", raising=False)
     assert cl.wants_split(talk_clip("Just Chatting"))
+    assert cl.wants_split(talk_clip("Fortnite"))
+    monkeypatch.setenv("CLIPS_SPLIT", "auto")
     assert cl.wants_split(talk_clip("IRL"))
     assert not cl.wants_split(talk_clip("Fortnite"))
-    monkeypatch.setenv("CLIPS_SPLIT", "always")
-    assert cl.wants_split(talk_clip("Fortnite"))
     monkeypatch.setenv("CLIPS_SPLIT", "never")
     assert not cl.wants_split(talk_clip("Just Chatting"))
+
+
+def test_gaming_clips_shown_whole_talking_clips_cropped(tmp_path):
+    hook, credit = tmp_path / "hook.txt", tmp_path / "credit.txt"
+    fit = cl.split_filter(hook, credit, fit=True, captions="captions.ass")
+    crop = cl.split_filter(hook, credit, fit=False)
+    assert f"scale=1080:{cl.FIT_CLIP_HEIGHT}" in fit and "subtitles=captions.ass" in fit
+    assert "subtitles" not in crop and "vstack" in crop
+
+
+def words(text, gap_after=None):
+    out, t = [], 0.0
+    for i, w in enumerate(text.split()):
+        out.append({"word": w, "start": t, "end": t + 0.3})
+        t += 0.35 + (1.0 if i == gap_after else 0)
+    return out
+
+
+def test_captions_three_words_at_a_time_and_break_on_pauses():
+    lines = cl.caption_lines(words("we cannot die right now bro okay"))
+    assert [len(l) for l in lines] == [3, 3, 1]
+    lines = cl.caption_lines(words("you know what man", gap_after=0))
+    assert [[w["word"] for w in l] for l in lines] == [["you"], ["know", "what", "man"]]
+
+
+def test_captions_highlight_the_word_being_said():
+    ass = cl.captions_ass(words("we cannot die"), 960)
+    events = [l for l in ass.splitlines() if l.startswith("Dialogue")]
+    assert len(events) == 3
+    assert "{\\c&H00FFFF&}CANNOT{\\c&HFFFFFF&}" in events[1]
+    assert "\\pos(540,960)" in events[0]
+    assert events[0].split(",")[1:3] == ["0:00:00.00", "0:00:00.35"]
+
+
+def test_no_captions_without_openai_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert cl.transcribe(tmp_path / "x.mp4", tmp_path) == []
 
 
 def test_own_gameplay_is_used_before_pexels(tmp_path, monkeypatch):

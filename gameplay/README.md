@@ -1,8 +1,8 @@
 # Gameplay for split-screen clips
 
-Talking streamer clips (Just Chatting, IRL, podcasts...) are shown on the
-top half of the screen with moving footage on the bottom half, muted, to
-keep viewers watching. Gaming clips keep the full layout.
+Every streamer clip is shown on the top half of the screen with moving
+footage on the bottom half, muted, to keep viewers watching. Gaming clips
+are shown whole (HUD and facecam visible); talking clips fill the top half.
 
 **With this folder empty**, SOVEN uses free Pexels videos instead
 (kinetic sand, slime, paint mixing, first-person driving, drone flights...).
@@ -25,4 +25,4 @@ point.
   or TikTok: that's their content and can get the account a strike.
 
 Turn the split screen off or on for every clip with the GitHub variable
-`CLIPS_SPLIT` (`never` / `always`; default `auto`).
+`CLIPS_SPLIT` (`always` (default), `auto` = talking clips only, `never`).

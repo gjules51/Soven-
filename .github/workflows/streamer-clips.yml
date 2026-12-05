@@ -4,7 +4,8 @@ name: Streamer clips
 # right now, made vertical and scheduled on the SECOND Buffer account.
 # Secrets: TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, BUFFER_CLIPS_API_KEY
 #   (ANTHROPIC_API_KEY, already set, writes the on-screen hooks;
-#   PEXELS_API_KEY, already set, gives split-screen backgrounds).
+#   PEXELS_API_KEY, already set, gives split-screen backgrounds;
+#   OPENAI_API_KEY, already set, writes the word-by-word captions).
 # Pause: Settings > Secrets and variables > Actions > Variables,
 #   set CLIPS_PAUSED to 1. Other settings: see soven/content/clips.py.
 
@@ -59,6 +60,7 @@ jobs:
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           BUFFER_CLIPS_SERVICES: ${{ vars.BUFFER_CLIPS_SERVICES }}
           CLIPS_PAUSED: ${{ vars.CLIPS_PAUSED }}
           CLIPS_PER_DAY: ${{ vars.CLIPS_PER_DAY }}

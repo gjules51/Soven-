@@ -35,8 +35,10 @@ Optional GitHub variables:
     CLIPS_LANGUAGE          stream language, default "en"
     CLIPS_MIN_VIEWS         skip clips with fewer views, default 1000
     CLIPS_SPLIT             split screen (clip on top, gameplay below):
-                            "auto" (default) = talking clips only (Just
-                            Chatting, IRL, podcasts...), "always", "never"
+                            "always" (default), "auto" = talking clips
+                            only (Just Chatting, IRL...), "never"
+
+Captions: what is said is burned in word by word (OpenAI, OPENAI_API_KEY).
     BUFFER_CLIPS_SERVICES   channels on the clips account, default
                             "tiktok,instagram"
 """
@@ -331,9 +333,20 @@ def wrap(text: str, width: int = 22, lines: int = 3) -> str:
     return "\n".join(textwrap.wrap(text, width)[:lines])
 
 
-def vertical_filter(hook_file: Path, credit_file: Path) -> str:
-    """Blurred, darkened copy filling 9:16, the clip slightly zoomed in the
-    middle, the hook above and the credit below."""
+def _text(file: Path, size: int, y: str, border: int = 6) -> str:
+    return (f"drawtext=fontfile={FONT}:textfile={file.name}:fontsize={size}:"
+            f"fontcolor=white:borderw={border}:bordercolor=black:"
+            f"line_spacing=10:text_align=C:x=(w-text_w)/2:y={y}")
+
+
+def _captions(captions: str | None) -> str:
+    return f"subtitles={captions}," if captions else ""
+
+
+def vertical_filter(hook_file: Path, credit_file: Path,
+                    captions: str | None = None) -> str:
+    """No gameplay: blurred, darkened copy filling 9:16, the clip slightly
+    zoomed in the middle, the hook above and the credit below."""
 
     w, h = WIDTH, HEIGHT
     fg_w = int(w * 1.2)  # slight zoom: the clip reads bigger on a phone
@@ -343,48 +356,151 @@ def vertical_filter(hook_file: Path, credit_file: Path) -> str:
         f"boxblur=25:4,eq=brightness=-0.25[bg];"
         f"[b]scale={fg_w}:-2,crop={w}:ih[fg];"
         f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
-        f"drawtext=fontfile={FONT}:textfile={hook_file}:fontsize=74:"
-        f"fontcolor=white:borderw=6:bordercolor=black:line_spacing=14:text_align=C:"
-        f"x=(w-text_w)/2:y=h*0.17,"
-        f"drawtext=fontfile={FONT}:textfile={credit_file}:fontsize=46:"
-        f"fontcolor=white:borderw=4:bordercolor=black:"
-        f"x=(w-text_w)/2:y=h*0.78,"
+        f"{_text(hook_file, 74, 'h*0.17')},"
+        f"{_text(credit_file, 46, 'h*0.78', 4)},"
+        f"{_captions(captions)}"
         f"fps=30,format=yuv420p[v]"
     )
 
 
-def split_filter(hook_file: Path, credit_file: Path) -> str:
-    """Clip filling the top half, gameplay (muted) filling the bottom half,
-    the hook across the seam and the credit near the top."""
+# Split layout, top half (960 px): a gaming clip is shown whole (HUD and
+# facecam stay visible) at the bottom of it, with the hook in the band above;
+# a talking clip fills the top half, cropped, with the hook over it.
+FIT_CLIP_HEIGHT = 608
+FIT_CLIP_Y = HEIGHT // 2 - FIT_CLIP_HEIGHT
+
+
+def split_filter(hook_file: Path, credit_file: Path, fit: bool = False,
+                 captions: str | None = None) -> str:
+    """Clip on the top half, gameplay (muted) on the bottom half, captions
+    across the seam."""
 
     w, half = WIDTH, HEIGHT // 2
     fill = (f"scale={w}:{half}:force_original_aspect_ratio=increase,"
             f"crop={w}:{half},setsar=1,fps=30,format=yuv420p")
+    if fit:
+        top = (f"[0:v]split[a][b];"
+               f"[a]{fill},boxblur=25:4,eq=brightness=-0.35[blur];"
+               f"[b]scale={w}:{FIT_CLIP_HEIGHT},setsar=1,fps=30,format=yuv420p[clip];"
+               f"[blur][clip]overlay=0:{FIT_CLIP_Y}[top];")
+        hook = _text(hook_file, 58, f"max(120\\,{FIT_CLIP_Y}-text_h-70)")
+        credit = _text(credit_file, 34, f"{FIT_CLIP_Y}-50", 3)
+    else:
+        top = f"[0:v]{fill}[top];"
+        hook = _text(hook_file, 62, "130", 7)
+        credit = _text(credit_file, 36, f"{half}-150", 4)
     return (
-        f"[0:v]{fill}[top];"
+        f"{top}"
         f"[1:v]{fill}[bottom];"
         f"[top][bottom]vstack=inputs=2:shortest=1,"
-        f"drawtext=fontfile={FONT}:textfile={hook_file}:fontsize=70:"
-        f"fontcolor=white:borderw=7:bordercolor=black:line_spacing=12:text_align=C:"
-        f"x=(w-text_w)/2:y=(h-text_h)/2,"
-        f"drawtext=fontfile={FONT}:textfile={credit_file}:fontsize=42:"
-        f"fontcolor=white:borderw=4:bordercolor=black:"
-        f"x=(w-text_w)/2:y=h*0.11,"
+        f"{hook},{credit},"
+        f"{_captions(captions)}"
         f"format=yuv420p[v]"
     )
+
+
+# ---------- captions ----------
+
+CAPTION_WORDS = 3      # words on screen at once
+CAPTION_GAP = 0.6      # a pause this long starts a new line
+HIGHLIGHT = "&H00FFFF&"  # ASS colours are BGR: this is yellow
+
+
+def transcribe(video: Path, workdir: Path) -> list[dict]:
+    """What is said in the clip, word by word with times (OpenAI).
+    Empty if there is no key, no speech, or it fails: the clip still posts."""
+
+    if not os.getenv("OPENAI_API_KEY"):
+        return []
+    audio = workdir / "speech.mp3"
+    result = subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vn",
+         "-ac", "1", "-ar", "16000", "-b:a", "48k", str(audio)],
+        capture_output=True, text=True)
+    if result.returncode != 0 or not audio.exists():
+        return []
+    try:
+        from openai import OpenAI
+
+        with open(audio, "rb") as file:
+            response = OpenAI(timeout=120.0).audio.transcriptions.create(
+                model="whisper-1", file=file, response_format="verbose_json",
+                timestamp_granularities=["word"])
+    except Exception as error:
+        logger.error(f"Captions failed for {video.name}: {error}")
+        return []
+    return [{"word": w.word.strip(), "start": float(w.start), "end": float(w.end)}
+            for w in (getattr(response, "words", None) or []) if w.word.strip()]
+
+
+def caption_lines(words: list[dict]) -> list[list[dict]]:
+    lines, current = [], []
+    for word in words:
+        if current and (len(current) >= CAPTION_WORDS
+                        or word["start"] - current[-1]["end"] > CAPTION_GAP):
+            lines.append(current)
+            current = []
+        current.append(word)
+    if current:
+        lines.append(current)
+    return lines
+
+
+def _ass_time(seconds: float) -> str:
+    seconds = max(0.0, seconds)
+    return (f"{int(seconds // 3600)}:{int(seconds % 3600 // 60):02d}:"
+            f"{seconds % 60:05.2f}")
+
+
+def captions_ass(words: list[dict], y: int) -> str:
+    """Big white words, the one being said in yellow, centred at height y."""
+
+    events = []
+    lines = caption_lines(words)
+    for index, line in enumerate(lines):
+        next_start = lines[index + 1][0]["start"] if index + 1 < len(lines) else None
+        line_end = line[-1]["end"] + 0.25
+        if next_start is not None:
+            line_end = min(line_end, next_start)
+        for position, word in enumerate(line):
+            start = word["start"]
+            end = line[position + 1]["start"] if position + 1 < len(line) else line_end
+            text = " ".join(
+                (f"{{\\c{HIGHLIGHT}}}{w['word'].upper()}{{\\c&HFFFFFF&}}"
+                 if i == position else w["word"].upper())
+                for i, w in enumerate(line))
+            events.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(max(end, start + 0.05))},"
+                          f"Caption,,0,0,0,,{{\\pos({WIDTH // 2},{y})}}{text}")
+    return f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {WIDTH}
+PlayResY: {HEIGHT}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Caption,DejaVu Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,7,2,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "\n".join(events) + "\n"
 
 
 def _seed(text: str) -> int:
     return int(hashlib.sha1(text.encode()).hexdigest()[:8], 16)
 
 
+def is_talk(clip: Clip) -> bool:
+    return clip.game.strip().lower() in TALK_CATEGORIES
+
+
 def wants_split(clip: Clip) -> bool:
-    mode = (os.getenv("CLIPS_SPLIT") or "auto").strip().lower()
-    if mode in ("always", "1", "on", "yes"):
-        return True
+    mode = (os.getenv("CLIPS_SPLIT") or "always").strip().lower()
     if mode in ("never", "0", "off", "no"):
         return False
-    return clip.game.strip().lower() in TALK_CATEGORIES
+    if mode == "auto":
+        return is_talk(clip)
+    return True
 
 
 def own_gameplay(folder=None) -> list[Path]:
@@ -448,28 +564,40 @@ def start_offset(background: Path, clip: Clip) -> float:
 
 
 def make_vertical(source: Path, out: Path, hook: str, clip: Clip,
-                  workdir: Path, background: Path | None = None) -> Path:
+                  workdir: Path, background: Path | None = None,
+                  words: list[dict] | None = None) -> Path:
+    workdir = Path(workdir).resolve()
     workdir.mkdir(parents=True, exist_ok=True)
     hook_file = workdir / "hook.txt"
     credit_file = workdir / "credit.txt"
     hook_file.write_text(wrap(hook))
     credit_file.write_text(f"twitch.tv/{clip.broadcaster_login}")
+    out = Path(out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
+
+    captions = None
+    if words:
+        y = HEIGHT // 2 if background else int(HEIGHT * 0.66)
+        (workdir / "captions.ass").write_text(captions_ass(words, y))
+        captions = "captions.ass"
+
+    source = Path(source).resolve()
     if background:
         inputs = ["-i", str(source), "-stream_loop", "-1",
                   "-ss", f"{start_offset(background, clip):.1f}",
-                  "-i", str(background)]
-        graph = split_filter(hook_file, credit_file)
+                  "-i", str(Path(background).resolve())]
+        graph = split_filter(hook_file, credit_file, fit=not is_talk(clip),
+                             captions=captions)
     else:
         inputs = ["-i", str(source)]
-        graph = vertical_filter(hook_file, credit_file)
+        graph = vertical_filter(hook_file, credit_file, captions=captions)
     result = subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", *inputs,
          "-filter_complex", graph,
          "-map", "[v]", "-map", "0:a?", "-t", str(MAX_CLIP_SECONDS),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)],
-        capture_output=True, text=True)
+        capture_output=True, text=True, cwd=workdir)
     if result.returncode != 0:
         raise RuntimeError(f"ffmpeg failed for {clip.id}: {result.stderr[-1000:]}")
     return out
@@ -558,7 +686,8 @@ def main(argv=None) -> int:
             background = (background_for(clip, work / clip.id)
                           if wants_split(clip) else None)
             video = make_vertical(raw, VIDEO_DIR / f"{clip.id}.mp4", hook, clip,
-                                  work / clip.id, background=background)
+                                  work / clip.id, background=background,
+                                  words=transcribe(raw, work / clip.id))
             layout = f"split with {background.name}" if background else "full"
             print(f"[built] {clip.id} ({layout}): {video} — {hook}")
             record = {**asdict(clip), "hook": hook, "video": str(video),
