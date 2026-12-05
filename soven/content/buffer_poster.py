@@ -1,0 +1,260 @@
+"""
+SOVEN Buffer Poster
+
+Posts each finished Short to the social channels connected in Buffer
+(TikTok, Instagram Reels, Facebook Reels). YouTube is not posted through
+Buffer: SOVEN uploads to YouTube itself.
+
+GitHub repository secret:
+    BUFFER_API_KEY     from Buffer: Settings > API. It needs the scopes for
+                       posts and for assets (read and write), so it can
+                       upload the video.
+
+Optional GitHub variable:
+    BUFFER_SERVICES    which connected channels to post to,
+                       default "tiktok,instagram,facebook"
+
+Test the connection (prints the channels, nothing secret):
+    python -m soven.content.buffer_poster check
+"""
+
+import base64
+import os
+import sys
+import time
+from pathlib import Path
+
+from soven.content.tiktok_uploader import build_caption
+
+API = "https://api.buffer.com"
+UPLOADS = "https://uploads.buffer.com/uploads"
+DEFAULT_SERVICES = "tiktok,instagram,facebook"
+MAX_SINGLE_UPLOAD = 100 * 1024 * 1024  # one request carries at most 100 MB
+
+
+def enabled() -> bool:
+    return bool(os.getenv("BUFFER_API_KEY"))
+
+
+def wanted_services() -> list[str]:
+    raw = os.getenv("BUFFER_SERVICES") or DEFAULT_SERVICES
+    # YouTube is always uploaded directly, never twice through Buffer.
+    return [s.strip().lower() for s in raw.split(",")
+            if s.strip() and s.strip().lower() != "youtube"]
+
+
+def post_metadata(service: str) -> dict | None:
+    """The per-network settings Buffer needs for a vertical video."""
+
+    if service == "instagram":
+        return {"instagram": {"type": "reel", "shouldShareToFeed": True,
+                              "isAiGenerated": True}}
+    if service == "facebook":
+        return {"facebook": {"type": "reel"}}
+    if service == "tiktok":
+        return {"tiktok": {"isAiGenerated": True}}
+    return None
+
+
+class BufferError(RuntimeError):
+    pass
+
+
+def _session():
+    import requests
+    return requests.Session()
+
+
+ORGANIZATIONS = "query { account { organizations { id name } } }"
+
+CHANNELS = """
+query Channels($org: OrganizationId!) {
+  channels(input: { organizationId: $org }) {
+    id name service isDisconnected isLocked isQueuePaused
+  }
+}"""
+
+ASSETS = """
+query Assets($org: OrganizationId!, $ids: [AssetId!]!) {
+  assets(input: { organizationId: $org, ids: $ids }) {
+    edges { node { id status } }
+  }
+}"""
+
+CREATE_POST = """
+mutation CreatePost($input: CreatePostInput!) {
+  createPost(input: $input) {
+    ... on PostActionSuccess { post { id } }
+    ... on MutationError { message }
+  }
+}"""
+
+
+class BufferPoster:
+
+    def __init__(self, session=None, sleep=time.sleep):
+        self.session = session or _session()
+        self.sleep = sleep
+        self._org = None
+        self._channels = None
+
+    @property
+    def headers(self) -> dict:
+        return {"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}"}
+
+    def graphql(self, query: str, variables: dict | None = None) -> dict:
+        response = self.session.post(API, json={"query": query,
+                                                "variables": variables or {}},
+                                     headers=self.headers)
+        try:
+            body = response.json()
+        except ValueError:
+            raise BufferError(f"Buffer HTTP {response.status_code}: "
+                              f"{response.text[:200]}")
+        if body.get("errors"):
+            raise BufferError("Buffer: " + "; ".join(
+                e.get("message", "?") for e in body["errors"]))
+        if response.status_code >= 400:
+            raise BufferError(f"Buffer HTTP {response.status_code}")
+        return body.get("data") or {}
+
+    @property
+    def organization_id(self) -> str:
+        if self._org is None:
+            orgs = self.graphql(ORGANIZATIONS)["account"]["organizations"]
+            if not orgs:
+                raise BufferError("This Buffer account has no organization.")
+            self._org = orgs[0]["id"]
+        return self._org
+
+    def channels(self) -> list[dict]:
+        """Connected channels SOVEN will post to."""
+
+        if self._channels is None:
+            wanted = wanted_services()
+            found = self.graphql(CHANNELS, {"org": self.organization_id})["channels"]
+            self._channels = [
+                c for c in found
+                if c["service"] in wanted and not c["isDisconnected"]
+                and not c["isLocked"]
+            ]
+        return self._channels
+
+    def services(self) -> set[str]:
+        return {c["service"] for c in self.channels()}
+
+    def upload_video(self, video_path) -> str:
+        """Send the MP4 to Buffer. Returns the asset id."""
+
+        video_path = Path(video_path)
+        size = video_path.stat().st_size
+        if size > MAX_SINGLE_UPLOAD:
+            raise BufferError("Video is larger than 100 MB; not supported yet.")
+
+        def b64(value: str) -> str:
+            return base64.b64encode(value.encode()).decode()
+
+        with open(video_path, "rb") as video:
+            response = self.session.post(UPLOADS, data=video, headers={
+                **self.headers,
+                "Tus-Resumable": "1.0.0",
+                "Content-Type": "application/offset+octet-stream",
+                "Upload-Length": str(size),
+                "Upload-Metadata": f"filename {b64(video_path.name)},"
+                                   f"organizationId {b64(self.organization_id)}",
+            })
+
+        if response.status_code == 403:
+            raise BufferError("Buffer refused the upload (403): the API key needs "
+                              "the assets read and write scopes. Make a new key "
+                              "with them and update the BUFFER_API_KEY secret.")
+        if response.status_code >= 300:
+            raise BufferError(f"Buffer upload failed: HTTP {response.status_code} "
+                              f"{response.text[:200]}")
+
+        asset = response.json()
+        if asset.get("status") != "ready":
+            self.wait_ready(asset["id"])
+        return asset["id"]
+
+    def wait_ready(self, asset_id: str, tries: int = 12) -> None:
+        delay = 5
+        for _ in range(tries):
+            self.sleep(delay)
+            edges = self.graphql(ASSETS, {"org": self.organization_id,
+                                          "ids": [asset_id]})["assets"]["edges"]
+            status = edges[0]["node"]["status"] if edges else "missing"
+            if status == "ready":
+                return
+            if status in ("failed", "missing"):
+                raise BufferError(f"Buffer could not process the video ({status}).")
+            delay = min(delay * 2, 60)
+        raise BufferError("Buffer took too long to process the video.")
+
+    def post(self, video_path, package: dict) -> dict:
+        """Post one Short to every channel. Returns {service: post id or error}."""
+
+        channels = self.channels()
+        if not channels:
+            raise BufferError("No Buffer channels to post to.")
+
+        asset_id = self.upload_video(video_path)
+        caption = build_caption(package)
+        results = {}
+
+        for channel in channels:
+            service = channel["service"]
+            post_input = {
+                "text": caption,
+                "channelId": channel["id"],
+                "schedulingType": "automatic",
+                "mode": "shareNow",
+                "aiAssisted": True,
+                "assets": [{"video": {"id": asset_id}}],
+            }
+            metadata = post_metadata(service)
+            if metadata:
+                post_input["metadata"] = metadata
+            try:
+                result = self.graphql(CREATE_POST, {"input": post_input})["createPost"]
+                if "post" not in result:
+                    raise BufferError(result.get("message") or "unknown error")
+                results[service] = result["post"]["id"]
+            except Exception as error:
+                results[service] = f"error: {error}"
+
+        if all(str(v).startswith("error:") for v in results.values()):
+            raise BufferError("Buffer posting failed: " + "; ".join(
+                f"{s} {v}" for s, v in results.items()))
+        return results
+
+
+def check() -> bool:
+    if not enabled():
+        print("Buffer is not set up (BUFFER_API_KEY missing); skipping.")
+        return False
+    try:
+        channels = BufferPoster().channels()
+    except Exception as error:
+        print(f"Buffer login failed: {error}")
+        return False
+    if not channels:
+        print(f"Buffer connected, but no {', '.join(wanted_services())} "
+              f"channel is connected there.")
+        return False
+    print("Buffer connected; posting to: " + ", ".join(
+        f"{c['service']} ({c['name']})" for c in channels))
+    return True
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    command = argv[0] if argv else "check"
+    if command == "check":
+        return 0 if check() else 1
+    print(__doc__)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

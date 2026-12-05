@@ -5,7 +5,9 @@ The whole daily job, start to finish:
 
     calendar -> scripts (Claude) -> safety -> voice (OpenAI, Kokoro backup) -> visuals
     -> video (FFmpeg) -> YouTube upload, scheduled through the day
-    -> TikTok post (when its secrets are set)
+    -> TikTok, Instagram and Facebook through Buffer (when BUFFER_API_KEY is set)
+    -> TikTok post with TikTok's own API (when its secrets are set and Buffer
+       has no TikTok channel)
 
 Usage:
     python -m soven.content.daily_run                    # today, upload
@@ -99,6 +101,8 @@ def main(argv=None):
     parser.add_argument("--no-upload", action="store_true")
     parser.add_argument("--tiktok-only", action="store_true",
                         help="test: make one Short and post it to TikTok only")
+    parser.add_argument("--buffer-only", action="store_true",
+                        help="test: make one Short and post it through Buffer only")
     parser.add_argument("--privacy", default="public",
                         choices=["public", "unlisted", "private"])
     args = parser.parse_args(argv)
@@ -107,8 +111,10 @@ def main(argv=None):
         print("Paused (SOVEN_CONTENT_PAUSED).")
         return 0
 
+    test_only = args.tiktok_only or args.buffer_only
+
     uploader = None
-    if not args.no_upload and not args.tiktok_only:
+    if not args.no_upload and not test_only:
         from soven.content.youtube_uploader import YouTubeUploader, check
         # Test the YouTube login first, so a bad login stops the run before
         # spending money on scripts, voices and videos.
@@ -116,12 +122,25 @@ def main(argv=None):
             return 1
         uploader = YouTubeUploader()
 
+    buffer = None
+    if not args.no_upload and not args.tiktok_only:
+        from soven.content import buffer_poster
+        # Buffer is optional too: a Buffer problem never stops YouTube.
+        if buffer_poster.enabled() and buffer_poster.check():
+            buffer = buffer_poster.BufferPoster()
+        elif args.buffer_only:
+            if not buffer_poster.enabled():
+                print("Buffer test stopped: add the BUFFER_API_KEY secret.")
+            return 1
+
     tiktok = None
-    if not args.no_upload:
+    if not args.no_upload and not args.buffer_only:
         from soven.content import tiktok_uploader
         # TikTok is optional: only used once its secrets are set, and a
         # TikTok problem never stops the YouTube uploads.
-        if tiktok_uploader.enabled() and tiktok_uploader.check():
+        if buffer and "tiktok" in buffer.services() and not args.tiktok_only:
+            print("TikTok goes through Buffer.")
+        elif tiktok_uploader.enabled() and tiktok_uploader.check():
             tiktok = tiktok_uploader.TikTokUploader()
         elif args.tiktok_only:
             if not tiktok_uploader.enabled():
@@ -136,7 +155,7 @@ def main(argv=None):
 
     pipeline = ContentPipeline(create_runtime().router)
     packages = pipeline.run_day(day, include_long=True if args.long else None)
-    if args.tiktok_only:
+    if test_only:
         # One approved Short is enough for a test post.
         packages = [p for p in packages
                     if p["format"] == "short" and p["status"] == "approved"][:1]
@@ -167,6 +186,18 @@ def main(argv=None):
                 package.update(youtube_id=video_id, publish_at=publish_at)
                 print(f"[uploaded] {package['id']}: https://youtu.be/{video_id}"
                       f" (goes live {publish_at or 'now'})")
+
+            if buffer and package["format"] == "short":
+                try:
+                    results = buffer.post(video, package)
+                    package["buffer"] = results
+                    for service, result in results.items():
+                        print(f"[{service}] {package['id']}: {result}")
+                except Exception as error:
+                    logger.error(f"{package['id']} Buffer failed: {error}")
+                    package["buffer_error"] = str(error)
+                    if args.buffer_only:
+                        failures += 1  # a failed Buffer test must show red
 
             if tiktok and package["format"] == "short":
                 try:
