@@ -3,6 +3,7 @@ Download intraday bars from Alpaca into CSV files for backtesting.
 
     python -m soven.trading.fetch SPY QQQ --days 365
     python -m soven.trading.fetch --universe active100 --days 730
+    python -m soven.trading.fetch --universe active100 --timeframe 1Day --days 2500 --out data/daily
 """
 
 import argparse
@@ -30,6 +31,7 @@ def main(argv=None):
     parser.add_argument("symbols", nargs="*")
     parser.add_argument("--universe", help="Add a named list from soven/trading/universes/")
     parser.add_argument("--days", type=int, default=365)
+    parser.add_argument("--timeframe", default="5Min", help="5Min, 15Min, 1Hour or 1Day")
     parser.add_argument("--out", default="data/bars")
     args = parser.parse_args(argv)
 
@@ -44,7 +46,8 @@ def main(argv=None):
     failed = []
     for symbol in symbols:
         try:
-            bars = client.bars(symbol, start, end)
+            bars = client.bars(symbol, start, end, timeframe=args.timeframe,
+                               regular_hours_only=args.timeframe != "1Day")
         except AlpacaError as error:
             failed.append(symbol)
             print(f"{symbol}: skipped ({str(error)[:120]})")

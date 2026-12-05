@@ -62,7 +62,9 @@ class Alpaca:
         """Historical bars, times converted to New York time."""
         params = {
             "timeframe": timeframe, "start": start.isoformat(), "end": end.isoformat(),
-            "limit": 10000, "adjustment": "split", "feed": self.feed, "sort": "asc",
+            "limit": 10000, "feed": self.feed, "sort": "asc",
+            # daily bars include dividends so multi-day returns are right
+            "adjustment": "all" if timeframe == "1Day" else "split",
         }
         result = []
         while True:

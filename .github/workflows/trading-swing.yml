@@ -1,0 +1,59 @@
+name: Trading swing backtest
+
+# Downloads daily bars from Alpaca and backtests swing strategies (trades held
+# up to N days) at 1.5R, 2R and 3R. The combined table is on the run's
+# summary page; per-stock tables are in the attached results.
+# Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
+
+on:
+  workflow_dispatch:
+    inputs:
+      universe:
+        description: "Stock list from soven/trading/universes (blank = use symbols only)"
+        default: "active100"
+      symbols:
+        description: "Extra stocks, space separated"
+        default: ""
+      strategies:
+        description: "Strategies, space separated (blank = all)"
+        default: ""
+      days:
+        description: "Calendar days of history"
+        default: "2500"
+      max_hold:
+        description: "Longest a trade is held, in trading days"
+        default: "15"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download daily bars
+        run: >
+          python -m soven.trading.fetch SPY ${{ inputs.symbols }}
+          ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
+          --timeframe 1Day --days ${{ inputs.days }} --out data/daily
+      - name: Backtest
+        run: |
+          python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv \
+            --max-hold ${{ inputs.max_hold }} \
+            ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }} \
+            --json swing.json | tee swing.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          awk '/^== / && !/ALL STOCKS/ {exit} {print}' swing.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swing-results
+          path: |
+            swing.txt
+            swing.json

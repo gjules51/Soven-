@@ -159,4 +159,14 @@ exits are listed separately), and gives a luck check (t ≥ 2 means the average
 profit is unlikely to be chance). Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
 first when a bar touches both, flat by the close).
 
+**Swing test** — Actions > *Trading swing backtest* > Run. Daily bars, long
+only, trades held up to 15 days (`--max-hold`), stop 2x ATR, targets 1.5R/2R/3R:
+- `pullback` — uptrend (above 50- and 200-day averages) with a sharp 2-day dip (RSI(2) < 10)
+- `breakout` — close at a new 20-day high on 1.5x volume, above the 200-day average
+- `ema-bounce` — dip to a rising 20-day EMA that closes back above it
+- `+spy` versions only buy while SPY is above its 200-day average
+
+Locally: `python -m soven.trading.fetch --universe active100 --timeframe 1Day --days 2500 --out data/daily`
+then `python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv`.
+
 Orders only go to Alpaca's paper endpoint; live trading is not built in.
