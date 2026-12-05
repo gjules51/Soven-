@@ -26,6 +26,34 @@ BLOCKED_PATTERNS = [
 ]
 
 
+def _sentences(text: str) -> list[str]:
+    return [part.strip() for part in re.split(r"(?<=[.!?])\s+", text) if part.strip()]
+
+
+def _words(sentence: str) -> set[str]:
+    return set(re.findall(r"[a-z']+", sentence.lower()))
+
+
+def repeated_sentences(spoken: str) -> list[str]:
+    """Sentences (or questions) said twice, word for word or nearly so."""
+
+    found, seen = [], []
+    for sentence in _sentences(spoken):
+        words = _words(sentence)
+        if len(words) < 4:
+            continue
+        question = sentence.endswith("?")
+        for earlier, earlier_words, earlier_question in seen:
+            overlap = len(words & earlier_words) / len(words | earlier_words)
+            # Two questions asking the same thing in other words count too.
+            limit = 0.6 if question and earlier_question else 0.75
+            if overlap >= limit:
+                found.append(sentence)
+                break
+        seen.append((sentence, words, question))
+    return found
+
+
 @dataclass
 class SafetyResult:
     approved: bool
@@ -63,6 +91,12 @@ class ContentSafety:
                 problems.append(
                     "Scripture quote does not match the day's readings word-for-word."
                 )
+
+        for sentence in repeated_sentences(f"{script.hook} {script.narration}"):
+            problems.append(
+                f'Repeats itself: "{sentence}" says again something already '
+                "said (or asks the same question twice). Say it once, then move on."
+            )
 
         full_text = " ".join(
             [script.title, script.hook, script.narration, script.description]
