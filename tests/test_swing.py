@@ -108,4 +108,4 @@ def test_baseline_trades_back_to_back():
     bars = uptrend_with_dips()
     trades = simulate(bars, "baseline", 1.5, max_hold=5)
     assert len(trades) > 20
-    assert trades[0].day == bars[201].day.isoformat()
+    assert trades[0].day == bars[200].day.isoformat()   # first 200-day average is on bar 199
