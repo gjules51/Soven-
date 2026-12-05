@@ -13,6 +13,8 @@ Strategies
               200-day average.
 - ema-bounce: rising 20-day EMA in an uptrend; the day dips to the EMA and
               closes back above it, green.
+- baseline:   buys whenever it has no position, no signal at all. It shows what
+              simply being long these stocks earned; a real edge must beat it.
 Each also has a "+spy" version that only buys while SPY is above its 200-day
 average.
 
@@ -127,7 +129,12 @@ def ema_bounce(bars, ind, i) -> bool:
             and bar.low <= ind.ema20[i] < bar.close and bar.close > bar.open)
 
 
-RULES = {"pullback": pullback, "breakout": breakout, "ema-bounce": ema_bounce}
+def any_day(bars, ind, i) -> bool:
+    """Baseline: buy whenever flat, no signal. A strategy must beat this to have an edge."""
+    return ind.sma200[i] is not None   # same warm-up as the others, so the dates match
+
+
+RULES = {"pullback": pullback, "breakout": breakout, "ema-bounce": ema_bounce, "baseline": any_day}
 STRATEGIES = list(RULES) + [f"{name}+spy" for name in RULES]
 
 

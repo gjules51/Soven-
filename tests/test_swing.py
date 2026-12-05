@@ -102,3 +102,10 @@ def test_random_walk_finds_no_edge():
     assert cut and len(per_stock) == 20
     for row in combined:
         assert row["all"]["label"] in ("LOSING", "MAYBE", "TOO FEW"), row
+
+
+def test_baseline_trades_back_to_back():
+    bars = uptrend_with_dips()
+    trades = simulate(bars, "baseline", 1.5, max_hold=5)
+    assert len(trades) > 20
+    assert trades[0].day == bars[201].day.isoformat()
