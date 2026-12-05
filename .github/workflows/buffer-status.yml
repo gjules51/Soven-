@@ -1,0 +1,28 @@
+name: Buffer status
+
+# Shows whether Buffer posts went out, and the reason if one failed.
+# Post ids are printed by the Daily content run, e.g. "[facebook] ...: 6b13...".
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_ids:
+        description: "Buffer post ids (comma separated)"
+        required: true
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check posts
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          POST_IDS: ${{ inputs.post_ids }}
+        run: |
+          python -m soven.content.buffer_poster check
+          python -m soven.content.buffer_poster status "$POST_IDS"

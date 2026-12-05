@@ -100,16 +100,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------- clips ----------
 
+ZOOM_SUPERSAMPLE = 4
+
+
 def image_clip(image, out, seconds, layout: Layout, zoom_step=0.0007):
     w, h = layout.width, layout.height
     frames = max(1, int(seconds * FPS))
     # Blurred fill behind the full icon, then a slow zoom (Ken Burns).
+    # zoompan moves in whole pixels, which shakes; zooming on a 4x larger
+    # picture makes each step a quarter pixel, so the zoom glides.
+    up = ZOOM_SUPERSAMPLE
     graph = (
         f"[0:v]split[a][b];"
         f"[a]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
         f"boxblur=30:5[bg];"
         f"[b]scale={w}:{h}:force_original_aspect_ratio=decrease[fg];"
         f"[bg][fg]overlay=(W-w)/2:(H-h)/2,"
+        f"scale={w * up}:{h * up}:flags=lanczos,"
         f"zoompan=z='min(zoom+{zoom_step:.6f},1.15)':d={frames}"
         f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={FPS},"
         f"format=yuv420p[v]"

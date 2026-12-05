@@ -150,3 +150,17 @@ def test_services_can_be_limited(tmp_path, key, monkeypatch):
 def test_disabled_without_key(monkeypatch):
     monkeypatch.delenv("BUFFER_API_KEY", raising=False)
     assert bp.enabled() is False
+
+
+def test_status_reports_publishing_error(key, monkeypatch, capsys):
+    class FakeStatus:
+        def post(self, url, json=None, headers=None):
+            return Resp({"data": {"post": {
+                "id": "p1", "status": "error", "channelService": "facebook",
+                "dueAt": None, "sentAt": None, "externalLink": None,
+                "channel": {"descriptor": "Facebook Page", "name": "x"},
+                "error": {"message": "Reels need a Page", "supportUrl": None}}}})
+
+    monkeypatch.setattr(bp, "_session", lambda: FakeStatus())
+    assert bp.main(["status", "p1"]) == 1
+    assert "facebook (Facebook Page): error - Reels need a Page" in capsys.readouterr().out
