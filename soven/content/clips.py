@@ -34,11 +34,15 @@ Optional GitHub variables:
                             not to be reposted)
     CLIPS_LANGUAGE          stream language, default "en"
     CLIPS_MIN_VIEWS         skip clips with fewer views, default 1000
+    CLIPS_SPLIT             split screen (clip on top, gameplay below):
+                            "auto" (default) = talking clips only (Just
+                            Chatting, IRL, podcasts...), "always", "never"
     BUFFER_CLIPS_SERVICES   channels on the clips account, default
                             "tiktok,instagram"
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -67,6 +71,25 @@ WIDTH, HEIGHT = 1080, 1920
 SKIP_LABELS = {"Gambling", "SexualThemes", "DrugsIntoxication"}
 
 BLOCKED_TITLE_WORDS = [r"\bnsfw\b", r"\bleak(ed)?\b", r"\bdox", r"\bnude"]
+
+# Talking clips have little movement, so they get gameplay underneath to keep
+# eyes on screen. Gaming clips already have their own gameplay.
+TALK_CATEGORIES = {"just chatting", "irl", "talk shows & podcasts", "music",
+                   "art", "food & drink", "science & technology",
+                   "travel & outdoors", "special events"}
+
+# Your own footage goes here (see gameplay/README.md); it is used first.
+GAMEPLAY_DIR = PROJECT_ROOT / "gameplay"
+VIDEO_TYPES = {".mp4", ".mov", ".mkv", ".webm"}
+
+# Without your own footage: free Pexels videos (free to use and edit, no
+# credit needed) that hold attention like gameplay does. No people in them.
+BACKGROUND_SEARCHES = [
+    "kinetic sand cutting", "slime satisfying", "paint mixing",
+    "soap cutting", "highway driving pov", "drone flight mountains",
+    "marble run", "cake decorating", "night city driving pov",
+    "pottery wheel", "waves aerial", "racing track pov",
+]
 
 MAX_CLIP_SECONDS = 61
 MIN_CLIP_SECONDS = 6
@@ -330,17 +353,119 @@ def vertical_filter(hook_file: Path, credit_file: Path) -> str:
     )
 
 
+def split_filter(hook_file: Path, credit_file: Path) -> str:
+    """Clip filling the top half, gameplay (muted) filling the bottom half,
+    the hook across the seam and the credit near the top."""
+
+    w, half = WIDTH, HEIGHT // 2
+    fill = (f"scale={w}:{half}:force_original_aspect_ratio=increase,"
+            f"crop={w}:{half},setsar=1,fps=30,format=yuv420p")
+    return (
+        f"[0:v]{fill}[top];"
+        f"[1:v]{fill}[bottom];"
+        f"[top][bottom]vstack=inputs=2:shortest=1,"
+        f"drawtext=fontfile={FONT}:textfile={hook_file}:fontsize=70:"
+        f"fontcolor=white:borderw=7:bordercolor=black:line_spacing=12:text_align=C:"
+        f"x=(w-text_w)/2:y=(h-text_h)/2,"
+        f"drawtext=fontfile={FONT}:textfile={credit_file}:fontsize=42:"
+        f"fontcolor=white:borderw=4:bordercolor=black:"
+        f"x=(w-text_w)/2:y=h*0.11,"
+        f"format=yuv420p[v]"
+    )
+
+
+def _seed(text: str) -> int:
+    return int(hashlib.sha1(text.encode()).hexdigest()[:8], 16)
+
+
+def wants_split(clip: Clip) -> bool:
+    mode = (os.getenv("CLIPS_SPLIT") or "auto").strip().lower()
+    if mode in ("always", "1", "on", "yes"):
+        return True
+    if mode in ("never", "0", "off", "no"):
+        return False
+    return clip.game.strip().lower() in TALK_CATEGORIES
+
+
+def own_gameplay(folder=None) -> list[Path]:
+    folder = Path(folder or GAMEPLAY_DIR)
+    if not folder.is_dir():
+        return []
+    return sorted(f for f in folder.iterdir() if f.suffix.lower() in VIDEO_TYPES)
+
+
+def pexels_background(clip: Clip, folder: Path, fetch_json=None,
+                      fetch=None) -> Path | None:
+    """A free Pexels video for under the clip; each clip gets a different one."""
+
+    import urllib.parse
+
+    from soven.content.visuals import (PEXELS_VIDEO_API, _download, _get_json,
+                                       parse_pexels)
+
+    api_key = os.getenv("PEXELS_API_KEY")
+    if not api_key:
+        return None
+    fetch_json, fetch = fetch_json or _get_json, fetch or _download
+    seed = _seed(clip.id)
+    search = BACKGROUND_SEARCHES[seed % len(BACKGROUND_SEARCHES)]
+    params = {"query": search, "orientation": "landscape", "per_page": "10",
+              "size": "medium"}
+    data = fetch_json(f"{PEXELS_VIDEO_API}?{urllib.parse.urlencode(params)}",
+                      headers={"Authorization": api_key})
+    found = parse_pexels(data, portrait=False, limit=10)
+    if not found:
+        return None
+    url, _credit = found[(seed // len(BACKGROUND_SEARCHES)) % len(found)]
+    folder.mkdir(parents=True, exist_ok=True)
+    return fetch(url, folder / "background.mp4")
+
+
+def background_for(clip: Clip, folder: Path) -> Path | None:
+    """Gameplay for under the clip: your own footage first, else Pexels.
+    None = use the normal layout."""
+
+    own = own_gameplay()
+    if own:
+        return own[_seed(clip.id) % len(own)]
+    try:
+        return pexels_background(clip, folder)
+    except Exception as error:
+        logger.error(f"Background for {clip.id}: {error}")
+        return None
+
+
+def start_offset(background: Path, clip: Clip) -> float:
+    """Start somewhere different in the footage each time."""
+
+    from soven.content.video_builder import media_duration
+
+    try:
+        spare = media_duration(background) - MAX_CLIP_SECONDS
+    except Exception:
+        return 0.0
+    return float(_seed(clip.id + "start") % int(spare)) if spare >= 1 else 0.0
+
+
 def make_vertical(source: Path, out: Path, hook: str, clip: Clip,
-                  workdir: Path) -> Path:
+                  workdir: Path, background: Path | None = None) -> Path:
     workdir.mkdir(parents=True, exist_ok=True)
     hook_file = workdir / "hook.txt"
     credit_file = workdir / "credit.txt"
     hook_file.write_text(wrap(hook))
     credit_file.write_text(f"twitch.tv/{clip.broadcaster_login}")
     out.parent.mkdir(parents=True, exist_ok=True)
+    if background:
+        inputs = ["-i", str(source), "-stream_loop", "-1",
+                  "-ss", f"{start_offset(background, clip):.1f}",
+                  "-i", str(background)]
+        graph = split_filter(hook_file, credit_file)
+    else:
+        inputs = ["-i", str(source)]
+        graph = vertical_filter(hook_file, credit_file)
     result = subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(source),
-         "-filter_complex", vertical_filter(hook_file, credit_file),
+        ["ffmpeg", "-y", "-loglevel", "error", *inputs,
+         "-filter_complex", graph,
          "-map", "[v]", "-map", "0:a?", "-t", str(MAX_CLIP_SECONDS),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
          "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(out)],
@@ -430,10 +555,14 @@ def main(argv=None) -> int:
         try:
             hook = write_hook(clip, router)
             raw = download(clip, work / clip.id / "source.mp4")
+            background = (background_for(clip, work / clip.id)
+                          if wants_split(clip) else None)
             video = make_vertical(raw, VIDEO_DIR / f"{clip.id}.mp4", hook, clip,
-                                  work / clip.id)
-            print(f"[built] {clip.id}: {video} — {hook}")
-            record = {**asdict(clip), "hook": hook, "video": str(video)}
+                                  work / clip.id, background=background)
+            layout = f"split with {background.name}" if background else "full"
+            print(f"[built] {clip.id} ({layout}): {video} — {hook}")
+            record = {**asdict(clip), "hook": hook, "video": str(video),
+                      "background": str(background) if background else None}
 
             if poster:
                 due = None if args.now else schedule(today, index)

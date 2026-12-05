@@ -206,3 +206,38 @@
 2026-12-05 18:47:04,836 | WARNING | soven | Voice Broken failed, trying backup: 401 missing scopes
 2026-12-05 18:47:04,837 | WARNING | soven | Voice Broken failed, trying backup: down
 2026-12-05 18:47:04,837 | WARNING | soven | Voice Broken failed, trying backup: down
+2026-12-05 19:00:22,115 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-05 19:00:22,116 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-05 19:00:22,116 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-05 19:00:22,118 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-05 19:00:22,118 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-05 19:00:22,118 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-05 19:00:22,130 | INFO | soven | Content 2026-12-06-long: approved
+2026-12-05 19:00:22,131 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-05 19:00:22,132 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-05 19:00:22,132 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-05 19:00:22,132 | INFO | soven | Content 2026-12-06-long: draft 1 blocked ['Narration too short (123 words).']; rewriting
+2026-12-05 19:00:22,133 | INFO | soven | Content 2026-12-06-long: draft 2 blocked ['Narration too short (123 words).']; rewriting
+2026-12-05 19:00:22,133 | INFO | soven | Content 2026-12-06-long: draft 3 blocked ['Narration too short (123 words).']; rewriting
+2026-12-05 19:00:22,133 | INFO | soven | Content 2026-12-06-long: blocked
+2026-12-05 19:00:22,134 | ERROR | soven | Script failed for 2026-12-06-short-1: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-05 19:00:22,134 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-05 19:00:22,134 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-05 19:00:22,135 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-05 19:00:22,137 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-05 19:00:22,137 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-05 19:00:22,137 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-05 19:00:22,139 | INFO | soven | Content 2026-12-06-short-1: draft 1 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-05 19:00:22,139 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-05 19:00:22,140 | INFO | soven | Content 2026-12-06-short-1: draft 1 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-05 19:00:22,140 | INFO | soven | Content 2026-12-06-short-1: draft 2 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-05 19:00:22,140 | INFO | soven | Content 2026-12-06-short-1: draft 3 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-05 19:00:22,140 | INFO | soven | Content 2026-12-06-short-1: blocked
+2026-12-05 19:00:26,909 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-05 19:00:26,913 | WARNING | soven | Pixel art scene 0 failed: image refused
+2026-12-05 19:00:26,913 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-05 19:00:26,913 | WARNING | soven | Pixel art scene 2 failed: image refused
+2026-12-05 19:00:26,913 | WARNING | soven | Only 0/3 pixel-art scenes worked, using icons and stock footage instead.
+2026-12-05 19:00:33,456 | WARNING | soven | Voice Broken failed, trying backup: 401 missing scopes
+2026-12-05 19:00:33,458 | WARNING | soven | Voice Broken failed, trying backup: down
+2026-12-05 19:00:33,458 | WARNING | soven | Voice Broken failed, trying backup: down

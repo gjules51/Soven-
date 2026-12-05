@@ -135,3 +135,53 @@ def test_paused(monkeypatch, capsys):
     monkeypatch.setenv("CLIPS_PAUSED", "1")
     assert cl.main([]) == 0
     assert "Paused" in capsys.readouterr().out
+
+
+def talk_clip(game="Just Chatting", cid="c1"):
+    return cl.Clip(cid, "u", "t", "X", "x", game, 5000, 30, "")
+
+
+def test_split_only_for_talking_clips_by_default(monkeypatch):
+    monkeypatch.delenv("CLIPS_SPLIT", raising=False)
+    assert cl.wants_split(talk_clip("Just Chatting"))
+    assert cl.wants_split(talk_clip("IRL"))
+    assert not cl.wants_split(talk_clip("Fortnite"))
+    monkeypatch.setenv("CLIPS_SPLIT", "always")
+    assert cl.wants_split(talk_clip("Fortnite"))
+    monkeypatch.setenv("CLIPS_SPLIT", "never")
+    assert not cl.wants_split(talk_clip("Just Chatting"))
+
+
+def test_own_gameplay_is_used_before_pexels(tmp_path, monkeypatch):
+    (tmp_path / "parkour.mp4").write_bytes(b"0")
+    (tmp_path / "notes.txt").write_text("x")
+    monkeypatch.setattr(cl, "GAMEPLAY_DIR", tmp_path)
+    monkeypatch.setattr(cl, "pexels_background",
+                        lambda *a, **k: pytest.fail("should not use Pexels"))
+    assert cl.background_for(talk_clip(), tmp_path / "work") == tmp_path / "parkour.mp4"
+
+
+def test_pexels_background_varies_by_clip(tmp_path, monkeypatch):
+    monkeypatch.setenv("PEXELS_API_KEY", "k")
+    searches = []
+
+    def fetch_json(url, headers=None):
+        searches.append(url)
+        return {"videos": [{"video_files": [
+            {"file_type": "video/mp4", "link": f"https://v/{i}.mp4", "height": 1080}]}
+            for i in range(10)]}
+
+    got = cl.pexels_background(talk_clip(cid="a"), tmp_path, fetch_json=fetch_json,
+                               fetch=lambda url, path: url)
+    assert got.startswith("https://v/")
+    assert "orientation=landscape" in searches[0]
+    others = {cl.pexels_background(talk_clip(cid=str(i)), tmp_path,
+                                   fetch_json=fetch_json, fetch=lambda u, p: u)
+              for i in range(12)}
+    assert len(others) > 1
+
+
+def test_no_background_without_footage_or_pexels(tmp_path, monkeypatch):
+    monkeypatch.setattr(cl, "GAMEPLAY_DIR", tmp_path / "none")
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    assert cl.background_for(talk_clip(), tmp_path) is None
