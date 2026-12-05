@@ -124,6 +124,9 @@ def main(argv=None):
         if tiktok_uploader.enabled() and tiktok_uploader.check():
             tiktok = tiktok_uploader.TikTokUploader()
         elif args.tiktok_only:
+            if not tiktok_uploader.enabled():
+                print("TikTok test stopped: add the TIKTOK_CLIENT_KEY, "
+                      "TIKTOK_CLIENT_SECRET and TIKTOK_REFRESH_TOKEN secrets.")
             return 1
 
     from soven.runtime import create_runtime
@@ -173,6 +176,8 @@ def main(argv=None):
                 except Exception as error:
                     logger.error(f"{package['id']} TikTok failed: {error}")
                     package["tiktok_error"] = str(error)
+                    if args.tiktok_only:
+                        failures += 1  # a failed TikTok test must show red
         except Exception as error:
             logger.error(f"{package['id']} failed: {error}")
             package["error"] = str(error)
