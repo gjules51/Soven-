@@ -191,8 +191,12 @@ class BufferPoster:
             delay = min(delay * 2, 60)
         raise BufferError("Buffer took too long to process the video.")
 
-    def post(self, video_path, package: dict) -> dict:
-        """Post one Short to every channel. Returns {service: post id or error}."""
+    def post(self, video_path, package: dict, due_at: str | None = None) -> dict:
+        """Post one Short to every channel. Returns {service: post id or error}.
+
+        due_at (RFC 3339, UTC) schedules it, matching the YouTube go-live time;
+        None posts right away.
+        """
 
         channels = self.channels()
         if not channels:
@@ -208,10 +212,12 @@ class BufferPoster:
                 "text": caption,
                 "channelId": channel["id"],
                 "schedulingType": "automatic",
-                "mode": "shareNow",
+                "mode": "customScheduled" if due_at else "shareNow",
                 "aiAssisted": True,
                 "assets": [{"video": {"id": asset_id}}],
             }
+            if due_at:
+                post_input["dueAt"] = due_at
             metadata = post_metadata(service)
             if metadata:
                 post_input["metadata"] = metadata

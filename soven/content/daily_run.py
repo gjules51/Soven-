@@ -178,8 +178,10 @@ def main(argv=None):
             package["video_path"] = str(video)
             print(f"[built] {package['id']}: {video}")
 
+            # Same go-live time on every app (None = right away; tests post now).
+            publish_at = None if test_only else schedule_for(package, short_index)
+
             if uploader:
-                publish_at = schedule_for(package, short_index)
                 video_id = uploader.upload(
                     video, package, privacy=args.privacy, publish_at=publish_at,
                 )
@@ -189,7 +191,7 @@ def main(argv=None):
 
             if buffer and package["format"] == "short":
                 try:
-                    results = buffer.post(video, package)
+                    results = buffer.post(video, package, due_at=publish_at)
                     package["buffer"] = results
                     for service, result in results.items():
                         print(f"[{service}] {package['id']}: {result}")

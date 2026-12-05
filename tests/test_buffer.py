@@ -103,6 +103,15 @@ def test_posts_reel_to_each_channel_but_not_youtube(tmp_path, key):
     assert upload_headers["Authorization"] == "Bearer k"
 
 
+def test_scheduled_with_youtube_go_live_time(tmp_path, key):
+    fake = FakeBuffer()
+    bp.BufferPoster(session=fake, sleep=lambda s: None).post(
+        video(tmp_path), PACKAGE, due_at="2026-12-06T18:00:00Z")
+    for p in posts(fake):
+        assert p["mode"] == "customScheduled"
+        assert p["dueAt"] == "2026-12-06T18:00:00Z"
+
+
 def test_waits_until_video_is_processed(tmp_path, key):
     fake = FakeBuffer(asset_status="processing", poll=("processing", "ready"))
     bp.BufferPoster(session=fake, sleep=lambda s: None).post(video(tmp_path), PACKAGE)
