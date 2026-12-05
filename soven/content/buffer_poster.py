@@ -16,6 +16,9 @@ Optional GitHub variable:
 
 Test the connection (prints the channels, nothing secret):
     python -m soven.content.buffer_poster check
+
+See whether posts went out, and why not if they failed:
+    python -m soven.content.buffer_poster status POST_ID [POST_ID ...]
 """
 
 import base64
@@ -70,7 +73,7 @@ ORGANIZATIONS = "query { account { organizations { id name } } }"
 CHANNELS = """
 query Channels($org: OrganizationId!) {
   channels(input: { organizationId: $org }) {
-    id name service isDisconnected isLocked isQueuePaused
+    id name service type descriptor isDisconnected isLocked isQueuePaused
   }
 }"""
 
@@ -78,6 +81,15 @@ ASSETS = """
 query Assets($org: OrganizationId!, $ids: [AssetId!]!) {
   assets(input: { organizationId: $org, ids: $ids }) {
     edges { node { id status } }
+  }
+}"""
+
+POST_STATUS = """
+query Post($id: PostId!) {
+  post(input: { id: $id }) {
+    id status channelService dueAt sentAt externalLink
+    channel { descriptor name }
+    error { message supportUrl }
   }
 }"""
 
@@ -235,6 +247,25 @@ class BufferPoster:
         return results
 
 
+def status(post_ids) -> int:
+    """Print whether each post went out; returns how many failed."""
+
+    poster, failed = BufferPoster(), 0
+    for post_id in post_ids:
+        post = poster.graphql(POST_STATUS, {"id": post_id})["post"]
+        where = f"{post['channelService']} ({post['channel']['descriptor']})"
+        line = f"{where}: {post['status']}"
+        if post.get("externalLink"):
+            line += f" {post['externalLink']}"
+        if post.get("error"):
+            failed += 1
+            line += f" - {post['error']['message']}"
+            if post["error"].get("supportUrl"):
+                line += f" (help: {post['error']['supportUrl']})"
+        print(line)
+    return failed
+
+
 def check() -> bool:
     if not enabled():
         print("Buffer is not set up (BUFFER_API_KEY missing); skipping.")
@@ -249,7 +280,8 @@ def check() -> bool:
               f"channel is connected there.")
         return False
     print("Buffer connected; posting to: " + ", ".join(
-        f"{c['service']} ({c['name']})" for c in channels))
+        f"{c['service']} ({c['name']}, {c.get('descriptor', '?')})"
+        for c in channels))
     return True
 
 
@@ -258,6 +290,9 @@ def main(argv=None):
     command = argv[0] if argv else "check"
     if command == "check":
         return 0 if check() else 1
+    if command == "status" and len(argv) > 1:
+        ids = [i for arg in argv[1:] for i in arg.replace(",", " ").split()]
+        return 1 if status(ids) else 0
     print(__doc__)
     return 1
 
