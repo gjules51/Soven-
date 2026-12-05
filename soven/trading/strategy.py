@@ -5,12 +5,15 @@ OpeningRangeBreakout: mark the high/low of the first N bars of the session.
 Go long when a bar closes above the range high while price is above VWAP and
 volume is above its session average; go short on the mirror image. The stop
 sits on the other side of the range (or at a capped distance), and the target
-is reward_r times the risk (1.2R by default).
+is reward_r times the risk (2R by default; never below MIN_REWARD_R).
 """
 
 from dataclasses import dataclass
 
 from soven.trading.bars import Bar
+
+MIN_REWARD_R = 1.5   # never take a trade paying less than 1.5x the risk
+DEFAULT_REWARD_R = 2.0
 
 
 @dataclass(frozen=True)
@@ -24,14 +27,18 @@ class Signal:
 @dataclass
 class OpeningRangeBreakout:
     range_bars: int = 6            # 6 x 5-minute bars = first 30 minutes
-    reward_r: float = 1.2
+    reward_r: float = DEFAULT_REWARD_R
     max_stop_fraction: float = 0.6  # stop no further than 60% of the range width
     volume_filter: bool = True
     vwap_filter: bool = True
     last_entry_bar: int = 48       # no new trades after ~4 hours into the session
 
+    def __post_init__(self):
+        if self.reward_r < MIN_REWARD_R:
+            raise ValueError(f"reward_r {self.reward_r} is below the {MIN_REWARD_R}R minimum")
+
     def signal(self, session: list[Bar]) -> Signal | None:
-        if len(session) <= self.range_bars + 1:
+        if len(session) <= self.range_bars:
             return None
 
         opening = session[: self.range_bars]
@@ -44,7 +51,7 @@ class OpeningRangeBreakout:
         cum_pv = sum(_typical(bar) * bar.volume for bar in opening)
         cum_vol = sum(bar.volume for bar in opening)
 
-        last = min(len(session) - 1, self.last_entry_bar)
+        last = min(len(session), self.last_entry_bar)
         for index in range(self.range_bars, last):
             bar = session[index]
             cum_pv += _typical(bar) * bar.volume

@@ -118,26 +118,37 @@ Repository secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `PEXELS_API_KEY`,
 `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`.
 Kill switch: repository variable `SOVEN_CONTENT_PAUSED=1`.
 
-## Trading Desk (System 002) — day-trading research
+## Trading Desk (System 002) — day trading stocks on Alpaca
 
-`soven/trading/` backtests intraday strategies against the goal:
-**take profit at 1.2× the risk (1.2R) and win at least 60% of trades**, on at
-least 100 trades. At 1.2R the breakeven win rate is 45.5%; at 60% wins each
-trade earns +0.32R on average.
+`soven/trading/` tests and paper-trades intraday stock strategies.
+Targets: **3:1 reward:risk preferred, 2:1 good, never below 1.5:1** (the code
+refuses anything lower), and a 60% win-rate goal over 100+ trades.
 
-```bash
-python -m soven.trading.backtest bars.csv            # CSV: time,open,high,low,close,volume
-python -m soven.trading.backtest bars.csv --trades   # also print every trade
-```
+| Target | Breakeven win rate | Profit per trade at 60% wins |
+|-------:|-------------------:|-----------------------------:|
+| 1.5R   | 40.0%              | +0.50R                       |
+| 2R     | 33.3%              | +0.80R                       |
+| 3R     | 25.0%              | +1.40R                       |
 
-It reports win rate, expectancy, profit factor and max drawdown for the whole
-file, the first 70% (in-sample) and the last 30% (out-of-sample). Fills are
-pessimistic: next-bar entry, slippage, stop assumed first when a bar touches
-both, and every trade closed by the end of the day.
+Bigger targets get hit less often, so expect the win rate to drop as the
+target rises. The backtest shows all three side by side.
 
-First strategy: opening-range breakout (first 30 min) with VWAP and volume
-filters. Position sizing and daily limits are in `risk.py` (1% risk per trade,
-stop for the day at −3%, max 3 trades).
+**Setup:** in GitHub, Settings > Secrets and variables > Actions, add
+`ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` from your Alpaca *paper*
+account.
 
-This code never places orders. Path: backtest → out-of-sample check → paper
-trading for at least a month → a human decides on real money.
+1. **Backtest** — Actions > *Trading backtest* > Run. Downloads 5-minute bars
+   and prints a table per stock (all data, plus the last 30% held out).
+   Locally: `python -m soven.trading.fetch SPY QQQ --days 730` then
+   `python -m soven.trading.backtest data/bars/*.csv`.
+2. **Paper trade** — set the variable `SOVEN_TRADING_ENABLED=1` (and optionally
+   `SOVEN_TRADING_SYMBOLS`, `SOVEN_TRADING_REWARD_R`). Every weekday it trades
+   the opening-range breakout with bracket orders (stop + take-profit), at most
+   one trade per stock, 1% account risk per trade, stops for the day at −3%,
+   and closes everything by 3:00 pm New York. The log is attached to each run.
+
+Strategy: opening-range breakout (first 30 min) with VWAP and volume filters.
+Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
+first when a bar touches both, flat by the close).
+
+Orders only go to Alpaca's paper endpoint; live trading is not built in.

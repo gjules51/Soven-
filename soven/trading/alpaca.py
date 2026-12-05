@@ -1,0 +1,112 @@
+"""
+Alpaca client: historical bars and PAPER trading only.
+
+Keys come from the environment:
+    ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY   (from your Alpaca *paper* account)
+    ALPACA_DATA_FEED   "iex" (free, default) or "sip" (paid, all exchanges)
+
+Live trading is deliberately impossible here: the trading URL is fixed to
+Alpaca's paper endpoint.
+"""
+
+import csv
+import os
+from datetime import datetime, time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+
+from soven.trading.bars import Bar
+
+PAPER_URL = "https://paper-api.alpaca.markets"
+DATA_URL = "https://data.alpaca.markets"
+NEW_YORK = ZoneInfo("America/New_York")
+MARKET_OPEN, MARKET_CLOSE = time(9, 30), time(16, 0)
+
+
+class AlpacaError(RuntimeError):
+    pass
+
+
+class Alpaca:
+
+    def __init__(self, key_id: str | None = None, secret: str | None = None,
+                 feed: str | None = None, session=None):
+        self.key_id = key_id or os.environ.get("ALPACA_API_KEY_ID", "")
+        self.secret = secret or os.environ.get("ALPACA_API_SECRET_KEY", "")
+        if not self.key_id or not self.secret:
+            raise AlpacaError("Set ALPACA_API_KEY_ID and ALPACA_API_SECRET_KEY (paper account keys).")
+        self.feed = feed or os.environ.get("ALPACA_DATA_FEED", "iex")
+        self.http = session or requests.Session()
+        self.http.headers.update({
+            "APCA-API-KEY-ID": self.key_id,
+            "APCA-API-SECRET-KEY": self.secret,
+        })
+
+    def _request(self, method: str, url: str, **kwargs):
+        response = self.http.request(method, url, timeout=30, **kwargs)
+        if response.status_code >= 400:
+            raise AlpacaError(f"{method} {url} -> {response.status_code}: {response.text[:300]}")
+        return response.json() if response.content else None
+
+    # ---- market data -------------------------------------------------
+
+    def bars(self, symbol: str, start: datetime, end: datetime,
+             timeframe: str = "5Min", regular_hours_only: bool = True) -> list[Bar]:
+        """Historical bars, times converted to New York time."""
+        params = {
+            "timeframe": timeframe, "start": start.isoformat(), "end": end.isoformat(),
+            "limit": 10000, "adjustment": "split", "feed": self.feed, "sort": "asc",
+        }
+        result = []
+        while True:
+            page = self._request("GET", f"{DATA_URL}/v2/stocks/{symbol}/bars", params=params)
+            for raw in page.get("bars") or []:
+                when = datetime.fromisoformat(raw["t"].replace("Z", "+00:00")).astimezone(NEW_YORK)
+                if regular_hours_only and not (MARKET_OPEN <= when.time() < MARKET_CLOSE):
+                    continue
+                result.append(Bar(when, raw["o"], raw["h"], raw["l"], raw["c"], raw["v"]))
+            token = page.get("next_page_token")
+            if not token:
+                return result
+            params["page_token"] = token
+
+    # ---- paper trading -----------------------------------------------
+
+    def clock(self) -> dict:
+        return self._request("GET", f"{PAPER_URL}/v2/clock")
+
+    def account(self) -> dict:
+        return self._request("GET", f"{PAPER_URL}/v2/account")
+
+    def positions(self) -> list[dict]:
+        return self._request("GET", f"{PAPER_URL}/v2/positions")
+
+    def orders_today(self, after: datetime) -> list[dict]:
+        return self._request("GET", f"{PAPER_URL}/v2/orders",
+                             params={"status": "all", "after": after.isoformat(), "limit": 500})
+
+    def bracket_order(self, symbol: str, side: str, qty: int, stop: float, target: float) -> dict:
+        """Market entry with a stop-loss and take-profit attached; Alpaca manages the exits."""
+        return self._request("POST", f"{PAPER_URL}/v2/orders", json={
+            "symbol": symbol, "qty": str(qty), "side": "buy" if side == "long" else "sell",
+            "type": "market", "time_in_force": "day", "order_class": "bracket",
+            "take_profit": {"limit_price": f"{target:.2f}"},
+            "stop_loss": {"stop_price": f"{stop:.2f}"},
+        })
+
+    def close_everything(self) -> None:
+        self._request("DELETE", f"{PAPER_URL}/v2/orders")
+        self._request("DELETE", f"{PAPER_URL}/v2/positions")
+
+
+def save_csv(bars: list[Bar], path: str | Path) -> Path:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["time", "open", "high", "low", "close", "volume"])
+        for bar in bars:
+            writer.writerow([bar.time.isoformat(), bar.open, bar.high, bar.low, bar.close, bar.volume])
+    return path

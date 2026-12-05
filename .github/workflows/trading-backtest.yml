@@ -1,0 +1,43 @@
+name: Trading backtest
+
+# Downloads 5-minute bars from Alpaca and backtests the opening-range breakout
+# at 1.5R, 2R and 3R. Results are in the run log; the CSVs are attached.
+# Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
+
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Stocks, space separated"
+        default: "SPY QQQ AAPL NVDA TSLA AMD META MSFT"
+      days:
+        description: "Days of history"
+        default: "730"
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+      ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Download bars
+        run: python -m soven.trading.fetch ${{ inputs.symbols }} --days ${{ inputs.days }}
+      - name: Backtest
+        run: |
+          python -m soven.trading.backtest data/bars/*.csv | tee backtest.txt
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat backtest.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bars-and-results
+          path: |
+            data/bars/
+            backtest.txt
