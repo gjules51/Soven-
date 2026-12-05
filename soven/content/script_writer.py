@@ -154,6 +154,17 @@ RULES
 - hook: one short opening line that makes people keep watching.
 - narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
   Plain sentences only: no headings, stage directions, or brackets.
+- The hook is spoken first and the narration carries straight on from it,
+  so the narration must NOT repeat or restate the hook. Never say the same
+  sentence, or the same point in other words, twice.
+- Questions (including "imagine..." or "what if..." questions): ask each
+  one only once. Right after it, answer it or move the story forward with
+  something new; never ask it again in different words. A question must be
+  about this saint, feast or reading, make sense, and lead into the next
+  sentence.
+- Stay on one line of thought from the first word to the last: every
+  sentence follows from the one before and serves this one story. No side
+  topics, tangents or generic filler.
 - {title_rule} description: 2-3 sentences.
 - tags: 5-8 lowercase tags without '#'.
 - icon_subject: the name of the saint or feast to search icons for

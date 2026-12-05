@@ -36,7 +36,20 @@ SAMPLE_API_RESPONSE = {
     ],
 }
 
-NARRATION = " ".join(["Saint Nicholas gave in secret to those in need."] * 12)
+NARRATION = (
+    "Saint Nicholas was born in Patara to wealthy Christian parents. "
+    "When they died, he decided to give his inheritance away. "
+    "A poor father in his town had three daughters and no dowry. "
+    "One night Nicholas threw a bag of gold through their window. "
+    "He came back a second night with another bag. "
+    "On the third night the father ran out and caught him. "
+    "Nicholas begged him to tell no one what he had done. "
+    "Later he became bishop of Myra and cared for his flock. "
+    "He defended the faith at the council of Nicaea. "
+    "Sailors in storms called on him and found calm seas. "
+    "His feast reminds us that real charity hides its own hand. "
+    "Give quietly today, and let God see it."
+)
 
 
 def make_script_json(quote="Obey your leaders and submit to them;"):
@@ -134,7 +147,14 @@ def test_pipeline_makes_three_distinct_shorts(tmp_path):
 
 def test_sunday_adds_long_video(tmp_path):
     long_script = json.loads(make_script_json())
-    long_script["narration"] = " ".join(["The Gospel teaches us mercy."] * 260)
+    # 1300 words of distinct sentences (no repeats).
+    def word(n):  # a different made-up word for every n
+        return "".join(chr(97 + (n // 26 ** i) % 26) for i in range(3)) + "a"
+
+    long_script["narration"] = " ".join(
+        f"Mercy {word(4 * n)} {word(4 * n + 1)} {word(4 * n + 2)} {word(4 * n + 3)}."
+        for n in range(220)
+    )
     router = FakeRouter([make_script_json()] * 3 + [json.dumps(long_script)])
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
@@ -223,3 +243,27 @@ def test_still_blocked_after_rewrites_is_not_approved(tmp_path):
     assert package["status"] == "blocked"
     assert package["drafts"] == 3
     assert router.calls == 3
+
+
+def test_repeated_sentence_and_hook_are_caught():
+    from soven.content.safety import repeated_sentences
+
+    spoken = ("What would you give up for your faith? Saint Barbara gave up "
+              "everything. Her father locked her in a tower. "
+              "What would you be willing to give up for your faith?")
+    assert repeated_sentences(spoken) == [
+        "What would you be willing to give up for your faith?"]
+
+    hook = "Saint Nicholas saved three sisters in secret."
+    narration = "Saint Nicholas saved three sisters in secret. He threw gold at night."
+    assert repeated_sentences(f"{hook} {narration}")
+
+
+def test_different_sentences_are_not_flagged():
+    from soven.content.safety import repeated_sentences
+
+    spoken = ("Have you ever felt alone in a crowd? Saint Anthony did. "
+              "He left the city and went into the desert to pray. "
+              "There, alone with God, he found peace. What did he learn? "
+              "That silence can be full of God.")
+    assert repeated_sentences(spoken) == []
