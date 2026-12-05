@@ -4,8 +4,8 @@ name: Trading paper
 # daylight saving; the script runs only when the market is about to open.
 # Everything is closed by 3:00 pm New York time.
 # Turn on: Settings > Secrets and variables > Actions > Variables,
-#   set SOVEN_TRADING_ENABLED to 1. Symbols/target: SOVEN_TRADING_SYMBOLS,
-#   SOVEN_TRADING_REWARD_R (default 2).
+#   set SOVEN_TRADING_ENABLED to 1. Optional: SOVEN_TRADING_SYMBOLS,
+#   SOVEN_TRADING_STRATEGY (default orb), SOVEN_TRADING_REWARD_R (default 2).
 
 on:
   schedule:
@@ -40,6 +40,7 @@ jobs:
         run: >
           python -m soven.trading.paper_trader
           ${{ vars.SOVEN_TRADING_SYMBOLS || 'SPY QQQ' }}
+          --strategy ${{ vars.SOVEN_TRADING_STRATEGY || 'orb' }}
           --reward-r ${{ vars.SOVEN_TRADING_REWARD_R || '2' }}
           ${{ inputs.force && '--force' || '' }}
       - uses: actions/upload-artifact@v4

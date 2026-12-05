@@ -6,12 +6,13 @@ from datetime import datetime, time, timedelta
 import pytest
 
 from soven.trading.alpaca import NEW_YORK, Alpaca
-from soven.trading.backtest import (MIN_TRADES_FOR_VERDICT, Trade, compare, grade, run,
-                                    simulate_session, summary_table)
+from soven.trading.backtest import (MIN_TRADES_FOR_VERDICT, Trade, combined, compare, grade,
+                                    run, simulate_session, summary_table)
 from soven.trading.bars import Bar, load_csv
 from soven.trading.paper_trader import PaperTrader, should_start
 from soven.trading.risk import RiskRules, can_trade, position_size
-from soven.trading.strategy import OpeningRangeBreakout
+from soven.trading.strategy import (Context, GapFilter, MarketTrendFilter, OpeningRangeBreakout,
+                                    Signal, VwapPullback, build)
 
 
 def session(day, prices, volume=1000, start=None):
@@ -91,8 +92,10 @@ def test_goal_needs_60_percent_wins():
     profitable = grade([win] * 35 + [loss] * 65, reward_r=3.0)
     losing = grade([win] * 20 + [loss] * 80, reward_r=3.0)
     assert passing.meets_goal and passing.expectancy_r == 1.4
-    assert not profitable.meets_goal and profitable.verdict.startswith("Profitable")
-    assert losing.verdict.startswith("Losing")
+    assert not profitable.meets_goal and profitable.label == "EDGE"
+    assert losing.label == "LOSING"
+    lucky = grade([win] * 26 + [loss] * 74, reward_r=3.0)
+    assert lucky.expectancy_r > 0 and lucky.label == "MAYBE"
     assert passing.breakeven_win_rate == 0.25
     assert MIN_TRADES_FOR_VERDICT == 100
 
@@ -108,14 +111,21 @@ def test_random_walk_does_not_look_like_an_edge():
             prices.append((o, max(o, c) + 0.05, min(o, c) - 0.05, c))
             price = c
         bars += session(day, prices, volume=rng.randint(500, 1500))
-    rows = compare(bars, slippage=0.01)
-    assert [row["reward_r"] for row in rows] == [1.5, 2.0, 3.0]
+    rows = compare(bars, strategies=("orb", "vwap-pullback"), slippage=0.01)
+    assert [(row["strategy"], row["reward_r"]) for row in rows][:3] == [
+        ("orb", 1.5), ("orb", 2.0), ("orb", 3.0)]
     for row in rows:
         assert row["all"]["trades"] >= MIN_TRADES_FOR_VERDICT
         assert not row["all"]["meets_goal"]
+        assert row["all"]["label"] in ("LOSING", "MAYBE")
     # bigger targets are hit less often
-    assert rows[0]["all"]["win_rate"] > rows[2]["all"]["win_rate"]
+    assert rows[0]["all"]["hit_rate"] > rows[2]["all"]["hit_rate"]
     assert "3.0R" in summary_table(rows)
+    pooled = combined({"A": rows, "B": rows})
+    assert len(pooled) == 6
+    by_key = {(row["strategy"], row["reward_r"]): row["all"]["trades"] for row in rows}
+    for row in pooled:
+        assert row["all"]["trades"] == 2 * by_key[(row["strategy"], row["reward_r"])]
 
 
 def test_load_csv(tmp_path):
@@ -227,3 +237,79 @@ def test_paper_trader_orders_on_fresh_breakout_once(tmp_path, monkeypatch):
     assert (symbol, side) == ("SPY", "long")
     assert abs(target - (101.5 + 2 * (101.5 - stop))) < 1e-9
     assert qty == position_size(RiskRules(account=100_000), 101.5, stop)
+
+
+def test_end_of_day_gain_is_not_a_hit():
+    trade = Trade("d", "long", 1, 0, 3, 1.1, "close", 0.1)
+    report = grade([trade] * 120, reward_r=3.0)
+    assert report.win_rate == 1.0
+    assert report.hit_rate == 0.0 and report.close_rate == 1.0
+
+
+def test_vwap_pullback_buys_dip_to_rising_vwap():
+    climb = [(100 + i * 0.5, 100.6 + i * 0.5, 99.9 + i * 0.5, 100.5 + i * 0.5) for i in range(10)]
+    # price far above VWAP; next bar dips down to VWAP and closes back up, green
+    bars = session(0, climb)
+    vwap_now = sum(((b.high + b.low + b.close) / 3) for b in bars) / len(bars)
+    dip = (vwap_now + 0.3, vwap_now + 1.0, vwap_now - 0.05, vwap_now + 0.9)
+    bars = session(0, climb + [dip])
+    signal = VwapPullback().signal(bars)
+    assert signal is not None and signal.side == "long" and signal.index == 10
+    assert signal.stop < dip[2]
+
+
+def gap_context(prev_close, opening_volume=1000):
+    prior = [session(d, [(prev_close, prev_close, prev_close, prev_close)] * 6, volume=opening_volume)
+             for d in range(5)]
+    return Context(prior=prior)
+
+
+def test_gap_filter_needs_gap_volume_and_direction():
+    gap = GapFilter()
+    long = Signal(6, "long", 99, 2.0)
+    short = Signal(6, "short", 101, 2.0)
+    up_gap_heavy = session(10, [(102, 103, 101, 102)] * 8, volume=2000)
+    up_gap_light = session(10, [(102, 103, 101, 102)] * 8, volume=1000)
+    flat_heavy = session(10, [(100.2, 101, 99, 100)] * 8, volume=2000)
+    assert gap(long, up_gap_heavy, gap_context(100))
+    assert not gap(short, up_gap_heavy, gap_context(100))
+    assert not gap(long, up_gap_light, gap_context(100))
+    assert not gap(long, flat_heavy, gap_context(100))
+    assert not gap(long, up_gap_heavy, Context())
+
+
+def test_market_filter_follows_spy_vs_vwap():
+    market_up = session(0, [(100, 101, 99, 100)] * 6 + [(100, 103, 100, 103)])
+    market_down = session(0, [(100, 101, 99, 100)] * 6 + [(100, 100, 97, 97)])
+    stock = session(0, [(50, 51, 49, 50)] * 7)
+    long = Signal(6, "long", 49, 2.0)
+    check = MarketTrendFilter()
+    assert check(long, stock, Context(market=market_up))
+    assert not check(long, stock, Context(market=market_down))
+    assert check(Signal(6, "short", 51, 2.0), stock, Context(market=market_down))
+    assert not check(long, stock, Context())
+
+
+def test_filters_skip_to_next_candidate():
+    strategy = build("orb", 2.0)
+    strategy.volume_filter = False
+    seen = []
+    strategy.filters = (lambda sig, sess, ctx: seen.append(sig.index) or sig.index >= 7,)
+    bars = session(0, OPENING + [(100.5, 101.6, 100.4, 101.5)] * 3)
+    assert strategy.signal(bars).index == 7
+    assert seen == [6, 7]
+
+
+def test_universe_list_has_100_unique_symbols():
+    from soven.trading.fetch import universe
+    symbols = universe("active100")
+    assert len(symbols) == len(set(symbols)) == 100
+    assert "SPY" in symbols
+
+
+def test_alpaca_retries_when_rate_limited(monkeypatch):
+    monkeypatch.setattr("soven.trading.alpaca.time_module.sleep", lambda seconds: None)
+    http = FakeHttp([{"bars": [], "next_page_token": None}])
+    responses = [FakeResponse({}, status=429), FakeResponse({"bars": [], "next_page_token": None})]
+    http.request = lambda method, url, **kw: responses.pop(0)
+    assert Alpaca("id", "secret", session=http).bars("SPY", datetime(2026, 1, 1), datetime(2026, 1, 2)) == []
