@@ -298,3 +298,18 @@ def test_filters_skip_to_next_candidate():
     bars = session(0, OPENING + [(100.5, 101.6, 100.4, 101.5)] * 3)
     assert strategy.signal(bars).index == 7
     assert seen == [6, 7]
+
+
+def test_universe_list_has_100_unique_symbols():
+    from soven.trading.fetch import universe
+    symbols = universe("active100")
+    assert len(symbols) == len(set(symbols)) == 100
+    assert "SPY" in symbols
+
+
+def test_alpaca_retries_when_rate_limited(monkeypatch):
+    monkeypatch.setattr("soven.trading.alpaca.time_module.sleep", lambda seconds: None)
+    http = FakeHttp([{"bars": [], "next_page_token": None}])
+    responses = [FakeResponse({}, status=429), FakeResponse({"bars": [], "next_page_token": None})]
+    http.request = lambda method, url, **kw: responses.pop(0)
+    assert Alpaca("id", "secret", session=http).bars("SPY", datetime(2026, 1, 1), datetime(2026, 1, 2)) == []

@@ -1,16 +1,23 @@
 name: Trading backtest
 
-# Downloads 5-minute bars from Alpaca and backtests every strategy at 1.5R,
-# 2R and 3R (SPY is always downloaded for the market filter). Results are on
-# the run's summary page; the CSVs and full JSON are attached.
+# Downloads 5-minute bars from Alpaca and backtests strategies at 1.5R, 2R
+# and 3R (SPY is always downloaded for the market filter). The combined table
+# is on the run's summary page; per-stock tables are in the log and the
+# attached backtest.txt / backtest.json.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
 
 on:
   workflow_dispatch:
     inputs:
+      universe:
+        description: "Stock list from soven/trading/universes (blank = use symbols only)"
+        default: "active100"
       symbols:
-        description: "Stocks, space separated"
-        default: "SPY QQQ AAPL NVDA TSLA AMD META MSFT"
+        description: "Extra stocks, space separated"
+        default: ""
+      strategies:
+        description: "Strategies, space separated (blank = all)"
+        default: ""
       days:
         description: "Days of history"
         default: "730"
@@ -18,7 +25,7 @@ on:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
@@ -29,18 +36,21 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Download bars
-        run: python -m soven.trading.fetch SPY ${{ inputs.symbols }} --days ${{ inputs.days }}
+        run: >
+          python -m soven.trading.fetch SPY ${{ inputs.symbols }}
+          ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
+          --days ${{ inputs.days }}
       - name: Backtest
         run: |
           python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
+            ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }} \
             --json backtest.json | tee backtest.txt
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat backtest.txt >> "$GITHUB_STEP_SUMMARY"
+          awk '/^== / && !/ALL STOCKS/ {exit} {print}' backtest.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: bars-and-results
+          name: backtest-results
           path: |
-            data/bars/
             backtest.txt
             backtest.json

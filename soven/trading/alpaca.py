@@ -11,6 +11,7 @@ Alpaca's paper endpoint.
 
 import csv
 import os
+import time as time_module
 from datetime import datetime, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -45,7 +46,11 @@ class Alpaca:
         })
 
     def _request(self, method: str, url: str, **kwargs):
-        response = self.http.request(method, url, timeout=30, **kwargs)
+        for attempt in range(5):
+            response = self.http.request(method, url, timeout=30, **kwargs)
+            if response.status_code not in (429, 500, 502, 503, 504):
+                break
+            time_module.sleep(2 ** attempt * 3)   # rate limited or busy: back off and retry
         if response.status_code >= 400:
             raise AlpacaError(f"{method} {url} -> {response.status_code}: {response.text[:300]}")
         return response.json() if response.content else None

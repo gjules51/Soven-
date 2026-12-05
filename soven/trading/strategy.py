@@ -192,6 +192,12 @@ STRATEGIES = {
     "gap-orb": lambda r: OpeningRangeBreakout(reward_r=r, filters=(GapFilter(),), name="gap-orb"),
     "gap-orb+spy": lambda r: OpeningRangeBreakout(
         reward_r=r, filters=(GapFilter(), MarketTrendFilter()), name="gap-orb+spy"),
+    "gap2-orb": lambda r: OpeningRangeBreakout(
+        reward_r=r, filters=(GapFilter(min_gap=0.02),), name="gap2-orb"),
+    "gap2-orb+spy": lambda r: OpeningRangeBreakout(
+        reward_r=r, filters=(GapFilter(min_gap=0.02), MarketTrendFilter()), name="gap2-orb+spy"),
+    "gap4-orb": lambda r: OpeningRangeBreakout(
+        reward_r=r, filters=(GapFilter(min_gap=0.04, min_relative_volume=2.0),), name="gap4-orb"),
     "vwap-pullback": lambda r: VwapPullback(reward_r=r),
     "vwap-pullback+spy": lambda r: VwapPullback(
         reward_r=r, filters=(MarketTrendFilter(),), name="vwap-pullback+spy"),
