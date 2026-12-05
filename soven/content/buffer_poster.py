@@ -2,7 +2,7 @@
 SOVEN Buffer Poster
 
 Posts each finished Short to the social channels connected in Buffer
-(TikTok, Instagram Reels, Facebook Reels). YouTube is not posted through
+(TikTok and Instagram Reels; Facebook Reels if added to BUFFER_SERVICES). YouTube is not posted through
 Buffer: SOVEN uploads to YouTube itself.
 
 GitHub repository secret:
@@ -12,7 +12,8 @@ GitHub repository secret:
 
 Optional GitHub variable:
     BUFFER_SERVICES    which connected channels to post to,
-                       default "tiktok,instagram,facebook"
+                       default "tiktok,instagram" (add ",facebook" to
+                       post Facebook Reels too)
 
 Test the connection (prints the channels, nothing secret):
     python -m soven.content.buffer_poster check
@@ -31,7 +32,7 @@ from soven.content.tiktok_uploader import build_caption
 
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
-DEFAULT_SERVICES = "tiktok,instagram,facebook"
+DEFAULT_SERVICES = "tiktok,instagram"
 MAX_SINGLE_UPLOAD = 100 * 1024 * 1024  # one request carries at most 100 MB
 
 
