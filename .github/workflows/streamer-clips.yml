@@ -1,0 +1,96 @@
+name: Streamer clips
+
+# Every day: the most-viewed recent Twitch clips from the streamers trending
+# right now, made vertical and scheduled on the SECOND Buffer account.
+# Secrets: TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, BUFFER_CLIPS_API_KEY
+#   (ANTHROPIC_API_KEY, already set, writes the on-screen hooks).
+# Pause: Settings > Secrets and variables > Actions > Variables,
+#   set CLIPS_PAUSED to 1. Other settings: see soven/content/clips.py.
+
+on:
+  schedule:
+    - cron: "43 12 * * *"  # 12:43 UTC daily; posts go live at CLIPS_PUBLISH_HOURS_UTC
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list = show picks only, build = make videos (no posting), post = schedule them, post-now = post right away"
+        type: choice
+        options: [post, list, build, post-now]
+        default: post
+      count:
+        description: "How many clips (blank = CLIPS_PER_DAY, default 4)"
+        required: false
+
+concurrency:
+  group: streamer-clips
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install FFmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt yt-dlp
+
+      # Remembers which clips were already posted, so none goes out twice.
+      - name: Restore posted-clips list
+        uses: actions/cache/restore@v4
+        with:
+          path: data/clips/posted.json
+          key: clips-posted-${{ github.run_id }}
+          restore-keys: clips-posted-
+
+      - name: Pick, build and post clips
+        env:
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
+          BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUFFER_CLIPS_SERVICES: ${{ vars.BUFFER_CLIPS_SERVICES }}
+          CLIPS_PAUSED: ${{ vars.CLIPS_PAUSED }}
+          CLIPS_PER_DAY: ${{ vars.CLIPS_PER_DAY }}
+          CLIPS_PUBLISH_HOURS_UTC: ${{ vars.CLIPS_PUBLISH_HOURS_UTC }}
+          CLIPS_STREAMERS: ${{ vars.CLIPS_STREAMERS }}
+          CLIPS_BLOCKED: ${{ vars.CLIPS_BLOCKED }}
+          CLIPS_LANGUAGE: ${{ vars.CLIPS_LANGUAGE }}
+          CLIPS_MIN_VIEWS: ${{ vars.CLIPS_MIN_VIEWS }}
+          MODE: ${{ inputs.mode || 'post' }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          ARGS=""
+          if [ -n "$COUNT" ]; then ARGS="$ARGS --count $COUNT"; fi
+          case "$MODE" in
+            list) ARGS="$ARGS --list" ;;
+            build) ARGS="$ARGS --no-upload" ;;
+            post-now) ARGS="$ARGS --now" ;;
+          esac
+          python -m soven.content.clips $ARGS
+
+      - name: Save posted-clips list
+        if: always() && hashFiles('data/clips/posted.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/clips/posted.json
+          key: clips-posted-${{ github.run_id }}
+
+      - name: Save clip details and videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clips-${{ github.run_id }}
+          path: |
+            data/clips/*.json
+            data/clips/videos/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
