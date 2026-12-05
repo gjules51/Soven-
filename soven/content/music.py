@@ -10,7 +10,7 @@ If a track needs attribution, put a text file with the same name next to it
 to the video description credits.
 
 Settings (environment variables):
-    SOVEN_MUSIC_VOLUME   music loudness under the voice, default "0.12"
+    SOVEN_MUSIC_VOLUME   music loudness under the voice, default "0.18"
                          (0 = no music, 0.2 = louder)
     SOVEN_MUSIC_EFFECT   "heavenly" (default): slowed down with a big
                          cathedral reverb, like "slowed + reverb" organ
@@ -24,7 +24,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 MUSIC_DIR = PROJECT_ROOT / "music"
 AUDIO_TYPES = (".mp3", ".m4a", ".wav", ".ogg", ".aac", ".flac")
-DEFAULT_VOLUME = 0.12
+DEFAULT_VOLUME = 0.18
 
 
 def music_volume() -> float:
