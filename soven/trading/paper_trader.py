@@ -1,7 +1,7 @@
 """
-Paper trader: runs the opening-range breakout on Alpaca's paper account.
+Paper trader: runs a strategy on Alpaca's paper account.
 
-    python -m soven.trading.paper_trader SPY QQQ --reward-r 2
+    python -m soven.trading.paper_trader SPY QQQ --strategy orb --reward-r 2
 
 Each 5 minutes during the session it rebuilds today's bars, asks the strategy
 for a signal, sizes the trade with the risk rules, and sends a bracket order
@@ -17,8 +17,9 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 
 from soven.trading.alpaca import NEW_YORK, Alpaca
+from soven.trading.bars import by_day
 from soven.trading.risk import RiskRules, can_trade, position_size
-from soven.trading.strategy import DEFAULT_REWARD_R, OpeningRangeBreakout
+from soven.trading.strategy import DEFAULT_REWARD_R, STRATEGIES, Context, Strategy, build
 
 LOG = Path("logs/trading_paper.jsonl")
 START_WINDOW = timedelta(minutes=20)   # only start if the open is <20 min away or just passed
@@ -44,15 +45,24 @@ def should_start(clock: dict) -> bool:
 
 class PaperTrader:
 
-    def __init__(self, client: Alpaca, symbols: list[str], strategy: OpeningRangeBreakout,
-                 rules: RiskRules, flatten_at: time = time(15, 0)):
+    def __init__(self, client: Alpaca, symbols: list[str], strategy: Strategy,
+                 rules: RiskRules, flatten_at: time = time(15, 0), market_symbol: str = "SPY"):
         self.client = client
         self.symbols = [symbol.upper() for symbol in symbols]
         self.strategy = strategy
         self.rules = rules
         self.flatten_at = flatten_at
+        self.market_symbol = market_symbol
         self.traded: set[str] = set()
         self.start_equity = rules.account
+        self.prior: dict[str, list] = {}
+
+    def load_history(self, now: datetime) -> None:
+        """Earlier sessions per symbol, for the gap and relative-volume filters."""
+        today = datetime.combine(now.date(), time(0, 0), NEW_YORK)
+        for symbol in self.symbols:
+            bars = self.client.bars(symbol, today - timedelta(days=30), today)
+            self.prior[symbol] = by_day(bars)[-20:]
 
     def tick(self, now: datetime) -> None:
         session_open = datetime.combine(now.date(), time(9, 30), NEW_YORK)
@@ -61,13 +71,16 @@ class PaperTrader:
         if not can_trade(self.rules, trades_today, pnl_today):
             return
         held = {position["symbol"] for position in self.client.positions()}
+        finished = lambda bars: [b for b in bars if b.time + timedelta(minutes=5) <= now]  # noqa: E731
+        market = (finished(self.client.bars(self.market_symbol, session_open, now))
+                  if self.strategy.needs_market else None)
 
         for symbol in self.symbols:
             if symbol in self.traded or symbol in held:
                 continue
-            bars = [bar for bar in self.client.bars(symbol, session_open, now)
-                    if bar.time + timedelta(minutes=5) <= now]   # only finished bars
-            signal = self.strategy.signal(bars)
+            bars = finished(self.client.bars(symbol, session_open, now))
+            context = Context(prior=self.prior.get(symbol, []), market=market)
+            signal = self.strategy.signal(bars, context)
             if signal is None or signal.index != len(bars) - 1:
                 continue   # no signal, or it fired on an older bar we already passed
             entry = bars[-1].close
@@ -89,7 +102,9 @@ class PaperTrader:
     def run(self) -> None:
         self.start_equity = float(self.client.account()["equity"])
         self.rules.account = self.start_equity
-        log("start", symbols=self.symbols, reward_r=self.strategy.reward_r, equity=self.start_equity)
+        self.load_history(datetime.now(NEW_YORK))
+        log("start", symbols=self.symbols, strategy=self.strategy.name,
+            reward_r=self.strategy.reward_r, equity=self.start_equity)
         try:
             while True:
                 now = datetime.now(NEW_YORK)
@@ -113,8 +128,8 @@ class PaperTrader:
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Paper-trade the opening-range breakout on Alpaca.")
     parser.add_argument("symbols", nargs="+")
+    parser.add_argument("--strategy", default="orb", choices=list(STRATEGIES))
     parser.add_argument("--reward-r", type=float, default=DEFAULT_REWARD_R)
-    parser.add_argument("--range-bars", type=int, default=6)
     parser.add_argument("--risk", type=float, default=0.01, help="Account fraction risked per trade")
     parser.add_argument("--force", action="store_true", help="Start even outside the opening window")
     args = parser.parse_args(argv)
@@ -123,7 +138,7 @@ def main(argv=None):
     if not args.force and not should_start(client.clock()):
         print("Not this run's turn (market not opening now). Exiting.")
         return
-    strategy = OpeningRangeBreakout(range_bars=args.range_bars, reward_r=args.reward_r)
+    strategy = build(args.strategy, args.reward_r)
     rules = RiskRules(account=0.0, risk_per_trade=args.risk)
     PaperTrader(client, args.symbols, strategy, rules).run()
 

@@ -1,7 +1,8 @@
 name: Trading backtest
 
-# Downloads 5-minute bars from Alpaca and backtests the opening-range breakout
-# at 1.5R, 2R and 3R. Results are in the run log; the CSVs are attached.
+# Downloads 5-minute bars from Alpaca and backtests every strategy at 1.5R,
+# 2R and 3R (SPY is always downloaded for the market filter). Results are on
+# the run's summary page; the CSVs and full JSON are attached.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
 
 on:
@@ -28,10 +29,11 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Download bars
-        run: python -m soven.trading.fetch ${{ inputs.symbols }} --days ${{ inputs.days }}
+        run: python -m soven.trading.fetch SPY ${{ inputs.symbols }} --days ${{ inputs.days }}
       - name: Backtest
         run: |
-          python -m soven.trading.backtest data/bars/*.csv | tee backtest.txt
+          python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
+            --json backtest.json | tee backtest.txt
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           cat backtest.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -41,3 +43,4 @@ jobs:
           path: |
             data/bars/
             backtest.txt
+            backtest.json

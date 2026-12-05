@@ -1,5 +1,5 @@
 """
-Backtester: replays sessions bar by bar and grades a strategy against the goal.
+Backtester: replays sessions bar by bar and grades strategies against the goal.
 
 Fill rules are deliberately pessimistic so results are not flattering:
 - Entry at the open of the bar after the signal, plus slippage.
@@ -8,21 +8,29 @@ Fill rules are deliberately pessimistic so results are not flattering:
 - Any open trade is closed at the session's last close (no overnight holds).
 - Commission is charged on both sides.
 
-Run:  python -m soven.trading.backtest path/to/bars.csv
-      (tests 1.5R, 2R and 3R side by side)
+"Hit" means the take-profit was actually reached. Trades closed at the end of
+the day with a small gain are counted separately, not as hits.
+
+Run:  python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv
 """
 
 import argparse
 import json
+import math
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 from soven.trading.bars import Bar, by_day, load_csv
-from soven.trading.strategy import DEFAULT_REWARD_R, MIN_REWARD_R, OpeningRangeBreakout
+from soven.trading.strategy import (DEFAULT_REWARD_R, MIN_REWARD_R, STRATEGIES, Context,
+                                    OpeningRangeBreakout, build)
 
 GOAL_REWARD_R = MIN_REWARD_R
-GOAL_WIN_RATE = 0.60
+GOAL_HIT_RATE = 0.60
+GOAL_WIN_RATE = GOAL_HIT_RATE      # kept for older callers
 COMPARE_REWARDS = (1.5, 2.0, 3.0)
 MIN_TRADES_FOR_VERDICT = 100
+EDGE_T_STAT = 2.0                  # average R at least 2 standard errors above zero
+PRIOR_SESSIONS = 20
 
 
 @dataclass
@@ -41,20 +49,26 @@ class Trade:
 class Report:
     reward_r: float
     trades: int
-    wins: int
+    hits: int            # take-profit reached
+    hit_rate: float
+    stop_rate: float
+    close_rate: float    # closed at end of day
+    wins: int            # any trade with r > 0
     win_rate: float
     avg_r: float
     expectancy_r: float
+    t_stat: float
     profit_factor: float
     max_drawdown_r: float
     breakeven_win_rate: float
     meets_goal: bool
+    label: str
     verdict: str
 
 
 def simulate_session(session: list[Bar], strategy, slippage: float = 0.0,
-                     commission: float = 0.0) -> Trade | None:
-    signal = strategy.signal(session)
+                     commission: float = 0.0, context: Context | None = None) -> Trade | None:
+    signal = strategy.signal(session, context)
     if signal is None or signal.index + 1 >= len(session):
         return None
 
@@ -89,122 +103,194 @@ def simulate_session(session: list[Bar], strategy, slippage: float = 0.0,
     )
 
 
-def run(bars: list[Bar], strategy=None, slippage: float = 0.0,
-        commission: float = 0.0) -> tuple[list[Trade], Report]:
+def simulate(bars: list[Bar], strategy, market: list[Bar] | None = None,
+             slippage: float = 0.0, commission: float = 0.0) -> list[Trade]:
+    sessions = by_day(bars)
+    market_by_day = {s[0].day: s for s in by_day(market)} if market else {}
+    trades = []
+    for number, session in enumerate(sessions):
+        context = Context(prior=sessions[max(0, number - PRIOR_SESSIONS):number],
+                          market=market_by_day.get(session[0].day))
+        trade = simulate_session(session, strategy, slippage, commission, context)
+        if trade:
+            trades.append(trade)
+    return trades
+
+
+def run(bars: list[Bar], strategy=None, slippage: float = 0.0, commission: float = 0.0,
+        market: list[Bar] | None = None) -> tuple[list[Trade], Report]:
     strategy = strategy or OpeningRangeBreakout()
-    trades = [
-        trade for session in by_day(bars)
-        if (trade := simulate_session(session, strategy, slippage, commission))
-    ]
+    trades = simulate(bars, strategy, market, slippage, commission)
     return trades, grade(trades, getattr(strategy, "reward_r", DEFAULT_REWARD_R))
 
 
+def split_day(bars: list[Bar], train_fraction: float = 0.7) -> str:
+    """First day of the out-of-sample part."""
+    days = [session[0].day.isoformat() for session in by_day(bars)]
+    return days[min(len(days) - 1, int(len(days) * train_fraction))] if days else ""
+
+
 def grade(trades: list[Trade], reward_r: float = DEFAULT_REWARD_R,
-          goal_win_rate: float = GOAL_WIN_RATE) -> Report:
+          goal_hit_rate: float = GOAL_HIT_RATE, goal_win_rate: float | None = None) -> Report:
+    goal = goal_win_rate if goal_win_rate is not None else goal_hit_rate
     count = len(trades)
-    wins = sum(1 for trade in trades if trade.r > 0)
-    gains = sum(trade.r for trade in trades if trade.r > 0)
-    losses = -sum(trade.r for trade in trades if trade.r < 0)
-    total = sum(trade.r for trade in trades)
+    results = [trade.r for trade in trades]
+    hits = sum(1 for trade in trades if trade.exit_reason == "target")
+    stops = sum(1 for trade in trades if trade.exit_reason == "stop")
+    closes = count - hits - stops
+    wins = sum(1 for r in results if r > 0)
+    gains = sum(r for r in results if r > 0)
+    losses = -sum(r for r in results if r < 0)
+    expectancy = sum(results) / count if count else 0.0
+
+    if count > 1:
+        variance = sum((r - expectancy) ** 2 for r in results) / (count - 1)
+        t_stat = expectancy / math.sqrt(variance / count) if variance > 0 else 0.0
+    else:
+        t_stat = 0.0
 
     equity = peak = drawdown = 0.0
-    for trade in trades:
-        equity += trade.r
+    for r in results:
+        equity += r
         peak = max(peak, equity)
         drawdown = max(drawdown, peak - equity)
 
-    win_rate = wins / count if count else 0.0
+    hit_rate = hits / count if count else 0.0
     breakeven = 1 / (1 + reward_r)
-    expectancy = total / count if count else 0.0
 
     if count < MIN_TRADES_FOR_VERDICT:
-        meets, verdict = False, (
-            f"Not enough trades ({count}). Need at least {MIN_TRADES_FOR_VERDICT} "
-            "before trusting any win rate."
-        )
-    elif win_rate >= goal_win_rate and reward_r >= GOAL_REWARD_R and expectancy > 0:
-        meets, verdict = True, (
-            "Meets the goal on this data. Next: check the out-of-sample part, "
-            "then paper trade for at least a month."
-        )
+        meets, label, verdict = False, "TOO FEW", (
+            f"Not enough trades ({count}). Need at least {MIN_TRADES_FOR_VERDICT}.")
+    elif hit_rate >= goal and reward_r >= GOAL_REWARD_R and expectancy > 0:
+        meets, label, verdict = True, "MEETS GOAL", (
+            f"{hit_rate:.0%} of trades hit {reward_r}R. Check out-of-sample, then paper trade.")
+    elif expectancy > 0 and t_stat >= EDGE_T_STAT:
+        meets, label, verdict = False, "EDGE", (
+            f"Real-looking edge (+{expectancy:.2f}R/trade, t={t_stat:.1f}) "
+            f"but only {hit_rate:.0%} hit {reward_r}R.")
     elif expectancy > 0:
-        meets, verdict = False, (
-            f"Profitable (+{expectancy:.2f}R per trade) but {win_rate:.0%} wins at "
-            f"{reward_r}R is under the {goal_win_rate:.0%} win-rate goal."
-        )
+        meets, label, verdict = False, "MAYBE", (
+            f"Slightly profitable (+{expectancy:.2f}R/trade) but t={t_stat:.1f}: could be luck.")
     else:
-        meets, verdict = False, (
-            f"Losing: {win_rate:.0%} wins at {reward_r}R "
-            f"(breakeven is {breakeven:.1%}, goal is {goal_win_rate:.0%})."
-        )
+        meets, label, verdict = False, "LOSING", (
+            f"Losing ({expectancy:+.2f}R/trade); {hit_rate:.0%} hit {reward_r}R.")
 
     return Report(
-        reward_r=reward_r, trades=count, wins=wins, win_rate=round(win_rate, 4),
-        avg_r=round(expectancy, 4), expectancy_r=round(expectancy, 4),
-        profit_factor=round(gains / losses, 3) if losses else float("inf") if gains else 0.0,
+        reward_r=reward_r, trades=count, hits=hits, hit_rate=round(hit_rate, 4),
+        stop_rate=round(stops / count, 4) if count else 0.0,
+        close_rate=round(closes / count, 4) if count else 0.0,
+        wins=wins, win_rate=round(wins / count, 4) if count else 0.0,
+        avg_r=round(expectancy, 4), expectancy_r=round(expectancy, 4), t_stat=round(t_stat, 2),
+        profit_factor=round(gains / losses, 3) if losses else (999.0 if gains else 0.0),
         max_drawdown_r=round(drawdown, 3), breakeven_win_rate=round(breakeven, 4),
-        meets_goal=meets, verdict=verdict,
+        meets_goal=meets, label=label, verdict=verdict,
     )
 
 
-def walk_forward(bars: list[Bar], strategy=None, train_fraction: float = 0.7, **costs):
-    """Grade the first part (in-sample) and the last part (out-of-sample) separately.
+def walk_forward(bars: list[Bar], strategy=None, train_fraction: float = 0.7,
+                 market: list[Bar] | None = None, **costs):
+    """Grade the first part (in-sample) and the last part (out-of-sample) separately."""
+    strategy = strategy or OpeningRangeBreakout()
+    trades = simulate(bars, strategy, market, **costs)
+    cut = split_day(bars, train_fraction)
+    reward = strategy.reward_r
+    return (grade([t for t in trades if t.day < cut], reward),
+            grade([t for t in trades if t.day >= cut], reward))
 
-    A strategy is only believable if the out-of-sample numbers hold up.
-    """
-    sessions = by_day(bars)
-    cut = int(len(sessions) * train_fraction)
-    flat = lambda group: [bar for session in group for bar in session]  # noqa: E731
-    return run(flat(sessions[:cut]), strategy, **costs)[1], run(flat(sessions[cut:]), strategy, **costs)[1]
 
-
-def compare(bars: list[Bar], rewards=COMPARE_REWARDS, range_bars: int = 6, **costs) -> list[dict]:
-    """Backtest the same entries at several reward:risk targets."""
+def compare(bars: list[Bar], rewards=COMPARE_REWARDS, range_bars: int = 6,
+            strategies=("orb",), market: list[Bar] | None = None, **costs) -> list[dict]:
+    """Backtest strategies at several reward:risk targets. Returns rows with their trades."""
+    cut = split_day(bars)
     rows = []
-    for reward in rewards:
-        strategy = OpeningRangeBreakout(range_bars=range_bars, reward_r=reward)
-        _, everything = run(bars, strategy, **costs)
-        in_sample, out_sample = walk_forward(bars, strategy, **costs)
-        rows.append({"reward_r": reward, "all": asdict(everything),
-                     "in_sample": asdict(in_sample), "out_of_sample": asdict(out_sample)})
+    for name in strategies:
+        for reward in rewards:
+            strategy = build(name, reward)
+            if hasattr(strategy, "range_bars"):
+                strategy.range_bars = range_bars
+            trades = simulate(bars, strategy, market, **costs)
+            out = [t for t in trades if t.day >= cut]
+            rows.append({
+                "strategy": name, "reward_r": reward,
+                "all": asdict(grade(trades, reward)),
+                "in_sample": asdict(grade([t for t in trades if t.day < cut], reward)),
+                "out_of_sample": asdict(grade(out, reward)),
+                "_trades": trades, "_out": out,
+            })
     return rows
 
 
+HEADER = (f"{'strategy':<18} {'target':>6} {'trades':>6} {'hit%':>6} {'stop%':>6} {'eod%':>6} "
+          f"{'avgR':>7} {'t':>5} {'PF':>6} {'OOS avgR':>9} {'OOS hit%':>9}  verdict")
+
+
 def summary_table(rows: list[dict]) -> str:
-    lines = ["target  trades  win%   breakeven  avg R/trade  profit factor  out-of-sample win%  verdict"]
+    lines = [HEADER]
     for row in rows:
         a, o = row["all"], row["out_of_sample"]
         lines.append(
-            f"{row['reward_r']:>4}R  {a['trades']:>6}  {a['win_rate']:>5.1%}  {a['breakeven_win_rate']:>8.1%}"
-            f"  {a['expectancy_r']:>+11.3f}  {a['profit_factor']:>13}  {o['win_rate']:>17.1%}  {a['verdict']}"
+            f"{row.get('strategy', 'orb'):<18} {row['reward_r']:>5}R {a['trades']:>6} "
+            f"{a['hit_rate']:>6.1%} {a['stop_rate']:>6.1%} {a['close_rate']:>6.1%} "
+            f"{a['expectancy_r']:>+7.3f} {a['t_stat']:>5.1f} {a['profit_factor']:>6.2f} "
+            f"{o['expectancy_r']:>+9.3f} {o['hit_rate']:>9.1%}  {a['label']}: {a['verdict']}"
         )
     return "\n".join(lines)
 
 
+def combined(per_stock: dict[str, list[dict]]) -> list[dict]:
+    """Pool every stock's trades per strategy and target."""
+    pooled: dict = {}
+    for rows in per_stock.values():
+        for row in rows:
+            key = (row["strategy"], row["reward_r"])
+            entry = pooled.setdefault(key, {"trades": [], "out": []})
+            entry["trades"] += row["_trades"]
+            entry["out"] += row["_out"]
+    result = [
+        {"strategy": name, "reward_r": reward,
+         "all": asdict(grade(data["trades"], reward)),
+         "out_of_sample": asdict(grade(data["out"], reward))}
+        for (name, reward), data in pooled.items()
+    ]
+    return sorted(result, key=lambda row: (row["all"]["trades"] >= MIN_TRADES_FOR_VERDICT,
+                                           row["all"]["expectancy_r"]), reverse=True)
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Backtest the opening-range breakout.")
+    parser = argparse.ArgumentParser(description="Backtest intraday strategies.")
     parser.add_argument("csv", nargs="+", help="Intraday bars: time,open,high,low,close,volume")
+    parser.add_argument("--strategy", nargs="+", default=list(STRATEGIES), choices=list(STRATEGIES))
+    parser.add_argument("--market", help="SPY bars CSV for the +spy strategies")
     parser.add_argument("--range-bars", type=int, default=6)
     parser.add_argument("--reward-r", type=float, nargs="+", default=list(COMPARE_REWARDS),
                         help=f"Targets to test (minimum {MIN_REWARD_R})")
     parser.add_argument("--slippage", type=float, default=0.01, help="Per side, in price units")
     parser.add_argument("--commission", type=float, default=0.0, help="Per share, per side")
-    parser.add_argument("--json", action="store_true", help="Print full JSON results")
-    parser.add_argument("--trades", action="store_true", help="Print every trade (first target)")
+    parser.add_argument("--json", help="Also write full results to this JSON file")
     args = parser.parse_args(argv)
 
+    market = load_csv(args.market) if args.market else None
+    names = [n for n in args.strategy if market or not n.endswith("+spy")]
+    if len(names) < len(args.strategy):
+        print("No --market file: skipping the +spy strategies.")
     costs = {"slippage": args.slippage, "commission": args.commission}
+
+    per_stock = {}
     for path in args.csv:
         bars = load_csv(path)
-        rows = compare(bars, args.reward_r, args.range_bars, **costs)
-        print(f"\n== {path} ({len(bars)} bars) ==")
+        per_stock[Path(path).stem] = compare(bars, args.reward_r, args.range_bars, names, market, **costs)
+
+    pooled = combined(per_stock)
+    print(f"\n== ALL STOCKS COMBINED ({', '.join(per_stock)}) — best first ==")
+    print(summary_table(pooled))
+    for stock, rows in per_stock.items():
+        print(f"\n== {stock} ==")
         print(summary_table(rows))
-        if args.json:
-            print(json.dumps(rows, indent=2))
-        if args.trades:
-            strategy = OpeningRangeBreakout(range_bars=args.range_bars, reward_r=args.reward_r[0])
-            for trade in run(bars, strategy, **costs)[0]:
-                print(json.dumps(asdict(trade)))
+
+    if args.json:
+        clean = {stock: [{k: v for k, v in row.items() if not k.startswith("_")} for row in rows]
+                 for stock, rows in per_stock.items()}
+        Path(args.json).write_text(json.dumps({"combined": pooled, "per_stock": clean}, indent=2))
 
 
 if __name__ == "__main__":

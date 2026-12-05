@@ -147,8 +147,16 @@ account.
    one trade per stock, 1% account risk per trade, stops for the day at −3%,
    and closes everything by 3:00 pm New York. The log is attached to each run.
 
-Strategy: opening-range breakout (first 30 min) with VWAP and volume filters.
-Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
+Strategies (all tested at 1.5R, 2R and 3R; `+spy` = only trade with SPY's trend):
+- `orb`, `orb+spy` — opening-range breakout (first 30 min) with VWAP/volume filters
+- `gap-orb`, `gap-orb+spy` — the breakout only on stocks that gapped 1%+ on 1.5x
+  normal opening volume, in the gap's direction
+- `vwap-pullback`, `vwap-pullback+spy` — buy dips to a rising VWAP (sell rips
+  to a falling one)
+
+The report counts a "hit" only when the take-profit is reached (end-of-day
+exits are listed separately), and gives a luck check (t ≥ 2 means the average
+profit is unlikely to be chance). Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
 first when a bar touches both, flat by the close).
 
 Orders only go to Alpaca's paper endpoint; live trading is not built in.
