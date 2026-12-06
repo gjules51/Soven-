@@ -1,12 +1,12 @@
 """
 SOVEN Streamer Clips
 
-A second, separate content line: the most-watched recent Twitch clips from
-the streamers who are trending right now, turned into vertical videos and
-posted through a SECOND Buffer account (not the Orthodox one).
+A second, separate content line: the most-watched recent Twitch and Kick
+clips from the streamers who are trending right now, turned into vertical
+videos and posted through a SECOND Buffer account (not the Orthodox one).
 
-    Twitch: top live streamers by viewers -> their most-viewed clips of the
-    last 2 days -> skip ones already posted -> download -> 9:16 video with
+    Twitch + Kick: top live streamers by viewers, plus the streamers trending
+    on YouTube Gaming -> their most-viewed clips of the last 2 days -> skip ones already posted -> download -> 9:16 video with
     a hook on top and the streamer's credit underneath -> Buffer (clips
     account), scheduled through the day
 
@@ -23,13 +23,20 @@ GitHub repository secrets:
     BUFFER_CLIPS_API_KEY
                         API key of the second Buffer account (Settings > API,
                         posts and assets read/write scopes).
+    YOUTUBE_API_KEY     optional: finds who is trending on YouTube Gaming
+                        (Google Cloud > APIs & Services > Credentials >
+                        Create credentials > API key; same project as the
+                        YouTube uploads). Kick needs no key.
 
 Optional GitHub variables:
     CLIPS_PAUSED            1 = nothing runs (kill switch)
     CLIPS_PER_DAY           clips posted per day, default 4
     CLIPS_PUBLISH_HOURS_UTC go-live hours, default "15,18,21,23"
-    CLIPS_STREAMERS         only these streamers (Twitch logins, comma
-                            separated); blank = whoever is trending now
+    CLIPS_STREAMERS         only these streamers, comma separated: Twitch
+                            logins, "kick:name" for Kick; blank = whoever
+                            is trending now
+    CLIPS_SOURCES           platforms, default "twitch,kick"
+    CLIPS_YOUTUBE_TRENDS    0 = don't use YouTube trends
     CLIPS_BLOCKED           never these streamers (e.g. ones who asked
                             not to be reposted)
     CLIPS_LANGUAGE          stream language, default "en"
@@ -37,10 +44,10 @@ Optional GitHub variables:
     CLIPS_SPLIT             split screen (clip on top, gameplay below):
                             "always" (default), "auto" = talking clips
                             only (Just Chatting, IRL...), "never"
-
-Captions: what is said is burned in word by word (OpenAI, OPENAI_API_KEY).
     BUFFER_CLIPS_SERVICES   channels on the clips account, default
                             "tiktok,instagram"
+
+Captions: what is said is burned in word by word (OpenAI, OPENAI_API_KEY).
 """
 
 import argparse
@@ -51,10 +58,11 @@ import re
 import subprocess
 import sys
 import textwrap
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 
+from soven.content.clip_sources import Clip, Kick, Twitch, YouTubeTrends
 from soven.content.pipeline import PROJECT_ROOT
 from soven.logger import logger
 
@@ -62,15 +70,9 @@ DATA_DIR = PROJECT_ROOT / "data" / "clips"
 POSTED_FILE = DATA_DIR / "posted.json"
 VIDEO_DIR = DATA_DIR / "videos"
 
-HELIX = "https://api.twitch.tv/helix"
-TOKEN_URL = "https://id.twitch.tv/oauth2/token"
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 WIDTH, HEIGHT = 1080, 1920
-
-# Streams with these Twitch labels are skipped: Instagram and TikTok limit
-# or remove that kind of content, and it can get the account flagged.
-SKIP_LABELS = {"Gambling", "SexualThemes", "DrugsIntoxication"}
 
 BLOCKED_TITLE_WORDS = [r"\bnsfw\b", r"\bleak(ed)?\b", r"\bdox", r"\bnude"]
 
@@ -111,109 +113,6 @@ def is_paused() -> bool:
     return os.getenv("CLIPS_PAUSED", "").strip().lower() in ("1", "true", "yes", "on")
 
 
-@dataclass
-class Clip:
-    id: str
-    url: str
-    title: str
-    broadcaster: str          # display name
-    broadcaster_login: str
-    game: str
-    views: int
-    seconds: float
-    created_at: str
-
-    @property
-    def channel_url(self) -> str:
-        return f"https://twitch.tv/{self.broadcaster_login}"
-
-
-class TwitchError(RuntimeError):
-    pass
-
-
-class Twitch:
-    """Read-only Twitch API access with an app token (no user login)."""
-
-    def __init__(self, session=None):
-        if session is None:
-            import requests
-            session = requests.Session()
-        self.session = session
-        self._token = None
-        self._games = {}
-
-    def token(self) -> str:
-        if self._token is None:
-            response = self.session.post(TOKEN_URL, data={
-                "client_id": os.environ["TWITCH_CLIENT_ID"],
-                "client_secret": os.environ["TWITCH_CLIENT_SECRET"],
-                "grant_type": "client_credentials",
-            })
-            if response.status_code >= 400:
-                raise TwitchError(f"Twitch login failed (HTTP {response.status_code}): "
-                                  "check TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET.")
-            self._token = response.json()["access_token"]
-        return self._token
-
-    def get(self, path: str, params) -> list[dict]:
-        response = self.session.get(f"{HELIX}/{path}", params=params, headers={
-            "Client-Id": os.environ["TWITCH_CLIENT_ID"],
-            "Authorization": f"Bearer {self.token()}",
-        })
-        if response.status_code >= 400:
-            raise TwitchError(f"Twitch {path}: HTTP {response.status_code} "
-                              f"{response.text[:200]}")
-        return response.json().get("data", [])
-
-    def trending_streamers(self, language: str, limit: int) -> list[dict]:
-        """Live streamers with the most viewers right now, biggest first."""
-
-        streams = self.get("streams", {"first": 100, "language": language,
-                                       "type": "live"})
-        picked, seen = [], set()
-        for stream in sorted(streams, key=lambda s: -s.get("viewer_count", 0)):
-            labels = set(stream.get("content_classification_labels") or [])
-            if labels & SKIP_LABELS or stream["user_id"] in seen:
-                continue
-            seen.add(stream["user_id"])
-            picked.append({"id": stream["user_id"], "login": stream["user_login"],
-                           "name": stream["user_name"]})
-            if len(picked) >= limit:
-                break
-        return picked
-
-    def users(self, logins: list[str]) -> list[dict]:
-        found = self.get("users", [("login", login) for login in logins[:100]])
-        return [{"id": u["id"], "login": u["login"], "name": u["display_name"]}
-                for u in found]
-
-    def game_name(self, game_id: str) -> str:
-        if not game_id:
-            return ""
-        if game_id not in self._games:
-            found = self.get("games", {"id": game_id})
-            self._games[game_id] = found[0]["name"] if found else ""
-        return self._games[game_id]
-
-    def top_clips(self, streamer: dict, since: datetime, until: datetime,
-                  count: int = 10) -> list[Clip]:
-        """The streamer's most-viewed clips made between since and until."""
-
-        found = self.get("clips", {
-            "broadcaster_id": streamer["id"], "first": count,
-            "started_at": since.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "ended_at": until.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        })
-        return [Clip(id=c["id"], url=c["url"], title=c["title"].strip(),
-                     broadcaster=c["broadcaster_name"],
-                     broadcaster_login=streamer["login"],
-                     game=self.game_name(c.get("game_id", "")),
-                     views=c["view_count"], seconds=c.get("duration", 0),
-                     created_at=c["created_at"])
-                for c in found]
-
-
 # ---------- picking ----------
 
 def load_posted(path=POSTED_FILE) -> dict:
@@ -241,35 +140,92 @@ def acceptable(clip: Clip, min_views: int) -> bool:
                    for p in BLOCKED_TITLE_WORDS)
 
 
-def pick_clips(twitch: Twitch, count: int, posted: dict, now=None) -> list[Clip]:
-    """The day's clips: most-viewed first, at most one per streamer."""
+def wanted_names(platform: str) -> list[str]:
+    """CLIPS_STREAMERS entries for one platform: "kick:name" for Kick,
+    plain names (or "twitch:name") for Twitch."""
+
+    names = []
+    for entry in _list("CLIPS_STREAMERS"):
+        where, _, name = entry.rpartition(":")
+        if (where or "twitch") == platform:
+            names.append(name)
+    return names
+
+
+def default_sources() -> list:
+    wanted = _list("CLIPS_SOURCES") or ["twitch", "kick"]
+    sources = []
+    for kind in (Twitch, Kick):
+        if kind.platform in wanted and kind.available():
+            sources.append(kind())
+    return sources
+
+
+def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
+    if _list("CLIPS_STREAMERS"):
+        names = wanted_names(source.platform)
+        return source.users(names) if names else []
+    language = os.getenv("CLIPS_LANGUAGE") or "en"
+    streamers = source.trending_streamers(language, limit=max(15, count * 4))
+    if trend_names:
+        try:
+            streamers += source.users(trend_names)
+        except Exception as error:
+            logger.error(f"{source.platform} lookup of YouTube names: {error}")
+    seen, unique = set(), []
+    for streamer in streamers:
+        if streamer["login"].lower() not in seen:
+            seen.add(streamer["login"].lower())
+            unique.append(streamer)
+    return unique
+
+
+def pick_clips(sources, count: int, posted: dict, now=None,
+               trend_names=None) -> list[Clip]:
+    """The day's clips: most-viewed first, at most one per streamer (also
+    across platforms). A platform that fails is skipped, not fatal."""
 
     now = now or datetime.now(timezone.utc)
     blocked = set(_list("CLIPS_BLOCKED"))
-    only = _list("CLIPS_STREAMERS")
     min_views = _int("CLIPS_MIN_VIEWS", 1000)
 
-    if only:
-        streamers = twitch.users(only)
-    else:
-        language = os.getenv("CLIPS_LANGUAGE") or "en"
-        streamers = twitch.trending_streamers(language, limit=max(15, count * 4))
-    streamers = [s for s in streamers if s["login"].lower() not in blocked]
-
-    candidates = []
-    for streamer in streamers:
+    best = {}  # streamer login -> their best unposted clip on any platform
+    for source in sources:
         try:
-            clips = twitch.top_clips(streamer, now - timedelta(days=2), now)
-        except TwitchError as error:
-            logger.error(f"Clips for {streamer['login']}: {error}")
+            streamers = gather_streamers(source, count, trend_names or [])
+        except Exception as error:
+            print(f"[{source.platform}] skipped: {error}")
             continue
-        for clip in clips:
-            if clip.id not in posted and acceptable(clip, min_views):
-                candidates.append(clip)
-                break  # this streamer's best unposted clip
+        print(f"[{source.platform}] {len(streamers)} streamers: "
+              + ", ".join(s["login"] for s in streamers[:30]))
+        for streamer in streamers:
+            login = streamer["login"].lower()
+            if login in blocked:
+                continue
+            try:
+                clips = source.top_clips(streamer, now - timedelta(days=2), now)
+            except Exception as error:
+                logger.error(f"Clips for {source.platform}/{login}: {error}")
+                continue
+            for clip in clips:
+                if clip.id not in posted and acceptable(clip, min_views):
+                    if login not in best or clip.views > best[login].views:
+                        best[login] = clip
+                    break  # this streamer's best unposted clip here
 
-    candidates.sort(key=lambda c: -c.views)
-    return candidates[:count]
+    return sorted(best.values(), key=lambda c: -c.views)[:count]
+
+
+def youtube_trend_names() -> list[str]:
+    if _list("CLIPS_STREAMERS") or not YouTubeTrends.available():
+        return []
+    try:
+        names = YouTubeTrends().trending_names(os.getenv("CLIPS_LANGUAGE") or "en")
+    except Exception as error:
+        print(f"[youtube] trends skipped: {error}")
+        return []
+    print(f"[youtube] trending names to look for: {', '.join(names[:30])}")
+    return names
 
 
 # ---------- words ----------
@@ -281,7 +237,8 @@ def _tag(text: str) -> str:
 def caption(clip: Clip, hook: str | None = None) -> str:
     """Hook, credit to the streamer, then hashtags (under 2,200 chars)."""
 
-    tags = [_tag(clip.broadcaster), _tag(clip.game), "twitch", "twitchclips",
+    site = clip.site.lower()
+    tags = [_tag(clip.broadcaster), _tag(clip.game), site, f"{site}clips",
             "streamer", "clips", "fyp"]
     seen, hashtags = set(), []
     for tag in tags:
@@ -289,7 +246,7 @@ def caption(clip: Clip, hook: str | None = None) -> str:
             seen.add(tag.lower())
             hashtags.append("#" + tag)
     lines = [hook or clip.title,
-             f"🎥 {clip.broadcaster} on Twitch: {clip.channel_url}",
+             f"🎥 {clip.broadcaster} on {clip.site}: {clip.channel_url}",
              " ".join(hashtags)]
     return "\n\n".join(lines)[:2200]
 
@@ -320,12 +277,23 @@ def write_hook(clip: Clip, router=None) -> str:
 
 def download(clip: Clip, out: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
+    errors = []
+    if clip.media:
+        # A direct .mp4 or .m3u8 link: FFmpeg copies it without re-encoding.
+        result = subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", clip.media,
+             "-c", "copy", "-bsf:a", "aac_adtstoasc", str(out)],
+            capture_output=True, text=True)
+        if result.returncode == 0 and out.exists() and out.stat().st_size > 0:
+            return out
+        errors.append(result.stderr[-300:])
     result = subprocess.run(
         [sys.executable, "-m", "yt_dlp", "--quiet", "--no-warnings",
          "-f", "best[ext=mp4]/best", "-o", str(out), clip.url],
         capture_output=True, text=True)
     if result.returncode != 0 or not out.exists():
-        raise RuntimeError(f"Download failed for {clip.url}: {result.stderr[-500:]}")
+        errors.append(result.stderr[-500:])
+        raise RuntimeError(f"Download failed for {clip.url}: {' | '.join(errors)}")
     return out
 
 
@@ -571,7 +539,7 @@ def make_vertical(source: Path, out: Path, hook: str, clip: Clip,
     hook_file = workdir / "hook.txt"
     credit_file = workdir / "credit.txt"
     hook_file.write_text(wrap(hook))
-    credit_file.write_text(f"twitch.tv/{clip.broadcaster_login}")
+    credit_file.write_text(clip.credit)
     out = Path(out).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -659,13 +627,18 @@ def main(argv=None) -> int:
             return 1
 
     posted = load_posted()
-    clips = pick_clips(Twitch(), count, posted)
+    sources = default_sources()
+    if not sources:
+        print("No clip sources: add TWITCH_CLIENT_ID/TWITCH_CLIENT_SECRET "
+              "or allow Kick in CLIPS_SOURCES.")
+        return 1
+    clips = pick_clips(sources, count, posted, trend_names=youtube_trend_names())
     if not clips:
         print("No new clips found.")
         return 1
 
     for clip in clips:
-        print(f"[pick] {clip.broadcaster} ({clip.game}) {clip.views:,} views, "
+        print(f"[pick] {clip.site}: {clip.broadcaster} ({clip.game}) {clip.views:,} views, "
               f"{clip.seconds:.0f}s: {clip.title} {clip.url}")
     if args.list:
         return 0

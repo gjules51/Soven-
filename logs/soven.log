@@ -276,3 +276,40 @@
 2026-12-05 19:06:48,273 | WARNING | soven | Voice Broken failed, trying backup: 401 missing scopes
 2026-12-05 19:06:48,274 | WARNING | soven | Voice Broken failed, trying backup: down
 2026-12-05 19:06:48,274 | WARNING | soven | Voice Broken failed, trying backup: down
+2026-12-06 00:11:49,095 | INFO | soven | YouTube trending streamers: bigstreamer, gamertv, gamer
+2026-12-06 00:11:55,268 | INFO | soven | YouTube trending streamers: bigstreamer, gamertv, gamer
+2026-12-06 00:11:55,277 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-06 00:11:55,278 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-06 00:11:55,278 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-06 00:11:55,281 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-06 00:11:55,281 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-06 00:11:55,282 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-06 00:11:55,298 | INFO | soven | Content 2026-12-06-long: approved
+2026-12-06 00:11:55,300 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-06 00:11:55,300 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-06 00:11:55,300 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-06 00:11:55,301 | INFO | soven | Content 2026-12-06-long: draft 1 blocked ['Narration too short (123 words).']; rewriting
+2026-12-06 00:11:55,301 | INFO | soven | Content 2026-12-06-long: draft 2 blocked ['Narration too short (123 words).']; rewriting
+2026-12-06 00:11:55,301 | INFO | soven | Content 2026-12-06-long: draft 3 blocked ['Narration too short (123 words).']; rewriting
+2026-12-06 00:11:55,301 | INFO | soven | Content 2026-12-06-long: blocked
+2026-12-06 00:11:55,302 | ERROR | soven | Script failed for 2026-12-06-short-1: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-06 00:11:55,303 | ERROR | soven | Script failed for 2026-12-06-short-2: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-06 00:11:55,303 | ERROR | soven | Script failed for 2026-12-06-short-3: Could not get a valid script after 2 attempts: No JSON object found in model response.
+2026-12-06 00:11:55,304 | INFO | soven | Content pipeline paused by SOVEN_CONTENT_PAUSED.
+2026-12-06 00:11:55,305 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-06 00:11:55,306 | INFO | soven | Content 2026-12-06-short-2: approved
+2026-12-06 00:11:55,306 | INFO | soven | Content 2026-12-06-short-3: approved
+2026-12-06 00:11:55,309 | INFO | soven | Content 2026-12-06-short-1: draft 1 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-06 00:11:55,309 | INFO | soven | Content 2026-12-06-short-1: approved
+2026-12-06 00:11:55,311 | INFO | soven | Content 2026-12-06-short-1: draft 1 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-06 00:11:55,311 | INFO | soven | Content 2026-12-06-short-1: draft 2 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-06 00:11:55,312 | INFO | soven | Content 2026-12-06-short-1: draft 3 blocked ["Scripture quote does not match the day's readings word-for-word."]; rewriting
+2026-12-06 00:11:55,312 | INFO | soven | Content 2026-12-06-short-1: blocked
+2026-12-06 00:11:59,546 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-06 00:11:59,551 | WARNING | soven | Pixel art scene 0 failed: image refused
+2026-12-06 00:11:59,551 | WARNING | soven | Pixel art scene 1 failed: image refused
+2026-12-06 00:11:59,551 | WARNING | soven | Pixel art scene 2 failed: image refused
+2026-12-06 00:11:59,551 | WARNING | soven | Only 0/3 pixel-art scenes worked, using icons and stock footage instead.
+2026-12-06 00:12:05,642 | WARNING | soven | Voice Broken failed, trying backup: 401 missing scopes
+2026-12-06 00:12:05,643 | WARNING | soven | Voice Broken failed, trying backup: down
+2026-12-06 00:12:05,643 | WARNING | soven | Voice Broken failed, trying backup: down

@@ -1,6 +1,7 @@
-"""Streamer clips tests (no network: Twitch and Buffer are faked)."""
+"""Streamer clips tests (no network: Twitch, Kick, YouTube and Buffer are faked)."""
 
 from datetime import date, datetime, timezone
+from pathlib import Path
 
 import pytest
 
@@ -68,7 +69,7 @@ def test_picks_most_viewed_one_per_streamer_and_skips_posted():
             "id-mid": [clip("m1", 70000)],
             "id-small": [clip("s1", 2000)],
         })
-    picks = cl.pick_clips(cl.Twitch(session=fake), 2, posted={"b1": "2026-12-04"},
+    picks = cl.pick_clips([cl.Twitch(session=fake)], 2, posted={"b1": "2026-12-04"},
                           now=NOW)
     assert [p.id for p in picks] == ["m1", "b2"]
     assert picks[1].broadcaster_login == "big"
@@ -86,7 +87,7 @@ def test_skips_gambling_blocked_low_views_and_bad_titles(monkeypatch):
             "id-ok": [clip("o1", 5), clip("o2", 99999, title="LEAKED nsfw"),
                       clip("o3", 99999, seconds=2), clip("o4", 3000)],
         })
-    picks = cl.pick_clips(cl.Twitch(session=fake), 5, posted={}, now=NOW)
+    picks = cl.pick_clips([cl.Twitch(session=fake)], 5, posted={}, now=NOW)
     assert [p.id for p in picks] == ["o4"]
 
 
@@ -96,7 +97,7 @@ def test_only_listed_streamers(monkeypatch):
                       clips_by_id={"id-chosen": [clip("c1", 5000)]},
                       users=[{"id": "id-chosen", "login": "chosen",
                               "display_name": "Chosen"}])
-    picks = cl.pick_clips(cl.Twitch(session=fake), 4, posted={}, now=NOW)
+    picks = cl.pick_clips([cl.Twitch(session=fake)], 4, posted={}, now=NOW)
     assert [p.id for p in picks] == ["c1"]
     assert "streams" not in [path for path, _ in fake.requests]
 
@@ -222,3 +223,143 @@ def test_no_background_without_footage_or_pexels(tmp_path, monkeypatch):
     monkeypatch.setattr(cl, "GAMEPLAY_DIR", tmp_path / "none")
     monkeypatch.delenv("PEXELS_API_KEY", raising=False)
     assert cl.background_for(talk_clip(), tmp_path) is None
+
+
+# ---------- Kick and YouTube ----------
+
+from soven.content import clip_sources as cs
+
+
+class FakeKick:
+    def __init__(self, live=None, clips=None, channels=None, status=200):
+        self.live, self.clips, self.channels = live or [], clips or {}, channels or {}
+        self.status = status
+
+    def get(self, url, params=None, headers=None):
+        if self.status != 200:
+            return Resp({}, status=self.status)
+        path = url.replace(cs.KICK, "")
+        if path.startswith("/stream/livestreams/"):
+            return Resp({"data": self.live})
+        if path.endswith("/clips"):
+            return Resp({"clips": self.clips.get(path.split("/")[4], [])})
+        if path.startswith("/api/v2/channels/"):
+            slug = path.rsplit("/", 1)[1]
+            return Resp(self.channels.get(slug, {}), status=200 if slug in self.channels else 404)
+        raise AssertionError(path)
+
+
+def kick_live(slug, viewers, category="Just Chatting", mature=False):
+    return {"viewer_count": viewers, "is_mature": mature,
+            "categories": [{"name": category}],
+            "channel": {"id": 1, "slug": slug, "user": {"username": slug.title()}}}
+
+
+def kick_clip(cid, views, category="Just Chatting", made="2026-12-05T02:00:00Z"):
+    return {"id": cid, "title": "no way", "views": views, "duration": 25,
+            "created_at": made, "category": {"name": category},
+            "video_url": f"https://clips.kick.com/{cid}.mp4"}
+
+
+def test_kick_trending_skips_casino_and_mature():
+    fake = FakeKick(live=[kick_live("casino", 90000, "Slots & Casino"),
+                          kick_live("adult", 80000, mature=True),
+                          kick_live("talker", 5000)])
+    got = cs.Kick(session=fake).trending_streamers("en", 10)
+    assert [s["login"] for s in got] == ["talker"]
+    assert got[0]["platform"] == "kick"
+
+
+def test_kick_clips_are_recent_and_credit_kick():
+    fake = FakeKick(clips={"talker": [
+        kick_clip("clip_old", 99999, made="2026-11-20T00:00:00Z"),
+        kick_clip("clip_bet", 99999, category="Slots & Casino"),
+        kick_clip("clip_ok", 4000)]})
+    streamer = {"platform": "kick", "id": "1", "login": "talker", "name": "Talker"}
+    clips = cs.Kick(session=fake).top_clips(streamer, NOW - cl.timedelta(days=2), NOW)
+    assert [c.id for c in clips] == ["clip_ok"]
+    clip = clips[0]
+    assert clip.url == "https://kick.com/talker/clips/clip_ok"
+    assert clip.media.endswith("clip_ok.mp4")
+    assert clip.credit == "kick.com/talker"
+    assert "on Kick: https://kick.com/talker" in cl.caption(clip)
+    assert "#kickclips" in cl.caption(clip)
+
+
+def test_best_clip_per_streamer_across_platforms_and_blocked_kick_skipped():
+    twitch = FakeTwitch(streams=[stream("same", 100)],
+                        clips_by_id={"id-same": [clip("t1", 3000)]})
+    kick = FakeKick(live=[kick_live("same", 10), kick_live("other", 10)],
+                    clips={"same": [kick_clip("clip_k", 8000)],
+                           "other": [kick_clip("clip_o", 2000)]})
+    picks = cl.pick_clips([cl.Twitch(session=twitch), cs.Kick(session=kick)], 5,
+                          posted={}, now=NOW)
+    assert [(p.platform, p.id) for p in picks] == [("kick", "clip_k"), ("kick", "clip_o")]
+
+    blocked = FakeKick(status=403)
+    picks = cl.pick_clips([cl.Twitch(session=twitch), cs.Kick(session=blocked)], 5,
+                          posted={}, now=NOW)
+    assert [p.id for p in picks] == ["t1"]  # Kick blocked: Twitch still works
+
+
+def test_streamer_list_can_name_kick_channels(monkeypatch):
+    monkeypatch.setenv("CLIPS_STREAMERS", "twitchguy, kick:kickguy")
+    assert cl.wanted_names("twitch") == ["twitchguy"]
+    assert cl.wanted_names("kick") == ["kickguy"]
+    kick = FakeKick(channels={"kickguy": {"id": 5, "slug": "kickguy",
+                                          "user": {"username": "KickGuy"}}},
+                    clips={"kickguy": [kick_clip("clip_1", 5000)]})
+    picks = cl.pick_clips([cs.Kick(session=kick)], 3, posted={}, now=NOW)
+    assert [p.id for p in picks] == ["clip_1"]
+
+
+def test_youtube_trending_names_from_handles_and_titles(monkeypatch):
+    monkeypatch.setenv("YOUTUBE_API_KEY", "k")
+
+    class FakeYouTube:
+        def get(self, url, params=None):
+            path = url.rsplit("/", 1)[1]
+            if path == "search":
+                assert params["eventType"] == "live"
+                return Resp({"items": [{"snippet": {"channelId": "A"}}]})
+            if path == "videos":
+                return Resp({"items": [{"snippet": {"channelId": "B"}},
+                                       {"snippet": {"channelId": "A"}}]})
+            if path == "channels":
+                assert params["id"] == "A,B"
+                return Resp({"items": [
+                    {"id": "A", "snippet": {"customUrl": "@BigStreamer",
+                                            "title": "Big Streamer"}},
+                    {"id": "B", "snippet": {"customUrl": "@gamer.tv",
+                                            "title": "Gamer"}}]})
+            raise AssertionError(path)
+
+    names = cs.YouTubeTrends(session=FakeYouTube()).trending_names()
+    assert names == ["bigstreamer", "gamertv", "gamer"]
+
+
+def test_youtube_names_are_looked_up_on_twitch(monkeypatch):
+    twitch = FakeTwitch(streams=[], clips_by_id={"id-ytguy": [clip("y1", 9000)]},
+                        users=[{"id": "id-ytguy", "login": "ytguy",
+                                "display_name": "YTGuy"}])
+    picks = cl.pick_clips([cl.Twitch(session=twitch)], 3, posted={}, now=NOW,
+                          trend_names=["ytguy", "not a login!"])
+    assert [p.id for p in picks] == ["y1"]
+
+
+def test_kick_downloads_direct_link_first(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(cmd)
+        out = Path(cmd[-1])
+        out.write_bytes(b"video")
+        class R: returncode, stderr = 0, ""
+        return R()
+
+    monkeypatch.setattr(cl.subprocess, "run", fake_run)
+    c = cs.Clip("clip_1", "https://kick.com/a/clips/clip_1", "t", "A", "a", "", 1, 20,
+                "", platform="kick", media="https://clips.kick.com/clip_1.m3u8")
+    cl.download(c, tmp_path / "x.mp4")
+    assert calls[0][0] == "ffmpeg" and "https://clips.kick.com/clip_1.m3u8" in calls[0]
+    assert len(calls) == 1
