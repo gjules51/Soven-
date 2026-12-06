@@ -13,8 +13,10 @@ style games), put video files here (.mp4, .mov, .mkv, .webm). They are used
 instead of Pexels; each clip gets a different file and a different start
 point.
 
-- Each file under 100 MB (GitHub's limit); 5-10 minutes at 720p is about
-  that. More files = more variety.
+- Each file under 100 MB (GitHub's limit). The Add gameplay workflow
+  takes care of this: it keeps the centre of the picture at exactly the
+  size of the bottom half (1080x960, full sharpness) in 2-minute pieces,
+  up to 20 minutes. Send it 1080p or 4K for the sharpest result.
 - No game music or voice needed; the footage is muted anyway.
 - Only footage you're allowed to use: footage you or a friend recorded, or
   footage you paid someone to record for you (e.g. a Fiverr gig: "record 30

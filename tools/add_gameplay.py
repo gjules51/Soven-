@@ -4,9 +4,10 @@ Add gameplay footage for split-screen clips from a share link.
     python tools/add_gameplay.py LINK NAME
 
 LINK: a Google Drive or Dropbox share link ("anyone with the link"), or a
-direct link to a video file. The video is made small (720p, 30 fps, no
-sound), with any dark bars around the picture cut off (phone screen
-recordings of a landscape video have them), cut into 3-minute pieces and saved as gameplay/NAME-01.mp4, -02...
+direct link to a video file. The video is cut to exactly the size of the
+bottom half of a clip (1080x960, the centre of the picture, so nothing is
+enlarged or wasted), 30 fps, no sound, with any dark bars around the picture cut off (phone screen
+recordings of a landscape video have them), cut into 2-minute pieces and saved as gameplay/NAME-01.mp4, -02...
 """
 
 import re
@@ -19,7 +20,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMEPLAY = ROOT / "gameplay"
-PIECE_SECONDS = 180
+PIECE_SECONDS = 120
+MAX_SECONDS = 20 * 60  # plenty of variety; keeps the run short
+# Bottom half of a 1080x1920 clip: crop the centre to this shape, then
+# shrink to at most this size (never enlarge).
+HALF_W, HALF_H = 1080, 960
 MAX_BYTES = 95 * 1024 * 1024  # GitHub refuses files over 100 MB
 
 
@@ -99,17 +104,29 @@ def bars_crop(video: Path, seconds: int = 120) -> str:
     return f"crop={width}:{height}:{left}:{top}"
 
 
+def center_half() -> str:
+    """Filter: centre of the picture in the bottom-half shape (9:8), shrunk
+    to at most 1080x960. Even sizes, as H.264 needs."""
+
+    ratio = HALF_W / HALF_H
+    return (f"crop='trunc(min(iw,ih*{ratio})/2)*2':'trunc(min(ih,iw/{ratio})/2)*2',"
+            f"scale='trunc(min({HALF_W},iw)/2)*2':-2,setsar=1,fps=30,format=yuv420p")
+
+
 def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     pattern = folder / f"{name}-%02d.mp4"
+    for old in folder.glob(f"{name}-[0-9][0-9].mp4"):
+        old.unlink()  # same name again = replace the earlier footage
     crop = bars_crop(source)
     if crop:
         print(f"Cutting off the bars around the picture ({crop}).")
     result = subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-an",
-         "-vf", (f"{crop}," if crop else "")
-         + "scale=-2:'trunc(min(720,ih)/2)*2',fps=30,format=yuv420p",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+         "-t", str(MAX_SECONDS),
+         "-vf", (f"{crop}," if crop else "") + center_half(),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+         "-maxrate", "5M", "-bufsize", "10M",
          "-force_key_frames", f"expr:gte(t,n_forced*{PIECE_SECONDS})",
          "-f", "segment", "-segment_time", str(PIECE_SECONDS),
          "-reset_timestamps", "1", str(pattern)],
@@ -120,7 +137,7 @@ def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
     for piece in pieces:
         if piece.stat().st_size > MAX_BYTES:
             piece.unlink()
-            print(f"Dropped {piece.name}: still over 95 MB.")
+            print(f"Dropped {piece.name}: over 95 MB.")
     return [p for p in pieces if p.exists()]
 
 
