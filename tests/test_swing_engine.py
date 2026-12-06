@@ -287,8 +287,9 @@ def test_paper_evening_enters_signal_at_next_open(tmp_path):
     assert [o["symbol"] for o in client.submitted] == ["PB"]
     order = client.submitted[0]
     assert order["side"] == "buy" and order["time_in_force"] == "opg" and order["type"] == "market"
-    symbol, day, stop = parse_entry_id(order["client_order_id"])
+    symbol, day, stop, risk = parse_entry_id(order["client_order_id"])
     assert symbol == "PB" and day == bars["SPY"][-1].day and stop < bars["PB"][-1].close
+    assert abs(risk - (bars["PB"][-1].close - stop)) < 0.011
     assert int(order["qty"]) >= 1
     assert "PB" in markdown(summary)
     # a second run the same evening does not double up
@@ -309,7 +310,7 @@ def held(symbol, qty, entry, stop, day, price):
                 "unrealized_pl": str((price - entry) * qty), "market_value": str(price * qty), "side": "long"}
     fill = {"id": "f1", "symbol": symbol, "side": "buy", "status": "filled", "filled_qty": str(qty),
             "filled_avg_price": str(entry), "filled_at": f"{day.isoformat()}T13:30:00Z",
-            "client_order_id": entry_id(symbol, day - timedelta(days=1), stop)}
+            "client_order_id": entry_id(symbol, day - timedelta(days=1), stop, risk=6.0)}
     return position, fill
 
 
@@ -322,7 +323,8 @@ def test_paper_places_protective_stop_or_oco(tmp_path):
     client = FakeAlpaca(evening_of(bars).replace(hour=10), bars, [position], [fill])
     SwingPaperTrader(client, ["UP"], EXITS["target-2r"], log_path=tmp_path / "l").run()
     oco = client.submitted[0]
-    assert oco["order_class"] == "oco" and oco["take_profit"]["limit_price"] == "110.00"
+    # target = fill + 2 x planned risk (6.00), not 2 x (fill - stop)
+    assert oco["order_class"] == "oco" and oco["take_profit"]["limit_price"] == "112.00"
     client = FakeAlpaca(evening_of(bars).replace(hour=10), bars, [position], [fill])
     SwingPaperTrader(client, ["UP"], EXITS["connors"], log_path=tmp_path / "l").run()
     assert client.submitted == []
@@ -374,7 +376,7 @@ def test_paper_dry_run_sends_nothing(tmp_path):
 def test_round_trips_pair_entries_with_any_closing_sell():
     day = date(2026, 3, 2)
     buy = {"symbol": "A", "side": "buy", "status": "filled", "filled_qty": "10", "filled_avg_price": "100",
-           "filled_at": "2026-03-03T14:30:00Z", "client_order_id": entry_id("A", day, 95.0)}
+           "filled_at": "2026-03-03T14:30:00Z", "client_order_id": entry_id("A", day, 95.0, 5.0)}
     stop_leg = {"symbol": "A", "side": "sell", "status": "filled", "filled_qty": "10", "filled_avg_price": "95",
                 "filled_at": "2026-03-05T15:00:00Z", "client_order_id": "random"}
     oco = {"symbol": "A", "side": "sell", "status": "filled", "client_order_id": "sv-p-A-1", "legs": [stop_leg]}
@@ -427,3 +429,25 @@ def test_sip_falls_back_to_iex(monkeypatch):
     client = Alpaca("id", "secret", feed="sip", session=Http())
     assert client.bars("SPY", datetime(2020, 1, 1), datetime(2020, 2, 1), timeframe="1Day") == []
     assert seen == ["sip", "iex"] and client.feed == "iex"
+
+
+def test_r_uses_planned_risk_even_when_entry_gaps_near_the_stop():
+    # signal close ~111.95, stop = close - 2 ATR; next open gaps down to just above the stop
+    bars = pullback_setup([])
+    ind = Indicators.of(bars)
+    candidate = entry_signal("pullback", "X", bars, ind, len(bars) - 1, None)
+    near_stop = candidate.stop + 0.05
+    tail = [(near_stop, near_stop + 0.1, candidate.stop - 1.0, candidate.stop - 1.0)]
+    trade = simulate_stock("X", daily([(b.open, b.high, b.low, b.close) for b in bars] + tail),
+                           "pullback", EXITS["connors-stop"], Costs(slippage=0, sec_fee=0))[0]
+    assert trade.exit_reason == "stop"
+    assert -0.1 < trade.r < 0      # lost ~0.05 of a 2-ATR unit, not -1R or worse
+
+
+def test_portfolio_can_trade_through_the_halt_for_research():
+    stocks, spy = random_market()
+    rules = PortfolioRules(max_drawdown=0.001, max_positions=3)
+    research = run_portfolio(stocks, spy, "baseline", EXITS["connors-stop"], rules, enforce_halt=False)
+    live_like = run_portfolio(stocks, spy, "baseline", EXITS["connors-stop"], rules)
+    assert research.halted_on == live_like.halted_on is not None
+    assert len(research.trades) > len(live_like.trades)

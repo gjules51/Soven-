@@ -16,7 +16,7 @@ Runs twice a day (see .github/workflows/trading-swing-paper.yml):
     OCO) for positions that filled at the open and don't have one yet
 
 It keeps no state of its own. Alpaca is the record: each entry order's ID
-carries the signal day and stop ("sv-e-NVDA-20261204-13250"), so any run can
+carries the signal day, stop and planned risk ("sv-e-NVDA-20261204-13250-610"), so any run can
 rebuild what it manages. Positions it didn't open are never touched.
 """
 
@@ -43,17 +43,19 @@ HISTORY_DAYS = 420              # enough daily bars for the 200-day average
 
 # ---- order IDs (Alpaca is the source of truth) --------------------------------
 
-def entry_id(symbol: str, day: date, stop: float) -> str:
-    return f"sv-e-{symbol}-{day:%Y%m%d}-{round(stop * 100)}"
+def entry_id(symbol: str, day: date, stop: float, risk: float) -> str:
+    """Entry order ID carrying the signal day, stop and planned risk per share (cents)."""
+    return f"sv-e-{symbol}-{day:%Y%m%d}-{round(stop * 100)}-{round(risk * 100)}"
 
 
 def parse_entry_id(client_order_id: str | None):
-    """(symbol, signal day, stop) from an entry order ID, or None."""
+    """(symbol, signal day, stop, planned risk) from an entry order ID, or None."""
     parts = (client_order_id or "").split("-")
-    if len(parts) != 5 or parts[:2] != ["sv", "e"]:
+    if len(parts) != 6 or parts[:2] != ["sv", "e"]:
         return None
     try:
-        return parts[2], datetime.strptime(parts[3], "%Y%m%d").date(), int(parts[4]) / 100
+        return (parts[2], datetime.strptime(parts[3], "%Y%m%d").date(),
+                int(parts[4]) / 100, int(parts[5]) / 100)
     except ValueError:
         return None
 
@@ -85,12 +87,9 @@ class Managed:
     entry: float             # average fill
     entry_day: date          # day the entry filled
     stop: float
+    risk: float              # planned risk per share (2 ATR at the signal)
     price: float
     unrealized: float
-
-    @property
-    def risk(self) -> float:
-        return self.entry - self.stop
 
 
 # ---- the trader -----------------------------------------------------------------
@@ -147,9 +146,9 @@ class SwingPaperTrader:
             if symbol not in entries or qty <= 0:
                 unmanaged.append(symbol)
                 continue
-            (_, _, stop), order = entries[symbol]
+            (_, _, stop, risk), order = entries[symbol]
             filled = datetime.fromisoformat(order["filled_at"].replace("Z", "+00:00")).astimezone(NEW_YORK)
-            managed.append(Managed(symbol, qty, float(position["avg_entry_price"]), filled.date(), stop,
+            managed.append(Managed(symbol, qty, float(position["avg_entry_price"]), filled.date(), stop, risk,
                                    float(position["current_price"]), float(position["unrealized_pl"])))
         return managed, unmanaged
 
@@ -261,7 +260,8 @@ class SwingPaperTrader:
                 continue
             order = self.submit({"symbol": candidate.symbol, "qty": str(qty), "side": "buy",
                                  "type": "market", "time_in_force": "opg",
-                                 "client_order_id": entry_id(candidate.symbol, today, candidate.stop)},
+                                 "client_order_id": entry_id(candidate.symbol, today, candidate.stop,
+                                                             candidate.risk)},
                                 why=f"entry: RSI(2) {candidate.rank:.1f}, stop {candidate.stop:.2f}")
             if order:
                 slots -= 1
@@ -305,7 +305,7 @@ def round_trips(history: list[dict]) -> list[dict]:
         symbol, qty, price = order["symbol"], int(float(order["filled_qty"])), float(order["filled_avg_price"])
         parsed = parse_entry_id(order.get("client_order_id"))
         if order["side"] == "buy" and parsed:
-            open_lots.setdefault(symbol, []).append({"qty": qty, "price": price, "stop": parsed[2],
+            open_lots.setdefault(symbol, []).append({"qty": qty, "price": price, "risk": parsed[3],
                                                      "entry_day": _when(order)[:10]})
         elif order["side"] == "sell" and open_lots.get(symbol):
             remaining = qty
@@ -313,7 +313,7 @@ def round_trips(history: list[dict]) -> list[dict]:
                 lot = open_lots[symbol][0]
                 take = min(lot["qty"], remaining)
                 pnl = (price - lot["price"]) * take
-                risk = (lot["price"] - lot["stop"]) * take
+                risk = lot["risk"] * take
                 trades.append({"symbol": symbol, "entry_day": lot["entry_day"], "exit_day": _when(order)[:10],
                                "qty": take, "entry": lot["price"], "exit": price, "pnl": round(pnl, 2),
                                "r": round(pnl / risk, 3) if risk > 0 else 0.0})

@@ -142,7 +142,9 @@ def buy_and_hold(bars: list[Bar], start_day: str, end_day: str) -> dict:
 
 def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, rule: ExitRule,
                   rules: PortfolioRules = PortfolioRules(), costs: Costs = Costs(),
-                  start_equity: float = 100_000.0) -> PortfolioResult:
+                  start_equity: float = 100_000.0, enforce_halt: bool = True) -> PortfolioResult:
+    """enforce_halt=False keeps trading through the drawdown halt (for research over long
+    periods); the day it would have fired is still recorded in halted_on."""
     indicators = {s: Indicators.of(b) for s, b in stocks.items()}
     index = {s: {bar.day.isoformat(): i for i, bar in enumerate(b)} for s, b in stocks.items()}
     spy_sma = sma([b.close for b in spy], 200)
@@ -182,8 +184,8 @@ def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, r
             if i is None:
                 continue
             entry = costs.buy_price(stocks[candidate.symbol][i].open)
-            risk = entry - candidate.stop
-            if risk <= 0:
+            risk = candidate.risk
+            if entry <= candidate.stop:
                 result.skipped_gap_entries += 1
                 continue
             qty = min(qty, math.floor(cash / entry))
@@ -225,9 +227,14 @@ def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, r
 
         # night: entries for tomorrow's open
         block = "drawdown halt" if halted else entry_block(rules, equity, previous_equity, peak)
-        if block and block.startswith("drawdown") and not halted:
-            halted, result.halted_on = True, day
-            block = "drawdown halt"
+        if block and block.startswith("drawdown"):
+            if result.halted_on is None:
+                result.halted_on = day
+            if enforce_halt:
+                halted, block = True, "drawdown halt"
+            else:
+                block = entry_block(PortfolioRules(daily_loss_limit=rules.daily_loss_limit, max_drawdown=1.0),
+                                    equity, previous_equity, peak)
         if block:
             result.blocked_days["drawdown halt" if halted else "daily loss"] += 1
         elif offset + 1 < len(calendar):

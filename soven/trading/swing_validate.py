@@ -180,12 +180,18 @@ def validate(data_dir: Path, exits=tuple(EXITS), rules: PortfolioRules = Portfol
                "losses are limited only by the exit rule.\n")
     out.append(table(["exit", "stop exits", "gapped through stop", "avg R of gapped stops",
                       "worst trade (R)", "trades worse than -1.5R"], rows) + "\n")
+    worst = sorted((t for name in exits for t in results[(STRATEGY, name)]), key=lambda t: t.r)[:10]
+    out.append("Worst strategy trades across all exits (check these for data errors such as unadjusted splits):\n")
+    out.append(table(["exit day", "stock", "entry", "exit", "R", "how it ended"],
+                     [[t.exit_day, t.symbol, f"{t.entry:.2f}", f"{t.exit:.2f}", f"{t.r:+.2f}",
+                       ("gap through stop" if t.gap_stop else t.exit_reason)] for t in worst]) + "\n")
 
     # 5. portfolio ----------------------------------------------------------
     rows, yearly = [], {}
     for name in exits:
         for strategy in (STRATEGY, BASELINE):
-            stats = run_portfolio(stocks, spy, strategy, EXITS[name], rules, base_costs).stats()
+            stats = run_portfolio(stocks, spy, strategy, EXITS[name], rules, base_costs,
+                                  enforce_halt=False).stats()
             data.setdefault("portfolio", []).append(stats)
             rows.append([name, strategy, f"{stats['cagr']:.1%}", f"{stats['total_return']:.0%}",
                          f"{stats['max_drawdown']:.1%}", f"{stats['sharpe']:.2f}", stats["trades"],
@@ -200,10 +206,12 @@ def validate(data_dir: Path, exits=tuple(EXITS), rules: PortfolioRules = Portfol
     out.append("## 5. Portfolio simulation\n")
     out.append(f"$100,000 start, {period}. Risk {rules.risk_per_trade:.0%} of equity per trade, "
                f"max {rules.max_positions} positions, max {rules.max_position_pct:.0%} per position, "
-               f"no margin, no new entries after a {rules.daily_loss_limit:.0%} down day, "
-               f"halt new entries at {rules.max_drawdown:.0%} drawdown. Deepest RSI(2) first.\n")
+               f"no margin, no new entries after a {rules.daily_loss_limit:.0%} down day. Deepest "
+               f"RSI(2) first. The live trader stops opening trades at a {rules.max_drawdown:.0%} "
+               f"drawdown until a human resets it; here trading continues so the whole period is "
+               f"measured, and the column shows when that halt would first have fired.\n")
     out.append(table(["exit", "strategy", "CAGR", "total", "max DD", "Sharpe", "trades", "win%",
-                      "avg R", "PF", "avg exposure", "halted"], rows) + "\n")
+                      "avg R", "PF", "avg exposure", f"{rules.max_drawdown:.0%} halt would fire"], rows) + "\n")
     all_years = sorted({y for v in yearly.values() for y in v})
     year_rows = [[f"{name} / {strategy}"] + [f"{yearly[(name, strategy)].get(y, 0):.1%}" for y in all_years]
                  for name, strategy in yearly]

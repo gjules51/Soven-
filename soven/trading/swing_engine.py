@@ -14,9 +14,10 @@ averages and RSI(2) under 10. "+spy" adds a market filter: SPY above its
 200-day average. "baseline" buys on any day with no signal; a strategy has an
 edge only if it beats the baseline under identical exits, costs and filters.
 
-Risk unit (R): 2 x ATR(14) below the signal close. Used for sizing every
-trade, for the protective stop when an exit uses one, and to express results
-in R even when the exit has no stop (Connors' original rule).
+Risk unit (R): 2 x ATR(14) below the signal close, fixed at the signal. Used
+for sizing every trade, for the protective stop when an exit uses one, for
+take-profit targets, and to express results in R even when the exit has no
+stop (Connors' original rule). An entry that opens below the stop is skipped.
 """
 
 import hashlib
@@ -119,6 +120,12 @@ class Candidate:
     stop: float       # risk unit below the close; used as the stop if the exit has one
     rank: float       # lower is better
 
+    @property
+    def risk(self) -> float:
+        """Planned risk per share (2 ATR). Sizes the trade and is the unit R is measured in,
+        so an entry that gaps down near the stop can't inflate R."""
+        return self.close - self.stop
+
 
 def market_ok(spy_bars: list[Bar], spy_sma200: list, i: int) -> bool:
     return spy_sma200[i] is not None and spy_bars[i].close > spy_sma200[i]
@@ -216,9 +223,9 @@ def simulate_stock(symbol: str, bars: list[Bar], strategy: str, rule: ExitRule,
 
 def _run_trade(symbol, bars, ind, signal, candidate, rule, costs, market_was_ok):
     entry = costs.buy_price(bars[signal + 1].open)
-    risk = entry - candidate.stop
-    if risk <= 0:
+    if entry <= candidate.stop:
         return None, signal            # opened below the stop: no trade
+    risk = candidate.risk
     stop = candidate.stop if rule.use_stop else None
     target = entry + rule.reward_r * risk if rule.reward_r else None
 
