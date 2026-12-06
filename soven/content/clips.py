@@ -45,7 +45,10 @@ Optional GitHub variables:
                             "always" (default), "auto" = talking clips
                             only (Just Chatting, IRL...), "never"
     BUFFER_CLIPS_SERVICES   channels on the clips account, default
-                            "tiktok,instagram"
+                            "tiktok,instagram,youtube" (YouTube Shorts go to
+                            the YouTube channel connected in THAT Buffer
+                            account; use a separate channel, not the
+                            Orthodox one)
 
 Captions: what is said is burned in word by word (OpenAI, OPENAI_API_KEY).
 """
@@ -249,6 +252,17 @@ def caption(clip: Clip, hook: str | None = None) -> str:
              f"🎥 {clip.broadcaster} on {clip.site}: {clip.channel_url}",
              " ".join(hashtags)]
     return "\n\n".join(lines)[:2200]
+
+
+def shorts_title(clip: Clip, hook: str | None = None) -> str:
+    """YouTube Shorts title: the hook, the streamer, #shorts (max 100)."""
+
+    from soven.content.buffer_poster import youtube_title
+
+    hook = hook or clip.title
+    name = clip.broadcaster
+    title = hook if name.lower() in hook.lower() else f"{hook} | {name}"
+    return youtube_title(f"{title} #shorts" if len(title) <= 92 else title)
 
 
 def write_hook(clip: Clip, router=None) -> str:
@@ -590,16 +604,16 @@ def buffer_account():
     if not key:
         print("Clips Buffer account not set up (BUFFER_CLIPS_API_KEY missing).")
         return None
-    poster = BufferPoster(api_key=key, ai_generated=False,
+    poster = BufferPoster(api_key=key, ai_generated=False, allow_youtube=True,
                           services=os.getenv("BUFFER_CLIPS_SERVICES")
-                          or "tiktok,instagram")
+                          or "tiktok,instagram,youtube")
     try:
         channels = poster.channels()
     except Exception as error:
         print(f"Clips Buffer login failed: {error}")
         return None
     if not channels:
-        print("Clips Buffer account has no TikTok/Instagram channel connected.")
+        print("Clips Buffer account has no TikTok/Instagram/YouTube channel connected.")
         return None
     print("Clips Buffer account; posting to: " + ", ".join(
         f"{c['service']} ({c['name']})" for c in channels))
@@ -669,7 +683,9 @@ def main(argv=None) -> int:
             if poster:
                 due = None if args.now else schedule(today, index)
                 results = poster.post(video, {}, due_at=due,
-                                      caption=caption(clip, hook))
+                                      caption=caption(clip, hook),
+                                      title=shorts_title(clip, hook),
+                                      youtube_category="24" if is_talk(clip) else "20")
                 record.update(buffer=results, due_at=due)
                 for service, result in results.items():
                     print(f"[{service}] {clip.id}: {result} (goes live {due or 'now'})")
