@@ -5,7 +5,8 @@ Add gameplay footage for split-screen clips from a share link.
 
 LINK: a Google Drive or Dropbox share link ("anyone with the link"), or a
 direct link to a video file. The video is made small (720p, 30 fps, no
-sound), cut into 3-minute pieces and saved as gameplay/NAME-01.mp4, -02...
+sound), with any dark bars around the picture cut off (phone screen
+recordings of a landscape video have them), cut into 3-minute pieces and saved as gameplay/NAME-01.mp4, -02...
 """
 
 import re
@@ -13,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,12 +59,56 @@ def download(url: str, out: Path) -> Path:
     return out
 
 
+def video_size(video: Path) -> tuple[int, int] | None:
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height", "-of", "csv=p=0", str(video)],
+        capture_output=True, text=True)
+    try:
+        width, height = (int(n) for n in probe.stdout.strip().split(",")[:2])
+    except ValueError:
+        return None
+    return width, height
+
+
+def bars_crop(video: Path, seconds: int = 120) -> str:
+    """FFmpeg crop that cuts off dark bars around the picture, or "".
+
+    Screen-recording bars fade from black to dark gray, so cropdetect runs
+    with a high threshold; dark gameplay frames can then look smaller than
+    they are, so the result is the union of every box seen in at least 5% of
+    frames. Only used when it removes at least a quarter of the frame."""
+
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(video), "-t", str(seconds),
+         "-vf", "cropdetect=64:2:0", "-an", "-f", "null", "-"],
+        capture_output=True, text=True)
+    boxes = Counter(tuple(int(n) for n in m) for m in
+                    re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", result.stderr))
+    total = sum(boxes.values())
+    common = [b for b, seen in boxes.items() if seen >= 0.05 * total]
+    size = video_size(video)
+    if not common or not size:
+        return ""
+    left = min(x for w, h, x, y in common)
+    top = min(y for w, h, x, y in common)
+    width = max(x + w for w, h, x, y in common) - left
+    height = max(y + h for w, h, x, y in common) - top
+    if width < 64 or height < 64 or width * height > 0.75 * size[0] * size[1]:
+        return ""
+    return f"crop={width}:{height}:{left}:{top}"
+
+
 def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     pattern = folder / f"{name}-%02d.mp4"
+    crop = bars_crop(source)
+    if crop:
+        print(f"Cutting off the bars around the picture ({crop}).")
     result = subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-an",
-         "-vf", "scale=-2:720,fps=30,format=yuv420p",
+         "-vf", (f"{crop}," if crop else "")
+         + "scale=-2:'trunc(min(720,ih)/2)*2',fps=30,format=yuv420p",
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
          "-force_key_frames", f"expr:gte(t,n_forced*{PIECE_SECONDS})",
          "-f", "segment", "-segment_time", str(PIECE_SECONDS),
