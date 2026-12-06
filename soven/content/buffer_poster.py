@@ -2,8 +2,9 @@
 SOVEN Buffer Poster
 
 Posts each finished Short to the social channels connected in Buffer
-(TikTok and Instagram Reels; Facebook Reels if added to BUFFER_SERVICES). YouTube is not posted through
-Buffer: SOVEN uploads to YouTube itself.
+(TikTok and Instagram Reels; Facebook Reels if added to BUFFER_SERVICES). The
+Orthodox Shorts are not posted to YouTube through Buffer: SOVEN uploads them
+itself. The streamer-clips account can post YouTube Shorts (allow_youtube).
 
 GitHub repository secret:
     BUFFER_API_KEY     from Buffer: Settings > API. It needs the scopes for
@@ -40,16 +41,32 @@ def enabled() -> bool:
     return bool(os.getenv("BUFFER_API_KEY"))
 
 
-def wanted_services(raw: str | None = None) -> list[str]:
+def wanted_services(raw: str | None = None, allow_youtube: bool = False) -> list[str]:
     raw = raw or os.getenv("BUFFER_SERVICES") or DEFAULT_SERVICES
-    # YouTube is always uploaded directly, never twice through Buffer.
+    # The Orthodox Shorts are uploaded to YouTube directly, never twice through
+    # Buffer. Only an account that asks for it (the clips one) posts there.
     return [s.strip().lower() for s in raw.split(",")
-            if s.strip() and s.strip().lower() != "youtube"]
+            if s.strip() and (allow_youtube or s.strip().lower() != "youtube")]
 
 
-def post_metadata(service: str, ai_generated: bool = True) -> dict | None:
-    """The per-network settings Buffer needs for a vertical video."""
+def youtube_title(text: str) -> str:
+    """YouTube titles: at most 100 characters, no angle brackets."""
 
+    text = " ".join(text.replace("<", "").replace(">", "").split())
+    return text if len(text) <= 100 else text[:99].rstrip() + "…"
+
+
+def post_metadata(service: str, ai_generated: bool = True, title: str = "",
+                  youtube_category: str = "24") -> dict | None:
+    """The per-network settings Buffer needs for a vertical video.
+    YouTube needs a title and a category (24 Entertainment, 20 Gaming)."""
+
+    if service == "youtube":
+        return {"youtube": {"title": youtube_title(title) or "Clip",
+                            "categoryId": youtube_category, "type": "short",
+                            "privacy": "public", "madeForKids": False,
+                            "notifySubscribers": True,
+                            "isAiGenerated": ai_generated}}
     if service == "instagram":
         return {"instagram": {"type": "reel", "shouldShareToFeed": True,
                               "isAiGenerated": ai_generated}}
@@ -108,12 +125,13 @@ class BufferPoster:
     api_key/services to post to another account, e.g. the clips account."""
 
     def __init__(self, session=None, sleep=time.sleep, api_key=None,
-                 services=None, ai_generated=True):
+                 services=None, ai_generated=True, allow_youtube=False):
         self.session = session or _session()
         self.sleep = sleep
         self.api_key = api_key
         self.services_setting = services
         self.ai_generated = ai_generated
+        self.allow_youtube = allow_youtube
         self._org = None
         self._channels = None
 
@@ -151,7 +169,7 @@ class BufferPoster:
         """Connected channels SOVEN will post to."""
 
         if self._channels is None:
-            wanted = wanted_services(self.services_setting)
+            wanted = wanted_services(self.services_setting, self.allow_youtube)
             found = self.graphql(CHANNELS, {"org": self.organization_id})["channels"]
             self._channels = [
                 c for c in found
@@ -212,11 +230,13 @@ class BufferPoster:
         raise BufferError("Buffer took too long to process the video.")
 
     def post(self, video_path, package: dict, due_at: str | None = None,
-             caption: str | None = None) -> dict:
+             caption: str | None = None, title: str = "",
+             youtube_category: str = "24") -> dict:
         """Post one Short to every channel. Returns {service: post id or error}.
 
         due_at (RFC 3339, UTC) schedules it, matching the YouTube go-live time;
-        None posts right away. caption replaces the usual SOVEN caption.
+        None posts right away. caption replaces the usual SOVEN caption;
+        title and youtube_category are used for YouTube Shorts.
         """
 
         channels = self.channels()
@@ -239,7 +259,9 @@ class BufferPoster:
             }
             if due_at:
                 post_input["dueAt"] = due_at
-            metadata = post_metadata(service, self.ai_generated)
+            metadata = post_metadata(service, self.ai_generated,
+                                     title or package.get("title", "")
+                                     or caption.split("\n")[0], youtube_category)
             if metadata:
                 post_input["metadata"] = metadata
             try:

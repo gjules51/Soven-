@@ -363,3 +363,66 @@ def test_kick_downloads_direct_link_first(tmp_path, monkeypatch):
     cl.download(c, tmp_path / "x.mp4")
     assert calls[0][0] == "ffmpeg" and "https://clips.kick.com/clip_1.m3u8" in calls[0]
     assert len(calls) == 1
+
+
+# ---------- YouTube Shorts on the clips account ----------
+
+def test_youtube_only_for_the_clips_account(monkeypatch):
+    from soven.content import buffer_poster as bp
+    monkeypatch.delenv("BUFFER_SERVICES", raising=False)
+    assert "youtube" not in bp.wanted_services("tiktok,youtube")
+    assert bp.wanted_services("tiktok,youtube", allow_youtube=True) == ["tiktok", "youtube"]
+
+
+def test_youtube_metadata_has_title_and_category():
+    meta = post_metadata("youtube", False, "x" * 150, "20")["youtube"]
+    assert len(meta["title"]) == 100 and meta["categoryId"] == "20"
+    assert meta["type"] == "short" and meta["privacy"] == "public"
+    assert meta["madeForKids"] is False
+
+
+def test_shorts_title():
+    c = cl.Clip("c1", "u", "t", "Lacy", "lacy", "Just Chatting", 1, 30, "")
+    assert cl.shorts_title(c, "You need to see this") == "You need to see this | Lacy #shorts"
+    assert cl.shorts_title(c, "Lacy lost it") == "Lacy lost it #shorts"
+    assert len(cl.shorts_title(c, "word " * 40)) <= 100
+
+
+class FakeBuffer:
+    def __init__(self):
+        self.posts = []
+
+    def post(self, url, json=None, headers=None, **kw):
+        query, variables = json["query"], json["variables"]
+        if "organizations" in query:
+            data = {"account": {"organizations": [{"id": "org"}]}}
+        elif "channels(" in query:
+            data = {"channels": [
+                {"id": s, "name": s, "service": s, "type": "", "descriptor": "",
+                 "isDisconnected": False, "isLocked": False, "isQueuePaused": False}
+                for s in ("tiktok", "instagram", "youtube")]}
+        else:
+            self.posts.append(variables["input"])
+            data = {"createPost": {"post": {"id": f"p{len(self.posts)}"}}}
+        return type("R", (), {"status_code": 200, "json": lambda self: {"data": data}})()
+
+
+def test_clips_account_posts_a_youtube_short(tmp_path):
+    fake = FakeBuffer()
+    poster = BufferPoster(session=fake, api_key="k", ai_generated=False,
+                          services="tiktok,instagram,youtube", allow_youtube=True)
+    poster.upload_video = lambda path: "asset"
+    results = poster.post(tmp_path / "v.mp4", {}, caption="Hook\n\nmore",
+                          title="Hook | Lacy #shorts", youtube_category="24")
+    assert set(results) == {"tiktok", "instagram", "youtube"}
+    yt = [p for p in fake.posts if p["channelId"] == "youtube"][0]
+    assert yt["metadata"]["youtube"]["title"] == "Hook | Lacy #shorts"
+
+
+def test_main_account_never_posts_youtube(tmp_path, monkeypatch):
+    monkeypatch.setenv("BUFFER_API_KEY", "main")
+    fake = FakeBuffer()
+    poster = BufferPoster(session=fake, services="tiktok,instagram,youtube")
+    poster.upload_video = lambda path: "asset"
+    assert set(poster.post(tmp_path / "v.mp4", {"title": "t"}, caption="c")) == {
+        "tiktok", "instagram"}
