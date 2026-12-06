@@ -66,10 +66,13 @@ def record(packages, path=HISTORY) -> int:
                 seconds = round(media_duration(package["video_path"]), 1)
             except Exception:
                 pass
+        when = package.get("publish_at") or ""
         lines.append(json.dumps({
             "id": package["id"],
             "date": package["date"],
+            "hour": when[11:13],
             "angle": package.get("angle", ""),
+            "subject": (package.get("subject") or {}).get("title", ""),
             "hook_style": script.get("hook_style", ""),
             "title": script.get("title", ""),
             "hook": script.get("hook", ""),

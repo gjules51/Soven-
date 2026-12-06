@@ -231,15 +231,18 @@ class BufferPoster:
 
     def post(self, video_path, package: dict, due_at: str | None = None,
              caption: str | None = None, title: str = "",
-             youtube_category: str = "24") -> dict:
+             youtube_category: str = "24", only=None) -> dict:
         """Post one Short to every channel. Returns {service: post id or error}.
 
         due_at (RFC 3339, UTC) schedules it, matching the YouTube go-live time;
         None posts right away. caption replaces the usual SOVEN caption;
-        title and youtube_category are used for YouTube Shorts.
+        title and youtube_category are used for YouTube Shorts. only (a set
+        of services) limits which channels get it, e.g. to stay under a
+        platform's daily limit.
         """
 
-        channels = self.channels()
+        channels = [c for c in self.channels()
+                    if only is None or c["service"] in only]
         if not channels:
             raise BufferError("No Buffer channels to post to.")
 

@@ -101,22 +101,35 @@ System 001 — Content Operations
 ## Development Status
 Foundation and Education
 
-## Content Operations — how it runs
+## Content Operations — two channels, run by their own agents
 
-Every day GitHub Actions (`.github/workflows/daily-content.yml`) runs
-`python -m soven.content.daily_run`:
+`soven/studio/` runs each channel as an autonomous operation: five agents per
+channel (research, production, quality control, publishing, analytics) and an
+operator that plans each run from the channel's own results, swaps in a spare
+when a video fails, stays under each platform's daily limit, and writes what it
+decided to an operations journal. The channels never share learning.
 
-1. Pulls the day's saints, feasts, fasting rule and readings (orthocal.info)
-2. Claude writes 3 Shorts (saint, scripture, practice) — plus an 8–12 minute
-   Gospel video on Sundays
-3. Safety review: scripture quotes must match the readings word-for-word
-4. OpenAI voice, Orthodox icons (Wikimedia Commons) + stock clips (Pexels)
-5. FFmpeg builds the video with captions
-6. Uploads to YouTube, scheduled through the day, marked as AI-assisted
+| | **Averageklips** | **Lost Sheep** |
+|---|---|---|
+| Goal | high-volume discovery | meaningful Orthodox Christian content |
+| Per day | 15–20 (`CLIPS_DAILY_MIN/MAX`), 3 batches | 3–5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
+| Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
+| Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
+| Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |
+| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
+| Learns | games, streamers, talking vs gameplay, platform, trending-streamer vs trending-game, length, hook kind, hour | format, opening kind, length, hour |
+| Workflow | *Streamer clips* | *Daily content* |
+| Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
 
-Repository secrets: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `PEXELS_API_KEY`,
-`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`.
-Kill switch: repository variable `SOVEN_CONTENT_PAUSED=1`.
+Volume starts at the low end and moves up while views per post hold up as it
+grows (and back down when they slip). One pick and one hook a batch are always
+experiments, so each channel keeps finding new winners.
+
+    python -m soven.studio averageklips --list    # what it would post now
+    python -m soven.studio lost-sheep --list
+    python -m soven.studio agents                 # all ten agents
+
+Kill switches: repository variables `CLIPS_PAUSED=1`, `SOVEN_CONTENT_PAUSED=1`.
 
 ## Trading Desk (System 002) — day trading stocks on Alpaca
 

@@ -102,7 +102,7 @@ class ContentPipeline:
         return packages
 
     def _make(self, calendar_day, day, fmt, angle, slot, earlier=None,
-              hook_style="") -> dict:
+              hook_style="", brief="", subject=None) -> dict:
         package = {
             "id": f"{day.isoformat()}-{slot}",
             "date": day.isoformat(),
@@ -117,6 +117,8 @@ class ContentPipeline:
             },
             "ai_generated": True,
         }
+        if subject:
+            package["subject"] = subject  # from the Lost Sheep research agent
 
         rejected = None
 
@@ -128,7 +130,7 @@ class ContentPipeline:
                 script = self.writer.write(calendar_day, fmt=fmt, angle=angle,
                                            earlier=earlier, rejected=rejected,
                                            insights=self.insights,
-                                           hook_style=hook_style)
+                                           hook_style=hook_style, brief=brief)
             except ScriptParseError as error:
                 logger.error(f"Script failed for {package['id']}: {error}")
                 package.update(status="failed", problems=[str(error)])
