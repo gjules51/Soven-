@@ -4,6 +4,9 @@ name: Trading backtest
 #   mode intraday: 5-minute bars, every trade closed the same day
 #   mode swing:    daily bars, trades held up to max_hold days, plus the swing
 #                  validation report (soven/trading/swing_validate.py)
+#   mode swing-research: portfolio selection methods on active100, then the
+#                  same on every stock ever in the S&P 500 since 2015 with
+#                  point-in-time membership (soven/trading/swing_research.py)
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -14,7 +17,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing]
+        options: [intraday, swing, swing-research]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -43,7 +46,7 @@ jobs:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
       ALPACA_DATA_FEED: ${{ inputs.feed || 'sip' }}
-      SWING: ${{ inputs.mode == 'swing' && '1' || '' }}
+      SWING: ${{ inputs.mode != 'intraday' && '1' || '' }}
       UNIVERSE: ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
       STRATEGIES: ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }}
     steps:
@@ -57,11 +60,16 @@ jobs:
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
               --timeframe 1Day --days ${{ inputs.days || '3700' }} --out data/daily
+            if [ "${{ inputs.mode }}" = "swing-research" ]; then
+              python -m soven.trading.fetch SPY --universe sp500 \
+                --timeframe 1Day --days ${{ inputs.days || '3700' }} --out data/sp500 | tail -5
+            fi
           else
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
               --days ${{ inputs.days || '730' }}
           fi
       - name: Backtest
+        if: inputs.mode != 'swing-research'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv \
@@ -78,6 +86,13 @@ jobs:
         run: |
           python -m soven.trading.swing_validate data/daily --out swing_report.md --json swing_report.json
           cat swing_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Swing portfolio research
+        if: inputs.mode == 'swing-research'
+        run: |
+          python -m soven.trading.swing_research --data data/daily --sp500-data data/sp500 \
+            --membership soven/trading/universes/sp500_membership.csv \
+            --out research.md --json research.json
+          cat research.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: backtest-results-${{ inputs.mode }}
@@ -86,4 +101,6 @@ jobs:
             backtest.json
             swing_report.md
             swing_report.json
+            research.md
+            research.json
           if-no-files-found: ignore
