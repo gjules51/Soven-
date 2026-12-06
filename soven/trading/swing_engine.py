@@ -131,8 +131,40 @@ def market_ok(spy_bars: list[Bar], spy_sma200: list, i: int) -> bool:
     return spy_sma200[i] is not None and spy_bars[i].close > spy_sma200[i]
 
 
+def _random_rank(symbol: str, bars: list[Bar], i: int) -> float:
+    """A fixed pseudo-random order, reproducible run to run."""
+    return int(hashlib.sha256(f"{symbol}{bars[i].day}".encode()).hexdigest()[:8], 16) / 16 ** 8
+
+
+def _relative_strength(bars, i, spy_return_126):
+    if i < 126 or spy_return_126 is None:
+        return None
+    return bars[i].close / bars[i - 126].close - 1 - spy_return_126
+
+
+# Selection methods for when there are more signals than open slots.
+# Each returns a score where LOWER is picked first.
+RANKERS = {
+    # deepest RSI(2) first (stage 1 default)
+    "rsi": lambda symbol, bars, ind, i, ctx: ind.rsi2[i] if ind.rsi2[i] is not None else 50.0,
+    # no information: random order (separates the signal's value from the ranking's)
+    "random": lambda symbol, bars, ind, i, ctx: _random_rank(symbol, bars, i),
+    # furthest below the 5-day average, in ATRs (volatility-normalized dip depth)
+    "distance": lambda symbol, bars, ind, i, ctx: (
+        (bars[i].close - ind.sma5[i]) / ind.atr14[i] if ind.sma5[i] is not None else 0.0),
+    # signal strength: strongest 6-month return relative to SPY first
+    "strength": lambda symbol, bars, ind, i, ctx: -(
+        _relative_strength(bars, i, (ctx or {}).get("spy_return_126")) or 0.0),
+    # volatility-adjusted: calmest stock (smallest ATR as % of price) first
+    "low-vol": lambda symbol, bars, ind, i, ctx: ind.atr14[i] / bars[i].close,
+}
+
+
 def entry_signal(strategy: str, symbol: str, bars: list[Bar], ind: Indicators, i: int,
-                 market_is_ok: bool | None) -> Candidate | None:
+                 market_is_ok: bool | None, ranker: str | None = None,
+                 context: dict | None = None) -> Candidate | None:
+    """ranker: a RANKERS name; None keeps the stage-1 default (random for the
+    baseline, deepest RSI(2) otherwise). context: {"spy_return_126": ...}."""
     name = strategy.removesuffix("+spy")
     if strategy.endswith("+spy") and not market_is_ok:
         return None
@@ -140,11 +172,9 @@ def entry_signal(strategy: str, symbol: str, bars: list[Bar], ind: Indicators, i
     if not atr_value or not RULES[name](bars, ind, i):
         return None
     close = bars[i].close
-    if name == "baseline":
-        # no signal to rank by: a fixed pseudo-random order, reproducible run to run
-        rank = int(hashlib.sha256(f"{symbol}{bars[i].day}".encode()).hexdigest()[:8], 16) / 16 ** 8
-    else:
-        rank = ind.rsi2[i] if ind.rsi2[i] is not None else 50.0   # deepest pullback first
+    if ranker is None:
+        ranker = "random" if name == "baseline" else "rsi"
+    rank = RANKERS[ranker](symbol, bars, ind, i, context)
     return Candidate(symbol, bars[i].day.isoformat(), close, close - STOP_ATR * atr_value, rank)
 
 
@@ -202,14 +232,19 @@ class SwingTrade:
 
 
 def simulate_stock(symbol: str, bars: list[Bar], strategy: str, rule: ExitRule,
-                   costs: Costs = Costs(), spy_ok_days: set | None = None) -> list[SwingTrade]:
-    """spy_ok_days: days SPY closed above its 200-day average (market filter and regime)."""
+                   costs: Costs = Costs(), spy_ok_days: set | None = None,
+                   eligible=None) -> list[SwingTrade]:
+    """spy_ok_days: days SPY closed above its 200-day average (market filter and regime).
+    eligible(symbol, day): only take signals on days the stock may be bought."""
     if strategy.endswith("+spy") and spy_ok_days is None:
         raise ValueError(f"{strategy} needs SPY daily bars")
     ind = Indicators.of(bars)
     trades, i = [], 0
     while i < len(bars) - 1:
         ok = bars[i].day in spy_ok_days if spy_ok_days is not None else None
+        if eligible and not eligible(symbol, bars[i].day.isoformat()):
+            i += 1
+            continue
         candidate = entry_signal(strategy, symbol, bars, ind, i, ok)
         if candidate:
             trade, exit_index = _run_trade(symbol, bars, ind, i, candidate, rule, costs, ok)

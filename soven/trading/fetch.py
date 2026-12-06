@@ -17,6 +17,11 @@ UNIVERSES = Path(__file__).parent / "universes"
 
 def universe(name: str) -> list[str]:
     path = UNIVERSES / f"{name}.txt"
+    membership = UNIVERSES / f"{name}_membership.csv"
+    if not path.exists() and membership.exists():
+        # every symbol that was ever a member (point-in-time research)
+        lines = [line for line in membership.read_text().splitlines() if line and not line.startswith("#")]
+        return sorted({line.split(",")[0] for line in lines[1:]})   # lines[0] is the header
     if not path.exists():
         choices = ", ".join(p.stem for p in UNIVERSES.glob("*.txt"))
         raise SystemExit(f"Unknown universe {name!r}. Choose from: {choices}")

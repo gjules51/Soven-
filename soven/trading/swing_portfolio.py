@@ -23,6 +23,9 @@ from soven.trading.swing import Indicators, sma
 from soven.trading.swing_engine import (Costs, ExitRule, PortfolioRules, close_exit, entry_block,
                                         entry_signal, intraday_exit, market_ok, position_size)
 
+# Stocks the account may still hold when they leave the index: exits keep working,
+# only new entries need eligibility.
+
 
 @dataclass
 class Position:
@@ -65,6 +68,29 @@ class PortfolioResult:
     blocked_days: dict = field(default_factory=lambda: defaultdict(int))
     halted_on: str | None = None
     skipped_gap_entries: int = 0
+    signals_seen: int = 0            # eligible signals while not blocked
+    signals_taken: int = 0           # of those, how many got an order
+    skipped_correlated: int = 0      # passed over by the correlation cap
+
+    def stats_between(self, start: str, end: str) -> dict:
+        """Account statistics for one stretch (e.g. in-sample vs out-of-sample).
+        The stretch starts from the equity at the close before `start`."""
+        before = [e for d, e, _ in self.equity if d < start]
+        base = before[-1] if before else self.start_equity
+        curve = [(d, e) for d, e, _ in self.equity if start <= d <= end]
+        stats = curve_stats(curve, base)
+        trades = [t for t in self.trades if start <= t.entry_day <= end]
+        wins = [t.pnl for t in trades if t.pnl > 0]
+        losses = [-t.pnl for t in trades if t.pnl < 0]
+        stats.update({
+            "trades": len(trades),
+            "expectancy_r": round(sum(t.r for t in trades) / len(trades), 4) if trades else 0.0,
+            "profit_factor": round(sum(wins) / sum(losses), 3) if losses else (999.0 if wins else 0.0),
+            "win_rate": round(len(wins) / len(trades), 4) if trades else 0.0,
+            "avg_exposure": round(sum(g / e for d, e, g in self.equity if start <= d <= end and e)
+                                  / max(1, len(curve)), 3),
+        })
+        return stats
 
     # ---- statistics ----
 
@@ -105,8 +131,29 @@ class PortfolioResult:
             "skipped_gap_entries": self.skipped_gap_entries,
             "days_blocked": dict(self.blocked_days),
             "halted_on": self.halted_on,
+            "signals_seen": self.signals_seen, "signals_taken": self.signals_taken,
+            "skipped_correlated": self.skipped_correlated,
+            "volatility": curve_stats([(d, e) for d, e, _ in self.equity], self.start_equity)["volatility"],
             "yearly_returns": yearly_returns([(d, e) for d, e, _ in self.equity], self.start_equity),
         }
+
+
+def curve_stats(curve: list[tuple[str, float]], base: float) -> dict:
+    """Return, CAGR, max drawdown, Sharpe (no risk-free rate), volatility and
+    Calmar for an equity curve that starts from `base`."""
+    values = [base] + [v for _, v in curve]
+    if len(values) < 2 or base <= 0:
+        return {"total_return": 0.0, "cagr": 0.0, "max_drawdown": 0.0, "sharpe": 0.0,
+                "volatility": 0.0, "calmar": 0.0}
+    total = values[-1] / base - 1
+    cagr = (values[-1] / base) ** (252 / (len(values) - 1)) - 1
+    dd, _ = max_drawdown([("", v) for v in values])
+    daily = [b / a - 1 for a, b in zip(values, values[1:])]
+    mean = sum(daily) / len(daily)
+    sd = math.sqrt(sum((x - mean) ** 2 for x in daily) / (len(daily) - 1)) if len(daily) > 1 else 0.0
+    return {"total_return": round(total, 4), "cagr": round(cagr, 4), "max_drawdown": round(dd, 4),
+            "sharpe": round(mean / sd * math.sqrt(252), 2) if sd else 0.0,
+            "volatility": round(sd * math.sqrt(252), 4), "calmar": round(cagr / dd, 2) if dd else 0.0}
 
 
 def max_drawdown(curve: list[tuple[str, float]]) -> tuple[float, str | None]:
@@ -134,18 +181,74 @@ def buy_and_hold(bars: list[Bar], start_day: str, end_day: str) -> dict:
         return {}
     first, last = curve[0][1], curve[-1][1]
     dd, dd_day = max_drawdown(curve)
-    return {"total_return": round(last / first - 1, 4),
+    extra = curve_stats(curve[1:], first)
+    return {"sharpe": extra["sharpe"], "volatility": extra["volatility"], "calmar": extra["calmar"],
+            "total_return": round(last / first - 1, 4),
             "cagr": round((last / first) ** (252 / len(curve)) - 1, 4),
             "max_drawdown": round(dd, 4), "max_drawdown_day": dd_day,
             "yearly_returns": yearly_returns(curve, first)}
 
 
+def precompute_candidates(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str,
+                          ranker: str | None = None, eligible=None,
+                          indicators: dict | None = None) -> dict[str, list]:
+    """Every day's entry signals (they don't depend on the account), so several
+    portfolio runs can share them. eligible(symbol, day) limits entries to, e.g.,
+    stocks that were index members that day."""
+    indicators = indicators or {s: Indicators.of(b) for s, b in stocks.items()}
+    spy_sma = sma([b.close for b in spy], 200)
+    spy_index = {b.day.isoformat(): i for i, b in enumerate(spy)}
+    by_day = defaultdict(list)
+    for symbol, bars in stocks.items():
+        ind = indicators[symbol]
+        for i, bar in enumerate(bars):
+            day = bar.day.isoformat()
+            k = spy_index.get(day)
+            if k is None or (eligible and not eligible(symbol, day)):
+                continue
+            context = {"spy_return_126": spy[k].close / spy[k - 126].close - 1 if k >= 126 else None}
+            candidate = entry_signal(strategy, symbol, bars, ind, i, market_ok(spy, spy_sma, k),
+                                     ranker, context)
+            if candidate:
+                by_day[day].append(candidate)
+    return by_day
+
+
+def daily_returns(stocks: dict[str, list[Bar]]) -> dict[str, dict[str, float]]:
+    return {s: {b.day.isoformat(): b.close / a.close - 1 for a, b in zip(bars, bars[1:]) if a.close}
+            for s, bars in stocks.items()}
+
+
+def correlation(a: dict, b: dict, days: list[str], minimum: int = 40) -> float | None:
+    pairs = [(a[d], b[d]) for d in days if d in a and d in b]
+    if len(pairs) < minimum:
+        return None
+    n = len(pairs)
+    ma = sum(x for x, _ in pairs) / n
+    mb = sum(y for _, y in pairs) / n
+    cov = sum((x - ma) * (y - mb) for x, y in pairs)
+    va = sum((x - ma) ** 2 for x, _ in pairs)
+    vb = sum((y - mb) ** 2 for _, y in pairs)
+    return cov / math.sqrt(va * vb) if va and vb else None
+
+
 def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, rule: ExitRule,
                   rules: PortfolioRules = PortfolioRules(), costs: Costs = Costs(),
-                  start_equity: float = 100_000.0, enforce_halt: bool = True) -> PortfolioResult:
+                  start_equity: float = 100_000.0, enforce_halt: bool = True,
+                  ranker: str | None = None, max_correlation: float | None = None,
+                  correlation_days: int = 60, eligible=None,
+                  candidates_by_day: dict | None = None) -> PortfolioResult:
     """enforce_halt=False keeps trading through the drawdown halt (for research over long
-    periods); the day it would have fired is still recorded in halted_on."""
+    periods); the day it would have fired is still recorded in halted_on.
+
+    ranker: selection method when there are more signals than slots (see RANKERS).
+    max_correlation: skip a signal whose 60-day return correlation with any held or
+    already-chosen stock is above this. eligible(symbol, day): who may be bought that day.
+    candidates_by_day: precomputed signals (precompute_candidates) to share across runs."""
     indicators = {s: Indicators.of(b) for s, b in stocks.items()}
+    if candidates_by_day is None:
+        candidates_by_day = precompute_candidates(stocks, spy, strategy, ranker, eligible, indicators)
+    returns = daily_returns(stocks) if max_correlation is not None else {}
     index = {s: {bar.day.isoformat(): i for i, bar in enumerate(b)} for s, b in stocks.items()}
     spy_sma = sma([b.close for b in spy], 200)
     start = next((i for i, v in enumerate(spy_sma) if v is not None), len(spy))
@@ -238,26 +341,30 @@ def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, r
         if block:
             result.blocked_days["drawdown halt" if halted else "daily loss"] += 1
         elif offset + 1 < len(calendar):
-            spy_ok = market_ok(calendar, spy_sma[start:], offset)
-            candidates = []
-            for symbol, bars in stocks.items():
-                i = index[symbol].get(day)
-                if i is None or symbol in positions:
-                    continue
-                candidate = entry_signal(strategy, symbol, bars, indicators[symbol], i, spy_ok)
-                if candidate:
-                    candidates.append(candidate)
-            candidates.sort(key=lambda c: (c.rank, c.symbol))
+            candidates = sorted((c for c in candidates_by_day.get(day, ()) if c.symbol not in positions),
+                                key=lambda c: (c.rank, c.symbol))
+            result.signals_seen += len(candidates)
+            # the window reaches back into the warm-up period, so the cap works from day one
+            k = start + offset
+            window = [b.day.isoformat() for b in spy[max(0, k - correlation_days + 1): k + 1]]
+            chosen = list(positions)
             slots = rules.max_positions - len(positions)
             planned_gross, planned_cash = gross, cash
             for candidate in candidates:
                 if slots <= 0:
                     break
+                if max_correlation is not None and any(
+                        (c := correlation(returns[candidate.symbol], returns[other], window)) is not None
+                        and c > max_correlation for other in chosen):
+                    result.skipped_correlated += 1
+                    continue
                 qty = position_size(rules, equity, planned_cash, planned_gross, candidate.close,
                                     candidate.close - candidate.stop)
                 if qty < 1:
                     continue
                 pending_entries.append((candidate, qty))
+                chosen.append(candidate.symbol)
+                result.signals_taken += 1
                 slots -= 1
                 planned_gross += qty * candidate.close
                 planned_cash -= qty * costs.buy_price(candidate.close)
