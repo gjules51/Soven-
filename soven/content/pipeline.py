@@ -58,7 +58,13 @@ class ContentPipeline:
         calendar=None,
         safety=None,
         output_dir=OUTPUT_DIR,
+        insights="",
+        hook_styles=None,
     ):
+        # From soven.content.performance: what worked before, and which
+        # kind of opening line each of today's Shorts should try.
+        self.insights = insights
+        self.hook_styles = list(hook_styles or [])
         self.calendar = calendar or OrthodoxCalendar()
         self.writer = ScriptWriter(router)
         self.safety = safety or ContentSafety()
@@ -81,9 +87,11 @@ class ContentPipeline:
             # Tell each Short what the earlier ones already covered, so the
             # three videos never repeat the same story or opening line.
             earlier = [p["script"] for p in packages if p.get("script")]
+            style = (self.hook_styles[slot - 1]
+                     if slot <= len(self.hook_styles) else "")
             packages.append(
                 self._make(calendar_day, day, "short", angle, f"short-{slot}",
-                           earlier=earlier)
+                           earlier=earlier, hook_style=style)
             )
 
         if include_long:
@@ -93,7 +101,8 @@ class ContentPipeline:
 
         return packages
 
-    def _make(self, calendar_day, day, fmt, angle, slot, earlier=None) -> dict:
+    def _make(self, calendar_day, day, fmt, angle, slot, earlier=None,
+              hook_style="") -> dict:
         package = {
             "id": f"{day.isoformat()}-{slot}",
             "date": day.isoformat(),
@@ -117,7 +126,9 @@ class ContentPipeline:
         for attempt in range(1 + REWRITES):
             try:
                 script = self.writer.write(calendar_day, fmt=fmt, angle=angle,
-                                           earlier=earlier, rejected=rejected)
+                                           earlier=earlier, rejected=rejected,
+                                           insights=self.insights,
+                                           hook_style=hook_style)
             except ScriptParseError as error:
                 logger.error(f"Script failed for {package['id']}: {error}")
                 package.update(status="failed", problems=[str(error)])

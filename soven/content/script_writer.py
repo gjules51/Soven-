@@ -61,6 +61,7 @@ class Script:
     scenes: list = field(default_factory=list)
     format: str = "short"
     angle: str = ""
+    hook_style: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -104,8 +105,18 @@ def rejected_note(problems) -> str:
     )
 
 
+def style_note(hook_style: str) -> str:
+    from soven.content.performance import HOOK_STYLES
+
+    if hook_style not in HOOK_STYLES:
+        return ""
+    return (f"- Opening style for this video: {hook_style}, that is "
+            f"{HOOK_STYLES[hook_style]}. It must still be true and fit the story.\n")
+
+
 def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
-                 earlier=None, rejected=None) -> str:
+                 earlier=None, rejected=None, insights: str = "",
+                 hook_style: str = "") -> str:
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -152,7 +163,7 @@ RULES
 - Faithful to Orthodox teaching, reverent tone, no sensationalism,
   no attacks on other Christians or other faiths.
 - hook: one short opening line that makes people keep watching.
-- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
+{style_note(hook_style) if fmt == "short" else ""}- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
   Plain sentences only: no headings, stage directions, or brackets.
 - The hook is spoken first and the narration carries straight on from it,
   so the narration must NOT repeat or restate the hook. Never say the same
@@ -185,6 +196,7 @@ RULES
   before an icon corner lit by a vigil lamp").
   No text, letters or words in the pictures.
 
+{insights if fmt == "short" else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
 description, tags, icon_subject, visual_keywords, scenes
@@ -241,9 +253,10 @@ class ScriptWriter:
         self.attempts = attempts
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
-              earlier=None, rejected=None) -> Script:
+              earlier=None, rejected=None, insights="", hook_style="") -> Script:
         prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier,
-                              rejected=rejected)
+                              rejected=rejected, insights=insights,
+                              hook_style=hook_style)
         last_error = None
 
         for _ in range(self.attempts):
@@ -253,6 +266,7 @@ class ScriptWriter:
                 script = parse_script(response)
                 script.format = fmt
                 script.angle = angle if fmt == "short" else "gospel"
+                script.hook_style = hook_style if fmt == "short" else ""
                 return script
             except ScriptParseError as error:
                 last_error = error
