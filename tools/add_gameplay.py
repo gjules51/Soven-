@@ -37,7 +37,12 @@ def direct_link(url: str) -> str:
 def download(url: str, out: Path) -> Path:
     if "drive.google.com" in url:
         import gdown
-        if not gdown.download(url, str(out), fuzzy=True, quiet=False):
+        found = re.search(r"/d/([\w-]{20,})|[?&]id=([\w-]{20,})", url)
+        if not found:
+            sys.exit("That Google Drive link has no file in it. In Drive: "
+                     "Share > Copy link on the video itself.")
+        file_id = found.group(1) or found.group(2)
+        if not gdown.download(id=file_id, output=str(out), quiet=False):
             sys.exit("Google Drive download failed: is the link set to "
                      "'Anyone with the link'?")
         return out
