@@ -24,6 +24,9 @@ on:
         description: "How many clips (blank = CLIPS_PER_DAY, default 4)"
         required: false
 
+permissions:
+  contents: write  # to save stats/clips.jsonl and the report (for learning)
+
 concurrency:
   group: streamer-clips
   cancel-in-progress: false
@@ -85,6 +88,22 @@ jobs:
             post-now) ARGS="$ARGS --now" ;;
           esac
           python -m soven.content.clips $ARGS
+
+      # Learning: what was posted and how it did, saved to the repo so the
+      # next run can read it. stats/clips-report.md is the readable summary.
+      - name: Save clip stats
+        if: always() && ((inputs.mode || 'post') == 'post' || inputs.mode == 'post-now')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/clips.jsonl stats/clips-report.md 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Clip stats $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep 5
+          done
+          echo "Could not save clip stats"; exit 1
 
       - name: Save posted-clips list
         if: always() && hashFiles('data/clips/posted.json') != ''

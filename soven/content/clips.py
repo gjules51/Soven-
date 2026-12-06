@@ -184,9 +184,11 @@ def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
 
 
 def pick_clips(sources, count: int, posted: dict, now=None,
-               trend_names=None) -> list[Clip]:
-    """The day's clips: most-viewed first, at most one per streamer (also
-    across platforms). A platform that fails is skipped, not fatal."""
+               trend_names=None, learned=None) -> list[Clip]:
+    """The day's clips, at most one per streamer (also across platforms):
+    most-viewed first, or, once there are stats, ranked by what has done
+    well on this account (see clip_learning). A platform that fails is
+    skipped, not fatal."""
 
     now = now or datetime.now(timezone.utc)
     blocked = set(_list("CLIPS_BLOCKED"))
@@ -216,7 +218,12 @@ def pick_clips(sources, count: int, posted: dict, now=None,
                         best[login] = clip
                     break  # this streamer's best unposted clip here
 
-    return sorted(best.values(), key=lambda c: -c.views)[:count]
+    from soven.content.clip_learning import Learned, rank
+    return rank(list(best.values()), count, learned or Learned([]), clip_kind)
+
+
+def clip_kind(clip: Clip) -> str:
+    return "talking" if is_talk(clip) else "gameplay"
 
 
 def youtube_trend_names() -> list[str]:
@@ -265,17 +272,22 @@ def shorts_title(clip: Clip, hook: str | None = None) -> str:
     return youtube_title(f"{title} #shorts" if len(title) <= 92 else title)
 
 
-def write_hook(clip: Clip, router=None) -> str:
-    """A short, punchy on-screen line. Falls back to the clip's own title."""
+def write_hook(clip: Clip, router=None, style: str = "", note: str = "") -> str:
+    """A short, punchy on-screen line. Falls back to the clip's own title.
+    style: a kind of hook to use; note: what has worked on this account."""
 
     if router is None or not os.getenv("ANTHROPIC_API_KEY"):
         return clip.title
+    from soven.content.clip_learning import HOOK_STYLES
     prompt = (
         "Write ONE short hook (max 8 words) to put on top of a viral "
         f"streamer clip. Streamer: {clip.broadcaster}. Game: {clip.game or 'n/a'}. "
         f"Clip title: \"{clip.title}\". Make people want to watch to the end. "
-        "No hashtags, no emojis, no quotes, no clickbait lies, don't invent "
+        + (f"Kind of hook to use: {style}: {HOOK_STYLES[style]}. "
+           if style in HOOK_STYLES else "")
+        + "No hashtags, no emojis, no quotes, no clickbait lies, don't invent "
         "facts that aren't in the title. Reply with the hook only."
+        + (f"\n\n{note}" if note else "")
     )
     try:
         hook = str(router.route("content", prompt)).strip().strip('"').splitlines()[0]
@@ -640,13 +652,27 @@ def main(argv=None) -> int:
         if poster is None:
             return 1
 
+    from soven.content import clip_learning
+    learned = clip_learning.Learned([])
+    if poster:
+        try:
+            learned = clip_learning.learn(poster)
+            clip_learning.report(learned)
+        except Exception as error:
+            print(f"Couldn't read clip stats from Buffer: {error}")
+            if "insight" in str(error).lower() or "scope" in str(error).lower():
+                print("The clips Buffer API key may need the insights/analytics "
+                      "permission: make a new key with it and update "
+                      "BUFFER_CLIPS_API_KEY.")
+
     posted = load_posted()
     sources = default_sources()
     if not sources:
         print("No clip sources: add TWITCH_CLIENT_ID/TWITCH_CLIENT_SECRET "
               "or allow Kick in CLIPS_SOURCES.")
         return 1
-    clips = pick_clips(sources, count, posted, trend_names=youtube_trend_names())
+    clips = pick_clips(sources, count, posted, trend_names=youtube_trend_names(),
+                       learned=learned)
     if not clips:
         print("No new clips found.")
         return 1
@@ -668,7 +694,8 @@ def main(argv=None) -> int:
 
     for index, clip in enumerate(clips):
         try:
-            hook = write_hook(clip, router)
+            style = learned.hook_style(index, len(clips), today)
+            hook = write_hook(clip, router, style, learned.hook_note())
             raw = download(clip, work / clip.id / "source.mp4")
             background = (background_for(clip, work / clip.id)
                           if wants_split(clip) else None)
@@ -686,11 +713,19 @@ def main(argv=None) -> int:
                                       caption=caption(clip, hook),
                                       title=shorts_title(clip, hook),
                                       youtube_category="24" if is_talk(clip) else "20")
-                record.update(buffer=results, due_at=due)
+                record.update(buffer=results, due_at=due, hook_style=style)
                 for service, result in results.items():
                     print(f"[{service}] {clip.id}: {result} (goes live {due or 'now'})")
                 posted[clip.id] = today.isoformat()
                 save_posted(posted)
+                from soven.content.video_builder import media_duration
+                try:
+                    seconds = media_duration(video)
+                except Exception:
+                    seconds = min(clip.seconds, MAX_CLIP_SECONDS)
+                clip_learning.record(clip_learning.entry_for(
+                    clip, clip_kind(clip), hook, style, seconds, due, results,
+                    "split" if background else "full"))
 
             (DATA_DIR / f"{clip.id}.json").write_text(json.dumps(record, indent=1))
         except Exception as error:
