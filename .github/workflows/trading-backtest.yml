@@ -2,7 +2,8 @@ name: Trading backtest
 
 # Backtests strategies at 1.5R, 2R and 3R on Alpaca data.
 #   mode intraday: 5-minute bars, every trade closed the same day
-#   mode swing:    daily bars, trades held up to max_hold days
+#   mode swing:    daily bars, trades held up to max_hold days, plus the swing
+#                  validation report (soven/trading/swing_validate.py)
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -30,6 +31,9 @@ on:
       max_hold:
         description: "Swing only: longest a trade is held, in trading days"
         default: "15"
+      feed:
+        description: "Alpaca data feed: sip (all exchanges, longer history; falls back to iex) or iex"
+        default: "sip"
 
 jobs:
   backtest:
@@ -38,6 +42,7 @@ jobs:
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ALPACA_DATA_FEED: ${{ inputs.feed || 'sip' }}
       SWING: ${{ inputs.mode == 'swing' && '1' || '' }}
       UNIVERSE: ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
       STRATEGIES: ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }}
@@ -51,7 +56,7 @@ jobs:
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
-              --timeframe 1Day --days ${{ inputs.days || '2500' }} --out data/daily
+              --timeframe 1Day --days ${{ inputs.days || '3700' }} --out data/daily
           else
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
               --days ${{ inputs.days || '730' }}
@@ -68,9 +73,17 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           awk '/^== / && !/ALL STOCKS/ {exit} {print}' backtest.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Swing validation report
+        if: inputs.mode == 'swing'
+        run: |
+          python -m soven.trading.swing_validate data/daily --out swing_report.md --json swing_report.json
+          cat swing_report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: backtest-results-${{ inputs.mode }}
           path: |
             backtest.txt
             backtest.json
+            swing_report.md
+            swing_report.json
+          if-no-files-found: ignore

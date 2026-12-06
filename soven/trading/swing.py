@@ -96,6 +96,7 @@ class Indicators:
     rsi2: list
     high20: list     # highest high of the 20 days BEFORE each day
     vol20: list      # average volume of the 20 days BEFORE each day
+    sma5: list = None  # for Connors' exit (close above the 5-day average)
 
     @classmethod
     def of(cls, bars: list[Bar]) -> "Indicators":
@@ -104,7 +105,7 @@ class Indicators:
         high20 = [max(b.high for b in bars[i - 20:i]) if i >= 20 else None for i in range(len(bars))]
         vol_avg = sma(volumes, 20)
         return cls(sma(closes, 50), sma(closes, 200), ema(closes, 20), atr(bars), rsi(closes),
-                   high20, [None] + vol_avg[:-1])
+                   high20, [None] + vol_avg[:-1], sma(closes, 5))
 
 
 # ---- entry rules -------------------------------------------------------

@@ -68,7 +68,14 @@ class Alpaca:
         }
         result = []
         while True:
-            page = self._request("GET", f"{DATA_URL}/v2/stocks/{symbol}/bars", params=params)
+            try:
+                page = self._request("GET", f"{DATA_URL}/v2/stocks/{symbol}/bars", params=params)
+            except AlpacaError as error:
+                if self.feed != "sip" or "403" not in str(error) and "subscription" not in str(error).lower():
+                    raise
+                print("SIP data not available on this Alpaca plan; using the free IEX feed instead.")
+                self.feed = params["feed"] = "iex"
+                continue
             for raw in page.get("bars") or []:
                 when = datetime.fromisoformat(raw["t"].replace("Z", "+00:00")).astimezone(NEW_YORK)
                 if regular_hours_only and not (MARKET_OPEN <= when.time() < MARKET_CLOSE):
@@ -102,6 +109,27 @@ class Alpaca:
             "take_profit": {"limit_price": f"{target:.2f}"},
             "stop_loss": {"stop_price": f"{stop:.2f}"},
         })
+
+    def orders(self, status: str = "open", after: datetime | None = None, limit: int = 500) -> list[dict]:
+        """Orders with bracket/OCO legs nested under their parent."""
+        params = {"status": status, "limit": limit, "nested": "true", "direction": "asc"}
+        if after:
+            params["after"] = after.isoformat()
+        return self._request("GET", f"{PAPER_URL}/v2/orders", params=params)
+
+    def order(self, order_id: str) -> dict:
+        return self._request("GET", f"{PAPER_URL}/v2/orders/{order_id}")
+
+    def cancel_order(self, order_id: str) -> None:
+        self._request("DELETE", f"{PAPER_URL}/v2/orders/{order_id}")
+
+    def submit_order(self, payload: dict) -> dict:
+        """Any order type, always to the paper account."""
+        return self._request("POST", f"{PAPER_URL}/v2/orders", json=payload)
+
+    def portfolio_history(self, period: str = "1A", timeframe: str = "1D") -> dict:
+        return self._request("GET", f"{PAPER_URL}/v2/account/portfolio/history",
+                             params={"period": period, "timeframe": timeframe})
 
     def close_everything(self) -> None:
         self._request("DELETE", f"{PAPER_URL}/v2/orders")
