@@ -182,4 +182,11 @@ only, trades held up to 15 days (`--max-hold`), stop 2x ATR, targets 1.5R/2R/3R:
 Locally: `python -m soven.trading.fetch --universe active100 --timeframe 1Day --days 2500 --out data/daily`
 then `python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv`.
 
+**Swing engine (stage 1)** — `swing_engine.py`, `swing_portfolio.py`,
+`swing_validate.py` and `swing_paper.py`: the RSI(2) pullback with the SPY
+filter, four exit rules (including Connors' original close-above-5-day-average
+exit), validation against a buy-any-day baseline, a $100k portfolio backtest
+and an end-of-day paper trader that holds overnight. Results and limitations:
+[docs/SWING_RESULTS.md](docs/SWING_RESULTS.md).
+
 Orders only go to Alpaca's paper endpoint; live trading is not built in.
