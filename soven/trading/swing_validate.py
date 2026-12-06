@@ -180,7 +180,13 @@ def validate(data_dir: Path, exits=tuple(EXITS), rules: PortfolioRules = Portfol
                "losses are limited only by the exit rule.\n")
     out.append(table(["exit", "stop exits", "gapped through stop", "avg R of gapped stops",
                       "worst trade (R)", "trades worse than -1.5R"], rows) + "\n")
-    worst = sorted((t for name in exits for t in results[(STRATEGY, name)]), key=lambda t: t.r)[:10]
+    unique = {}
+    for name in exits:
+        for t in results[(STRATEGY, name)]:
+            key = (t.symbol, t.day, t.exit_day)
+            if key not in unique or t.r < unique[key].r:
+                unique[key] = t
+    worst = sorted(unique.values(), key=lambda t: t.r)[:10]
     out.append("Worst strategy trades across all exits (check these for data errors such as unadjusted splits):\n")
     out.append(table(["exit day", "stock", "entry", "exit", "R", "how it ended"],
                      [[t.exit_day, t.symbol, f"{t.entry:.2f}", f"{t.exit:.2f}", f"{t.r:+.2f}",

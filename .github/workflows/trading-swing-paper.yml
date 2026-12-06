@@ -8,7 +8,9 @@ name: Trading swing paper
 # Off until you turn it on: Settings > Secrets and variables > Actions > Variables
 #   SOVEN_SWING_ENABLED = 1
 # Optional: SOVEN_SWING_EXIT (default connors-stop), SOVEN_SWING_UNIVERSE (active100),
-#   SOVEN_SWING_MAX_POSITIONS (8), SOVEN_SWING_RISK (0.01).
+#   SOVEN_SWING_MAX_POSITIONS (8), SOVEN_SWING_RISK (0.01), SOVEN_SWING_MAX_DRAWDOWN (0.20).
+# After a 20% drawdown the trader stops opening trades until a human acts
+# (raise SOVEN_SWING_MAX_DRAWDOWN deliberately, or reset the paper account).
 # Emergency stop for this workflow: SOVEN_TRADING_PAUSED = 1
 
 on:
@@ -54,6 +56,7 @@ jobs:
           --universe ${{ vars.SOVEN_SWING_UNIVERSE || 'active100' }}
           --max-positions ${{ vars.SOVEN_SWING_MAX_POSITIONS || '8' }}
           --risk ${{ vars.SOVEN_SWING_RISK || '0.01' }}
+          --max-drawdown ${{ vars.SOVEN_SWING_MAX_DRAWDOWN || '0.20' }}
           --mode ${{ inputs.mode || 'auto' }}
           ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
       - uses: actions/upload-artifact@v4

@@ -380,10 +380,13 @@ def main(argv=None):
     parser.add_argument("--mode", default="auto", choices=["auto", "evening", "morning"])
     parser.add_argument("--max-positions", type=int, default=PortfolioRules.max_positions)
     parser.add_argument("--risk", type=float, default=PortfolioRules.risk_per_trade)
+    parser.add_argument("--max-drawdown", type=float, default=PortfolioRules.max_drawdown,
+                        help="Stop opening trades this far below the equity peak (human reset)")
     parser.add_argument("--dry-run", action="store_true", help="Decide and report, send no orders")
     args = parser.parse_args(argv)
 
-    rules = PortfolioRules(risk_per_trade=args.risk, max_positions=args.max_positions)
+    rules = PortfolioRules(risk_per_trade=args.risk, max_positions=args.max_positions,
+                           max_drawdown=args.max_drawdown)
     trader = SwingPaperTrader(Alpaca(), universe(args.universe), EXITS[args.exit], rules=rules,
                               dry_run=args.dry_run)
     summary = trader.run(args.mode)
