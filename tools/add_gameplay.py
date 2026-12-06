@@ -37,7 +37,12 @@ def direct_link(url: str) -> str:
 def download(url: str, out: Path) -> Path:
     if "drive.google.com" in url:
         import gdown
-        if not gdown.download(url, str(out), fuzzy=True, quiet=False):
+        found = re.search(r"/d/([\w-]{20,})|[?&]id=([\w-]{20,})", url)
+        if not found:
+            sys.exit("That Google Drive link has no file in it. In Drive: "
+                     "Share > Copy link on the video itself.")
+        file_id = found.group(1) or found.group(2)
+        if not gdown.download(id=file_id, output=str(out), quiet=False):
             sys.exit("Google Drive download failed: is the link set to "
                      "'Anyone with the link'?")
         return out
@@ -78,7 +83,12 @@ def main(argv=None) -> int:
     if len(argv) < 1:
         print(__doc__)
         return 1
-    url, name = argv[0], safe_name(argv[1] if len(argv) > 1 else "gameplay")
+    url, name = argv[0].strip(), safe_name(argv[1] if len(argv) > 1 else "gameplay")
+    if not url.lower().startswith(("http://", "https://")):
+        # Not echoed: a wrong paste can be a password or API key.
+        print("The link box doesn't hold a link. Paste the share link, which "
+              "starts with https:// (in Google Drive: Share > Copy link).")
+        return 1
     with tempfile.TemporaryDirectory() as tmp:
         source = download(url, Path(tmp) / "source")
         pieces = convert(source, name)

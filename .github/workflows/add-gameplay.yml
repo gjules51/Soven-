@@ -28,16 +28,18 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install requests gdown
+      # The link is read from the run's inputs, not passed through env:, so it
+      # isn't printed in the log (in case something else gets pasted by mistake).
       - name: Download and convert
-        env:
-          LINK: ${{ inputs.link }}
-          NAME: ${{ inputs.name }}
-        run: python tools/add_gameplay.py "$LINK" "$NAME"
+        run: |
+          LINK=$(jq -r '.inputs.link // ""' "$GITHUB_EVENT_PATH")
+          NAME=$(jq -r '.inputs.name // "gameplay"' "$GITHUB_EVENT_PATH")
+          python tools/add_gameplay.py "$LINK" "$NAME"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gameplay
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
-          git commit -m "Add gameplay footage: ${{ inputs.name }}"
+          git commit -m "Add gameplay footage"
           git push origin HEAD:${{ github.ref_name }}
