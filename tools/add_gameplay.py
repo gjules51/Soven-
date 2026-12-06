@@ -78,7 +78,12 @@ def main(argv=None) -> int:
     if len(argv) < 1:
         print(__doc__)
         return 1
-    url, name = argv[0], safe_name(argv[1] if len(argv) > 1 else "gameplay")
+    url, name = argv[0].strip(), safe_name(argv[1] if len(argv) > 1 else "gameplay")
+    if not url.lower().startswith(("http://", "https://")):
+        # Not echoed: a wrong paste can be a password or API key.
+        print("The link box doesn't hold a link. Paste the share link, which "
+              "starts with https:// (in Google Drive: Share > Copy link).")
+        return 1
     with tempfile.TemporaryDirectory() as tmp:
         source = download(url, Path(tmp) / "source")
         pieces = convert(source, name)
