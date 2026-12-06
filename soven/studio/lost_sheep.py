@@ -1,0 +1,374 @@
+"""
+LOST SHEEP: meaningful Orthodox Christian videos (3-5 a day).
+
+    research    SubjectResearcher (research.py): the day's saint, readings and
+                feast from the Orthodox calendar, plus subjects it discovers
+                and grounds in real texts (Church Fathers, lives of the
+                saints, scripture study, Christian philosophy, reflections);
+                never repeats a subject within a year
+    production  SermonMaker: Claude writes from the sources only, the
+                fact-checker sends back bad drafts, then voice, painted
+                scenes (visual storytelling), music, video
+    quality     LostSheepInspector: the fact-check again on the final script,
+                no repeated titles, and the video itself (size, length,
+                sound, black frames)
+    publishing  LostSheepPublisher: YouTube (scheduled), TikTok, Instagram
+                and Facebook through Buffer, under YouTube's daily upload quota
+    analytics   LostSheepAnalyst: views and watch time per format, how many a
+                day (LOST_SHEEP_DAILY_MIN..LOST_SHEEP_DAILY_MAX), report
+
+Sundays (or --long): plus the long Gospel video, as before.
+
+    python -m soven.studio lost-sheep                # today
+    python -m soven.studio lost-sheep --list         # show today's subjects
+    python -m soven.studio lost-sheep --build        # make videos, don't post
+    python -m soven.studio lost-sheep --date 2026-12-06 --long
+"""
+
+import json
+import os
+import re
+from datetime import date as date_type, datetime, timezone
+from pathlib import Path
+
+from soven.content import clip_learning, performance
+from soven.studio.core import (
+    AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
+    PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
+)
+from soven.studio.quality import video_problems
+from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
+
+CHANNEL = "lost-sheep"
+REPORT = FOLDER / "report.md"
+
+# YouTube's default API quota (10,000 units a day) covers 6 uploads.
+DEFAULT_CAPS = {"youtube": 6}
+
+FEATURES = {
+    "angle": "Formats",
+    "hook_style": "Kinds of opening",
+    "length": "Video length",
+    "hour": "Posting hour (UTC)",
+}
+
+
+def length_bucket(seconds: float) -> str:
+    if not seconds:
+        return ""
+    if seconds < 45:
+        return "under 45s"
+    if seconds < 60:
+        return "45-60s"
+    return "60s+"
+
+
+def spread_hours(hours: list[int], count: int) -> list[int]:
+    """At least count posting hours: fills the biggest gaps first."""
+
+    hours = sorted(set(h for h in hours if 0 <= h <= 23)) or [13]
+    while len(hours) < count:
+        if len(hours) == 1:
+            hours.append(min(23, hours[0] + 5) if hours[0] < 23 else hours[0] - 5)
+            hours.sort()
+            continue
+        gap, index = max((hours[i + 1] - hours[i], i) for i in range(len(hours) - 1))
+        if gap < 2:
+            break
+        hours.insert(index + 1, hours[index] + gap // 2)
+    return hours
+
+
+def _normal(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+class SermonMaker(ProductionAgent):
+    summary = ("Writes from the sources only (fact-checked, rewritten when "
+               "blocked), then voice, painted scenes, music and video.")
+
+    def __init__(self, channel, router, workroot=None):
+        super().__init__(channel)
+        self.router = router
+        self.workroot = workroot
+        self.pipeline = None
+        self.voice = self.finder = None
+        self.earlier = []
+
+    def _setup(self, plan):
+        if self.pipeline is None:
+            from soven.content.pipeline import ContentPipeline
+            self.pipeline = ContentPipeline(self.router,
+                                            insights=getattr(plan.learned, "note", ""))
+
+    def write(self, item, plan) -> dict:
+        self._setup(plan)
+        fmt = item.data.get("fmt", "short")
+        index = item.data.get("index", 0)
+        style = plan.learned.hook_style(index, plan.batch, plan.day) if fmt == "short" else ""
+        slot = "long" if fmt == "long" else f"short-{plan.done + index + 1}"
+        package = self.pipeline._make(
+            item.data["pack"], plan.day, fmt, item.data["angle"], slot,
+            earlier=self.earlier if fmt == "short" else None, hook_style=style,
+            brief=item.data.get("brief", ""), subject=item.subject)
+        item.data["package"] = package
+        return package
+
+    def produce(self, item, plan):
+        package = self.write(item, plan)
+        if package["status"] != "approved":
+            return item  # quality control turns it down with the reasons
+        if self.voice is None:
+            from soven.content.visuals import VisualFinder
+            from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
+            self.voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
+            self.finder = VisualFinder()
+        from soven.content import daily_run
+        workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
+        video = daily_run.produce(package, self.voice, self.finder, workroot)
+        package["video_path"] = item.data["video"] = str(video)
+        self.pipeline.save(package)
+        self.earlier.append(package["script"])
+        plan.journal.note("made", item.id, f"{item.data['angle']}: "
+                                           f"{package['script'].get('title', '')}")
+        return item
+
+
+class LostSheepInspector(QualityAgent):
+    summary = "Fact-checks the final script against its sources and checks the video."
+
+    def __init__(self, channel, history=performance.HISTORY):
+        super().__init__(channel)
+        self.history = history
+
+    def inspect(self, item, plan):
+        from soven.content.safety import ContentSafety
+        from soven.content.script_writer import Script
+
+        package = item.data.get("package") or {}
+        if package.get("status") != "approved":
+            return Verdict(False, [f"script {package.get('status', 'missing')}"]
+                           + list(package.get("problems") or []))
+        script = package["script"]
+        problems = list(ContentSafety().review(Script(**script), item.data["pack"]).problems)
+        long_form = package.get("format") == "long"
+        if not long_form:
+            titles = {_normal(v.get("title")) for v in performance.load_history(self.history)}
+            if _normal(script.get("title")) in titles:
+                problems.append("Same title as an earlier video.")
+        size = (1920, 1080, 240, 1500) if long_form else (1080, 1920, 15, 179)
+        problems += video_problems(item.data.get("video", ""), *size)
+        return Verdict(not problems, problems)
+
+
+class LostSheepPublisher(PublishingAgent):
+    summary = "Posts to YouTube (scheduled) and TikTok/Instagram/Facebook through Buffer."
+
+    def __init__(self, channel, uploader=None, buffer=None, tiktok=None, limits=None,
+                 privacy="public"):
+        super().__init__(channel)
+        self.uploader, self.buffer, self.tiktok = uploader, buffer, tiktok
+        self.limits, self.privacy = limits, privacy
+
+    def ready(self):
+        return any((self.uploader, self.buffer, self.tiktok))
+
+    def publish(self, item, slot, plan):
+        from soven.content import daily_run
+
+        package = item.data["package"]
+        video = Path(item.data["video"])
+        short = package["format"] == "short"
+        if plan.now:
+            publish_at = None
+        elif short:
+            publish_at = plan.slots[slot] if slot < len(plan.slots) else None
+        else:
+            publish_at = daily_run.schedule_for(package, 0)
+        package["publish_at"] = publish_at
+        results = {}
+
+        if self.uploader and (not short or plan.allowance.get("youtube", 1) > 0):
+            try:
+                video_id = self.uploader.upload(video, package, privacy=self.privacy,
+                                                publish_at=publish_at)
+                package["youtube_id"] = results["youtube"] = video_id
+            except Exception as error:
+                results["youtube"] = f"error: {error}"
+                if is_limit_error(error) and self.limits:
+                    self.limits.hit("youtube", plan.extra.get("youtube_used", 0), plan.day)
+                    plan.allowance["youtube"] = 0
+                    plan.journal.note("limit", item.id, f"youtube: {error}")
+        elif self.uploader:
+            plan.journal.note("held back", item.id, "youtube: daily upload quota")
+
+        if self.buffer and short:
+            try:
+                posted = self.buffer.post(video, package, due_at=publish_at)
+                package["buffer"] = posted
+                results.update(posted)
+            except Exception as error:
+                package["buffer_error"] = results["buffer"] = f"error: {error}"
+
+        if self.tiktok and short:
+            try:
+                package["tiktok_publish_id"] = results["tiktok"] = self.tiktok.upload(
+                    video, package)
+            except Exception as error:
+                package["tiktok_error"] = results["tiktok"] = f"error: {error}"
+
+        if not str(results.get("youtube", "error")).startswith("error"):
+            plan.extra["youtube_used"] = plan.extra.get("youtube_used", 0) + 1
+        Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        return results
+
+
+class LostSheepAnalyst(AnalyticsAgent):
+    summary = "Learns which formats and openings hold people, sets the daily volume, reports."
+
+    def __init__(self, channel, buffer, limits, researcher, day=None,
+                 history=performance.HISTORY, report_path=REPORT, long_day=False):
+        super().__init__(channel)
+        self.buffer, self.limits, self.researcher = buffer, limits, researcher
+        self.day = day
+        self.history, self.report_path = history, report_path
+        self.long_day = long_day
+
+    def _learned(self, scored):
+        for video in scored:
+            video.setdefault("length", length_bucket(video.get("seconds") or 0))
+        learned = clip_learning.Learned(scored, features=FEATURES, pick_keys=("angle",),
+                                        hook_styles=performance.HOOK_STYLES)
+        learned.note = performance.insights_note(scored)
+        return learned
+
+    def learn(self):
+        if self.buffer is None:
+            return self.empty()
+        videos = performance.load_history(self.history)
+        scored = performance.score(videos, performance.fetch_metrics(self.buffer)) \
+            if videos else []
+        print(f"Learning from {len(scored)} Lost Sheep videos with stats")
+        return self._learned(scored)
+
+    def empty(self):
+        return self._learned([])
+
+    def plan(self, learned, mode, count, now):
+        day = self.day or datetime.now(timezone.utc).date()
+        low = env_int("LOST_SHEEP_DAILY_MIN", 3)
+        high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
+        target, reason = clip_learning.plan_volume(learned.scored, low, high)
+        today = [v for v in performance.load_history(self.history)
+                 if v.get("date") == day.isoformat()]
+        done = len(today)
+        if count:
+            batch, reason = count, f"asked for {count}"
+        elif now:
+            batch, reason = 1, "post-now test"
+        else:
+            batch = max(0, target - done)
+        hours = spread_hours([int(h) for h in (
+            os.getenv("SOVEN_PUBLISH_HOURS_UTC") or "12,15,18,21,23").split(",")
+            if h.strip().isdigit()], done + batch)
+        from soven.content.daily_run import publish_time
+        slots = [publish_time(day, hours[(done + i) % len(hours)]) for i in range(batch)]
+        allowance = {}
+        cap = self.limits.cap("youtube", day) if self.limits else None
+        if cap is not None:
+            used = sum(1 for v in today if v.get("youtube_id"))
+            allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
+        return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
+                    allowance, extra={"youtube_used": 0})
+
+    def record(self, item, plan):
+        package = item.data["package"]
+        if package.get("format") == "short":
+            performance.record([package], self.history)
+        self.researcher.remember(item.subject, plan.day)
+
+    def report(self, learned, plan):
+        made = plan.done + (plan.journal.count("published") if plan.journal else 0)
+        formats = ", ".join(f"{PILLARS[k]['label']} {v:.2f}" for k, v in sorted(
+            learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
+            if k in PILLARS) or "not enough stats yet"
+        clip_learning.report(
+            learned, self.report_path, title="Lost Sheep: what's working",
+            platforms="TikTok + Instagram + Facebook", extra=[
+                f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
+                "", f"**Formats (1.00 = average):** {formats}", ""])
+
+
+def build(day=None, privacy="public", connect=True, long_day=False, router=None):
+    """The five Lost Sheep agents and their operator. connect=False builds
+    without logging in anywhere (list and build runs)."""
+
+    uploader = buffer = tiktok = None
+    journal_notes = []
+    if connect:
+        from soven.content import buffer_poster, tiktok_uploader, youtube_uploader
+        if youtube_uploader.check():
+            uploader = youtube_uploader.YouTubeUploader()
+        else:
+            journal_notes.append("YouTube login failed: posting to the other apps only.")
+        if buffer_poster.enabled() and buffer_poster.check():
+            buffer = buffer_poster.BufferPoster()
+        if not (buffer and "tiktok" in buffer.services()):
+            if tiktok_uploader.enabled() and tiktok_uploader.check():
+                tiktok = tiktok_uploader.TikTokUploader()
+    if router is None:
+        from soven.runtime import create_runtime
+        router = create_runtime().router
+
+    limits = PlatformLimits(OPS_DIR / f"{CHANNEL}-limits.json", DEFAULT_CAPS,
+                            "LOST_SHEEP_DAILY_CAPS")
+    researcher = SubjectResearcher(CHANNEL, router=router)
+    operator = Operator(
+        CHANNEL, researcher, SermonMaker(CHANNEL, router), LostSheepInspector(CHANNEL),
+        LostSheepPublisher(CHANNEL, uploader, buffer, tiktok, limits, privacy),
+        LostSheepAnalyst(CHANNEL, buffer, limits, researcher, day, long_day=long_day))
+    for note in journal_notes:
+        operator.journal.attention(note)
+    return operator
+
+
+def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
+    """The long Gospel video (Sundays): same production, checks, publishing."""
+
+    researcher = operator.research
+    calendar_day = researcher.calendar.get_day(plan.day)
+    item = Item(f"long-{plan.day.isoformat()}",
+                {"pillar": "gospel", "title": calendar_day.title, "found_by": "calendar"},
+                {"angle": "gospel"},
+                {"pack": calendar_day, "angle": "gospel", "fmt": "long", "index": 0})
+    journal = operator.journal
+    try:
+        operator.production.produce(item, plan)
+    except Exception as error:
+        journal.note("failed", item.id, f"production: {error}")
+        return False
+    verdict = operator.quality.inspect(item, plan)
+    if not verdict.passed:
+        journal.note("rejected", item.id, "; ".join(verdict.problems))
+        return False
+    if mode == "build":
+        journal.note("built", item.id, item.data["video"])
+        return True
+    results = operator.publishing.publish(item, 0, plan)
+    journal.note("published", item.id, results)
+    return not str(results.get("youtube", "error")).startswith("error")
+
+
+def main(args) -> int:
+    from soven.content.pipeline import is_long_day, is_paused
+
+    if is_paused():
+        print("Paused (SOVEN_CONTENT_PAUSED).")
+        return 0
+    day = (date_type.fromisoformat(args.date) if args.date
+           else datetime.now(timezone.utc).date())
+    mode = "list" if args.list else "build" if args.build else "post"
+    long_day = bool(args.long or is_long_day(day)) and mode != "list" and not args.now
+    operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
+    after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    return operator.run(mode, args.count, args.now, after=after)

@@ -116,7 +116,10 @@ def style_note(hook_style: str) -> str:
 
 def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
                  earlier=None, rejected=None, insights: str = "",
-                 hook_style: str = "") -> str:
+                 hook_style: str = "", brief: str = "") -> str:
+    """brief: a research subject's task (Lost Sheep research agent). Then
+    `day` holds that subject's source texts instead of the calendar."""
+
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -124,7 +127,7 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
     else:
         brief = (
             "Write one 45-60 second vertical video script. "
-            + SHORT_ANGLES[angle]
+            + (brief or SHORT_ANGLES[angle])
         )
         story_limit = MAX_STORY_CHARS
         title_rule = "title: under 70 characters."
@@ -137,13 +140,18 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
         f"{s['title']}:\n{s['story']}" for s in day.stories
     )[:story_limit] or "(none provided)"
 
-    return f"""You write scripts for a respectful Eastern Orthodox Christian
-YouTube channel. Date: {day.date}.
+    if day.feast_level == "research":
+        context = f"""SUBJECT
+{day.title}
 
-TASK
-{brief}
-{earlier_note(earlier)}{rejected_note(rejected)}
-TODAY ON THE ORTHODOX CALENDAR
+SCRIPTURE (authoritative text)
+{readings}
+
+SOURCES (authoritative text)
+{stories}
+"""
+    else:
+        context = f"""TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
 Feast level: {day.feast_level or "n/a"}
 Fasting: {day.fast_rule or "n/a"}
@@ -155,7 +163,15 @@ SCRIPTURE READINGS (authoritative text)
 
 LIVES OF THE SAINTS (authoritative text)
 {stories}
+"""
 
+    return f"""You write scripts for a respectful Eastern Orthodox Christian
+YouTube channel. Date: {day.date}.
+
+TASK
+{brief}
+{earlier_note(earlier)}{rejected_note(rejected)}
+{context}
 RULES
 - Use only facts found above. Do not invent miracles, dates, or quotes.
 - scripture_quote must be copied word-for-word from the readings above
@@ -253,10 +269,11 @@ class ScriptWriter:
         self.attempts = attempts
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
-              earlier=None, rejected=None, insights="", hook_style="") -> Script:
+              earlier=None, rejected=None, insights="", hook_style="",
+              brief="") -> Script:
         prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier,
                               rejected=rejected, insights=insights,
-                              hook_style=hook_style)
+                              hook_style=hook_style, brief=brief)
         last_error = None
 
         for _ in range(self.attempts):

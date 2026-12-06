@@ -37,6 +37,7 @@ class Clip:
     created_at: str
     platform: str = "twitch"
     media: str = ""           # direct video link, when the site gives one
+    origin: str = "streamer"  # how it was found: "streamer" or "game" (trending game)
 
     @property
     def site(self) -> str:
@@ -178,6 +179,38 @@ class Twitch:
                      views=c["view_count"], seconds=c.get("duration", 0),
                      created_at=c["created_at"], platform="twitch")
                 for c in found]
+
+
+    def top_games(self, limit: int = 8) -> list[dict]:
+        """The games and categories most watched on Twitch right now."""
+
+        return [{"id": g["id"], "name": g["name"]}
+                for g in self.get("games/top", {"first": min(100, limit)})][:limit]
+
+    def game_clips(self, game: dict, since: datetime, until: datetime,
+                   count: int = 20) -> list[Clip]:
+        """The most-viewed clips of a game between since and until, from any
+        streamer: the moments everyone is clipping right now."""
+
+        found = self.get("clips", {
+            "game_id": game["id"], "first": count,
+            "started_at": since.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "ended_at": until.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        })
+        clips = []
+        for c in found:
+            if c.get("language") and c["language"] != (os.getenv("CLIPS_LANGUAGE") or "en"):
+                continue
+            login = re.sub(r"[^a-z0-9_]", "", c["broadcaster_name"].lower())
+            if not login:
+                continue
+            self._games.setdefault(game["id"], game["name"])
+            clips.append(Clip(id=c["id"], url=c["url"], title=c["title"].strip(),
+                              broadcaster=c["broadcaster_name"], broadcaster_login=login,
+                              game=game["name"], views=c["view_count"],
+                              seconds=c.get("duration", 0), created_at=c["created_at"],
+                              platform="twitch", origin="game"))
+        return clips
 
 
 # ---------- Kick ----------

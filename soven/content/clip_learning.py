@@ -50,6 +50,9 @@ FEATURES = {
     "streamer": "Streamers",
     "kind": "Talking vs gameplay clips",
     "length": "Clip length",
+    "platform": "Where the clip came from",
+    "origin": "Found via (trending streamer / trending game)",
+    "layout": "Layout",
     "hook_style": "Kinds of hook",
     "hour": "Posting hour (UTC)",
 }
@@ -67,7 +70,12 @@ def traits(clip, kind: str) -> dict:
     """The traits learning compares, for a clip about to be picked."""
 
     return {"game": clip.game or "", "streamer": clip.broadcaster_login.lower(),
-            "kind": kind, "length": length_bucket(min(clip.seconds, 61))}
+            "kind": kind, "length": length_bucket(min(clip.seconds, 61)),
+            "platform": clip.platform, "origin": getattr(clip, "origin", "") or "streamer"}
+
+
+# Traits that change which clips get picked (the rest are only reported).
+PICK_KEYS = ("game", "streamer", "kind", "length", "platform", "origin")
 
 
 # ---------- history ----------
@@ -80,11 +88,15 @@ def record(entry: dict, path=HISTORY) -> None:
 
 
 def entry_for(clip, kind: str, hook: str, hook_style: str, seconds: float,
-              due_at: str | None, results: dict, layout: str) -> dict:
+              due_at: str | None, results: dict, layout: str,
+              day: str | None = None) -> dict:
     when = due_at or datetime.now(timezone.utc).isoformat()
     return {
         "id": clip.id, "date": when[:10], "hour": when[11:13],
-        "platform": clip.platform, **traits(clip, kind),
+        # the operating day it was made for (a late post can go live after
+        # midnight UTC but still counts toward that day's target)
+        "day": day or when[:10],
+        **traits(clip, kind),
         "name": clip.broadcaster, "clip_views": clip.views,
         "title": clip.title, "hook": hook, "hook_style": hook_style,
         "seconds": round(seconds, 1), "layout": layout,
@@ -97,12 +109,20 @@ def entry_for(clip, kind: str, hook: str, hook_style: str, seconds: float,
 # ---------- learning ----------
 
 class Learned:
-    """What the results so far say. Empty (changes nothing) without data."""
+    """What the results so far say. Empty (changes nothing) without data.
 
-    def __init__(self, scored: list[dict]):
+    Each channel learns on its own: features (what is compared),
+    pick_keys (which of them change the picks) and hook_styles are the
+    channel's own; the defaults are the streamer clips account's."""
+
+    def __init__(self, scored: list[dict], features=None, pick_keys=None,
+                 hook_styles=None):
         self.scored = scored
+        self.features = features or FEATURES
+        self.pick_keys = tuple(pick_keys or PICK_KEYS)
+        self.hook_styles = hook_styles or HOOK_STYLES
         self.ready = len(scored) >= MIN_POSTS
-        self.effects = {name: self._effects(name) for name in FEATURES}
+        self.effects = {name: self._effects(name) for name in self.features}
 
     def _effects(self, key: str) -> dict:
         """Multiplier per value of a trait: how its posts scored against the
@@ -127,8 +147,8 @@ class Learned:
         if not self.ready:
             return 1.0
         result = 1.0
-        for key in ("game", "streamer", "kind", "length"):
-            result *= self.effects[key].get(str(clip_traits.get(key, "")), 1.0)
+        for key in self.pick_keys:
+            result *= self.effects.get(key, {}).get(str(clip_traits.get(key, "")), 1.0)
         return result
 
     def hook_note(self) -> str:
@@ -153,17 +173,38 @@ class Learned:
         """Kind of hook for today's clip number index: the best kinds so far,
         and the last clip of the day tries the least-tested kind."""
 
-        names = list(HOOK_STYLES)
+        names = list(self.hook_styles)
         shift = (day.toordinal() + index) % len(names)
         if not self.ready:
             return names[shift]
-        averages = {k: v for k, v in self.effects["hook_style"].items() if k in HOOK_STYLES}
+        averages = {k: v for k, v in self.effects.get("hook_style", {}).items()
+                    if k in self.hook_styles}
         best = sorted(averages, key=lambda k: -averages[k])
         if (count > 1 and index == count - 1) or not best:  # the experiment slot
             tried = {n: sum(1 for v in self.scored if v.get("hook_style") == n)
                      for n in names}
             return min(names, key=lambda n: (tried[n], (names.index(n) - shift) % len(names)))
         return best[index % min(2, len(best))]
+
+
+def plan_volume(scored: list[dict], low: int, high: int) -> tuple[int, str]:
+    """How many posts a day, between low and high: start at low, go up while
+    views per post hold up as volume grows, back down when they slip (more
+    posts that each do worse is not growth)."""
+
+    if high <= low:
+        return low, "fixed target"
+    window = max(low * 2, 6)
+    if len(scored) < window * 2:
+        return low, f"starting at {low} until {window * 2} posts have stats"
+    by_date = sorted(scored, key=lambda v: (v.get("date", ""), v.get("hour", "")))
+    recent, earlier = by_date[-window:], by_date[-2 * window:-window]
+    avg = lambda vs: sum(v["views"] for v in vs) / len(vs)  # noqa: E731
+    ratio = avg(recent) / max(avg(earlier), 1)
+    share = min(1.0, max(0.0, (ratio - 0.9) / 0.2))  # 0.9x -> low, 1.1x -> high
+    count = low + round((high - low) * share)
+    return count, (f"views per post {ratio:.2f}x the {window} posts before "
+                   f"-> {count} a day")
 
 
 def learn(poster, path=HISTORY) -> Learned:
@@ -195,12 +236,13 @@ def rank(candidates: list, count: int, learned: Learned, kind_of) -> list:
 
 # ---------- report ----------
 
-def report(learned: Learned, path=REPORT) -> str:
+def report(learned: Learned, path=REPORT, title="Streamer clips: what's working",
+           platforms="TikTok + Instagram + YouTube", extra=()) -> str:
     scored = learned.scored
-    lines = ["# Streamer clips: what's working", "",
+    lines = [f"# {title}", "",
              f"Updated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC from "
-             f"{len(scored)} posts with stats (TikTok + Instagram + YouTube, "
-             "last 30 days, from Buffer).", ""]
+             f"{len(scored)} posts with stats ({platforms}, "
+             "last 30 days, from Buffer).", "", *extra]
     if not scored:
         lines.append("No stats yet: Buffer refreshes them about once a day.")
     else:
@@ -210,13 +252,15 @@ def report(learned: Learned, path=REPORT) -> str:
         lines.append(f"**Average views, last {len(recent)} posts: {avg(recent):,.0f}**"
                      + (f" (the {len(earlier)} before: {avg(earlier):,.0f})" if earlier else ""))
         lines += ["", "## Best posts", "",
-                  "| Views | Watched | Streamer | Game | Hook |", "|---|---|---|---|---|"]
+                  "| Views | Watched | Who / format | Subject | Hook |",
+                  "|---|---|---|---|---|"]
         for v in scored[:5]:
             kept = f"{v['retention']:.0%}" if v.get("retention") is not None else "?"
-            lines.append(f"| {v['views']:,} | {kept} | {v.get('name', v.get('streamer'))} "
-                         f"| {v.get('game', '')} | {v['hook']} |")
+            who = v.get("name") or v.get("streamer") or v.get("angle", "")
+            subject = v.get("game") or v.get("title", "")
+            lines.append(f"| {v['views']:,} | {kept} | {who} | {subject} | {v['hook']} |")
         lines += ["", "## What works (1.00 = average)", ""]
-        for key, label in FEATURES.items():
+        for key, label in learned.features.items():
             effects = learned.effects.get(key) or {}
             if len(effects) > 1:
                 ranked = sorted(effects.items(), key=lambda kv: -kv[1])

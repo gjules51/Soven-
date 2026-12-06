@@ -218,6 +218,33 @@ def pick_clips(sources, count: int, posted: dict, now=None,
                         best[login] = clip
                     break  # this streamer's best unposted clip here
 
+    # Trending moments: the most-clipped moments in the games everyone is
+    # watching right now, from any streamer (Twitch). CLIPS_TRENDING_GAMES
+    # sets how many games (0 = off); skipped when CLIPS_STREAMERS is set.
+    games = 0 if _list("CLIPS_STREAMERS") else _int("CLIPS_TRENDING_GAMES", 8)
+    for source in sources:
+        if not games or not hasattr(source, "top_games"):
+            continue
+        try:
+            top = source.top_games(games)
+        except Exception as error:
+            print(f"[{source.platform}] trending games skipped: {error}")
+            continue
+        print(f"[{source.platform}] trending games: " + ", ".join(g["name"] for g in top))
+        for game in top:
+            try:
+                found = source.game_clips(game, now - timedelta(days=2), now)
+            except Exception as error:
+                logger.error(f"Clips for {game['name']}: {error}")
+                continue
+            for clip in found:
+                login = clip.broadcaster_login
+                if (login in blocked or clip.id in posted
+                        or not acceptable(clip, min_views)):
+                    continue
+                if login not in best or clip.views > best[login].views:
+                    best[login] = clip
+
     from soven.content.clip_learning import Learned, rank
     return rank(list(best.values()), count, learned or Learned([]), clip_kind)
 
