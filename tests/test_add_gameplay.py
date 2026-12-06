@@ -34,3 +34,15 @@ def test_no_bars_no_crop(tmp_path):
 def test_link_box_must_hold_a_link(capsys):
     assert add_gameplay.main(["not-a-link", "x"]) == 1
     assert "not-a-link" not in capsys.readouterr().out
+
+
+def test_new_footage_is_added_after_old_never_replacing_it(tmp_path):
+    folder = tmp_path / "gameplay"
+    folder.mkdir()
+    (folder / "parkour-00.mp4").write_bytes(b"old")
+    (folder / "parkour-01.mp4").write_bytes(b"old")
+    pieces = add_gameplay.convert(make(tmp_path / "src.mp4", pad=False),
+                                  "parkour", folder)
+    assert [p.name for p in pieces] == ["parkour-02.mp4"]
+    assert (folder / "parkour-00.mp4").read_bytes() == b"old"
+    assert (folder / "parkour-01.mp4").read_bytes() == b"old"

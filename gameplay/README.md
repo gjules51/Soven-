@@ -17,6 +17,8 @@ point.
   takes care of this: it keeps the centre of the picture at exactly the
   size of the bottom half (1080x960, full sharpness) in 2-minute pieces,
   up to 20 minutes. Send it 1080p or 4K for the sharpest result.
+  Footage added is kept for good: adding more under the same name adds
+  new pieces after the old ones. To remove a piece, delete its file here.
 - No game music or voice needed; the footage is muted anyway.
 - Only footage you're allowed to use: footage you or a friend recorded, or
   footage you paid someone to record for you (e.g. a Fiverr gig: "record 30

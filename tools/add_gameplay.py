@@ -116,8 +116,9 @@ def center_half() -> str:
 def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     pattern = folder / f"{name}-%02d.mp4"
-    for old in folder.glob(f"{name}-[0-9][0-9].mp4"):
-        old.unlink()  # same name again = replace the earlier footage
+    # Footage already here is kept for good: new pieces are numbered after it.
+    before = set(folder.glob(f"{name}-[0-9][0-9].mp4"))
+    first = 1 + max((int(p.stem.rsplit("-", 1)[1]) for p in before), default=-1)
     crop = bars_crop(source)
     if crop:
         print(f"Cutting off the bars around the picture ({crop}).")
@@ -129,11 +130,12 @@ def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
          "-maxrate", "5M", "-bufsize", "10M",
          "-force_key_frames", f"expr:gte(t,n_forced*{PIECE_SECONDS})",
          "-f", "segment", "-segment_time", str(PIECE_SECONDS),
+         "-segment_start_number", str(first),
          "-reset_timestamps", "1", str(pattern)],
         capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"Couldn't read that as a video:\n{result.stderr[-800:]}")
-    pieces = sorted(folder.glob(f"{name}-[0-9][0-9].mp4"))
+    pieces = sorted(set(folder.glob(f"{name}-[0-9][0-9].mp4")) - before)
     for piece in pieces:
         if piece.stat().st_size > MAX_BYTES:
             piece.unlink()
