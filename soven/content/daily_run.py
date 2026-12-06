@@ -153,7 +153,17 @@ def main(argv=None):
     day = (date_type.fromisoformat(args.date) if args.date
            else datetime.now(timezone.utc).date())
 
-    pipeline = ContentPipeline(create_runtime().router)
+    # Learn from how earlier Shorts did on TikTok and Instagram.
+    insights, hook_styles = "", None
+    if buffer:
+        from soven.content import performance
+        try:
+            insights, hook_styles = performance.learn(buffer, day)
+        except Exception as error:
+            logger.error(f"Could not read video stats: {error}")
+
+    pipeline = ContentPipeline(create_runtime().router, insights=insights,
+                               hook_styles=hook_styles)
     packages = pipeline.run_day(day, include_long=True if args.long else None)
     if test_only:
         # One approved Short is enough for a test post.
@@ -219,6 +229,14 @@ def main(argv=None):
             if package["format"] == "short":
                 short_index += 1
             pipeline.save(package)
+
+    if buffer and not test_only:
+        from soven.content import performance
+        try:
+            saved = performance.record(packages)
+            print(f"Saved {saved} Shorts to the stats history.")
+        except Exception as error:
+            logger.error(f"Could not save the stats history: {error}")
 
     return 1 if failures else 0
 
