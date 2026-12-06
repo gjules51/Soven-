@@ -64,7 +64,7 @@ class FakeBuffer:
 @pytest.fixture
 def key(monkeypatch):
     monkeypatch.setenv("BUFFER_API_KEY", "k")
-    monkeypatch.delenv("BUFFER_SERVICES", raising=False)
+    monkeypatch.setenv("BUFFER_SERVICES", "tiktok,instagram,facebook")
 
 
 PACKAGE = {"format": "short", "script": {"title": "Saint Nicholas",
@@ -164,3 +164,8 @@ def test_status_reports_publishing_error(key, monkeypatch, capsys):
     monkeypatch.setattr(bp, "_session", lambda: FakeStatus())
     assert bp.main(["status", "p1"]) == 1
     assert "facebook (Facebook Page): error - Reels need a Page" in capsys.readouterr().out
+
+
+def test_facebook_off_by_default(monkeypatch):
+    monkeypatch.delenv("BUFFER_SERVICES", raising=False)
+    assert bp.wanted_services() == ["tiktok", "instagram"]

@@ -2,8 +2,9 @@
 SOVEN Buffer Poster
 
 Posts each finished Short to the social channels connected in Buffer
-(TikTok, Instagram Reels, Facebook Reels). YouTube is not posted through
-Buffer: SOVEN uploads to YouTube itself.
+(TikTok and Instagram Reels; Facebook Reels if added to BUFFER_SERVICES). The
+Orthodox Shorts are not posted to YouTube through Buffer: SOVEN uploads them
+itself. The streamer-clips account can post YouTube Shorts (allow_youtube).
 
 GitHub repository secret:
     BUFFER_API_KEY     from Buffer: Settings > API. It needs the scopes for
@@ -12,7 +13,8 @@ GitHub repository secret:
 
 Optional GitHub variable:
     BUFFER_SERVICES    which connected channels to post to,
-                       default "tiktok,instagram,facebook"
+                       default "tiktok,instagram" (add ",facebook" to
+                       post Facebook Reels too)
 
 Test the connection (prints the channels, nothing secret):
     python -m soven.content.buffer_poster check
@@ -31,7 +33,7 @@ from soven.content.tiktok_uploader import build_caption
 
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
-DEFAULT_SERVICES = "tiktok,instagram,facebook"
+DEFAULT_SERVICES = "tiktok,instagram"
 MAX_SINGLE_UPLOAD = 100 * 1024 * 1024  # one request carries at most 100 MB
 
 
@@ -39,23 +41,39 @@ def enabled() -> bool:
     return bool(os.getenv("BUFFER_API_KEY"))
 
 
-def wanted_services() -> list[str]:
-    raw = os.getenv("BUFFER_SERVICES") or DEFAULT_SERVICES
-    # YouTube is always uploaded directly, never twice through Buffer.
+def wanted_services(raw: str | None = None, allow_youtube: bool = False) -> list[str]:
+    raw = raw or os.getenv("BUFFER_SERVICES") or DEFAULT_SERVICES
+    # The Orthodox Shorts are uploaded to YouTube directly, never twice through
+    # Buffer. Only an account that asks for it (the clips one) posts there.
     return [s.strip().lower() for s in raw.split(",")
-            if s.strip() and s.strip().lower() != "youtube"]
+            if s.strip() and (allow_youtube or s.strip().lower() != "youtube")]
 
 
-def post_metadata(service: str) -> dict | None:
-    """The per-network settings Buffer needs for a vertical video."""
+def youtube_title(text: str) -> str:
+    """YouTube titles: at most 100 characters, no angle brackets."""
 
+    text = " ".join(text.replace("<", "").replace(">", "").split())
+    return text if len(text) <= 100 else text[:99].rstrip() + "…"
+
+
+def post_metadata(service: str, ai_generated: bool = True, title: str = "",
+                  youtube_category: str = "24") -> dict | None:
+    """The per-network settings Buffer needs for a vertical video.
+    YouTube needs a title and a category (24 Entertainment, 20 Gaming)."""
+
+    if service == "youtube":
+        return {"youtube": {"title": youtube_title(title) or "Clip",
+                            "categoryId": youtube_category, "type": "short",
+                            "privacy": "public", "madeForKids": False,
+                            "notifySubscribers": True,
+                            "isAiGenerated": ai_generated}}
     if service == "instagram":
         return {"instagram": {"type": "reel", "shouldShareToFeed": True,
-                              "isAiGenerated": True}}
+                              "isAiGenerated": ai_generated}}
     if service == "facebook":
         return {"facebook": {"type": "reel"}}
     if service == "tiktok":
-        return {"tiktok": {"isAiGenerated": True}}
+        return {"tiktok": {"isAiGenerated": ai_generated}}
     return None
 
 
@@ -103,16 +121,24 @@ mutation CreatePost($input: CreatePostInput!) {
 
 
 class BufferPoster:
+    """One Buffer account. By default the main one (BUFFER_API_KEY); pass
+    api_key/services to post to another account, e.g. the clips account."""
 
-    def __init__(self, session=None, sleep=time.sleep):
+    def __init__(self, session=None, sleep=time.sleep, api_key=None,
+                 services=None, ai_generated=True, allow_youtube=False):
         self.session = session or _session()
         self.sleep = sleep
+        self.api_key = api_key
+        self.services_setting = services
+        self.ai_generated = ai_generated
+        self.allow_youtube = allow_youtube
         self._org = None
         self._channels = None
 
     @property
     def headers(self) -> dict:
-        return {"Authorization": f"Bearer {os.environ['BUFFER_API_KEY']}"}
+        key = self.api_key or os.environ["BUFFER_API_KEY"]
+        return {"Authorization": f"Bearer {key}"}
 
     def graphql(self, query: str, variables: dict | None = None) -> dict:
         response = self.session.post(API, json={"query": query,
@@ -143,7 +169,7 @@ class BufferPoster:
         """Connected channels SOVEN will post to."""
 
         if self._channels is None:
-            wanted = wanted_services()
+            wanted = wanted_services(self.services_setting, self.allow_youtube)
             found = self.graphql(CHANNELS, {"org": self.organization_id})["channels"]
             self._channels = [
                 c for c in found
@@ -203,19 +229,25 @@ class BufferPoster:
             delay = min(delay * 2, 60)
         raise BufferError("Buffer took too long to process the video.")
 
-    def post(self, video_path, package: dict, due_at: str | None = None) -> dict:
+    def post(self, video_path, package: dict, due_at: str | None = None,
+             caption: str | None = None, title: str = "",
+             youtube_category: str = "24", only=None) -> dict:
         """Post one Short to every channel. Returns {service: post id or error}.
 
         due_at (RFC 3339, UTC) schedules it, matching the YouTube go-live time;
-        None posts right away.
+        None posts right away. caption replaces the usual SOVEN caption;
+        title and youtube_category are used for YouTube Shorts. only (a set
+        of services) limits which channels get it, e.g. to stay under a
+        platform's daily limit.
         """
 
-        channels = self.channels()
+        channels = [c for c in self.channels()
+                    if only is None or c["service"] in only]
         if not channels:
             raise BufferError("No Buffer channels to post to.")
 
         asset_id = self.upload_video(video_path)
-        caption = build_caption(package)
+        caption = caption or build_caption(package)
         results = {}
 
         for channel in channels:
@@ -225,12 +257,14 @@ class BufferPoster:
                 "channelId": channel["id"],
                 "schedulingType": "automatic",
                 "mode": "customScheduled" if due_at else "shareNow",
-                "aiAssisted": True,
+                "aiAssisted": self.ai_generated,
                 "assets": [{"video": {"id": asset_id}}],
             }
             if due_at:
                 post_input["dueAt"] = due_at
-            metadata = post_metadata(service)
+            metadata = post_metadata(service, self.ai_generated,
+                                     title or package.get("title", "")
+                                     or caption.split("\n")[0], youtube_category)
             if metadata:
                 post_input["metadata"] = metadata
             try:

@@ -61,6 +61,7 @@ class Script:
     scenes: list = field(default_factory=list)
     format: str = "short"
     angle: str = ""
+    hook_style: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -104,8 +105,21 @@ def rejected_note(problems) -> str:
     )
 
 
+def style_note(hook_style: str) -> str:
+    from soven.content.performance import HOOK_STYLES
+
+    if hook_style not in HOOK_STYLES:
+        return ""
+    return (f"- Opening style for this video: {hook_style}, that is "
+            f"{HOOK_STYLES[hook_style]}. It must still be true and fit the story.\n")
+
+
 def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
-                 earlier=None, rejected=None) -> str:
+                 earlier=None, rejected=None, insights: str = "",
+                 hook_style: str = "", brief: str = "") -> str:
+    """brief: a research subject's task (Lost Sheep research agent). Then
+    `day` holds that subject's source texts instead of the calendar."""
+
     if fmt == "long":
         brief = LONG_BRIEF
         story_limit = MAX_STORY_CHARS_LONG
@@ -113,7 +127,7 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
     else:
         brief = (
             "Write one 45-60 second vertical video script. "
-            + SHORT_ANGLES[angle]
+            + (brief or SHORT_ANGLES[angle])
         )
         story_limit = MAX_STORY_CHARS
         title_rule = "title: under 70 characters."
@@ -126,13 +140,18 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
         f"{s['title']}:\n{s['story']}" for s in day.stories
     )[:story_limit] or "(none provided)"
 
-    return f"""You write scripts for a respectful Eastern Orthodox Christian
-YouTube channel. Date: {day.date}.
+    if day.feast_level == "research":
+        context = f"""SUBJECT
+{day.title}
 
-TASK
-{brief}
-{earlier_note(earlier)}{rejected_note(rejected)}
-TODAY ON THE ORTHODOX CALENDAR
+SCRIPTURE (authoritative text)
+{readings}
+
+SOURCES (authoritative text)
+{stories}
+"""
+    else:
+        context = f"""TODAY ON THE ORTHODOX CALENDAR
 Title: {day.title}
 Feast level: {day.feast_level or "n/a"}
 Fasting: {day.fast_rule or "n/a"}
@@ -144,7 +163,15 @@ SCRIPTURE READINGS (authoritative text)
 
 LIVES OF THE SAINTS (authoritative text)
 {stories}
+"""
 
+    return f"""You write scripts for a respectful Eastern Orthodox Christian
+YouTube channel. Date: {day.date}.
+
+TASK
+{brief}
+{earlier_note(earlier)}{rejected_note(rejected)}
+{context}
 RULES
 - Use only facts found above. Do not invent miracles, dates, or quotes.
 - scripture_quote must be copied word-for-word from the readings above
@@ -152,8 +179,19 @@ RULES
 - Faithful to Orthodox teaching, reverent tone, no sensationalism,
   no attacks on other Christians or other faiths.
 - hook: one short opening line that makes people keep watching.
-- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
+{style_note(hook_style) if fmt == "short" else ""}- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
   Plain sentences only: no headings, stage directions, or brackets.
+- The hook is spoken first and the narration carries straight on from it,
+  so the narration must NOT repeat or restate the hook. Never say the same
+  sentence, or the same point in other words, twice.
+- Questions (including "imagine..." or "what if..." questions): ask each
+  one only once. Right after it, answer it or move the story forward with
+  something new; never ask it again in different words. A question must be
+  about this saint, feast or reading, make sense, and lead into the next
+  sentence.
+- Stay on one line of thought from the first word to the last: every
+  sentence follows from the one before and serves this one story. No side
+  topics, tangents or generic filler.
 - {title_rule} description: 2-3 sentences.
 - tags: 5-8 lowercase tags without '#'.
 - icon_subject: the name of the saint or feast to search icons for
@@ -174,6 +212,7 @@ RULES
   before an icon corner lit by a vigil lamp").
   No text, letters or words in the pictures.
 
+{insights if fmt == "short" else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
 description, tags, icon_subject, visual_keywords, scenes
@@ -230,9 +269,11 @@ class ScriptWriter:
         self.attempts = attempts
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
-              earlier=None, rejected=None) -> Script:
+              earlier=None, rejected=None, insights="", hook_style="",
+              brief="") -> Script:
         prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier,
-                              rejected=rejected)
+                              rejected=rejected, insights=insights,
+                              hook_style=hook_style, brief=brief)
         last_error = None
 
         for _ in range(self.attempts):
@@ -242,6 +283,7 @@ class ScriptWriter:
                 script = parse_script(response)
                 script.format = fmt
                 script.angle = angle if fmt == "short" else "gospel"
+                script.hook_style = hook_style if fmt == "short" else ""
                 return script
             except ScriptParseError as error:
                 last_error = error

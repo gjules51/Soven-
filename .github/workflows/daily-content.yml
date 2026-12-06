@@ -1,7 +1,13 @@
 name: Daily content
 
-# Every day: 3 Shorts, uploaded and scheduled to go live through the day.
-# Sundays: plus one 8-12 minute video.
+# LOST SHEEP (soven/studio/lost_sheep.py): 3-5 Orthodox Christian Shorts a
+# day, scheduled through the day, from its own research, production, quality
+# control, publishing and analytics agents. The research agent mixes the
+# day's saint and readings with subjects it discovers (Church Fathers,
+# saints, scripture study, Christian philosophy, reflections) and never
+# repeats one. Sundays: plus one 8-12 minute Gospel video.
+# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (3 / 5).
+# What each run did: stats/ops/lost-sheep.md. What works: stats/lost-sheep/report.md.
 # Pause everything: Settings > Secrets and variables > Actions > Variables,
 # set SOVEN_CONTENT_PAUSED to 1.
 
@@ -30,6 +36,9 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write  # to save stats/videos.jsonl (what was posted, for learning)
+
 concurrency:
   group: daily-content
   cancel-in-progress: false
@@ -37,7 +46,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -94,14 +103,39 @@ jobs:
           SOVEN_VOICE_SMOOTH: ${{ vars.SOVEN_VOICE_SMOOTH }}
           SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME }}
           SOVEN_MUSIC_EFFECT: ${{ vars.SOVEN_MUSIC_EFFECT }}
+          LOST_SHEEP_DAILY_MIN: ${{ vars.LOST_SHEEP_DAILY_MIN }}
+          LOST_SHEEP_DAILY_MAX: ${{ vars.LOST_SHEEP_DAILY_MAX }}
+          LOST_SHEEP_DAILY_CAPS: ${{ vars.LOST_SHEEP_DAILY_CAPS }}
+          RUN_DATE: ${{ inputs.date }}
+          LONG: ${{ inputs.long }}
+          NO_UPLOAD: ${{ inputs.no_upload }}
+          TIKTOK_TEST: ${{ inputs.tiktok_test }}
+          BUFFER_TEST: ${{ inputs.buffer_test }}
         run: |
+          # Platform tests keep the simple one-video runner.
+          if [ "$TIKTOK_TEST" = "true" ]; then exec python -m soven.content.daily_run --tiktok-only; fi
+          if [ "$BUFFER_TEST" = "true" ]; then exec python -m soven.content.daily_run --buffer-only; fi
           ARGS=""
-          if [ -n "${{ inputs.date }}" ]; then ARGS="$ARGS --date ${{ inputs.date }}"; fi
-          if [ "${{ inputs.long }}" = "true" ]; then ARGS="$ARGS --long"; fi
-          if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
-          if [ "${{ inputs.tiktok_test }}" = "true" ]; then ARGS="$ARGS --tiktok-only"; fi
-          if [ "${{ inputs.buffer_test }}" = "true" ]; then ARGS="$ARGS --buffer-only"; fi
-          python -m soven.content.daily_run $ARGS
+          if [ -n "$RUN_DATE" ]; then ARGS="$ARGS --date $RUN_DATE"; fi
+          if [ "$LONG" = "true" ]; then ARGS="$ARGS --long"; fi
+          if [ "$NO_UPLOAD" = "true" ]; then ARGS="$ARGS --build"; fi
+          python -m soven.studio lost-sheep $ARGS
+
+      # SOVEN learns from how earlier Shorts did, so it keeps a list of what
+      # it posted. Saved to the repo so the next run can read it.
+      - name: Save stats history
+        if: always() && !inputs.no_upload && !inputs.buffer_test && !inputs.tiktok_test
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Stats history: videos posted $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep 5
+          done
+          echo "Could not save stats history"; exit 1
 
       - name: Save scripts and logs
         if: always()

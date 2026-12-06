@@ -1,0 +1,45 @@
+name: Add gameplay
+
+# Adds gameplay footage (for the bottom half of streamer clips) from a
+# Google Drive or Dropbox share link. Set the link to "Anyone with the link".
+# The video is shrunk, cut into 2-minute pieces and committed to gameplay/.
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Google Drive / Dropbox share link to the video"
+        required: true
+      name:
+        description: "Short name, e.g. minecraft-parkour or gta-driving"
+        required: true
+        default: "minecraft-parkour"
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install requests gdown
+      # The link is read from the run's inputs, not passed through env:, so it
+      # isn't printed in the log (in case something else gets pasted by mistake).
+      - name: Download and convert
+        run: |
+          LINK=$(jq -r '.inputs.link // ""' "$GITHUB_EVENT_PATH")
+          NAME=$(jq -r '.inputs.name // "gameplay"' "$GITHUB_EVENT_PATH")
+          python tools/add_gameplay.py "$LINK" "$NAME"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gameplay
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git commit -m "Add gameplay footage"
+          git push origin HEAD:${{ github.ref_name }}

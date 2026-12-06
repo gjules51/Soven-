@@ -55,6 +55,12 @@ Initial departments:
 - Business Operations
 - Finance and Resource Management
 
+Content Operations is the first department running on its own:
+`soven/studio/` gives each channel (Averageklips, Lost Sheep) five agents
+(research, production, quality control, publishing, analytics) registered in
+the AgentRegistry as `<channel>.<role>`, and an operator that runs them,
+recovers from failures and keeps an operations journal (`stats/ops/`).
+
 ### Layer 6 — Memory and Data
 Stores approved information, project history, configurations, and operational records.
 
