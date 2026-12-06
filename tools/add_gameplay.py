@@ -4,8 +4,10 @@ Add gameplay footage for split-screen clips from a share link.
     python tools/add_gameplay.py LINK NAME
 
 LINK: a Google Drive or Dropbox share link ("anyone with the link"), or a
-direct link to a video file. The video is made small (720p, 30 fps, no
-sound), cut into 3-minute pieces and saved as gameplay/NAME-01.mp4, -02...
+direct link to a video file. The video is cut to exactly the size of the
+bottom half of a clip (1080x960, the centre of the picture, so nothing is
+enlarged or wasted), 30 fps, no sound, with any dark bars around the picture cut off (phone screen
+recordings of a landscape video have them), cut into 2-minute pieces and saved as gameplay/NAME-01.mp4, -02...
 """
 
 import re
@@ -13,11 +15,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAMEPLAY = ROOT / "gameplay"
-PIECE_SECONDS = 180
+PIECE_SECONDS = 120
+MAX_SECONDS = 20 * 60  # plenty of variety; keeps the run short
+# Bottom half of a 1080x1920 clip: crop the centre to this shape, then
+# shrink to at most this size (never enlarge).
+HALF_W, HALF_H = 1080, 960
 MAX_BYTES = 95 * 1024 * 1024  # GitHub refuses files over 100 MB
 
 
@@ -57,24 +64,82 @@ def download(url: str, out: Path) -> Path:
     return out
 
 
+def video_size(video: Path) -> tuple[int, int] | None:
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height", "-of", "csv=p=0", str(video)],
+        capture_output=True, text=True)
+    try:
+        width, height = (int(n) for n in probe.stdout.strip().split(",")[:2])
+    except ValueError:
+        return None
+    return width, height
+
+
+def bars_crop(video: Path, seconds: int = 120) -> str:
+    """FFmpeg crop that cuts off dark bars around the picture, or "".
+
+    Screen-recording bars fade from black to dark gray, so cropdetect runs
+    with a high threshold; dark gameplay frames can then look smaller than
+    they are, so the result is the union of every box seen in at least 5% of
+    frames. Only used when it removes at least a quarter of the frame."""
+
+    result = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(video), "-t", str(seconds),
+         "-vf", "cropdetect=64:2:0", "-an", "-f", "null", "-"],
+        capture_output=True, text=True)
+    boxes = Counter(tuple(int(n) for n in m) for m in
+                    re.findall(r"crop=(\d+):(\d+):(\d+):(\d+)", result.stderr))
+    total = sum(boxes.values())
+    common = [b for b, seen in boxes.items() if seen >= 0.05 * total]
+    size = video_size(video)
+    if not common or not size:
+        return ""
+    left = min(x for w, h, x, y in common)
+    top = min(y for w, h, x, y in common)
+    width = max(x + w for w, h, x, y in common) - left
+    height = max(y + h for w, h, x, y in common) - top
+    if width < 64 or height < 64 or width * height > 0.75 * size[0] * size[1]:
+        return ""
+    return f"crop={width}:{height}:{left}:{top}"
+
+
+def center_half() -> str:
+    """Filter: centre of the picture in the bottom-half shape (9:8), shrunk
+    to at most 1080x960. Even sizes, as H.264 needs."""
+
+    ratio = HALF_W / HALF_H
+    return (f"crop='trunc(min(iw,ih*{ratio})/2)*2':'trunc(min(ih,iw/{ratio})/2)*2',"
+            f"scale='trunc(min({HALF_W},iw)/2)*2':-2,setsar=1,fps=30,format=yuv420p")
+
+
 def convert(source: Path, name: str, folder: Path = GAMEPLAY) -> list[Path]:
     folder.mkdir(parents=True, exist_ok=True)
     pattern = folder / f"{name}-%02d.mp4"
+    # Footage already here is kept for good: new pieces are numbered after it.
+    before = set(folder.glob(f"{name}-[0-9][0-9].mp4"))
+    first = 1 + max((int(p.stem.rsplit("-", 1)[1]) for p in before), default=-1)
+    crop = bars_crop(source)
+    if crop:
+        print(f"Cutting off the bars around the picture ({crop}).")
     result = subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-an",
-         "-vf", "scale=-2:720,fps=30,format=yuv420p",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+         "-t", str(MAX_SECONDS),
+         "-vf", (f"{crop}," if crop else "") + center_half(),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
+         "-maxrate", "5M", "-bufsize", "10M",
          "-force_key_frames", f"expr:gte(t,n_forced*{PIECE_SECONDS})",
          "-f", "segment", "-segment_time", str(PIECE_SECONDS),
+         "-segment_start_number", str(first),
          "-reset_timestamps", "1", str(pattern)],
         capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"Couldn't read that as a video:\n{result.stderr[-800:]}")
-    pieces = sorted(folder.glob(f"{name}-[0-9][0-9].mp4"))
+    pieces = sorted(set(folder.glob(f"{name}-[0-9][0-9].mp4")) - before)
     for piece in pieces:
         if piece.stat().st_size > MAX_BYTES:
             piece.unlink()
-            print(f"Dropped {piece.name}: still over 95 MB.")
+            print(f"Dropped {piece.name}: over 95 MB.")
     return [p for p in pieces if p.exists()]
 
 

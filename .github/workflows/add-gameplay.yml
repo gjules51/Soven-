@@ -2,7 +2,7 @@ name: Add gameplay
 
 # Adds gameplay footage (for the bottom half of streamer clips) from a
 # Google Drive or Dropbox share link. Set the link to "Anyone with the link".
-# The video is shrunk, cut into 3-minute pieces and committed to gameplay/.
+# The video is shrunk, cut into 2-minute pieces and committed to gameplay/.
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ permissions:
 jobs:
   add:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
