@@ -186,7 +186,7 @@ def test_averageklips_plans_its_share_of_15_a_day(tmp_path, monkeypatch):
     plan = analyst.plan(analyst.empty(), "post", None, False)
     assert plan.target == 15 and plan.done == 2
     assert plan.batch == 5                     # (15 - 2) over 3 runs left
-    assert plan.allowance == {"youtube": 1}    # 1 of the 3 YouTube posts left
+    assert plan.allowance == {"youtube": 1, "tiktok": 4}   # 1 of 3 YouTube left; 12 TikTok over 3 runs
     assert plan.extra["streamers_today"]["lacy"] == 2
     assert len(plan.slots) == 5 and all(plan.slots)
     test = analyst.plan(analyst.empty(), "post", None, True)
@@ -482,7 +482,7 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.allowance == {"youtube": 1, ak.DIRECT: 2}   # 3 and 6 over 3 runs
+    assert plan.allowance == {"youtube": 1, ak.DIRECT: 2, "tiktok": 4}   # 3, 6, 12 over 3 runs
 
 
 def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
@@ -510,23 +510,31 @@ def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
     assert {c.broadcaster_login for c in picks} == {"cuffem", "smallguy"}
 
 
-def test_failed_buffer_posts_are_flagged(tmp_path):
+def test_failed_buffer_posts_are_flagged_and_tiktok_paused(tmp_path):
     history = tmp_path / "clips.jsonl"
     clip_learning.record(clip_learning.entry_for(
-        clip("c1"), "talking", "hook", "tease", 30, None,
+        clip("c1"), "talking", "hook", "tease", 30, "2026-12-07T04:40:00Z",
         {"tiktok": "t1", "instagram": "i1", ak.DIRECT: "yt"}, "split", day="2026-12-07"), history)
+    limit = ("TikTok has detected a large number of posts published through the API "
+             "for this channel. Wait 24 hours before trying to publish again.")
 
     class Poster(FakePoster):
         def post_status(self, post_id):
-            if post_id == "t1":
-                return {"status": "error", "error": {"message": "TikTok rejected the video"}}
             assert post_id != "yt"
+            if post_id == "t1":
+                return {"status": "error", "error": {"message": limit}}
             return {"status": "sent"}
 
     limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
     analyst = ak.ClipAnalyst("averageklips", Poster(), limits, history, tmp_path / "r.md",
                              clock=lambda: NOON)
-    journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
-    plan = core.Plan("averageklips", DAY, 15, 1, 0, "", journal=journal)
-    problems = analyst.check_sent(plan)
-    assert problems == ["tiktok: 1 of the last 1 posts failed in Buffer: TikTok rejected the video"]
+    plan = analyst.plan(analyst.empty(), "post", None, False)
+    assert plan.allowance["tiktok"] == 0                      # paused this run
+    assert plan.extra["sent"]["problems"] == [
+        f"tiktok: 1 of the last 1 posts failed in Buffer: {limit}"]
+    plan.journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
+    analyst.report(analyst.empty(), plan)
+    assert any("paused" in a for a in plan.journal.entry["attention"])
+    later = ak.ClipAnalyst("averageklips", Poster(), limits, history, tmp_path / "r.md",
+                           clock=lambda: NOON.replace(day=8, hour=13))
+    assert later.plan(later.empty(), "post", None, False).allowance["tiktok"] > 0

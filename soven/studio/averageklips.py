@@ -44,7 +44,9 @@ from soven.studio.quality import video_problems
 CHANNEL = "averageklips"
 # Buffer refuses a 4th YouTube post in a day; YouTube's free API quota
 # (10,000 units, 1,600 an upload) allows about 6 direct uploads.
-DEFAULT_CAPS = {"youtube": 3, "youtube_api": 6}
+# TikTok refuses posts for 24 hours when too many come through apps in a
+# day (15 + 4 did it): stay under with 12.
+DEFAULT_CAPS = {"youtube": 3, "youtube_api": 6, "tiktok": 12}
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
 YOUTUBE_PREFIX = "CLIPS_"  # CLIPS_YOUTUBE_REFRESH_TOKEN etc.
 NOW_TEST_COUNT = 3
@@ -257,9 +259,15 @@ class ClipAnalyst(AnalyticsAgent):
             if cap is not None:
                 remaining = max(0, cap - used[service])
                 allowance[service] = remaining if now else batch_size(remaining, 0, left)
+        try:
+            sent = self.sent_status(moment) if mode == "post" else {}
+        except Exception as error:
+            sent = {"problems": [f"Couldn't check whether recent posts went out: {error}"]}
+        for service in sent.get("paused", {}):
+            allowance[service] = 0
         streamers = Counter((e.get("streamer") or "").lower() for e in today)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots, allowance,
-                    extra={"used": used, "streamers_today": streamers})
+                    extra={"used": used, "streamers_today": streamers, "sent": sent})
 
     def record(self, item, plan):
         clip = item.subject
@@ -280,19 +288,28 @@ class ClipAnalyst(AnalyticsAgent):
             {**asdict(clip), **{k: v for k, v in item.data.items() if k != "index"},
              "buffer": item.results}, indent=1))
 
-    def check_sent(self, plan, limit=40) -> list[str]:
+    def sent_status(self, moment, limit=40) -> dict:
         """Did the last day's Buffer posts actually go out? Buffer accepts a
-        post and can fail it later (e.g. TikTok refusing it), so each run
-        looks back and flags failures for attention."""
+        post and can fail it later (e.g. TikTok refusing it).
+        Returns {"problems": [...], "paused": {service: reason}}: a service
+        that refused a post in the last 24 hours for posting too much is
+        paused (TikTok asks for 24 hours)."""
 
+        result = {"problems": [], "paused": {}}
         if self.poster is None or not hasattr(self.poster, "post_status"):
-            return []
-        days = {plan.day.isoformat(), (plan.day - timedelta(days=1)).isoformat()}
-        ids = [(s, pid) for e in clip_learning.performance.load_history(self.history)
-               if (e.get("day") or e.get("date")) in days
-               for s, pid in (e.get("posts") or {}).items() if s != DIRECT][-limit:]
+            return result
+        since = moment - timedelta(hours=36)
+        recent = []
+        for e in clip_learning.performance.load_history(self.history):
+            try:
+                when = datetime.fromisoformat(f"{e.get('date')}T{e.get('hour') or '00'}:00+00:00")
+            except ValueError:
+                continue
+            if since <= when <= moment + timedelta(hours=1):
+                recent += [(s, pid, when) for s, pid in (e.get("posts") or {}).items()
+                           if s != DIRECT]
         failed, checked = Counter(), Counter()
-        for service, post_id in ids:
+        for service, post_id, when in recent[-limit:]:
             try:
                 post = self.poster.post_status(post_id)
             except Exception:
@@ -301,19 +318,21 @@ class ClipAnalyst(AnalyticsAgent):
             if post.get("error") or str(post.get("status", "")).lower() in ("error", "failed"):
                 message = (post.get("error") or {}).get("message") or post.get("status")
                 failed[(service, message)] += 1
-        problems = [f"{service}: {n} of the last {checked[service]} posts failed in Buffer: {message}"
-                    for (service, message), n in failed.items()]
-        for problem in problems:
-            if plan.journal:
-                plan.journal.attention(problem)
-        return problems
+                if is_limit_error(message) and when >= moment - timedelta(hours=24):
+                    result["paused"][service] = message
+        result["problems"] = [
+            f"{service}: {n} of the last {checked[service]} posts failed in Buffer: {message}"
+            for (service, message), n in failed.items()]
+        return result
 
     def report(self, learned, plan):
-        try:
-            self.check_sent(plan)
-        except Exception as error:
-            if plan.journal:
-                plan.journal.note("status", "", f"couldn't check sent posts: {error}")
+        sent = plan.extra.get("sent") or {}
+        if plan.journal:
+            for problem in sent.get("problems", []):
+                plan.journal.attention(problem)
+            for service in sent.get("paused", {}):
+                plan.journal.attention(f"{service} paused for this run: it refused posts "
+                                       "in the last 24 hours for posting too much.")
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
         clip_learning.report(learned, self.report_path, extra=[
             f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",

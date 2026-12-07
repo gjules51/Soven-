@@ -210,7 +210,8 @@ def parse_window(text: str, default=(13, 28)) -> tuple[int, int]:
 
 def is_limit_error(text: str) -> bool:
     return bool(re.search(r"maximum number|daily limit|limit reached|too many|"
-                          r"quota|rate limit|exceeded", str(text), re.IGNORECASE))
+                          r"quota|rate limit|exceeded|large number of posts|"
+                          r"wait 24 hours", str(text), re.IGNORECASE))
 
 
 class PlatformLimits:
