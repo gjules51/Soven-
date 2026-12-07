@@ -471,7 +471,8 @@ def test_direct_youtube_quota_refusal_is_learned(tmp_path):
     item = core.Item("c1", clip("c1"), data={"video": "v.mp4", "hook": "Wait for it"})
     results = publisher.publish(item, 0, plan)
     assert results[ak.DIRECT].startswith("error") and results["tiktok"] == "id-tiktok"
-    assert plan.allowance[ak.DIRECT] == 0 and limits.cap(ak.DIRECT, DAY) == 4
+    assert plan.allowance[ak.DIRECT] == 0             # done for today
+    assert limits.cap(ak.DIRECT, DAY) == 6            # but tried again tomorrow
 
 
 def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):

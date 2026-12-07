@@ -131,12 +131,11 @@ experiments, so each channel keeps finding new winners.
 
 Kill switches: repository variables `CLIPS_PAUSED=1`, `SOVEN_CONTENT_PAUSED=1`.
 
-More Averageklips Shorts: Buffer takes only 3 YouTube posts a day. Log in once
-as the Averageklips Google account (`python -m soven.content.youtube_uploader
-login --clips`, best with its own Google Cloud project so it gets its own
-upload quota) and add `CLIPS_YOUTUBE_REFRESH_TOKEN`, `CLIPS_YOUTUBE_CLIENT_ID`,
-`CLIPS_YOUTUBE_CLIENT_SECRET` as repository secrets: clips past the 3 then go
-straight to YouTube, about 6 more a day.
+More Averageklips Shorts: Buffer takes only 3 YouTube posts a day. Add
+`CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
+`CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
+[docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and clips past
+the 3 go straight to YouTube.
 
 ## Trading Desk (System 002) — day trading stocks on Alpaca
 

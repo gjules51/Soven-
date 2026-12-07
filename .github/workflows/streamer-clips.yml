@@ -11,8 +11,8 @@ name: Streamer clips
 #   OPENAI_API_KEY, already set, writes the word-by-word captions;
 #   YOUTUBE_API_KEY, optional, finds who is trending on YouTube Gaming;
 #   CLIPS_YOUTUBE_REFRESH_TOKEN (+ CLIPS_YOUTUBE_CLIENT_ID/SECRET), optional,
-#   uploads clips past Buffer's 3 a day straight to YouTube, about 6 more:
-#   python -m soven.content.youtube_uploader login --clips).
+#   uploads clips past Buffer's 3 a day straight to YouTube; how to get
+#   them: docs/averageklips-youtube.md).
 # Pause: Settings > Secrets and variables > Actions > Variables,
 #   set CLIPS_PAUSED to 1. Volume: CLIPS_DAILY_MIN / CLIPS_DAILY_MAX (15 / 20).
 #   Other settings: soven/studio/averageklips.py and soven/content/clips.py.

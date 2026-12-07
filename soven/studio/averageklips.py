@@ -165,8 +165,9 @@ class ClipPublisher(PublishingAgent):
         used = plan.extra.setdefault("used", Counter())
         for service, result in results.items():
             if str(result).startswith("error") and is_limit_error(result):
-                self.limits.hit(service, used[service], plan.day)
-                plan.allowance[service] = 0
+                if service != DIRECT:  # the API quota is shared with Lost Sheep
+                    self.limits.hit(service, used[service], plan.day)  # when the
+                plan.allowance[service] = 0  # project is: what's left varies
                 plan.journal.note("limit", item.id,
                                   f"{service} refused after {used[service]} today: {result}")
             elif not str(result).startswith("error"):
