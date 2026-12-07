@@ -217,6 +217,63 @@ def login(prefix: str = ""):
     print(f"  {prefix}YOUTUBE_REFRESH_TOKEN = (refresh_token from {saved.name})")
 
 
+# ---------- sign-in without a terminal (GitHub "Connect YouTube" workflow) ----------
+
+REDIRECT_URI = "http://localhost"
+AUTH_URI = "https://accounts.google.com/o/oauth2/auth"
+
+
+def sign_in_link(prefix: str = "") -> str:
+    """The Google sign-in page for this client. After signing in, the
+    browser goes to http://localhost/?code=... (the page won't load: that's
+    expected); the code is in the address bar."""
+
+    from urllib.parse import urlencode
+
+    return AUTH_URI + "?" + urlencode({
+        "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
+        "redirect_uri": REDIRECT_URI,
+        "response_type": "code",
+        "scope": " ".join(SCOPES),
+        "access_type": "offline",
+        "prompt": "consent select_account",
+    })
+
+
+def code_from(text: str) -> str:
+    """The code, from the code itself or the whole address-bar link."""
+
+    from urllib.parse import parse_qs, unquote, urlparse
+
+    text = (text or "").strip()
+    if "code=" in text:
+        found = parse_qs(urlparse(text).query).get("code") or parse_qs(text).get("code")
+        if found:
+            return found[0].strip()
+        text = text.split("code=", 1)[1].split("&", 1)[0]
+    return unquote(text).strip()
+
+
+def exchange_code(text: str, prefix: str = "", session=None) -> str:
+    """Turn the sign-in code into a refresh token."""
+
+    if session is None:
+        import requests
+        session = requests.Session()
+    response = session.post(TOKEN_URI, data={
+        "code": code_from(text),
+        "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
+        "client_secret": _setting("YOUTUBE_CLIENT_SECRET", prefix),
+        "redirect_uri": REDIRECT_URI,
+        "grant_type": "authorization_code",
+    })
+    data = response.json() if response.content else {}
+    if response.status_code >= 400 or not data.get("refresh_token"):
+        problem = data.get("error_description") or data.get("error") or response.status_code
+        raise RuntimeError(f"Google did not give a refresh token: {problem}")
+    return data["refresh_token"]
+
+
 class YouTubeUploader:
 
     def __init__(self, service=None, prefix: str = ""):
