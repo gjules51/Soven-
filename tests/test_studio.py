@@ -472,7 +472,7 @@ def test_direct_youtube_quota_refusal_is_learned(tmp_path):
     results = publisher.publish(item, 0, plan)
     assert results[ak.DIRECT].startswith("error") and results["tiktok"] == "id-tiktok"
     assert plan.allowance[ak.DIRECT] == 0             # done for today
-    assert limits.cap(ak.DIRECT, DAY) == 6            # but tried again tomorrow
+    assert limits.cap(ak.DIRECT, DAY) == ak.DEFAULT_CAPS[ak.DIRECT]  # tried again tomorrow
 
 
 def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
@@ -482,7 +482,7 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.allowance == {"youtube": 1, ak.DIRECT: 2, "tiktok": 4}   # 3, 6, 12 over 3 runs
+    assert plan.allowance == {"youtube": 1, ak.DIRECT: 7, "tiktok": 4}   # 3, 20, 12 over 3 runs
 
 
 def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):

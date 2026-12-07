@@ -21,8 +21,9 @@ channel, at the same go-live time as on TikTok and Instagram:
 4. Put the Client ID and Client secret in the GitHub secrets
    `CLIPS_YOUTUBE_CLIENT_ID` and `CLIPS_YOUTUBE_CLIENT_SECRET`.
 
-A separate project gives Averageklips its own ~6 uploads a day. Sharing Lost
-Sheep's project gives it what Lost Sheep leaves, about 1 to 3.
+YouTube's API allows about 100 uploads a day per project, so every clip
+goes to YouTube: the first 3 through Buffer, the rest directly (up to 20 a
+day; change with CLIPS_DAILY_CAPS, e.g. youtube_api=25).
 
 ## 2. Refresh token (GitHub, no terminal)
 

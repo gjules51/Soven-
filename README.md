@@ -116,7 +116,7 @@ decided to an operations journal. The channels never share learning.
 | Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends); at least a quarter from Kick when it has usable clips (`CLIPS_KICK_SHARE`) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
 | Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
 | Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |
-| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer: 3 YouTube a day; with its own YouTube login, ~6 more uploaded directly) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
+| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer: 3 YouTube a day; with its own YouTube login, the rest uploaded directly, so every clip is on YouTube) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
 | Learns | games, streamers, talking vs gameplay, platform, trending-streamer vs trending-game, length, hook kind, hour | format, opening kind, length, hour |
 | Workflow | *Streamer clips* | *Daily content* |
 | Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |

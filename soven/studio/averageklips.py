@@ -12,8 +12,8 @@ AVERAGEKLIPS: high-volume streamer clips (15-20 a day).
                 clips Buffer account, spread through the day, under each
                 platform's daily limit (YouTube: 3 through Buffer). With a
                 YouTube login for the channel (CLIPS_YOUTUBE_REFRESH_TOKEN),
-                clips past Buffer's 3 go straight to YouTube, up to
-                youtube_api=6 a day (the API's free upload quota)
+                clips past Buffer's 3 go straight to YouTube, so every
+                clip is on YouTube (youtube_api=20 a day)
     analytics   ClipAnalyst: views and watch time from Buffer, how many a
                 day (CLIPS_DAILY_MIN..CLIPS_DAILY_MAX), report
 
@@ -42,11 +42,12 @@ from soven.studio.core import (
 from soven.studio.quality import video_problems
 
 CHANNEL = "averageklips"
-# Buffer refuses a 4th YouTube post in a day; YouTube's free API quota
-# (10,000 units, 1,600 an upload) allows about 6 direct uploads.
+# Buffer refuses a 4th YouTube post in a day. Direct uploads: YouTube's API
+# gives each project ~100 uploads a day now, so the cap is the day's volume
+# (every clip goes to YouTube: the first 3 through Buffer, the rest direct).
 # TikTok refuses posts for 24 hours when too many come through apps in a
 # day (15 + 4 did it): stay under with 12.
-DEFAULT_CAPS = {"youtube": 3, "youtube_api": 6, "tiktok": 12}
+DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 12}
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
 YOUTUBE_PREFIX = "CLIPS_"  # CLIPS_YOUTUBE_REFRESH_TOKEN etc.
 NOW_TEST_COUNT = 3
