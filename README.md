@@ -189,4 +189,13 @@ exit), validation against a buy-any-day baseline, a $100k portfolio backtest
 and an end-of-day paper trader that holds overnight. Results and limitations:
 [docs/SWING_RESULTS.md](docs/SWING_RESULTS.md).
 
+**Swing research (stage 1b)** — `swing_research.py` compares portfolio selection
+methods (RSI, distance below the 5-day average, relative strength, low
+volatility, random, each with and without a correlation cap) and re-tests on
+every S&P 500 member since 2015 with point-in-time membership
+(`universes/sp500_membership.csv`). `swing_api_check.py` checks the Alpaca paper
+API. Actions > *Trading backtest* > modes `swing-research`, `paper-api-check`,
+`paper-dry-run`. Findings: [docs/SWING_PORTFOLIO_RESEARCH.md](docs/SWING_PORTFOLIO_RESEARCH.md).
+The swing paper trader sends no orders unless `SOVEN_SWING_SEND_ORDERS=1`.
+
 Orders only go to Alpaca's paper endpoint; live trading is not built in.
