@@ -1,5 +1,5 @@
 """
-LOST SHEEP: meaningful Orthodox Christian videos (3-5 a day).
+LOST SHEEP: meaningful Orthodox Christian videos (5 a day).
 
     research    SubjectResearcher (research.py): the day's saint, readings and
                 feast from the Orthodox calendar, plus subjects it discovers
@@ -256,7 +256,7 @@ class LostSheepAnalyst(AnalyticsAgent):
 
     def plan(self, learned, mode, count, now):
         day = self.day or datetime.now(timezone.utc).date()
-        low = env_int("LOST_SHEEP_DAILY_MIN", 3)
+        low = env_int("LOST_SHEEP_DAILY_MIN", 5)
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
         target, reason = clip_learning.plan_volume(learned.scored, low, high)
         today = [v for v in performance.load_history(self.history)

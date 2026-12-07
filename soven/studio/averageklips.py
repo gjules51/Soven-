@@ -17,7 +17,7 @@ AVERAGEKLIPS: high-volume streamer clips (15-20 a day).
     analytics   ClipAnalyst: views and watch time from Buffer, how many a
                 day (CLIPS_DAILY_MIN..CLIPS_DAILY_MAX), report
 
-Runs in batches (CLIPS_BATCH_HOURS_UTC, default 13,18,23): each batch makes
+Runs in batches (CLIPS_BATCH_HOURS_UTC, default 11,13,...,22): each batch makes
 its share of what's left of the day's target, so clips are fresh.
 
     python -m soven.studio averageklips            # this batch
@@ -49,6 +49,8 @@ CHANNEL = "averageklips"
 # day (15 + 4 did it): stay under with 12.
 DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 12}
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
+# Matches the cron in streamer-clips.yml.
+BATCH_HOURS = "11,13,15,17,19,21,22"
 YOUTUBE_PREFIX = "CLIPS_"  # CLIPS_YOUTUBE_REFRESH_TOKEN etc.
 NOW_TEST_COUNT = 3
 
@@ -237,7 +239,7 @@ class ClipAnalyst(AnalyticsAgent):
         today = _today_entries(clip_learning.performance.load_history(self.history),
                                day.isoformat())
         done = len(today)
-        hours = [int(h) for h in (os.getenv("CLIPS_BATCH_HOURS_UTC") or "13,18,23").split(",")
+        hours = [int(h) for h in (os.getenv("CLIPS_BATCH_HOURS_UTC") or BATCH_HOURS).split(",")
                  if h.strip().isdigit()]
         left = batches_left(hours, moment)
         if count:

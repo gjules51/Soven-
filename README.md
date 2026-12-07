@@ -112,7 +112,7 @@ decided to an operations journal. The channels never share learning.
 | | **Averageklips** | **Lost Sheep** |
 |---|---|---|
 | Goal | high-volume discovery | meaningful Orthodox Christian content |
-| Per day | 15–20 (`CLIPS_DAILY_MIN/MAX`), 3 batches | 3–5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
+| Per day | 15–20 (`CLIPS_DAILY_MIN/MAX`), 7 batches | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
 | Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends); at least a quarter from Kick when it has usable clips (`CLIPS_KICK_SHARE`) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
 | Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
 | Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |

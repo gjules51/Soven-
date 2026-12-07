@@ -2,6 +2,7 @@
 
 import json
 import urllib.error
+from pathlib import Path
 from collections import Counter
 from datetime import date, datetime, timezone
 
@@ -174,6 +175,7 @@ class FakePoster:
 
 
 def test_averageklips_plans_its_share_of_15_a_day(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLIPS_BATCH_HOURS_UTC", "13,18,23")
     monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
     history = tmp_path / "clips.jsonl"
     for n in range(2):
@@ -392,9 +394,14 @@ def test_lost_sheep_plan_and_youtube_quota(tmp_path, monkeypatch):
     analyst = ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=DAY,
                                   history=tmp_path / "videos.jsonl", long_day=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.target == 3 and plan.batch == 3
+    assert plan.target == 5 and plan.batch == 5
     assert plan.allowance == {"youtube": 5}     # 6 uploads a day, 1 kept for the long video
     assert ls.spread_hours([13, 18, 23], 5) == [13, 15, 18, 20, 23]
+
+
+def test_averageklips_schedule_matches_its_batch_hours():
+    text = (Path(__file__).resolve().parents[1] / ".github/workflows/streamer-clips.yml").read_text()
+    assert f'cron: "13 {ak.BATCH_HOURS} * * *"' in text
 
 
 # ---------- Kick share and direct YouTube uploads ----------
@@ -476,6 +483,7 @@ def test_direct_youtube_quota_refusal_is_learned(tmp_path):
 
 
 def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLIPS_BATCH_HOURS_UTC", "13,18,23")
     monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
     history = tmp_path / "clips.jsonl"
     limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")

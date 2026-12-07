@@ -1,12 +1,12 @@
 name: Daily content
 
-# LOST SHEEP (soven/studio/lost_sheep.py): 3-5 Orthodox Christian Shorts a
+# LOST SHEEP (soven/studio/lost_sheep.py): 5 Orthodox Christian Shorts a
 # day, scheduled through the day, from its own research, production, quality
 # control, publishing and analytics agents. The research agent mixes the
 # day's saint and readings with subjects it discovers (Church Fathers,
 # saints, scripture study, Christian philosophy, reflections) and never
 # repeats one. Sundays: plus one 8-12 minute Gospel video.
-# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (3 / 5).
+# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (5 / 5).
 # What each run did: stats/ops/lost-sheep.md. What works: stats/lost-sheep/report.md.
 # Pause everything: Settings > Secrets and variables > Actions > Variables,
 # set SOVEN_CONTENT_PAUSED to 1.
