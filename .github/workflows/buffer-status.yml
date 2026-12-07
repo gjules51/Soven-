@@ -9,6 +9,11 @@ on:
       post_ids:
         description: "Buffer post ids (comma separated)"
         required: true
+      account:
+        description: "main = Lost Sheep, clips = Averageklips"
+        type: choice
+        options: [main, clips]
+        default: main
 
 jobs:
   status:
@@ -22,7 +27,13 @@ jobs:
       - name: Check posts
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
           POST_IDS: ${{ inputs.post_ids }}
+          ACCOUNT: ${{ inputs.account }}
         run: |
-          python -m soven.content.buffer_poster check
-          python -m soven.content.buffer_poster status "$POST_IDS"
+          if [ "$ACCOUNT" = "clips" ]; then
+            python -m soven.content.buffer_poster status "$POST_IDS" --clips
+          else
+            python -m soven.content.buffer_poster check
+            python -m soven.content.buffer_poster status "$POST_IDS"
+          fi

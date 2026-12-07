@@ -45,6 +45,9 @@ Optional GitHub variables:
                             far fewer views than Twitch ones)
     CLIPS_KICK_SHARE        at least this share of the picks come from Kick
                             when it has usable clips, default 0.25 (0 = off)
+    CLIPS_KICK_STARS        big Kick streamers: always looked up (live or
+                            not), and their clips may be up to a week old
+                            (everyone else: 2 days). Default: KICK_STARS
     CLIPS_SPLIT             split screen (clip on top, gameplay below):
                             "always" (default), "auto" = talking clips
                             only (Just Chatting, IRL...), "never"
@@ -169,12 +172,35 @@ def default_sources() -> list:
     return sources
 
 
+# The biggest Kick streamers. Kick has few fresh clips, so these are
+# looked up even when they're offline, and a week of their clips counts.
+KICK_STARS = ["cuffem", "adinross", "n3on", "iceposeidon", "sneako", "jackdoherty",
+              "hstikkytokky", "amouranth", "xqc", "cheesur"]
+STAR_DAYS = 7
+FRESH_DAYS = 2
+
+
+def kick_stars() -> list[str]:
+    return [n.lower() for n in (_list("CLIPS_KICK_STARS") or KICK_STARS)]
+
+
 def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
     if _list("CLIPS_STREAMERS"):
         names = wanted_names(source.platform)
         return source.users(names) if names else []
     language = os.getenv("CLIPS_LANGUAGE") or "en"
-    streamers = source.trending_streamers(language, limit=max(15, count * 4))
+    streamers = []
+    if source.platform == "kick":
+        stars = kick_stars()
+        try:
+            found = source.users(stars)
+        except Exception as error:
+            found = []
+            logger.error(f"kick lookup of stars: {error}")
+        for streamer in found:
+            streamer["star"] = True
+        streamers += found
+    streamers += source.trending_streamers(language, limit=max(15, count * 4))
     if trend_names:
         try:
             streamers += source.users(trend_names)
@@ -214,8 +240,9 @@ def pick_clips(sources, count: int, posted: dict, now=None,
             login = streamer["login"].lower()
             if login in blocked:
                 continue
+            days = STAR_DAYS if streamer.get("star") else FRESH_DAYS
             try:
-                clips = source.top_clips(streamer, now - timedelta(days=2), now)
+                clips = source.top_clips(streamer, now - timedelta(days=days), now)
             except Exception as error:
                 failed += 1
                 logger.error(f"Clips for {source.platform}/{login}: {error}")

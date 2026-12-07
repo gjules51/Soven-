@@ -31,7 +31,7 @@ import os
 import re
 from collections import Counter
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from soven.content import clip_learning, clips
 from soven.studio.core import (
@@ -280,7 +280,40 @@ class ClipAnalyst(AnalyticsAgent):
             {**asdict(clip), **{k: v for k, v in item.data.items() if k != "index"},
              "buffer": item.results}, indent=1))
 
+    def check_sent(self, plan, limit=40) -> list[str]:
+        """Did the last day's Buffer posts actually go out? Buffer accepts a
+        post and can fail it later (e.g. TikTok refusing it), so each run
+        looks back and flags failures for attention."""
+
+        if self.poster is None or not hasattr(self.poster, "post_status"):
+            return []
+        days = {plan.day.isoformat(), (plan.day - timedelta(days=1)).isoformat()}
+        ids = [(s, pid) for e in clip_learning.performance.load_history(self.history)
+               if (e.get("day") or e.get("date")) in days
+               for s, pid in (e.get("posts") or {}).items() if s != DIRECT][-limit:]
+        failed, checked = Counter(), Counter()
+        for service, post_id in ids:
+            try:
+                post = self.poster.post_status(post_id)
+            except Exception:
+                continue
+            checked[service] += 1
+            if post.get("error") or str(post.get("status", "")).lower() in ("error", "failed"):
+                message = (post.get("error") or {}).get("message") or post.get("status")
+                failed[(service, message)] += 1
+        problems = [f"{service}: {n} of the last {checked[service]} posts failed in Buffer: {message}"
+                    for (service, message), n in failed.items()]
+        for problem in problems:
+            if plan.journal:
+                plan.journal.attention(problem)
+        return problems
+
     def report(self, learned, plan):
+        try:
+            self.check_sent(plan)
+        except Exception as error:
+            if plan.journal:
+                plan.journal.note("status", "", f"couldn't check sent posts: {error}")
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
         clip_learning.report(learned, self.report_path, extra=[
             f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
