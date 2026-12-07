@@ -64,6 +64,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Safety switches
+        if: inputs.mode == 'paper-api-check'
+        env:
+          PAUSED: ${{ vars.SOVEN_TRADING_PAUSED }}
+          SEND_ORDERS: ${{ vars.SOVEN_SWING_SEND_ORDERS }}
+          SWING_ENABLED: ${{ vars.SOVEN_SWING_ENABLED }}
+          INTRADAY_ENABLED: ${{ vars.SOVEN_TRADING_ENABLED }}
+        run: |
+          line="SOVEN_TRADING_PAUSED='${PAUSED}' SOVEN_SWING_SEND_ORDERS='${SEND_ORDERS}' SOVEN_SWING_ENABLED='${SWING_ENABLED}' SOVEN_TRADING_ENABLED='${INTRADAY_ENABLED}'"
+          echo "Safety switches: $line"
+          echo "Safety switches: \`$line\`" >> "$GITHUB_STEP_SUMMARY"
       - name: Alpaca paper API check
         if: inputs.mode == 'paper-api-check'
         run: >
