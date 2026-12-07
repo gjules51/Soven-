@@ -222,6 +222,24 @@ GAMBLING = re.compile(r"slot|casino|gambl|poker|blackjack|roulette|stake|betting
                       re.IGNORECASE)
 
 
+LANGUAGE_NAMES = {"en": "english", "es": "spanish", "pt": "portuguese", "fr": "french",
+                  "de": "german", "ar": "arabic", "it": "italian", "ru": "russian"}
+
+
+def kick_language_ok(stream: dict, language: str) -> bool:
+    """Kick's livestream list can mix languages: keep a stream only when its
+    stated language matches (no stated language: keep it)."""
+
+    channel = stream.get("channel") or {}
+    stated = (stream.get("language") or channel.get("language")
+              or (stream.get("livestream") or {}).get("language") or "")
+    if not isinstance(stated, str) or not stated.strip():
+        return True
+    stated = stated.strip().lower()
+    wanted = language.lower()
+    return stated in (wanted, LANGUAGE_NAMES.get(wanted, wanted)) or stated.startswith(wanted + "-")
+
+
 class Kick:
     """Kick's website API. Not official: shapes are read defensively."""
 
@@ -288,6 +306,8 @@ class Kick:
                 continue
             if stream.get("is_mature") or any(
                     GAMBLING.search(n) for n in self._category_names(stream)):
+                continue
+            if not kick_language_ok(stream, language):
                 continue
             seen.add(slug)
             user = channel.get("user") or {}

@@ -10,4 +10,4 @@ venv/
 data/
 logs/
 client_secret*.json
-youtube_token.json
+youtube_token*.json

@@ -100,3 +100,16 @@ def test_check_reports_failure_without_secrets(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "FAILED" in output
     assert "super-secret-token" not in output
+
+
+def test_second_channel_login_uses_its_own_token(monkeypatch):
+    from soven.content import youtube_uploader as yu
+    monkeypatch.setenv("YOUTUBE_CLIENT_ID", "main-id")
+    monkeypatch.setenv("YOUTUBE_REFRESH_TOKEN", "main-token")
+    monkeypatch.delenv("CLIPS_YOUTUBE_CLIENT_ID", raising=False)
+    monkeypatch.delenv("CLIPS_YOUTUBE_REFRESH_TOKEN", raising=False)
+    assert yu._setting("YOUTUBE_CLIENT_ID", "CLIPS_") == "main-id"   # shared client
+    assert yu._setting("YOUTUBE_REFRESH_TOKEN", "CLIPS_") == ""      # never the main channel
+    monkeypatch.setenv("CLIPS_YOUTUBE_REFRESH_TOKEN", "clips-token")
+    assert yu._setting("YOUTUBE_REFRESH_TOKEN", "CLIPS_") == "clips-token"
+    assert yu.token_file("CLIPS_").name == "youtube_token_clips.json"
