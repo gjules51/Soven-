@@ -228,6 +228,41 @@ def quintiles(stocks, spy, exit_name, ranker, eligible=None, costs=Costs()):
 
 # ---- phase 2 -------------------------------------------------------------------------
 
+def clean_series(bars: list[Bar], spans: list[tuple[str, str]], max_move: float = 0.5,
+                 max_gap_days: int = 10) -> list[Bar]:
+    """Alpaca serves a ticker's current owner: an old S&P member's file can continue
+    (or start) with another company's prices. Split the series at one-day moves above
+    max_move and at gaps over max_gap_days calendar days, and keep the piece that
+    covers most of the symbol's index membership (empty if none does)."""
+    pieces, start = [], 0
+    for k in range(1, len(bars)):
+        a, b = bars[k - 1], bars[k]
+        if (a.close > 0 and abs(b.close / a.close - 1) > max_move) or (b.day - a.day).days > max_gap_days:
+            pieces.append(bars[start:k])
+            start = k
+    pieces.append(bars[start:])
+    if len(pieces) == 1:
+        return bars
+
+    def member_days(piece):
+        return sum(1 for bar in piece if any(s <= bar.day.isoformat() < e for s, e in spans))
+    best = max(pieces, key=member_days)
+    return best if member_days(best) else []
+
+
+def clean_universe(stocks: dict, spells: dict, minimum_bars: int = 210) -> tuple[dict, dict]:
+    cleaned, report = {}, {"cut": [], "dropped": []}
+    for symbol, bars in stocks.items():
+        kept = clean_series(bars, spells.get(symbol, []))
+        if len(kept) < minimum_bars:
+            report["dropped"].append(symbol)
+            continue
+        if len(kept) < len(bars):
+            report["cut"].append(symbol)
+        cleaned[symbol] = kept
+    return cleaned, report
+
+
 def audit(stocks: dict, max_move: float = 0.5) -> list[tuple[str, float, str]]:
     """Symbols with a one-day close-to-close move above max_move: a real event, or bad
     data such as a ticker reused by another company. Listed, not removed."""
@@ -356,6 +391,8 @@ def research(data: Path, exits: list[str], sp500: Path | None = None, membership
     if sp500 and membership:
         spells = load_membership(membership)
         big, big_spy = load_folder(sp500)
+        flagged = audit(big)
+        big, cleaning = clean_universe(big, spells)
         cov = coverage(big, spells, [b.day.isoformat() for b in big_spy if first <= b.day.isoformat() <= last])
         data_json["coverage"] = cov
         log(f"Phase 2: {len(big)} S&P stocks with data, coverage {cov['member_days_covered']:.0%}")
@@ -379,11 +416,15 @@ def research(data: Path, exits: list[str], sp500: Path | None = None, membership
                    "leaves). The 'today's members' version lets the 2026 members trade over the whole "
                    "period, the usual survivorship-biased setup; the gap between the two is the bias.\n")
 
-        flagged = audit(big)
         data_json["phase2"]["audit"] = flagged
-        out.append(f"Data check: {len(flagged)} symbols have a one-day move above 50% (real events or bad "
-                   f"data; kept in): " + ", ".join(f"{s} {m:.0%} {d}" for s, m, d in flagged[:25])
-                   + (" …" if len(flagged) > 25 else "") + "\n")
+        data_json["phase2"]["cleaning"] = cleaning
+        out.append(f"Data check: Alpaca serves a ticker's current owner, so an old member's file can contain "
+                   f"another company's prices (e.g. a reused ticker). {len(flagged)} raw files had a one-day "
+                   f"move above 50%: " + ", ".join(f"{s} {m:.0%} {d}" for s, m, d in flagged[:25])
+                   + (" …" if len(flagged) > 25 else "") + ". Each series is split at such moves and at gaps "
+                   f"over 10 days, keeping the piece that covers the stock's index membership: "
+                   f"{len(cleaning['cut'])} cut, {len(cleaning['dropped'])} dropped "
+                   f"({', '.join(cleaning['dropped'][:20])}). A position whose data ends is sold at the last close.\n")
         out.append(f"Tradability (strategy and baseline alike): price ≥ ${MIN_PRICE:.0f}, 20-day average "
                    f"dollar volume ≥ ${MIN_DOLLAR_VOLUME / 1e6:.0f}M, planned risk ≥ {MIN_RISK_PCT:.0%} of price.\n")
         edge_rows, data_json["phase2"]["trade_edge"] = [], {}

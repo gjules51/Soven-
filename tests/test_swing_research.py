@@ -220,3 +220,28 @@ def test_audit_flags_one_day_jumps():
     bars[400] = Bar(bars[400].time, 1, 1, 1, bars[399].close * 3, 1)
     stocks["S1"] = bars
     assert [row[0] for row in audit(stocks)] == ["S1"]
+
+
+def test_clean_series_keeps_the_members_piece():
+    from soven.trading.swing_research import clean_series
+    bars = walk(5, n=600)
+    reused = [Bar(b.time, b.open * 40, b.high * 40, b.low * 40, b.close * 40, b.volume) for b in bars[300:]]
+    joined = bars[:300] + reused                     # another company takes the ticker over
+    early = [(bars[0].day.isoformat(), bars[299].day.isoformat())]
+    assert clean_series(joined, early) == bars[:300]
+    late = [(bars[350].day.isoformat(), "9999-12-31")]
+    assert clean_series(joined, late) == reused
+    assert clean_series(bars, early) == bars          # nothing to cut
+    assert clean_series(joined, [("2030-01-01", "9999-12-31")]) == []
+
+
+def test_position_is_sold_when_the_data_ends():
+    stocks, spy = market(3)
+    stocks["S0"] = stocks["S0"][:450]                # acquired: no bars after day 450
+    result = run_portfolio(stocks, spy, "baseline", EXITS["connors"], ranker="random")
+    ended = [t for t in result.trades if t.exit_reason == "data end"]
+    for t in ended:
+        assert t.symbol == "S0" and t.exit_day == stocks["S0"][-1].day.isoformat()
+    last_day = stocks["S0"][-1].day.isoformat()
+    open_after = [t for t in result.trades if t.symbol == "S0" and t.exit_day > last_day]
+    assert not open_after

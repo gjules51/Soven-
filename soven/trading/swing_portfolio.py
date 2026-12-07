@@ -309,6 +309,12 @@ def run_portfolio(stocks: dict[str, list[Bar]], spy: list[Bar], strategy: str, r
             if hit:
                 close(position, hit[0], hit[1], day, i)
 
+        # a stock whose data has ended (acquired, delisted): sold at its last close
+        for symbol, position in list(positions.items()):
+            if index[symbol].get(day) is None and stocks[symbol][-1].day.isoformat() < day:
+                close(position, stocks[symbol][-1].close, "data end", stocks[symbol][-1].day.isoformat(),
+                      len(stocks[symbol]) - 1)
+
         # close: mark to market
         for symbol, position in positions.items():
             i = index[symbol].get(day)
