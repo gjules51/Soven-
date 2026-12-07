@@ -248,8 +248,15 @@ class FakeAlpaca:
     def orders(self, status="open", after=None, limit=500):
         return self._open if status == "open" else self._history
 
+    def all_orders(self, status="closed", after=None):
+        return self.orders(status, after)
+
     def order(self, order_id):
         return {"id": order_id, "status": "canceled"}
+
+    def order_by_client_id(self, client_order_id):
+        return next(({"id": "dup", "status": "accepted", **p} for p in self.submitted
+                     if p["client_order_id"] == client_order_id), None)
 
     def cancel_order(self, order_id):
         self.cancelled.append(order_id)

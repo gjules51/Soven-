@@ -1,8 +1,8 @@
 """
 End-of-day swing paper trader (Alpaca PAPER account only).
 
-    python -m soven.trading.swing_paper --exit connors-stop            # decide + protect
-    python -m soven.trading.swing_paper --exit connors-stop --dry-run  # show, send nothing
+    python -m soven.trading.swing_paper --exit connors-stop                 # show, send nothing
+    python -m soven.trading.swing_paper --exit connors-stop --send-orders   # paper orders
 
 Runs twice a day (see .github/workflows/trading-swing-paper.yml):
 
@@ -127,7 +127,16 @@ class SwingPaperTrader:
             self.log("submitted", why=why, order=payload, order_id=order.get("id"))
             return order
         except AlpacaError as error:
-            # a repeat run hits a duplicate client_order_id: already done, not a failure
+            # A repeat run (or a retried request) hits a duplicate client_order_id:
+            # the order already exists, so this run's work is done.
+            try:
+                existing = self.client.order_by_client_id(payload["client_order_id"])
+            except AlpacaError:
+                existing = None
+            if existing and existing.get("status") not in ("rejected", "canceled", "expired"):
+                self.log("already_submitted", why=why, order=payload, order_id=existing.get("id"),
+                         status=existing.get("status"))
+                return existing
             self.log("order_rejected", why=why, order=payload, error=str(error)[:300])
             return None
 
@@ -195,7 +204,7 @@ class SwingPaperTrader:
         return not ids
 
     def decide(self, today: date, account: dict, managed: list[Managed], positions: list[dict],
-               open_orders: list[dict], peak: float):
+               open_orders: list[dict], peak: float, now: datetime | None = None):
         start = datetime.combine(today - timedelta(days=HISTORY_DAYS), time(0), NEW_YORK)
         end = datetime.combine(today + timedelta(days=1), time(0), NEW_YORK)
         load = lambda s: self.client.bars(s, start, end, timeframe="1Day", regular_hours_only=False)  # noqa: E731
@@ -223,9 +232,13 @@ class SwingPaperTrader:
             if not why:
                 continue
             if self.cancel_sells(position.symbol, open_orders):
-                self.submit({"symbol": position.symbol, "qty": str(position.qty), "side": "sell",
-                             "type": "market", "time_in_force": "opg",
-                             "client_order_id": exit_id(position.symbol, today)}, why=f"exit:{why}")
+                sold = self.submit({"symbol": position.symbol, "qty": str(position.qty), "side": "sell",
+                                    "type": "market", "time_in_force": "opg",
+                                    "client_order_id": exit_id(position.symbol, today)}, why=f"exit:{why}")
+                if sold is None and not self.dry_run:
+                    # the protective order is gone and the exit was refused: put protection back
+                    self.log("exit_failed_reprotecting", symbol=position.symbol)
+                    self.protect([position], [], now or datetime.now(NEW_YORK))
 
         # entries
         equity, last_equity = float(account["equity"]), float(account["last_equity"])
@@ -276,7 +289,7 @@ class SwingPaperTrader:
         account = self.client.account()
         positions = [p for p in self.client.positions() if p.get("side", "long") == "long"]
         open_orders = self.client.orders("open")
-        history = self.client.orders("closed", after=now - timedelta(days=400))
+        history = self.client.all_orders("closed", after=now - timedelta(days=400))
         managed, unmanaged = self.managed_positions(positions, history)
         if unmanaged:
             self.log("unmanaged_positions_ignored", symbols=unmanaged)
@@ -288,7 +301,7 @@ class SwingPaperTrader:
         self.protect(managed, open_orders, now)
         evening = mode == "evening" or (mode == "auto" and not clock["is_open"] and now.time() >= EVENING_FROM)
         if evening:
-            self.decide(now.date(), account, managed, positions, open_orders, peak)
+            self.decide(now.date(), account, managed, positions, open_orders, peak, now)
         else:
             self.log("protect_only", reason="not the evening run", now=now.isoformat(timespec="minutes"))
         return report(account, managed, history, equity_curve, peak, self.rule, self.actions)
@@ -382,13 +395,16 @@ def main(argv=None):
     parser.add_argument("--risk", type=float, default=PortfolioRules.risk_per_trade)
     parser.add_argument("--max-drawdown", type=float, default=PortfolioRules.max_drawdown,
                         help="Stop opening trades this far below the equity peak (human reset)")
-    parser.add_argument("--dry-run", action="store_true", help="Decide and report, send no orders")
+    parser.add_argument("--send-orders", action="store_true",
+                        help="Send orders to the PAPER account. Without it the trader only decides and reports.")
+    parser.add_argument("--dry-run", action="store_true", help="Send no orders (the default; overrides --send-orders)")
     args = parser.parse_args(argv)
+    dry_run = args.dry_run or not args.send_orders
 
     rules = PortfolioRules(risk_per_trade=args.risk, max_positions=args.max_positions,
                            max_drawdown=args.max_drawdown)
     trader = SwingPaperTrader(Alpaca(), universe(args.universe), EXITS[args.exit], rules=rules,
-                              dry_run=args.dry_run)
+                              dry_run=dry_run)
     summary = trader.run(args.mode)
     text = markdown(summary)
     print(text)

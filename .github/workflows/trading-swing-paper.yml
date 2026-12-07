@@ -7,6 +7,8 @@ name: Trading swing paper
 #
 # Off until you turn it on: Settings > Secrets and variables > Actions > Variables
 #   SOVEN_SWING_ENABLED = 1
+# It only decides and reports (dry run) until orders are switched on separately with
+#   SOVEN_SWING_SEND_ORDERS = 1   (only after the API checks in docs/SWING_PORTFOLIO_RESEARCH.md pass)
 # Optional: SOVEN_SWING_EXIT (default connors-stop), SOVEN_SWING_UNIVERSE (active100),
 #   SOVEN_SWING_MAX_POSITIONS (8), SOVEN_SWING_RISK (0.01), SOVEN_SWING_MAX_DRAWDOWN (0.20).
 # After a 20% drawdown the trader stops opening trades until a human acts
@@ -58,7 +60,7 @@ jobs:
           --risk ${{ vars.SOVEN_SWING_RISK || '0.01' }}
           --max-drawdown ${{ vars.SOVEN_SWING_MAX_DRAWDOWN || '0.20' }}
           --mode ${{ inputs.mode || 'auto' }}
-          ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+          ${{ (vars.SOVEN_SWING_SEND_ORDERS == '1' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)) && '--send-orders' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
