@@ -1,7 +1,7 @@
 name: Streamer clips
 
 # AVERAGEKLIPS (soven/studio/averageklips.py): 15-20 clips a day, made in
-# three batches so they're fresh. Its own research, production, quality
+# seven batches so they're fresh. Its own research, production, quality
 # control, publishing and analytics agents: the most-viewed recent Twitch and
 # Kick clips from trending streamers and trending games, made vertical and
 # posted through the SECOND Buffer account, spread through the day.
@@ -20,10 +20,10 @@ name: Streamer clips
 
 on:
   schedule:
-    # one batch each (CLIPS_BATCH_HOURS_UTC); posts go live through the day
-    - cron: "13 13 * * *"
-    - cron: "13 18 * * *"
-    - cron: "13 23 * * *"
+    # one batch each (CLIPS_BATCH_HOURS_UTC); posts go live through the day.
+    # GitHub starts scheduled runs late and sometimes skips one, so there are
+    # 7 runs: each makes its share of what's left, and later runs catch up.
+    - cron: "13 11,13,15,17,19,21,22 * * *"
   workflow_dispatch:
     inputs:
       mode:
