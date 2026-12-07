@@ -1,14 +1,29 @@
 name: Trading backtest
 
-# Downloads 5-minute bars from Alpaca and backtests strategies at 1.5R, 2R
-# and 3R (SPY is always downloaded for the market filter). The combined table
-# is on the run's summary page; per-stock tables are in the log and the
-# attached backtest.txt / backtest.json.
+# Backtests strategies at 1.5R, 2R and 3R on Alpaca data.
+#   mode intraday: 5-minute bars, every trade closed the same day
+#   mode swing:    daily bars, trades held up to max_hold days, plus the swing
+#                  validation report (soven/trading/swing_validate.py)
+#   mode swing-research: portfolio selection methods on active100, then the
+#                  same on every stock ever in the S&P 500 since 2015 with
+#                  point-in-time membership (soven/trading/swing_research.py)
+#   mode paper-api-check: checks the Alpaca PAPER API against what the swing
+#                  paper trader sends; with probe_orders, also places orders that
+#                  cannot fill (buy limits at half price) and cancels them at once
+#   mode paper-dry-run: the swing paper trader's evening decision on real data,
+#                  sending nothing (soven/trading/swing_paper.py without --send-orders)
+# SPY is always downloaded for the market filter. The combined table is on the
+# run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "intraday (5-minute bars) or swing (daily bars)"
+        type: choice
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run]
+        default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
         default: "active100"
@@ -16,11 +31,21 @@ on:
         description: "Extra stocks, space separated"
         default: ""
       strategies:
-        description: "Strategies, space separated (blank = all)"
+        description: "Strategies, space separated (blank = all for the mode)"
         default: ""
       days:
-        description: "Days of history"
-        default: "730"
+        description: "Calendar days of history (blank = 730 intraday, 2500 swing)"
+        default: ""
+      max_hold:
+        description: "Swing only: longest a trade is held, in trading days"
+        default: "15"
+      probe_orders:
+        description: "paper-api-check only: also place and cancel orders that cannot fill"
+        type: boolean
+        default: false
+      feed:
+        description: "Alpaca data feed: sip (all exchanges, longer history; falls back to iex) or iex"
+        default: "sip"
 
 jobs:
   backtest:
@@ -29,28 +54,83 @@ jobs:
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+      ALPACA_DATA_FEED: ${{ inputs.feed || 'sip' }}
+      SWING: ${{ inputs.mode != 'intraday' && '1' || '' }}
+      UNIVERSE: ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
+      STRATEGIES: ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Download bars
-        run: >
-          python -m soven.trading.fetch SPY ${{ inputs.symbols }}
-          ${{ inputs.universe && format('--universe {0}', inputs.universe) || '' }}
-          --days ${{ inputs.days }}
-      - name: Backtest
+      - name: Safety switches
+        if: inputs.mode == 'paper-api-check'
+        env:
+          PAUSED: ${{ vars.SOVEN_TRADING_PAUSED }}
+          SEND_ORDERS: ${{ vars.SOVEN_SWING_SEND_ORDERS }}
+          SWING_ENABLED: ${{ vars.SOVEN_SWING_ENABLED }}
+          INTRADAY_ENABLED: ${{ vars.SOVEN_TRADING_ENABLED }}
         run: |
-          python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
-            ${{ inputs.strategies && format('--strategy {0}', inputs.strategies) || '' }} \
-            --json backtest.json | tee backtest.txt
+          line="SOVEN_TRADING_PAUSED='${PAUSED}' SOVEN_SWING_SEND_ORDERS='${SEND_ORDERS}' SOVEN_SWING_ENABLED='${SWING_ENABLED}' SOVEN_TRADING_ENABLED='${INTRADAY_ENABLED}'"
+          echo "Safety switches: $line"
+          echo "Safety switches: \`$line\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: Alpaca paper API check
+        if: inputs.mode == 'paper-api-check'
+        run: >
+          python -m soven.trading.swing_api_check --universe ${{ inputs.universe || 'active100' }}
+          ${{ inputs.probe_orders && '--probe-orders' || '' }} --json api_check.json
+      - name: Swing paper trader, dry run
+        if: inputs.mode == 'paper-dry-run'
+        run: python -m soven.trading.swing_paper --mode evening --universe ${{ inputs.universe || 'active100' }}
+      - name: Download bars
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run'
+        run: |
+          if [ -n "$SWING" ]; then
+            python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
+              --timeframe 1Day --days ${{ inputs.days || '3700' }} --out data/daily
+            if [ "${{ inputs.mode }}" = "swing-research" ]; then
+              python -m soven.trading.fetch SPY --universe sp500 \
+                --timeframe 1Day --days ${{ inputs.days || '3700' }} --out data/sp500 | tail -5
+            fi
+          else
+            python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
+              --days ${{ inputs.days || '730' }}
+          fi
+      - name: Backtest
+        if: inputs.mode == 'intraday' || inputs.mode == 'swing'
+        run: |
+          if [ -n "$SWING" ]; then
+            python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv \
+              --max-hold ${{ inputs.max_hold }} $STRATEGIES --json backtest.json | tee backtest.txt
+          else
+            python -m soven.trading.backtest data/bars/*.csv --market data/bars/SPY.csv \
+              $STRATEGIES --json backtest.json | tee backtest.txt
+          fi
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           awk '/^== / && !/ALL STOCKS/ {exit} {print}' backtest.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Swing validation report
+        if: inputs.mode == 'swing'
+        run: |
+          python -m soven.trading.swing_validate data/daily --out swing_report.md --json swing_report.json
+          cat swing_report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Swing portfolio research
+        if: inputs.mode == 'swing-research'
+        run: |
+          python -m soven.trading.swing_research --data data/daily --sp500-data data/sp500 \
+            --membership soven/trading/universes/sp500_membership.csv \
+            --out research.md --json research.json
+          cat research.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: backtest-results
+          name: backtest-results-${{ inputs.mode }}
           path: |
             backtest.txt
             backtest.json
+            swing_report.md
+            swing_report.json
+            research.md
+            research.json
+            api_check.json
+          if-no-files-found: ignore

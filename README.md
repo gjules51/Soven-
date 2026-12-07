@@ -178,4 +178,30 @@ exits are listed separately), and gives a luck check (t ≥ 2 means the average
 profit is unlikely to be chance). Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
 first when a bar touches both, flat by the close).
 
+**Swing test** — Actions > *Trading backtest* > Run with mode `swing`. Daily bars, long
+only, trades held up to 15 days (`--max-hold`), stop 2x ATR, targets 1.5R/2R/3R:
+- `pullback` — uptrend (above 50- and 200-day averages) with a sharp 2-day dip (RSI(2) < 10)
+- `breakout` — close at a new 20-day high on 1.5x volume, above the 200-day average
+- `ema-bounce` — dip to a rising 20-day EMA that closes back above it
+- `+spy` versions only buy while SPY is above its 200-day average
+
+Locally: `python -m soven.trading.fetch --universe active100 --timeframe 1Day --days 2500 --out data/daily`
+then `python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv`.
+
+**Swing engine (stage 1)** — `swing_engine.py`, `swing_portfolio.py`,
+`swing_validate.py` and `swing_paper.py`: the RSI(2) pullback with the SPY
+filter, four exit rules (including Connors' original close-above-5-day-average
+exit), validation against a buy-any-day baseline, a $100k portfolio backtest
+and an end-of-day paper trader that holds overnight. Results and limitations:
+[docs/SWING_RESULTS.md](docs/SWING_RESULTS.md).
+
+**Swing research (stage 1b)** — `swing_research.py` compares portfolio selection
+methods (RSI, distance below the 5-day average, relative strength, low
+volatility, random, each with and without a correlation cap) and re-tests on
+every S&P 500 member since 2015 with point-in-time membership
+(`universes/sp500_membership.csv`). `swing_api_check.py` checks the Alpaca paper
+API. Actions > *Trading backtest* > modes `swing-research`, `paper-api-check`,
+`paper-dry-run`. Findings: [docs/SWING_PORTFOLIO_RESEARCH.md](docs/SWING_PORTFOLIO_RESEARCH.md).
+The swing paper trader sends no orders unless `SOVEN_SWING_SEND_ORDERS=1`.
+
 Orders only go to Alpaca's paper endpoint; live trading is not built in.
