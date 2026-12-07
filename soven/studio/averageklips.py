@@ -46,8 +46,8 @@ CHANNEL = "averageklips"
 # gives each project ~100 uploads a day now, so the cap is the day's volume
 # (every clip goes to YouTube: the first 3 through Buffer, the rest direct).
 # TikTok refuses posts for 24 hours when too many come through apps in a
-# day (15 + 4 did it): stay under with 12.
-DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 12}
+# day (15 + 4 did it): stay well under with 10.
+DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 10}
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
 # Matches the cron in streamer-clips.yml.
 BATCH_HOURS = "11,13,15,17,19,21,22"
