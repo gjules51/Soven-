@@ -9,7 +9,10 @@ name: Streamer clips
 #   (ANTHROPIC_API_KEY, already set, writes the on-screen hooks;
 #   PEXELS_API_KEY, already set, gives split-screen backgrounds;
 #   OPENAI_API_KEY, already set, writes the word-by-word captions;
-#   YOUTUBE_API_KEY, optional, finds who is trending on YouTube Gaming).
+#   YOUTUBE_API_KEY, optional, finds who is trending on YouTube Gaming;
+#   CLIPS_YOUTUBE_REFRESH_TOKEN (+ CLIPS_YOUTUBE_CLIENT_ID/SECRET), optional,
+#   uploads clips past Buffer's 3 a day straight to YouTube; how to get
+#   them: docs/averageklips-youtube.md).
 # Pause: Settings > Secrets and variables > Actions > Variables,
 #   set CLIPS_PAUSED to 1. Volume: CLIPS_DAILY_MIN / CLIPS_DAILY_MAX (15 / 20).
 #   Other settings: soven/studio/averageklips.py and soven/content/clips.py.
@@ -74,6 +77,9 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CLIPS_YOUTUBE_CLIENT_ID: ${{ secrets.CLIPS_YOUTUBE_CLIENT_ID }}
+          CLIPS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CLIPS_YOUTUBE_CLIENT_SECRET }}
+          CLIPS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CLIPS_YOUTUBE_REFRESH_TOKEN }}
           BUFFER_CLIPS_SERVICES: ${{ vars.BUFFER_CLIPS_SERVICES }}
           CLIPS_PAUSED: ${{ vars.CLIPS_PAUSED }}
           CLIPS_DAILY_MIN: ${{ vars.CLIPS_DAILY_MIN }}
@@ -87,6 +93,8 @@ jobs:
           CLIPS_BLOCKED: ${{ vars.CLIPS_BLOCKED }}
           CLIPS_LANGUAGE: ${{ vars.CLIPS_LANGUAGE }}
           CLIPS_MIN_VIEWS: ${{ vars.CLIPS_MIN_VIEWS }}
+          CLIPS_KICK_MIN_VIEWS: ${{ vars.CLIPS_KICK_MIN_VIEWS }}
+          CLIPS_KICK_SHARE: ${{ vars.CLIPS_KICK_SHARE }}
           CLIPS_SPLIT: ${{ vars.CLIPS_SPLIT }}
           CLIPS_SOURCES: ${{ vars.CLIPS_SOURCES }}
           CLIPS_YOUTUBE_TRENDS: ${{ vars.CLIPS_YOUTUBE_TRENDS }}

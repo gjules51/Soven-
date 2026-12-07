@@ -41,6 +41,10 @@ Optional GitHub variables:
                             not to be reposted)
     CLIPS_LANGUAGE          stream language, default "en"
     CLIPS_MIN_VIEWS         skip clips with fewer views, default 1000
+    CLIPS_KICK_MIN_VIEWS    the same for Kick, default 200 (Kick clips get
+                            far fewer views than Twitch ones)
+    CLIPS_KICK_SHARE        at least this share of the picks come from Kick
+                            when it has usable clips, default 0.25 (0 = off)
     CLIPS_SPLIT             split screen (clip on top, gameplay below):
                             "always" (default), "auto" = talking clips
                             only (Just Chatting, IRL...), "never"
@@ -56,6 +60,7 @@ Captions: what is said is burned in word by word (OpenAI, OPENAI_API_KEY).
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -203,6 +208,8 @@ def pick_clips(sources, count: int, posted: dict, now=None,
             continue
         print(f"[{source.platform}] {len(streamers)} streamers: "
               + ", ".join(s["login"] for s in streamers[:30]))
+        floor = min_views_for(source.platform, min_views)
+        seen = usable = failed = 0
         for streamer in streamers:
             login = streamer["login"].lower()
             if login in blocked:
@@ -210,13 +217,19 @@ def pick_clips(sources, count: int, posted: dict, now=None,
             try:
                 clips = source.top_clips(streamer, now - timedelta(days=2), now)
             except Exception as error:
+                failed += 1
                 logger.error(f"Clips for {source.platform}/{login}: {error}")
                 continue
+            seen += len(clips)
             for clip in clips:
-                if clip.id not in posted and acceptable(clip, min_views):
-                    if login not in best or clip.views > best[login].views:
-                        best[login] = clip
+                if clip.id not in posted and acceptable(clip, floor):
+                    usable += 1
+                    key = f"{source.platform}:{login}"
+                    if key not in best or clip.views > best[key].views:
+                        best[key] = clip
                     break  # this streamer's best unposted clip here
+        print(f"[{source.platform}] {seen} recent clips, {usable} streamers with a usable one"
+              f" (min {floor:,} views)" + (f", {failed} failed to load" if failed else ""))
 
     # Trending moments: the most-clipped moments in the games everyone is
     # watching right now, from any streamer (Twitch). CLIPS_TRENDING_GAMES
@@ -238,15 +251,62 @@ def pick_clips(sources, count: int, posted: dict, now=None,
                 logger.error(f"Clips for {game['name']}: {error}")
                 continue
             for clip in found:
-                login = clip.broadcaster_login
+                login = clip.broadcaster_login.lower()
+                key = f"{source.platform}:{login}"
                 if (login in blocked or clip.id in posted
-                        or not acceptable(clip, min_views)):
+                        or not acceptable(clip, min_views_for(source.platform, min_views))):
                     continue
-                if login not in best or clip.views > best[login].views:
-                    best[login] = clip
+                if key not in best or clip.views > best[key].views:
+                    best[key] = clip
 
-    from soven.content.clip_learning import Learned, rank
-    return rank(list(best.values()), count, learned or Learned([]), clip_kind)
+    from soven.content.clip_learning import Learned
+    return mix_platforms(one_per_streamer(best.values()), count, learned or Learned([]))
+
+
+def min_views_for(platform: str, default: int) -> int:
+    return _int("CLIPS_KICK_MIN_VIEWS", 200) if platform == "kick" else default
+
+
+def one_per_streamer(clips) -> list[Clip]:
+    """The same streamer on Twitch and Kick: keep the clip with more views."""
+
+    best = {}
+    for clip in clips:
+        login = clip.broadcaster_login.lower()
+        if login not in best or clip.views > best[login].views:
+            best[login] = clip
+    return list(best.values())
+
+
+def mix_platforms(candidates: list[Clip], count: int, learned) -> list[Clip]:
+    """Rank the candidates, then make sure Kick gets its share
+    (CLIPS_KICK_SHARE) when it has usable clips: Kick clips have fewer views,
+    so on raw views alone they never make it. Kick picks are spread through
+    the list, not put last, so they are not only the spares."""
+
+    from soven.content.clip_learning import rank
+
+    picks = rank(candidates, count, learned, clip_kind)
+    try:
+        share = float(os.getenv("CLIPS_KICK_SHARE") or 0.25)
+    except ValueError:
+        share = 0.25
+    kick = [c for c in candidates if c.platform == "kick"]
+    want = min(len(kick), math.ceil(count * share)) if share > 0 else 0
+    have = sum(1 for c in picks if c.platform == "kick")
+    if want <= have:
+        return picks
+    extra = [c for c in rank(kick, len(kick), learned, clip_kind) if c not in picks]
+    extra = extra[:want - have]
+    keep = list(picks)
+    for _ in extra:  # drop the lowest-ranked non-Kick picks
+        for i in range(len(keep) - 1, -1, -1):
+            if keep[i].platform != "kick":
+                del keep[i]
+                break
+    for n, clip in enumerate(extra):
+        keep.insert(min(len(keep), round((n + 1) * len(keep) / (len(extra) + 1))), clip)
+    return keep[:count]
 
 
 def clip_kind(clip: Clip) -> str:

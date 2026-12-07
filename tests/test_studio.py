@@ -395,3 +395,91 @@ def test_lost_sheep_plan_and_youtube_quota(tmp_path, monkeypatch):
     assert plan.target == 3 and plan.batch == 3
     assert plan.allowance == {"youtube": 5}     # 6 uploads a day, 1 kept for the long video
     assert ls.spread_hours([13, 18, 23], 5) == [13, 15, 18, 20, 23]
+
+
+# ---------- Kick share and direct YouTube uploads ----------
+
+def kick_clip(cid, login, views):
+    c = clip(cid, login, views=views)
+    c.platform = "kick"
+    return c
+
+
+def test_kick_gets_its_share_of_the_picks(monkeypatch):
+    monkeypatch.delenv("CLIPS_KICK_SHARE", raising=False)
+    twitch = [clip(f"t{n}", f"tw{n}", views=50000 - n) for n in range(10)]
+    kick = [kick_clip("k1", "kk1", 900), kick_clip("k2", "kk2", 800)]
+    picks = ak.clips.mix_platforms(twitch + kick, 8, clip_learning.Learned([]))
+    assert len(picks) == 8
+    assert {c.id for c in picks if c.platform == "kick"} == {"k1", "k2"}
+    assert picks[-1].platform != "kick"   # spread through, not only spares
+    monkeypatch.setenv("CLIPS_KICK_SHARE", "0")
+    assert all(c.platform == "twitch" for c in
+               ak.clips.mix_platforms(twitch + kick, 8, clip_learning.Learned([])))
+
+
+def test_same_streamer_on_both_sites_counts_once():
+    both = [clip("t1", "ludwig", views=9000), kick_clip("k1", "Ludwig", 300)]
+    assert [c.id for c in ak.clips.one_per_streamer(both)] == ["t1"]
+
+
+def test_kick_streams_in_other_languages_are_skipped():
+    from soven.content.clip_sources import kick_language_ok
+    assert kick_language_ok({"language": "English"}, "en")
+    assert kick_language_ok({"channel": {}}, "en")
+    assert not kick_language_ok({"language": "Arabic"}, "en")
+    assert not kick_language_ok({"channel": {"language": "pt"}}, "en")
+
+
+class FakeYouTube:
+    def __init__(self, refuse=False):
+        self.bodies, self.refuse = [], refuse
+
+    def upload_with(self, video, body):
+        if self.refuse:
+            raise RuntimeError("quotaExceeded: The request cannot be completed")
+        self.bodies.append(body)
+        return f"yt{len(self.bodies)}"
+
+
+def test_clips_past_buffers_youtube_limit_go_straight_to_youtube(tmp_path):
+    limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
+    journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
+    youtube = FakeYouTube()
+    publisher = ak.ClipPublisher("averageklips", FakePoster(), limits, youtube)
+    due = "2026-12-07T20:00:00Z"
+    plan = core.Plan("averageklips", DAY, 15, 3, 2, "", slots=[due, None],
+                     allowance={"youtube": 0, ak.DIRECT: 1}, journal=journal,
+                     extra={"used": Counter(youtube=3)})
+    item = core.Item("c1", clip("c1"), data={"video": "v.mp4", "hook": "Wait for it"})
+    results = publisher.publish(item, 0, plan)
+    assert "youtube" not in results and results[ak.DIRECT] == "yt1"
+    assert youtube.bodies[0]["status"]["publishAt"] == due   # goes live on schedule
+    plan.used(results)
+    assert plan.allowance[ak.DIRECT] == 0
+    publisher.publish(item, 1, plan)
+    assert len(youtube.bodies) == 1                           # quota for the day used
+
+
+def test_direct_youtube_quota_refusal_is_learned(tmp_path):
+    limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
+    journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
+    publisher = ak.ClipPublisher("averageklips", FakePoster(), limits, FakeYouTube(True))
+    plan = core.Plan("averageklips", DAY, 15, 3, 1, "", slots=[None],
+                     allowance={"youtube": 0, ak.DIRECT: 6}, journal=journal,
+                     extra={"used": Counter({ak.DIRECT: 4})})
+    item = core.Item("c1", clip("c1"), data={"video": "v.mp4", "hook": "Wait for it"})
+    results = publisher.publish(item, 0, plan)
+    assert results[ak.DIRECT].startswith("error") and results["tiktok"] == "id-tiktok"
+    assert plan.allowance[ak.DIRECT] == 0             # done for today
+    assert limits.cap(ak.DIRECT, DAY) == 6            # but tried again tomorrow
+
+
+def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
+    monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
+    history = tmp_path / "clips.jsonl"
+    limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
+    analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
+                             tmp_path / "r.md", clock=lambda: NOON, direct=True)
+    plan = analyst.plan(analyst.empty(), "post", None, False)
+    assert plan.allowance == {"youtube": 1, ak.DIRECT: 2}   # 3 and 6 over 3 runs

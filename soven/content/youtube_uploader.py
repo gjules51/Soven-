@@ -14,6 +14,14 @@ For GitHub Actions, put these three values in repository secrets instead:
 Test the login (prints nothing secret):
     python -m soven.content.youtube_uploader check
 
+A second channel (Averageklips) logs in the same way with --clips: sign in
+as THAT channel's Google account. Its secrets are CLIPS_YOUTUBE_REFRESH_TOKEN
+and, from its own Google Cloud project so it has its own upload quota,
+CLIPS_YOUTUBE_CLIENT_ID and CLIPS_YOUTUBE_CLIENT_SECRET (without them it uses
+YOUTUBE_CLIENT_ID/SECRET and shares their quota):
+    python -m soven.content.youtube_uploader login --clips
+    python -m soven.content.youtube_uploader check --clips
+
 Upload a video by hand:
     python -m soven.content.youtube_uploader upload video.mp4 data/content/2026-12-06.json
 """
@@ -121,36 +129,60 @@ def fingerprint(value: str) -> str:
     return f"len={len(value)} sha={digest}"
 
 
-def credential_fingerprints() -> dict:
+def _setting(name: str, prefix: str = "") -> str:
+    """CLIPS_YOUTUBE_CLIENT_ID etc. for a second channel; the client id and
+    secret fall back to the main ones (same Google Cloud project)."""
+
+    value = _env(prefix + name)
+    if not value and prefix and name != "YOUTUBE_REFRESH_TOKEN":
+        value = _env(name)
+    return value
+
+
+def token_file(prefix: str = "") -> Path:
+    if not prefix:
+        return TOKEN_FILE
+    return PROJECT_ROOT / f"youtube_token_{prefix.strip('_').lower()}.json"
+
+
+def has_login(prefix: str = "") -> bool:
     import soven.settings  # noqa: F401  loads .env when present
 
-    return {name: fingerprint(_env(name)) for name in CREDENTIAL_NAMES}
+    return bool(_env(prefix + "YOUTUBE_REFRESH_TOKEN")) or token_file(prefix).exists()
 
 
-def load_credentials():
+def credential_fingerprints(prefix: str = "") -> dict:
+    import soven.settings  # noqa: F401  loads .env when present
+
+    return {prefix + name: fingerprint(_setting(name, prefix)) for name in CREDENTIAL_NAMES}
+
+
+def load_credentials(prefix: str = ""):
     """Load OAuth credentials from env vars (CI) or youtube_token.json."""
 
     import soven.settings  # noqa: F401  loads .env when present
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
 
-    refresh_token = _env("YOUTUBE_REFRESH_TOKEN")
+    refresh_token = _setting("YOUTUBE_REFRESH_TOKEN", prefix)
+    saved = token_file(prefix)
 
     if refresh_token:
         creds = Credentials(
             token=None,
             refresh_token=refresh_token,
-            client_id=_env("YOUTUBE_CLIENT_ID"),
-            client_secret=_env("YOUTUBE_CLIENT_SECRET"),
+            client_id=_setting("YOUTUBE_CLIENT_ID", prefix),
+            client_secret=_setting("YOUTUBE_CLIENT_SECRET", prefix),
             token_uri=TOKEN_URI,
             scopes=SCOPES,
         )
-    elif TOKEN_FILE.exists():
-        creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
+    elif saved.exists():
+        creds = Credentials.from_authorized_user_file(str(saved), SCOPES)
     else:
         raise RuntimeError(
             "No YouTube login found. Run: "
             "python -m soven.content.youtube_uploader login"
+            + (" --clips" if prefix == "CLIPS_" else "")
         )
 
     if not creds.valid:
@@ -159,7 +191,7 @@ def load_credentials():
     return creds
 
 
-def login():
+def login(prefix: str = ""):
     """One-time browser login. Saves a refresh token."""
 
     from google_auth_oauthlib.flow import InstalledAppFlow
@@ -175,19 +207,78 @@ def login():
     )
     creds = flow.run_local_server(port=0, prompt="consent")
 
-    TOKEN_FILE.write_text(creds.to_json())
+    saved = token_file(prefix)
+    saved.write_text(creds.to_json())
 
-    print(f"Saved login to {TOKEN_FILE}")
+    print(f"Saved login to {saved}")
     print("\nFor GitHub Actions, add these repository secrets:")
-    print(f"  YOUTUBE_CLIENT_ID     = {creds.client_id}")
-    print("  YOUTUBE_CLIENT_SECRET = (client_secret from client_secret.json)")
-    print("  YOUTUBE_REFRESH_TOKEN = (refresh_token from youtube_token.json)")
+    print(f"  {prefix}YOUTUBE_CLIENT_ID     = {creds.client_id}")
+    print(f"  {prefix}YOUTUBE_CLIENT_SECRET = (client_secret from client_secret.json)")
+    print(f"  {prefix}YOUTUBE_REFRESH_TOKEN = (refresh_token from {saved.name})")
+
+
+# ---------- sign-in without a terminal (GitHub "Connect YouTube" workflow) ----------
+
+REDIRECT_URI = "http://localhost"
+AUTH_URI = "https://accounts.google.com/o/oauth2/auth"
+
+
+def sign_in_link(prefix: str = "") -> str:
+    """The Google sign-in page for this client. After signing in, the
+    browser goes to http://localhost/?code=... (the page won't load: that's
+    expected); the code is in the address bar."""
+
+    from urllib.parse import urlencode
+
+    return AUTH_URI + "?" + urlencode({
+        "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
+        "redirect_uri": REDIRECT_URI,
+        "response_type": "code",
+        "scope": " ".join(SCOPES),
+        "access_type": "offline",
+        "prompt": "consent select_account",
+    })
+
+
+def code_from(text: str) -> str:
+    """The code, from the code itself or the whole address-bar link."""
+
+    from urllib.parse import parse_qs, unquote, urlparse
+
+    text = (text or "").strip()
+    if "code=" in text:
+        found = parse_qs(urlparse(text).query).get("code") or parse_qs(text).get("code")
+        if found:
+            return found[0].strip()
+        text = text.split("code=", 1)[1].split("&", 1)[0]
+    return unquote(text).strip()
+
+
+def exchange_code(text: str, prefix: str = "", session=None) -> str:
+    """Turn the sign-in code into a refresh token."""
+
+    if session is None:
+        import requests
+        session = requests.Session()
+    response = session.post(TOKEN_URI, data={
+        "code": code_from(text),
+        "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
+        "client_secret": _setting("YOUTUBE_CLIENT_SECRET", prefix),
+        "redirect_uri": REDIRECT_URI,
+        "grant_type": "authorization_code",
+    })
+    data = response.json() if response.content else {}
+    if response.status_code >= 400 or not data.get("refresh_token"):
+        problem = data.get("error_description") or data.get("error") or response.status_code
+        raise RuntimeError(f"Google did not give a refresh token: {problem}")
+    return data["refresh_token"]
 
 
 class YouTubeUploader:
 
-    def __init__(self, service=None):
+    def __init__(self, service=None, prefix: str = ""):
         self._service = service
+        self.prefix = prefix
 
     @property
     def service(self):
@@ -195,7 +286,7 @@ class YouTubeUploader:
             from googleapiclient.discovery import build
 
             self._service = build(
-                "youtube", "v3", credentials=load_credentials(),
+                "youtube", "v3", credentials=load_credentials(self.prefix),
                 cache_discovery=False,
             )
         return self._service
@@ -204,13 +295,19 @@ class YouTubeUploader:
                publish_at=None) -> str:
         """Upload a video and return its YouTube video ID."""
 
-        from googleapiclient.http import MediaFileUpload
-
         if package.get("status") != "approved":
             raise ValueError(
                 f"Refusing to upload content with status "
                 f"'{package.get('status')}'."
             )
+
+        return self.upload_with(
+            video_path, build_metadata(package, privacy=privacy, publish_at=publish_at))
+
+    def upload_with(self, video_path, body: dict) -> str:
+        """Upload a video with a ready YouTube video resource; returns its ID."""
+
+        from googleapiclient.http import MediaFileUpload
 
         video_path = Path(video_path)
 
@@ -223,9 +320,7 @@ class YouTubeUploader:
         )
 
         request = self.service.videos().insert(
-            part="snippet,status",
-            body=build_metadata(package, privacy=privacy, publish_at=publish_at),
-            media_body=media,
+            part="snippet,status", body=body, media_body=media,
         )
 
         response = None
@@ -236,15 +331,15 @@ class YouTubeUploader:
         return response["id"]
 
 
-def check() -> bool:
+def check(prefix: str = "") -> bool:
     """Test the YouTube login with Google. Prints nothing secret."""
 
-    print("YouTube login check")
-    for name, fp in credential_fingerprints().items():
+    print("YouTube login check" + (f" ({prefix.strip('_').lower()})" if prefix else ""))
+    for name, fp in credential_fingerprints(prefix).items():
         print(f"  {name}: {fp}")
 
     try:
-        load_credentials()
+        load_credentials(prefix)
     except Exception as error:
         print(f"FAILED: {error}")
         print("  invalid_grant = Google rejected the refresh token: it was")
@@ -258,12 +353,14 @@ def check() -> bool:
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    prefix = "CLIPS_" if "--clips" in argv else ""
+    argv = [a for a in argv if a != "--clips"]
 
     if argv[:1] == ["check"]:
-        return 0 if check() else 1
+        return 0 if check(prefix) else 1
 
     if argv[:1] == ["login"]:
-        login()
+        login(prefix)
         return 0
 
     if argv[:1] == ["upload"] and len(argv) >= 3:

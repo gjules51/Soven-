@@ -10,7 +10,10 @@ AVERAGEKLIPS: high-volume streamer clips (15-20 a day).
     quality     ClipInspector: size, length, sound, black frames, hook text
     publishing  ClipPublisher: TikTok, Instagram, YouTube Shorts through the
                 clips Buffer account, spread through the day, under each
-                platform's daily limit (YouTube: 3 through Buffer)
+                platform's daily limit (YouTube: 3 through Buffer). With a
+                YouTube login for the channel (CLIPS_YOUTUBE_REFRESH_TOKEN),
+                clips past Buffer's 3 go straight to YouTube, up to
+                youtube_api=6 a day (the API's free upload quota)
     analytics   ClipAnalyst: views and watch time from Buffer, how many a
                 day (CLIPS_DAILY_MIN..CLIPS_DAILY_MAX), report
 
@@ -39,7 +42,11 @@ from soven.studio.core import (
 from soven.studio.quality import video_problems
 
 CHANNEL = "averageklips"
-DEFAULT_CAPS = {"youtube": 3}  # Buffer refuses a 4th YouTube post in a day
+# Buffer refuses a 4th YouTube post in a day; YouTube's free API quota
+# (10,000 units, 1,600 an upload) allows about 6 direct uploads.
+DEFAULT_CAPS = {"youtube": 3, "youtube_api": 6}
+DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
+YOUTUBE_PREFIX = "CLIPS_"  # CLIPS_YOUTUBE_REFRESH_TOKEN etc.
 NOW_TEST_COUNT = 3
 
 
@@ -130,9 +137,9 @@ class ClipInspector(QualityAgent):
 class ClipPublisher(PublishingAgent):
     summary = "Posts to TikTok, Instagram and YouTube Shorts through Buffer, under daily limits."
 
-    def __init__(self, channel, poster, limits):
+    def __init__(self, channel, poster, limits, youtube=None):
         super().__init__(channel)
-        self.poster, self.limits = poster, limits
+        self.poster, self.limits, self.youtube = poster, limits, youtube
 
     def ready(self):
         return self.poster is not None
@@ -150,11 +157,17 @@ class ClipPublisher(PublishingAgent):
             caption=clips.caption(clip, item.data["hook"]),
             title=clips.shorts_title(clip, item.data["hook"]),
             youtube_category="24" if clips.is_talk(clip) else "20")
+        results = dict(results)
+        if self.youtube is not None and not _ok(results.get("youtube")) \
+                and plan.allowance.get(DIRECT, 0) > 0:
+            results[DIRECT] = self.upload_direct(item, due)
+            plan.journal.note("direct", item.id, f"YouTube upload: {results[DIRECT]}")
         used = plan.extra.setdefault("used", Counter())
         for service, result in results.items():
             if str(result).startswith("error") and is_limit_error(result):
-                self.limits.hit(service, used[service], plan.day)
-                plan.allowance[service] = 0
+                if service != DIRECT:  # the API quota is shared with Lost Sheep
+                    self.limits.hit(service, used[service], plan.day)  # when the
+                plan.allowance[service] = 0  # project is: what's left varies
                 plan.journal.note("limit", item.id,
                                   f"{service} refused after {used[service]} today: {result}")
             elif not str(result).startswith("error"):
@@ -162,14 +175,45 @@ class ClipPublisher(PublishingAgent):
         item.data["due"] = due
         return results
 
+    def upload_direct(self, item, due) -> str:
+        clip = item.subject
+        try:
+            return self.youtube.upload_with(item.data["video"], youtube_body(
+                clip, item.data["hook"], due, clock=datetime.now(timezone.utc)))
+        except Exception as error:
+            return f"error: {error}"
+
+
+def _ok(result) -> bool:
+    return result is not None and not str(result).startswith("error")
+
+
+def youtube_body(clip, hook, due=None, clock=None) -> dict:
+    """The YouTube video resource for a clip uploaded directly: same title
+    and caption as through Buffer; a future go-live time is kept by
+    uploading it private with publishAt."""
+
+    status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
+    clock = clock or datetime.now(timezone.utc)
+    if due:
+        when = datetime.fromisoformat(due.replace("Z", "+00:00"))
+        if when > clock:
+            status.update(privacyStatus="private", publishAt=due)
+    tags = [t for t in (clip.broadcaster, clip.game, clip.site, "clips", "shorts") if t]
+    return {"snippet": {"title": clips.shorts_title(clip, hook),
+                        "description": clips.caption(clip, hook)[:5000],
+                        "tags": tags,
+                        "categoryId": "24" if clips.is_talk(clip) else "20"},
+            "status": status}
+
 
 class ClipAnalyst(AnalyticsAgent):
     summary = "Learns from views and watch time, sets the daily volume, writes the report."
 
     def __init__(self, channel, poster, limits, history=clip_learning.HISTORY,
-                 report_path=clip_learning.REPORT, clock=None):
+                 report_path=clip_learning.REPORT, clock=None, direct=False):
         super().__init__(channel)
-        self.poster, self.limits = poster, limits
+        self.poster, self.limits, self.direct = poster, limits, direct
         self.history, self.report_path = history, report_path
         self.clock = clock or (lambda: datetime.now(timezone.utc))
 
@@ -205,7 +249,9 @@ class ClipAnalyst(AnalyticsAgent):
                  else spread_slots(day, max(target, done + batch), done, batch, window, moment))
         used = Counter(s for e in today for s in e["posts"])
         allowance = {}
-        services = self.poster.services() if self.poster else set()
+        services = set(self.poster.services()) if self.poster else set()
+        if self.direct:
+            services.add(DIRECT)
         for service in services:
             cap = self.limits.cap(service, day)
             if cap is not None:
@@ -241,14 +287,27 @@ class ClipAnalyst(AnalyticsAgent):
             ""])
 
 
-def build(poster=None, connect=True) -> Operator:
+def direct_youtube():
+    """The channel's own YouTube login, when it has one (else None)."""
+
+    from soven.content import youtube_uploader
+    if not youtube_uploader.has_login(YOUTUBE_PREFIX):
+        return None
+    if not youtube_uploader.check(YOUTUBE_PREFIX):
+        return None
+    return youtube_uploader.YouTubeUploader(prefix=YOUTUBE_PREFIX)
+
+
+def build(poster=None, connect=True, youtube=None) -> Operator:
     if poster is None and connect:
         poster = clips.buffer_account()
+    if youtube is None and connect:
+        youtube = direct_youtube()
     limits = PlatformLimits(OPS_DIR / f"{CHANNEL}-limits.json", DEFAULT_CAPS,
                             "CLIPS_DAILY_CAPS")
     return Operator(CHANNEL, ClipScout(CHANNEL), ClipEditor(CHANNEL),
-                    ClipInspector(CHANNEL), ClipPublisher(CHANNEL, poster, limits),
-                    ClipAnalyst(CHANNEL, poster, limits))
+                    ClipInspector(CHANNEL), ClipPublisher(CHANNEL, poster, limits, youtube),
+                    ClipAnalyst(CHANNEL, poster, limits, direct=youtube is not None))
 
 
 def main(args) -> int:

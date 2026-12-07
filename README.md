@@ -113,10 +113,10 @@ decided to an operations journal. The channels never share learning.
 |---|---|---|
 | Goal | high-volume discovery | meaningful Orthodox Christian content |
 | Per day | 15–20 (`CLIPS_DAILY_MIN/MAX`), 3 batches | 3–5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
-| Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
+| Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends); at least a quarter from Kick when it has usable clips (`CLIPS_KICK_SHARE`) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
 | Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
 | Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |
-| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
+| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer: 3 YouTube a day; with its own YouTube login, ~6 more uploaded directly) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
 | Learns | games, streamers, talking vs gameplay, platform, trending-streamer vs trending-game, length, hook kind, hour | format, opening kind, length, hour |
 | Workflow | *Streamer clips* | *Daily content* |
 | Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
@@ -130,6 +130,12 @@ experiments, so each channel keeps finding new winners.
     python -m soven.studio agents                 # all ten agents
 
 Kill switches: repository variables `CLIPS_PAUSED=1`, `SOVEN_CONTENT_PAUSED=1`.
+
+More Averageklips Shorts: Buffer takes only 3 YouTube posts a day. Add
+`CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
+`CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
+[docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and clips past
+the 3 go straight to YouTube.
 
 ## Trading Desk (System 002) — day trading stocks on Alpaca
 
