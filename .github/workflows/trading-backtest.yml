@@ -10,6 +10,8 @@ name: Trading backtest
 #   mode paper-api-check: checks the Alpaca PAPER API against what the swing
 #                  paper trader sends; with probe_orders, also places orders that
 #                  cannot fill (buy limits at half price) and cancels them at once
+#   mode paper-dry-run: the swing paper trader's evening decision on real data,
+#                  sending nothing (soven/trading/swing_paper.py without --send-orders)
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -20,7 +22,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -67,8 +69,11 @@ jobs:
         run: >
           python -m soven.trading.swing_api_check --universe ${{ inputs.universe || 'active100' }}
           ${{ inputs.probe_orders && '--probe-orders' || '' }} --json api_check.json
+      - name: Swing paper trader, dry run
+        if: inputs.mode == 'paper-dry-run'
+        run: python -m soven.trading.swing_paper --mode evening --universe ${{ inputs.universe || 'active100' }}
       - name: Download bars
-        if: inputs.mode != 'paper-api-check'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
