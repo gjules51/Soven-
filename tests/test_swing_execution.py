@@ -146,7 +146,8 @@ class PaperSim(FakeAlpaca):
         return {"timestamp": self.now.isoformat(), "is_open": False, "next_open": "tomorrow"}
 
     def account(self):
-        return {"status": "ACTIVE", "equity": "100000", "cash": "100000", "multiplier": "2"}
+        return {"status": "ACTIVE", "equity": "100000", "cash": "100000", "multiplier": "2",
+                "buying_power": "200000"}
 
     def calendar(self, start, end):
         return [{"date": start, "open": "09:30", "close": "16:00"}]
@@ -204,3 +205,26 @@ def test_api_check_flags_accepted_duplicates_and_bad_assets():
     assert results["duplicate client_order_id refused + lookup"] == "FAIL"
     assert results["opg (market-on-open) accepted 7pm-9:28am"] == "info"
     assert results["probe orders cleaned up"] == "pass"
+
+
+class SipRecentRefused:
+    """Free plan: SIP refuses an end time within the last 15 minutes."""
+
+    def __init__(self):
+        self.headers, self.feeds = {}, []
+
+    def request(self, method, url, timeout=None, params=None, **kwargs):
+        self.feeds.append(params["feed"])
+        end = datetime.fromisoformat(params["end"])
+        if params["feed"] == "sip" and end > datetime.now(NEW_YORK) - timedelta(minutes=15):
+            return Response(403, {"message": "subscription does not permit querying recent SIP data"})
+        return Response(200, {"bars": [{"t": "2026-12-04T05:00:00Z", "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}]})
+
+
+def test_sip_trims_the_end_instead_of_falling_back_to_iex():
+    client = Alpaca("k", "s", feed="sip", session=SipRecentRefused())
+    now = datetime.now(NEW_YORK)
+    for symbol in ("SPY", "PB"):       # every call trims, not just the first
+        assert client.bars(symbol, now - timedelta(days=5), now + timedelta(days=1), timeframe="1Day",
+                           regular_hours_only=False)
+    assert client.feed == "sip" and "iex" not in client.http.feeds

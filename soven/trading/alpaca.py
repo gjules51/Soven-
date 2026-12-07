@@ -12,7 +12,7 @@ Alpaca's paper endpoint.
 import csv
 import os
 import time as time_module
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -75,13 +75,20 @@ class Alpaca:
             # daily bars include dividends so multi-day returns are right
             "adjustment": "all" if timeframe == "1Day" else "split",
         }
-        result = []
+        result, trimmed = [], False
         while True:
             try:
                 page = self._request("GET", f"{DATA_URL}/v2/stocks/{symbol}/bars", params=params)
             except AlpacaError as error:
                 if self.feed != "sip" or "403" not in str(error) and "subscription" not in str(error).lower():
                     raise
+                # The free plan serves SIP data only up to 15 minutes ago: trim the
+                # end first, so a run after the close still gets the full SIP day.
+                recent = datetime.now(NEW_YORK) - timedelta(minutes=16)
+                if (end if end.tzinfo else end.replace(tzinfo=timezone.utc)) > recent and not trimmed:
+                    trimmed = True
+                    params["end"] = recent.isoformat()
+                    continue
                 print("SIP data not available on this Alpaca plan; using the free IEX feed instead.")
                 self.feed = params["feed"] = "iex"
                 continue

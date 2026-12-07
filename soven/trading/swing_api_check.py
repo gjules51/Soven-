@@ -69,6 +69,18 @@ def read_only_checks(client, symbols: list[str], checks: Checks, now: datetime):
         return a.get("status") == "ACTIVE" and not flags, detail + (f", blocked: {flags}" if flags else "")
     checks.run("account active", account)
 
+    def account_size():
+        from soven.trading.swing_engine import PortfolioRules
+        rules = PortfolioRules()
+        equity = float(client.account()["equity"])
+        cap = equity * rules.max_position_pct
+        detail = (f"equity {equity:,.0f}: positions capped at {cap:,.0f} ({rules.max_position_pct:.0%}), "
+                  f"{rules.risk_per_trade:.0%} risk = {equity * rules.risk_per_trade:,.2f} per trade")
+        return cap >= 1_000, detail + ("" if cap >= 1_000 else
+                                       " — too small: most stocks cost more than one position may hold. "
+                                       "Reset the paper account (e.g. to $100,000) before testing with orders.")
+    checks.run("account size fits the sizing rules", account_size)
+
     def clock():
         c = client.clock()
         return True, f"now {c['timestamp']}, open {c['is_open']}, next open {c['next_open']}"
@@ -138,7 +150,12 @@ def order_probes(client, checks: Checks, now: datetime):
     """Orders that cannot fill: buy limits at half the last price, cancelled at once."""
     start = now - timedelta(days=10)
     last = client.bars(PROBE_SYMBOL, start, now, timeframe="1Day", regular_hours_only=False)[-1].close
-    far = round(last * 0.5, 2)
+    # half the price, and never more than half the buying power (cost must be allowed)
+    buying_power = float(client.account().get("buying_power") or 0)
+    far = round(min(last * 0.5, buying_power * 0.5), 2)
+    if far < 1:
+        checks.record("order probes", False, f"buying power {buying_power:,.2f} too small to probe")
+        return
     stamp = now.strftime("%Y%m%d%H%M%S")
     placed = []
 
