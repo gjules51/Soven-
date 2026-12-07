@@ -188,7 +188,7 @@ def test_averageklips_plans_its_share_of_15_a_day(tmp_path, monkeypatch):
     plan = analyst.plan(analyst.empty(), "post", None, False)
     assert plan.target == 15 and plan.done == 2
     assert plan.batch == 5                     # (15 - 2) over 3 runs left
-    assert plan.allowance == {"youtube": 1, "tiktok": 3}   # 1 of 3 YouTube left; 10 TikTok - 2 over 3 runs
+    assert plan.allowance == {"youtube": 1, "tiktok": 2}   # 1 of 3 YouTube left; 6 TikTok - 2 over 3 runs
     assert plan.extra["streamers_today"]["lacy"] == 2
     assert len(plan.slots) == 5 and all(plan.slots)
     test = analyst.plan(analyst.empty(), "post", None, True)
@@ -454,7 +454,7 @@ def test_clips_past_buffers_youtube_limit_go_straight_to_youtube(tmp_path):
     journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
     youtube = FakeYouTube()
     publisher = ak.ClipPublisher("averageklips", FakePoster(), limits, youtube)
-    due = "2026-12-07T20:00:00Z"
+    due = "2099-12-07T20:00:00Z"
     plan = core.Plan("averageklips", DAY, 15, 3, 2, "", slots=[due, None],
                      allowance={"youtube": 0, ak.DIRECT: 1}, journal=journal,
                      extra={"used": Counter(youtube=3)})
@@ -490,7 +490,7 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.allowance == {"youtube": 1, ak.DIRECT: 7, "tiktok": 4}   # 3, 20, 10 over 3 runs
+    assert plan.allowance == {"youtube": 1, ak.DIRECT: 7, "tiktok": 2}   # 3, 20, 6 over 3 runs
 
 
 def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
