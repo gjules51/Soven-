@@ -181,6 +181,11 @@ class BufferPoster:
     def services(self) -> set[str]:
         return {c["service"] for c in self.channels()}
 
+    def post_status(self, post_id: str) -> dict:
+        """Whether a post went out: status, channelService, error {message}."""
+
+        return self.graphql(POST_STATUS, {"id": post_id})["post"]
+
     def upload_video(self, video_path) -> str:
         """Send the MP4 to Buffer. Returns the asset id."""
 
@@ -281,12 +286,12 @@ class BufferPoster:
         return results
 
 
-def status(post_ids) -> int:
+def status(post_ids, api_key=None) -> int:
     """Print whether each post went out; returns how many failed."""
 
-    poster, failed = BufferPoster(), 0
+    poster, failed = BufferPoster(api_key=api_key), 0
     for post_id in post_ids:
-        post = poster.graphql(POST_STATUS, {"id": post_id})["post"]
+        post = poster.post_status(post_id)
         where = f"{post['channelService']} ({post['channel']['descriptor']})"
         line = f"{where}: {post['status']}"
         if post.get("externalLink"):
@@ -325,8 +330,10 @@ def main(argv=None):
     if command == "check":
         return 0 if check() else 1
     if command == "status" and len(argv) > 1:
-        ids = [i for arg in argv[1:] for i in arg.replace(",", " ").split()]
-        return 1 if status(ids) else 0
+        key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
+        ids = [i for arg in argv[1:] if arg != "--clips"
+               for i in arg.replace(",", " ").split()]
+        return 1 if status(ids, api_key=key) else 0
     print(__doc__)
     return 1
 

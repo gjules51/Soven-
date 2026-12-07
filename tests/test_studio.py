@@ -483,3 +483,50 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
     assert plan.allowance == {"youtube": 1, ak.DIRECT: 2}   # 3 and 6 over 3 runs
+
+
+def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
+    from datetime import timedelta
+    monkeypatch.delenv("CLIPS_KICK_STARS", raising=False)
+    monkeypatch.delenv("CLIPS_STREAMERS", raising=False)
+    monkeypatch.setenv("CLIPS_TRENDING_GAMES", "0")
+    windows = {}
+
+    class FakeKick:
+        platform = "kick"
+
+        def users(self, names):
+            return [{"login": n, "name": n} for n in names if n == "cuffem"]
+
+        def trending_streamers(self, language, limit):
+            return [{"login": "smallguy", "name": "smallguy"}]
+
+        def top_clips(self, streamer, since, until):
+            windows[streamer["login"]] = until - since
+            return [kick_clip(f"k-{streamer['login']}", streamer["login"], 5000)]
+
+    picks = ak.clips.pick_clips([FakeKick()], 2, {}, now=NOON)
+    assert windows == {"cuffem": timedelta(days=7), "smallguy": timedelta(days=2)}
+    assert {c.broadcaster_login for c in picks} == {"cuffem", "smallguy"}
+
+
+def test_failed_buffer_posts_are_flagged(tmp_path):
+    history = tmp_path / "clips.jsonl"
+    clip_learning.record(clip_learning.entry_for(
+        clip("c1"), "talking", "hook", "tease", 30, None,
+        {"tiktok": "t1", "instagram": "i1", ak.DIRECT: "yt"}, "split", day="2026-12-07"), history)
+
+    class Poster(FakePoster):
+        def post_status(self, post_id):
+            if post_id == "t1":
+                return {"status": "error", "error": {"message": "TikTok rejected the video"}}
+            assert post_id != "yt"
+            return {"status": "sent"}
+
+    limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
+    analyst = ak.ClipAnalyst("averageklips", Poster(), limits, history, tmp_path / "r.md",
+                             clock=lambda: NOON)
+    journal = core.Journal("averageklips", tmp_path, echo=lambda _: None)
+    plan = core.Plan("averageklips", DAY, 15, 1, 0, "", journal=journal)
+    problems = analyst.check_sent(plan)
+    assert problems == ["tiktok: 1 of the last 1 posts failed in Buffer: TikTok rejected the video"]
