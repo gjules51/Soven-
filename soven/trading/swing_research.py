@@ -42,7 +42,8 @@ from pathlib import Path
 
 from soven.trading.bars import Bar, load_csv
 from soven.trading.swing import Indicators, market_ok_days, sma
-from soven.trading.swing_engine import (BASELINE, EXITS, RANKERS, STRATEGY, Costs, PortfolioRules,
+from soven.trading.swing_engine import (BASELINE, EXITS, MIN_DOLLAR_VOLUME, MIN_PRICE, MIN_RISK_PCT,
+                                        RANKERS, STRATEGY, Costs, PortfolioRules,
                                         simulate_stock)
 from soven.trading.swing_portfolio import (buy_and_hold, curve_stats, precompute_candidates,
                                            run_portfolio)
@@ -227,6 +228,19 @@ def quintiles(stocks, spy, exit_name, ranker, eligible=None, costs=Costs()):
 
 # ---- phase 2 -------------------------------------------------------------------------
 
+def audit(stocks: dict, max_move: float = 0.5) -> list[tuple[str, float, str]]:
+    """Symbols with a one-day close-to-close move above max_move: a real event, or bad
+    data such as a ticker reused by another company. Listed, not removed."""
+    flagged = []
+    for symbol, bars in stocks.items():
+        moves = [(abs(b.close / a.close - 1), b.day.isoformat()) for a, b in zip(bars, bars[1:]) if a.close > 0]
+        if moves:
+            worst = max(moves)
+            if worst[0] > max_move:
+                flagged.append((symbol, round(worst[0], 2), worst[1]))
+    return sorted(flagged, key=lambda row: -row[1])
+
+
 def trade_edge(stocks, spy, exit_name, eligible=None, costs=Costs()):
     spy_ok = market_ok_days(spy)
     out = {}
@@ -237,13 +251,16 @@ def trade_edge(stocks, spy, exit_name, eligible=None, costs=Costs()):
         out[strategy] = {part: mean_se([t.r for t in trades if (t.day <= IS_END) == (part == "in")])
                          for part in ("in", "out")}
         out[strategy]["n"] = len(trades)
+        out[strategy]["extreme"] = [(t.symbol, t.day, round(t.r, 2)) for t in
+                                    sorted(trades, key=lambda t: -abs(t.r))[:3]]
     edges = {}
     for part in ("in", "out"):
         (ms, ses), (mb, seb) = out[STRATEGY][part], out[BASELINE][part]
         se = math.sqrt(ses ** 2 + seb ** 2)
         edges[part] = {"strategy_r": round(ms, 4), "baseline_r": round(mb, 4), "edge": round(ms - mb, 4),
                        "t": round((ms - mb) / se, 2) if se else 0.0}
-    return {"n_strategy": out[STRATEGY]["n"], "n_baseline": out[BASELINE]["n"], **edges}
+    return {"n_strategy": out[STRATEGY]["n"], "n_baseline": out[BASELINE]["n"],
+            "extreme": out[STRATEGY]["extreme"] + out[BASELINE]["extreme"], **edges}
 
 
 # ---- report ---------------------------------------------------------------------------
@@ -362,6 +379,13 @@ def research(data: Path, exits: list[str], sp500: Path | None = None, membership
                    "leaves). The 'today's members' version lets the 2026 members trade over the whole "
                    "period, the usual survivorship-biased setup; the gap between the two is the bias.\n")
 
+        flagged = audit(big)
+        data_json["phase2"]["audit"] = flagged
+        out.append(f"Data check: {len(flagged)} symbols have a one-day move above 50% (real events or bad "
+                   f"data; kept in): " + ", ".join(f"{s} {m:.0%} {d}" for s, m, d in flagged[:25])
+                   + (" …" if len(flagged) > 25 else "") + "\n")
+        out.append(f"Tradability (strategy and baseline alike): price ≥ ${MIN_PRICE:.0f}, 20-day average "
+                   f"dollar volume ≥ ${MIN_DOLLAR_VOLUME / 1e6:.0f}M, planned risk ≥ {MIN_RISK_PCT:.0%} of price.\n")
         edge_rows, data_json["phase2"]["trade_edge"] = [], {}
         for exit_name in exits:
             for label, eligible in (("point-in-time", pit), ("today's members", biased)):
@@ -374,6 +398,10 @@ def research(data: Path, exits: list[str], sp500: Path | None = None, membership
         out.append("### Per-trade edge over the baseline\n")
         out.append(table(["exit", "universe", "period", "strategy avg R", "baseline avg R", "edge", "edge t"],
                          edge_rows) + "\n")
+        extremes = sorted({x for e in data_json["phase2"]["trade_edge"].values() for x in e["extreme"]},
+                          key=lambda x: -abs(x[2]))[:8]
+        out.append("Largest single trades (R), to spot data problems: "
+                   + ", ".join(f"{s} {d} {r:+.1f}R" for s, d, r in extremes) + "\n")
 
         spy2_in, spy2_out = spy_segment(big_spy, first, IS_END), spy_segment(big_spy, OOS_START, last)
         for label, runs2 in (("point-in-time", runs_pit), ("today's members (biased)", runs_now)):

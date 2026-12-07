@@ -27,7 +27,7 @@ def walk(seed, n=700, drift=0.0004, vol=0.015):
     for d in days(n):
         o = price * (1 + rng.gauss(0, 0.005))
         c = o * (1 + rng.gauss(drift, vol))
-        bars.append(Bar(datetime.combine(d, datetime.min.time()), o, max(o, c) * 1.005, min(o, c) * 0.995, c, 10_000))
+        bars.append(Bar(datetime.combine(d, datetime.min.time()), o, max(o, c) * 1.005, min(o, c) * 0.995, c, 1_000_000))
         price = c
     return bars
 
@@ -197,3 +197,26 @@ def test_research_report_end_to_end(tmp_path):
                     "point-in-time", "today's members"):
         assert heading in text
     assert data["coverage"]["missing_examples"] == ["GONE"]
+
+
+def test_untradable_stocks_are_skipped_for_strategy_and_baseline():
+    from soven.trading.swing_engine import tradable
+    stocks, spy = market()
+    bars = stocks["S0"]
+    ind = Indicators.of(bars)
+    i = 300
+    assert tradable(bars, i, bars[i].close, ind.atr14[i])
+    thin = [Bar(b.time, b.open, b.high, b.low, b.close, 100) for b in bars]          # $10k a day
+    assert not tradable(thin, i, thin[i].close, ind.atr14[i])
+    assert not tradable(bars, i, 4.99, ind.atr14[i])                                 # penny stock
+    assert not tradable(bars, i, bars[i].close, bars[i].close * 0.001)               # frozen data
+    assert entry_signal("baseline", "S0", thin, Indicators.of(thin), i, None) is None
+
+
+def test_audit_flags_one_day_jumps():
+    from soven.trading.swing_research import audit
+    stocks, _ = market(2)
+    bars = list(stocks["S1"])
+    bars[400] = Bar(bars[400].time, 1, 1, 1, bars[399].close * 3, 1)
+    stocks["S1"] = bars
+    assert [row[0] for row in audit(stocks)] == ["S1"]

@@ -28,6 +28,12 @@ from soven.trading.bars import Bar
 from soven.trading.swing import RULES, Indicators
 
 STOP_ATR = 2.0
+# Tradability, the same for the strategy and the baseline: skip stocks under $5,
+# with under $10M a day traded (20-day average), or whose planned risk is under 1%
+# of the price (frozen or broken data would make R meaningless).
+MIN_PRICE = 5.0
+MIN_DOLLAR_VOLUME = 10_000_000
+MIN_RISK_PCT = 0.01
 STRATEGY = "pullback+spy"
 BASELINE = "baseline+spy"
 
@@ -160,6 +166,12 @@ RANKERS = {
 }
 
 
+def tradable(bars: list[Bar], i: int, close: float, atr_value: float) -> bool:
+    if close < MIN_PRICE or STOP_ATR * atr_value < MIN_RISK_PCT * close or i < 19:
+        return False
+    return sum(b.close * b.volume for b in bars[i - 19:i + 1]) / 20 >= MIN_DOLLAR_VOLUME
+
+
 def entry_signal(strategy: str, symbol: str, bars: list[Bar], ind: Indicators, i: int,
                  market_is_ok: bool | None, ranker: str | None = None,
                  context: dict | None = None) -> Candidate | None:
@@ -169,9 +181,9 @@ def entry_signal(strategy: str, symbol: str, bars: list[Bar], ind: Indicators, i
     if strategy.endswith("+spy") and not market_is_ok:
         return None
     atr_value = ind.atr14[i]
-    if not atr_value or not RULES[name](bars, ind, i):
-        return None
     close = bars[i].close
+    if not atr_value or not tradable(bars, i, close, atr_value) or not RULES[name](bars, ind, i):
+        return None
     if ranker is None:
         ranker = "random" if name == "baseline" else "rsi"
     rank = RANKERS[ranker](symbol, bars, ind, i, context)

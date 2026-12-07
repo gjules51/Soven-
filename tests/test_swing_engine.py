@@ -28,7 +28,7 @@ def trading_days(n, start=date(2019, 1, 1)):
     return days
 
 
-def daily(prices, start=date(2019, 1, 1), volume=1000):
+def daily(prices, start=date(2019, 1, 1), volume=200_000):
     return [Bar(datetime.combine(d, datetime.min.time()), o, h, l, c, volume)
             for d, (o, h, l, c) in zip(trading_days(len(prices), start), prices)]
 
@@ -156,7 +156,7 @@ def random_market(n_stocks=6, days=700, seed=1):
             c = o * (1 + rng.gauss(0.0004, 0.015))
             prices.append((o, max(o, c) * 1.005, min(o, c) * 0.995, c))
             price = c
-        stocks["SPY" if k == 0 else f"S{k}"] = daily(prices, volume=10_000)
+        stocks["SPY" if k == 0 else f"S{k}"] = daily(prices, volume=1_000_000)
     spy = stocks.pop("SPY")
     return stocks, spy
 
