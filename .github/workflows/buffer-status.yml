@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post_ids:
-        description: "Buffer post ids (comma separated); leave empty to check view stats instead"
+        description: "Buffer post ids (comma separated); empty, or "stats id1,id2", to check view stats instead"
         required: false
       account:
         description: "main = Lost Sheep, clips = Averageklips"
@@ -32,8 +32,8 @@ jobs:
           ACCOUNT: ${{ inputs.account }}
         run: |
           FLAG=""; [ "$ACCOUNT" = "clips" ] && FLAG="--clips"
-          if [ -z "$POST_IDS" ]; then
-            python -m soven.content.buffer_poster stats $FLAG
+          if [ -z "$POST_IDS" ] || [ "${POST_IDS#stats}" != "$POST_IDS" ]; then
+            python -m soven.content.buffer_poster stats ${POST_IDS#stats} $FLAG
             exit 0
           fi
           if [ "$ACCOUNT" = "clips" ]; then

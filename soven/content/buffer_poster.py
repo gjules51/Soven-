@@ -306,61 +306,81 @@ def status(post_ids, api_key=None) -> int:
     return failed
 
 
-STATS_FIELDS = """
-query Fields {
-  post: __type(name: "Post") { fields { name } }
-  metric: __type(name: "PostMetric") { fields { name } }
+STATS_SCHEMA = """
+query Schema {
+  postsField: __type(name: "Query") { fields { name args { name type { name kind ofType { name } } } } }
+  postsInput: __type(name: "PostsInput") { inputFields { name type { name kind ofType { name kind ofType { name } } } } }
+  filters: __type(name: "PostsFiltersInput") { inputFields { name type { name kind ofType { name kind ofType { name } } } } }
+  post: __type(name: "Post") { fields { name type { name kind ofType { name kind ofType { name } } } } }
 }"""
 
 ONE_POST_METRICS = """
 query Post($id: PostId!) {
-  post(input: { id: $id }) { id channelService status sentAt metrics { type value } }
+  post(input: { id: $id }) { id channelService status sentAt metricsUpdatedAt metrics { type value } }
+}"""
+
+POSTS_VARIANT = """
+query Posts($org: OrganizationId!) {
+  posts(first: 20, input: { organizationId: $org, filter: %s }) {
+    edges { node { id channelService status sentAt dueAt metricsUpdatedAt metrics { type value } } }
+  }
 }"""
 
 
-def stats_report(api_key=None, days=30) -> int:
-    """Why clip stats are or aren't coming back: what Buffer returns for
-    recent sent posts, by service. Prints counts and metric names only."""
+def _type_name(t):
+    names = []
+    while t:
+        names.append(t.get("name") or t.get("kind"))
+        t = t.get("ofType")
+    return "/".join(n for n in names if n)
 
-    from collections import Counter
-    from soven.content import performance
+
+def stats_report(api_key=None, post_ids=()) -> int:
+    """Why view stats aren't coming back: Buffer's post filters, what a few
+    filter variants return, and the stats on known posts. Prints counts,
+    field names and numbers only."""
 
     poster = BufferPoster(api_key=api_key)
-    start = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat() \
-        .replace("+00:00", "Z")
-    total, with_metrics, kinds, nodes = Counter(), Counter(), Counter(), []
+    org = poster.organization_id
     try:
-        data = poster.graphql(performance.POSTS, {"org": poster.organization_id,
-                                                  "start": start, "after": None})["posts"]
-    except Exception as error:
-        print(f"Stats query failed: {error}")
-        return 1
-    for edge in data.get("edges") or []:
-        node = edge["node"]
-        nodes.append(node)
-        total[node.get("channelService")] += 1
-        metrics = node.get("metrics") or []
-        if metrics:
-            with_metrics[node.get("channelService")] += 1
-            kinds.update(m["type"] for m in metrics)
-    print(f"Sent posts in the last {days} days (first page): {sum(total.values())}"
-          f" (more pages: {bool((data.get('pageInfo') or {}).get('hasNextPage'))})")
-    for service in sorted(total):
-        print(f"  {service}: {total[service]} sent, {with_metrics[service]} with stats")
-    print("Stat types: " + (", ".join(f"{k} x{n}" for k, n in kinds.most_common()) or "none"))
-    for node in nodes[:3]:
-        try:
-            one = poster.graphql(ONE_POST_METRICS, {"id": node["id"]})["post"]
-            print(f"  sample {one.get('channelService')} {one.get('status')} "
-                  f"sent {one.get('sentAt')}: metrics={one.get('metrics')}")
-        except Exception as error:
-            print(f"  sample post lookup failed: {error}")
-    try:
-        fields = poster.graphql(STATS_FIELDS)
-        print("Post fields: " + ", ".join(f["name"] for f in (fields.get("post") or {}).get("fields") or []))
-        print("PostMetric fields: " + ", ".join(f["name"] for f in (fields.get("metric") or {}).get("fields") or []))
+        schema = poster.graphql(STATS_SCHEMA)
+        for field in (schema.get("postsField") or {}).get("fields") or []:
+            if field["name"] == "posts":
+                print("posts args: " + ", ".join(f"{a['name']}:{_type_name(a['type'])}" for a in field["args"]))
+        for key in ("postsInput", "filters"):
+            fields = (schema.get(key) or {}).get("inputFields") or []
+            print(f"{key}: " + ", ".join(f"{x['name']}:{_type_name(x['type'])}" for x in fields))
+        for x in (schema.get("post") or {}).get("fields") or []:
+            if x["name"] in ("metrics", "status", "sentAt"):
+                print(f"Post.{x['name']}: {_type_name(x['type'])}")
     except Exception as error:
         print(f"Schema lookup failed: {error}")
+    start = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat().replace("+00:00", "Z")
+    variants = {
+        "no filter": "{}",
+        "status sent": "{ status: [sent] }",
+        "sent + startDate": '{ status: [sent], startDate: "%s" }' % start,
+    }
+    for label, filt in variants.items():
+        try:
+            edges = poster.graphql(POSTS_VARIANT % filt, {"org": org})["posts"]["edges"]
+            nodes = [e["node"] for e in edges]
+            print(f"[{label}] {len(nodes)} posts; statuses "
+                  f"{sorted(set(n.get('status') for n in nodes))}; with stats "
+                  f"{sum(1 for n in nodes if n.get('metrics'))}")
+            for n in nodes[:3]:
+                print(f"   {n.get('channelService')} {n.get('status')} sent={n.get('sentAt')} "
+                      f"due={n.get('dueAt')} updated={n.get('metricsUpdatedAt')} metrics={n.get('metrics')}")
+        except Exception as error:
+            print(f"[{label}] failed: {error}")
+    for post_id in post_ids:
+        try:
+            one = poster.graphql(ONE_POST_METRICS, {"id": post_id})["post"]
+            print(f"post {post_id}: {one.get('channelService')} {one.get('status')} "
+                  f"sent={one.get('sentAt')} updated={one.get('metricsUpdatedAt')} "
+                  f"metrics={one.get('metrics')}")
+        except Exception as error:
+            print(f"post {post_id}: lookup failed: {error}")
     return 0
 
 
@@ -395,7 +415,8 @@ def main(argv=None):
         return 1 if status(ids, api_key=key) else 0
     if command == "stats":
         key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
-        return stats_report(api_key=key)
+        ids = [i for arg in argv[1:] if arg != "--clips" for i in arg.replace(",", " ").split()]
+        return stats_report(api_key=key, post_ids=ids)
     print(__doc__)
     return 1
 
