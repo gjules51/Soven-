@@ -355,11 +355,13 @@ def stats_report(api_key=None, post_ids=()) -> int:
                 print(f"Post.{x['name']}: {_type_name(x['type'])}")
     except Exception as error:
         print(f"Schema lookup failed: {error}")
-    start = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat().replace("+00:00", "Z")
+    from soven.content import performance
+    found = performance.fetch_metrics(poster)
+    print(f"Stats the runs will read (last {performance.LOOKBACK_DAYS} days): "
+          f"{len(found)} posts, {sum(1 for m in found.values() if m.get('views'))} with views")
     variants = {
         "no filter": "{}",
         "status sent": "{ status: [sent] }",
-        "sent + startDate": '{ status: [sent], startDate: "%s" }' % start,
     }
     for label, filt in variants.items():
         try:

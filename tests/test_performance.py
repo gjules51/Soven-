@@ -1,7 +1,7 @@
 """Learning-from-stats tests (Buffer faked)."""
 
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 
 from soven.content import performance as perf
 from soven.content.script_writer import build_prompt
@@ -46,6 +46,29 @@ def test_fetch_metrics_skips_posts_without_stats():
     poster = FakePoster({"t1": stats(10, 3)})
     assert perf.fetch_metrics(poster) == {"t1": {"views": 10, "averageTimeWatched": 3, "reactions": 0}}
     assert poster.calls == 1
+
+
+def test_fetch_metrics_skips_old_posts_and_stops_paging():
+    class Pages:
+        organization_id = "org"
+        calls = 0
+
+        def graphql(self, query, variables):
+            assert "startDate" not in query     # Buffer ignores it and returns nothing
+            self.calls += 1
+            node = lambda pid, sent: {"node": {"id": pid, "channelService": "tiktok", "sentAt": sent,  # noqa: E731
+                                               "metrics": [{"type": "views", "value": 5}]}}
+            if self.calls == 1:
+                return {"posts": {"edges": [node("new", "2026-12-07T10:00:00Z"),
+                                            node("old", "2026-10-01T10:00:00Z")],
+                                  "pageInfo": {"hasNextPage": True, "endCursor": "c"}}}
+            return {"posts": {"edges": [node("older", "2026-09-01T10:00:00Z")],
+                              "pageInfo": {"hasNextPage": True, "endCursor": "d"}}}
+
+    poster = Pages()
+    now = datetime(2026, 12, 8, tzinfo=timezone.utc)
+    assert perf.fetch_metrics(poster, now=now) == {"new": {"views": 5}}
+    assert poster.calls == 2
 
 
 def test_no_note_until_enough_data():
