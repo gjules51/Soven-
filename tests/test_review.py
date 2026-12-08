@@ -43,7 +43,8 @@ def test_review_follows_streamers_that_beat_the_average(tmp_path, monkeypatch):
 def test_no_stats_still_full_volume(tmp_path):
     result = rv.review("lost-sheep", [], {}, TODAY, folder=tmp_path)
     assert result["target"] == 5 and result["focus"]["streamers"] == []
-    assert "Nothing to follow yet" in (tmp_path / "lost-sheep-review.md").read_text()
+    text = (tmp_path / "lost-sheep-review.md").read_text()
+    assert "following the proven recipe" in text and "saint" in text
 
 
 def test_review_file_keeps_one_section_per_day(tmp_path):
@@ -76,3 +77,11 @@ def test_foreign_titles_are_skipped(monkeypatch):
     assert clips.foreign_title("この家族、空気が読めなさすぎる")
     assert not clips.foreign_title("Stable Ronaldo completely lost it")
     assert not clips.foreign_title("xQc reacts 😂")
+
+
+def test_lost_sheep_formats_follow_the_story_recipe_without_data():
+    from soven.studio import lost_sheep as ls, research
+    learned = ls.LostSheepAnalyst("lost-sheep", None, None, None).empty()
+    picks = research.choose_pillars(learned, 5, TODAY, calendar_ok=True)
+    assert picks[0] == "saint"                              # calendar slot: the saint's story
+    assert picks.index("saints") < 3 and "church fathers" in picks[:4]

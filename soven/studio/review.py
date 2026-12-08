@@ -178,7 +178,22 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
             following.append(f"- **{label}:** " + ", ".join(
                 f"{v.split(':', 1)[-1]} ({avg:,.0f} views a post, {n} post{'s' if n > 1 else ''})"
                 for v, avg, n in winners[:6]))
-    if not found:
+    from soven.content import recipes
+    recipe = recipes.recipe(channel)
+    labels = dict(TRAITS[channel])
+    no_winner = [k for k in list(recipe.get("prefer", {})) + ["hook_style"]
+                 if not found.get(k)]
+    if no_winner and recipe:
+        parts = []
+        for key in no_winner:
+            liked = (recipe.get("hook_styles", []) if key == "hook_style" else
+                     [v for v, m in recipe["prefer"][key].items() if m > 1])
+            if liked:
+                parts.append(f"{labels.get(key, key).lower()}: {', '.join(liked)}")
+        if parts:
+            following.append("- **No clear winner yet, so following the proven recipe** "
+                             "(soven/content/recipes.py): " + "; ".join(parts))
+    if not found and not following:
         following = ["- Nothing to follow yet: no stats for those days."]
     elif not following:
         following = ["- Nothing clearly beat the average yet; " + (

@@ -239,8 +239,9 @@ class LostSheepAnalyst(AnalyticsAgent):
         for video in scored:
             video.setdefault("length", length_bucket(video.get("seconds") or 0))
         learned = clip_learning.Learned(scored, features=FEATURES, pick_keys=("angle",),
-                                        hook_styles=performance.HOOK_STYLES)
-        learned.note = performance.insights_note(scored)
+                                        hook_styles=performance.HOOK_STYLES, channel=CHANNEL)
+        learned.note = "\n\n".join(n for n in (performance.insights_note(scored),
+                                                 learned.recipe.get("hook_rules", "")) if n)
         return learned
 
     def learn(self):

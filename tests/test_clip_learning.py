@@ -25,7 +25,19 @@ def test_no_data_changes_nothing():
     learned = cl.Learned([])
     picks = cl.rank([clip("a", 100), clip("b", 900), clip("c", 500)], 2, learned, kind)
     assert [c.id for c in picks] == ["b", "c"]
-    assert learned.hook_note() == ""
+    assert learned.hook_note().startswith("Proven for high views")   # the recipe, until own data
+
+
+def test_recipe_is_followed_until_own_results_are_clear():
+    learned = cl.Learned([])
+    short = clip("short", 1000)
+    short.seconds = 15
+    long = clip("long", 1000)
+    long.seconds = 50
+    picks = cl.rank([long, short], 1, learned, kind)
+    assert picks[0].id == "short"                      # recipe: shorter clips get watched through
+    assert learned.hook_style(0, 5, date(2026, 12, 8)) in ("tease", "reaction", "stakes")
+    assert "length" in learned.recipe_keys()
 
 
 def test_games_that_did_well_are_preferred_and_one_slot_explores():

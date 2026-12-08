@@ -303,11 +303,18 @@ def choose_pillars(learned, count: int, day: date_type, calendar_ok: bool) -> li
     calendar = [p for p in rotated if PILLARS[p].get("calendar")]
     research = [p for p in rotated if not PILLARS[p].get("calendar")]
 
-    if not learned or not learned.ready:
-        ordered = (calendar[:1] + research + calendar[1:])
-        return ordered[:count]
+    if not learned:
+        return (calendar[:1] + research + calendar[1:])[:count]
+    # the channel's own results when they show a clear winner, else the
+    # proven recipe (stories hold people: soven/content/recipes.py)
+    recipe = (getattr(learned, "recipe", {}) or {}).get("prefer", {}).get("angle", {})
+    own = learned.ready and (not hasattr(learned, "clear") or learned.clear("angle"))
+    if not learned.ready:
+        research = sorted(research, key=lambda p: -recipe.get(p, 1.0))  # stable: keeps rotation
+        calendar = sorted(calendar, key=lambda p: -recipe.get(p, 1.0))
+        return (calendar[:1] + research + calendar[1:])[:count]
 
-    effect = learned.effects.get("angle", {})
+    effect = learned.effects.get("angle", {}) if own else recipe
     tried = {p: sum(1 for v in learned.scored if v.get("angle") == p) for p in names}
     best = sorted(names, key=lambda p: (-effect.get(p, 1.0), tried[p]))
     picks = []

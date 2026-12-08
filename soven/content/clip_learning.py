@@ -38,6 +38,8 @@ SHRINK = 3         # a group needs this many posts before it counts fully
 MAX_EFFECT = 1.6   # one learned trait can at most boost/cut a pick this much
 HALF_LIFE_DAYS = 3  # follow the trend: a post's weight halves every 3 days
 TREND_BOOST = 1.5  # a fresh clip from a streamer whose posts are getting views
+CLEAR = 1.10       # the account's own result counts as a clear winner from here;
+                   # below it, the proven recipe is used (soven/content/recipes.py)
 
 HOOK_STYLES = {
     "tease": "make people wait for the payoff (e.g. 'Wait for it...')",
@@ -128,11 +130,17 @@ class Learned:
 
     Each channel learns on its own: features (what is compared),
     pick_keys (which of them change the picks) and hook_styles are the
-    channel's own; the defaults are the streamer clips account's."""
+    channel's own; the defaults are the streamer clips account's. Where
+    the account's own results show no clear winner for a trait, the channel's
+    proven recipe (soven/content/recipes.py) is followed instead."""
 
     def __init__(self, scored: list[dict], features=None, pick_keys=None,
-                 hook_styles=None):
+                 hook_styles=None, channel="averageklips"):
+        from soven.content import recipes
+
         self.scored = scored
+        self.channel = channel
+        self.recipe = recipes.recipe(channel)
         self.features = features or FEATURES
         self.pick_keys = tuple(pick_keys or PICK_KEYS)
         self.hook_styles = hook_styles or HOOK_STYLES
@@ -161,17 +169,38 @@ class Learned:
             effects[value] = max(1 / MAX_EFFECT, min(MAX_EFFECT, effect))
         return effects
 
+    def clear(self, key: str) -> bool:
+        """Do this account's own results show a clear winner for the trait?"""
+
+        effects = self.effects.get(key) or {}
+        return self.ready and bool(effects) and max(effects.values()) >= CLEAR
+
     def multiplier(self, clip_traits: dict) -> float:
-        if not self.ready:
-            return 1.0
+        """Own results where they're clear; the proven recipe where not."""
+
+        from soven.content.recipes import RECIPE_MAX
+
         result = 1.0
+        prefer = self.recipe.get("prefer", {})
         for key in self.pick_keys:
-            result *= self.effects.get(key, {}).get(str(clip_traits.get(key, "")), 1.0)
+            value = str(clip_traits.get(key, ""))
+            if self.clear(key):
+                result *= self.effects[key].get(value, 1.0)
+            elif key in prefer:
+                result *= max(1 / RECIPE_MAX, min(RECIPE_MAX, prefer[key].get(value, 1.0)))
         return result
 
+    def recipe_keys(self) -> list[str]:
+        """Traits currently following the recipe (no clear own winner)."""
+
+        return [k for k in self.recipe.get("prefer", {})
+                if k in self.pick_keys and not self.clear(k)] + \
+            ([] if self.clear("hook_style") else ["hook_style"])
+
     def hook_note(self) -> str:
+        rules = self.recipe.get("hook_rules", "")
         if not self.ready:
-            return ""
+            return rules
         best, worst = self.scored[:3], self.scored[-3:]
 
         def line(video):
@@ -185,6 +214,7 @@ class Learned:
             "Hooks that lost people:",
             *map(line, worst),
             "Write in the spirit of the first ones; never copy an old hook.",
+            *([rules] if rules else []),
         ])
 
     def hook_style(self, index: int, count: int, day) -> str:
@@ -193,12 +223,16 @@ class Learned:
 
         names = list(self.hook_styles)
         shift = (day.toordinal() + index) % len(names)
+        proven = [n for n in self.recipe.get("hook_styles", []) if n in self.hook_styles]
+        experiment = count > 1 and index == count - 1
+        if not self.clear("hook_style") and proven and not experiment:
+            return proven[(day.toordinal() + index) % len(proven)]
         if not self.ready:
             return names[shift]
         averages = {k: v for k, v in self.effects.get("hook_style", {}).items()
                     if k in self.hook_styles}
         best = sorted(averages, key=lambda k: -averages[k])
-        if (count > 1 and index == count - 1) or not best:  # the experiment slot
+        if experiment or not best:  # the experiment slot
             tried = {n: sum(1 for v in self.scored if v.get("hook_style") == n)
                      for n in names}
             return min(names, key=lambda n: (tried[n], (names.index(n) - shift) % len(names)))
