@@ -239,9 +239,32 @@ def is_new(subject: dict, ledger: list[dict], day: date_type) -> bool:
 
 # ---------- the agent ----------
 
-def discovery_prompt(covered: list[str], pillars: list[str], count: int) -> str:
+def trending_hint() -> str:
+    """What similar Christian Shorts with far more views are about this week
+    (soven/studio/competitors.py), for the discovery prompt."""
+
+    try:
+        from soven.studio import competitors
+        found = competitors.load("lost-sheep")
+    except Exception:
+        return ""
+    subjects, patterns = found.get("subjects") or [], found.get("patterns") or []
+    if not subjects and not patterns:
+        return ""
+    lines = ["", "GETTING MANY VIEWS on similar channels this week (lean toward subjects like",
+             "these when they are true to Orthodox teaching; never copy a video):"]
+    lines += [f"- {t}" for t in subjects[:8]]
+    if patterns:
+        lines.append("What makes those videos pull viewers:")
+        lines += [f"- {p}" for p in patterns[:4]]
+    return "\n".join(lines) + "\n"
+
+
+def discovery_prompt(covered: list[str], pillars: list[str], count: int,
+                     trending: str | None = None) -> str:
     lines = "\n".join(f"- {t}" for t in covered[-120:]) or "- (nothing yet)"
     kinds = "\n".join(f"- {p}: {PILLARS[p]['label']}" for p in pillars)
+    trending = trending_hint() if trending is None else trending
     return f"""You research subjects for "Lost Sheep", an Eastern Orthodox
 Christian channel of short videos (about a minute each) for people far from
 the Church or new to it.
@@ -253,7 +276,7 @@ everyday life. Each must be specific enough for one short video.
 
 Kinds of subject:
 {kinds}
-
+{trending}
 ALREADY COVERED (do not repeat these or anything close to them):
 {lines}
 
@@ -303,11 +326,18 @@ def choose_pillars(learned, count: int, day: date_type, calendar_ok: bool) -> li
     calendar = [p for p in rotated if PILLARS[p].get("calendar")]
     research = [p for p in rotated if not PILLARS[p].get("calendar")]
 
-    if not learned or not learned.ready:
-        ordered = (calendar[:1] + research + calendar[1:])
-        return ordered[:count]
+    if not learned:
+        return (calendar[:1] + research + calendar[1:])[:count]
+    # the channel's own results when they show a clear winner, else the
+    # proven recipe (stories hold people: soven/content/recipes.py)
+    recipe = (getattr(learned, "recipe", {}) or {}).get("prefer", {}).get("angle", {})
+    own = learned.ready and (not hasattr(learned, "clear") or learned.clear("angle"))
+    if not learned.ready:
+        research = sorted(research, key=lambda p: -recipe.get(p, 1.0))  # stable: keeps rotation
+        calendar = sorted(calendar, key=lambda p: -recipe.get(p, 1.0))
+        return (calendar[:1] + research + calendar[1:])[:count]
 
-    effect = learned.effects.get("angle", {})
+    effect = learned.effects.get("angle", {}) if own else recipe
     tried = {p: sum(1 for v in learned.scored if v.get("angle") == p) for p in names}
     best = sorted(names, key=lambda p: (-effect.get(p, 1.0), tried[p]))
     picks = []

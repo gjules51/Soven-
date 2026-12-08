@@ -24,7 +24,7 @@ and changes the picks once MIN_POSTS posts have stats.
 
 import json
 import math
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from soven.content import performance
@@ -36,6 +36,10 @@ REPORT = PROJECT_ROOT / "stats" / "clips-report.md"
 MIN_POSTS = 6      # below this, too little data to change anything
 SHRINK = 3         # a group needs this many posts before it counts fully
 MAX_EFFECT = 1.6   # one learned trait can at most boost/cut a pick this much
+HALF_LIFE_DAYS = 3  # follow the trend: a post's weight halves every 3 days
+TREND_BOOST = 1.5  # a fresh clip from a streamer whose posts are getting views
+CLEAR = 1.10       # the account's own result counts as a clear winner from here;
+                   # below it, the proven recipe is used (soven/content/recipes.py)
 
 HOOK_STYLES = {
     "tease": "make people wait for the payoff (e.g. 'Wait for it...')",
@@ -108,16 +112,47 @@ def entry_for(clip, kind: str, hook: str, hook_style: str, seconds: float,
 
 # ---------- learning ----------
 
+def recency(video: dict, today=None) -> float:
+    """Weight of a post in learning: recent results count more, so picks
+    follow what is working now (half-life HALF_LIFE_DAYS)."""
+
+    day = video.get("day") or video.get("date") or ""
+    try:
+        posted = date.fromisoformat(day[:10])
+    except ValueError:
+        return 1.0
+    age = max(0, ((today or datetime.now(timezone.utc).date()) - posted).days)
+    return 0.5 ** (age / HALF_LIFE_DAYS)
+
+
 class Learned:
     """What the results so far say. Empty (changes nothing) without data.
 
     Each channel learns on its own: features (what is compared),
     pick_keys (which of them change the picks) and hook_styles are the
-    channel's own; the defaults are the streamer clips account's."""
+    channel's own; the defaults are the streamer clips account's. Where
+    the account's own results show no clear winner for a trait, the channel's
+    proven recipe (soven/content/recipes.py) is followed instead."""
 
     def __init__(self, scored: list[dict], features=None, pick_keys=None,
-                 hook_styles=None):
+                 hook_styles=None, channel="averageklips"):
+        from soven.content import recipes
+
         self.scored = scored
+        self.channel = channel
+        self.recipe = recipes.recipe(channel)
+        self.competitor_note = ""
+        try:  # what bigger channels like this one do (soven/studio/competitors.py)
+            from soven.studio import competitors
+            self.competitor_note = competitors.writer_note(channel)
+            bucket = competitors.length_bucket_of(channel)
+            lengths = self.recipe.get("prefer", {}).get("length")
+            if bucket and lengths and bucket in lengths:
+                self.recipe = {**self.recipe, "prefer": {
+                    **self.recipe["prefer"],
+                    "length": {b: (1.2 if b == bucket else 0.9) for b in lengths}}}
+        except Exception:
+            pass
         self.features = features or FEATURES
         self.pick_keys = tuple(pick_keys or PICK_KEYS)
         self.hook_styles = hook_styles or HOOK_STYLES
@@ -130,30 +165,55 @@ class Learned:
 
         if not self.scored:
             return {}
-        overall = sum(v["score"] for v in self.scored) / len(self.scored) or 1e-9
+        weights = [recency(v) for v in self.scored]
+        overall = (sum(w * v["score"] for w, v in zip(weights, self.scored))
+                   / max(sum(weights), 1e-9)) or 1e-9
         groups = {}
-        for video in self.scored:
+        for w, video in zip(weights, self.scored):
             if video.get(key):
-                groups.setdefault(str(video[key]), []).append(video["score"])
+                groups.setdefault(str(video[key]), []).append((w, video["score"]))
         effects = {}
-        for value, scores in groups.items():
-            ratio = (sum(scores) / len(scores)) / overall
-            weight = len(scores) / (len(scores) + SHRINK)
+        for value, pairs in groups.items():
+            total = sum(w for w, _ in pairs)
+            ratio = (sum(w * s for w, s in pairs) / max(total, 1e-9)) / overall
+            weight = total / (total + SHRINK)
             effect = 1 + (ratio - 1) * weight
             effects[value] = max(1 / MAX_EFFECT, min(MAX_EFFECT, effect))
         return effects
 
+    def clear(self, key: str) -> bool:
+        """Do this account's own results show a clear winner for the trait?"""
+
+        effects = self.effects.get(key) or {}
+        return self.ready and bool(effects) and max(effects.values()) >= CLEAR
+
     def multiplier(self, clip_traits: dict) -> float:
-        if not self.ready:
-            return 1.0
+        """Own results where they're clear; the proven recipe where not."""
+
+        from soven.content.recipes import RECIPE_MAX
+
         result = 1.0
+        prefer = self.recipe.get("prefer", {})
         for key in self.pick_keys:
-            result *= self.effects.get(key, {}).get(str(clip_traits.get(key, "")), 1.0)
+            value = str(clip_traits.get(key, ""))
+            if self.clear(key):
+                result *= self.effects[key].get(value, 1.0)
+            elif key in prefer:
+                result *= max(1 / RECIPE_MAX, min(RECIPE_MAX, prefer[key].get(value, 1.0)))
         return result
 
+    def recipe_keys(self) -> list[str]:
+        """Traits currently following the recipe (no clear own winner)."""
+
+        return [k for k in self.recipe.get("prefer", {})
+                if k in self.pick_keys and not self.clear(k)] + \
+            ([] if self.clear("hook_style") else ["hook_style"])
+
     def hook_note(self) -> str:
+        rules = "\n\n".join(n for n in (self.recipe.get("hook_rules", ""),
+                                          self.competitor_note) if n)
         if not self.ready:
-            return ""
+            return rules
         best, worst = self.scored[:3], self.scored[-3:]
 
         def line(video):
@@ -167,6 +227,7 @@ class Learned:
             "Hooks that lost people:",
             *map(line, worst),
             "Write in the spirit of the first ones; never copy an old hook.",
+            *([rules] if rules else []),
         ])
 
     def hook_style(self, index: int, count: int, day) -> str:
@@ -175,36 +236,20 @@ class Learned:
 
         names = list(self.hook_styles)
         shift = (day.toordinal() + index) % len(names)
+        proven = [n for n in self.recipe.get("hook_styles", []) if n in self.hook_styles]
+        experiment = count > 1 and index == count - 1
+        if not self.clear("hook_style") and proven and not experiment:
+            return proven[(day.toordinal() + index) % len(proven)]
         if not self.ready:
             return names[shift]
         averages = {k: v for k, v in self.effects.get("hook_style", {}).items()
                     if k in self.hook_styles}
         best = sorted(averages, key=lambda k: -averages[k])
-        if (count > 1 and index == count - 1) or not best:  # the experiment slot
+        if experiment or not best:  # the experiment slot
             tried = {n: sum(1 for v in self.scored if v.get("hook_style") == n)
                      for n in names}
             return min(names, key=lambda n: (tried[n], (names.index(n) - shift) % len(names)))
         return best[index % min(2, len(best))]
-
-
-def plan_volume(scored: list[dict], low: int, high: int) -> tuple[int, str]:
-    """How many posts a day, between low and high: start at low, go up while
-    views per post hold up as volume grows, back down when they slip (more
-    posts that each do worse is not growth)."""
-
-    if high <= low:
-        return low, "fixed target"
-    window = max(low * 2, 6)
-    if len(scored) < window * 2:
-        return low, f"starting at {low} until {window * 2} posts have stats"
-    by_date = sorted(scored, key=lambda v: (v.get("date", ""), v.get("hour", "")))
-    recent, earlier = by_date[-window:], by_date[-2 * window:-window]
-    avg = lambda vs: sum(v["views"] for v in vs) / len(vs)  # noqa: E731
-    ratio = avg(recent) / max(avg(earlier), 1)
-    share = min(1.0, max(0.0, (ratio - 0.9) / 0.2))  # 0.9x -> low, 1.1x -> high
-    count = low + round((high - low) * share)
-    return count, (f"views per post {ratio:.2f}x the {window} posts before "
-                   f"-> {count} a day")
 
 
 def learn(poster, path=HISTORY) -> Learned:
@@ -222,7 +267,8 @@ def rank(candidates: list, count: int, learned: Learned, kind_of) -> list:
     (the best candidate whose game hasn't been tried yet, if any)."""
 
     def expected(clip):
-        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip)))
+        boost = TREND_BOOST if getattr(clip, "trend", False) else 1.0
+        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
 
     ordered = sorted(candidates, key=lambda c: (-expected(c), -c.views))
     if not learned.ready or count < 2 or len(ordered) <= count:

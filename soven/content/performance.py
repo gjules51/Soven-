@@ -34,12 +34,12 @@ MIN_VIDEOS = 6        # below this, there is too little data to learn from
 LOOKBACK_DAYS = 30
 
 POSTS = """
-query Posts($org: OrganizationId!, $start: DateTime!, $after: String) {
+query Posts($org: OrganizationId!, $after: String) {
   posts(first: 100, after: $after, input: {
     organizationId: $org,
-    filter: { status: [sent], startDate: $start }
+    filter: { status: [sent] }
   }) {
-    edges { node { id channelService metrics { type value } } }
+    edges { node { id channelService sentAt metrics { type value } } }
     pageInfo { hasNextPage endCursor }
   }
 }"""
@@ -105,21 +105,29 @@ def load_history(path=HISTORY) -> list[dict]:
 # ---------- stats ----------
 
 def fetch_metrics(poster, days=LOOKBACK_DAYS, now=None) -> dict:
-    """{buffer post id: {metric: value}} for posts sent recently.
-    One or two API requests a day."""
+    """{buffer post id: {metric: value}} for posts sent in the last `days`.
+    Buffer has no sent-date filter (an unknown filter field silently matches
+    nothing), so this pages through sent posts, newest first, and stops at
+    the first page that is all older than that. A few requests a run."""
 
     now = now or datetime.now(timezone.utc)
     start = (now - timedelta(days=days)).isoformat().replace("+00:00", "Z")
     found, after = {}, None
-    for _ in range(5):
+    for _ in range(10):
         data = poster.graphql(POSTS, {"org": poster.organization_id,
-                                      "start": start, "after": after})["posts"]
-        for edge in data.get("edges") or []:
+                                      "after": after})["posts"]
+        edges = data.get("edges") or []
+        recent = 0
+        for edge in edges:
             node = edge["node"]
+            sent = node.get("sentAt") or ""
+            if sent and sent < start:
+                continue
+            recent += 1
             if node.get("metrics"):
                 found[node["id"]] = {m["type"]: m["value"] for m in node["metrics"]}
         page = data.get("pageInfo") or {}
-        if not page.get("hasNextPage"):
+        if not page.get("hasNextPage") or (edges and not recent):
             break
         after = page.get("endCursor")
     return found

@@ -142,8 +142,24 @@ def save_posted(posted: dict, path=POSTED_FILE, today=None) -> None:
     path.write_text(json.dumps(kept, indent=1, sort_keys=True))
 
 
+# Titles mostly in another script (Japanese, Korean, Chinese, Cyrillic,
+# Arabic...) are other-language streams, even when tagged English.
+FOREIGN_SCRIPT = re.compile(r"[\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u3040-\u30ff"
+                            r"\u3400-\u9fff\uac00-\ud7af]")
+
+
+def foreign_title(title: str) -> bool:
+    if (os.getenv("CLIPS_LANGUAGE") or "en") != "en":
+        return False
+    letters = [ch for ch in title if ch.isalpha()]
+    foreign = sum(1 for ch in letters if FOREIGN_SCRIPT.match(ch))
+    return foreign >= 2 and foreign >= len(letters) / 3
+
+
 def acceptable(clip: Clip, min_views: int) -> bool:
     if clip.views < min_views:
+        return False
+    if foreign_title(clip.title):
         return False
     if not MIN_CLIP_SECONDS <= clip.seconds <= MAX_CLIP_SECONDS:
         return False
@@ -178,6 +194,27 @@ KICK_STARS = ["cuffem", "adinross", "n3on", "iceposeidon", "sneako", "jackdohert
               "hstikkytokky", "amouranth", "xqc", "cheesur"]
 STAR_DAYS = 7
 FRESH_DAYS = 2
+TREND_DAYS = 3   # streamers the end-of-day review says are getting views
+FOCUS_FILE = PROJECT_ROOT / "stats" / "ops" / "averageklips-focus.json"
+
+
+def trend_streamers(platform: str, path=None) -> list[str]:
+    """Streamers whose posts beat the account's average in the last
+    end-of-day review (soven/studio/review.py), for one platform."""
+
+    try:
+        focus = json.loads(Path(path or FOCUS_FILE).read_text())
+    except (OSError, ValueError):
+        focus = {}
+    names = [s["login"].lower() for s in focus.get("streamers") or []
+             if (s.get("platform") or "twitch") == platform and s.get("login")]
+    if path is None:  # plus the streamers in bigger clip channels' top Shorts
+        try:
+            from soven.studio import competitors
+            names += [n for n in competitors.names("averageklips") if n not in names]
+        except Exception:
+            pass
+    return names
 
 
 def kick_stars() -> list[str]:
@@ -190,6 +227,16 @@ def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
         return source.users(names) if names else []
     language = os.getenv("CLIPS_LANGUAGE") or "en"
     streamers = []
+    trending = trend_streamers(source.platform)
+    if trending:  # follow what's getting views: always looked up first
+        try:
+            found = source.users(trending)
+        except Exception as error:
+            found = []
+            logger.error(f"{source.platform} lookup of trending streamers: {error}")
+        for streamer in found:
+            streamer["trend"] = True
+        streamers += found
     if source.platform == "kick":
         stars = kick_stars()
         try:
@@ -240,7 +287,8 @@ def pick_clips(sources, count: int, posted: dict, now=None,
             login = streamer["login"].lower()
             if login in blocked:
                 continue
-            days = STAR_DAYS if streamer.get("star") else FRESH_DAYS
+            days = (STAR_DAYS if streamer.get("star")
+                    else TREND_DAYS if streamer.get("trend") else FRESH_DAYS)
             try:
                 clips = source.top_clips(streamer, now - timedelta(days=days), now)
             except Exception as error:
@@ -251,6 +299,7 @@ def pick_clips(sources, count: int, posted: dict, now=None,
             for clip in clips:
                 if clip.id not in posted and acceptable(clip, floor):
                     usable += 1
+                    clip.trend = bool(streamer.get("trend"))
                     key = f"{source.platform}:{login}"
                     if key not in best or clip.views > best[key].views:
                         best[key] = clip
@@ -285,6 +334,15 @@ def pick_clips(sources, count: int, posted: dict, now=None,
                     continue
                 if key not in best or clip.views > best[key].views:
                     best[key] = clip
+
+    following = {f"twitch:{n}" for n in trend_streamers("twitch")} \
+        | {f"kick:{n}" for n in trend_streamers("kick")}
+    for key, clip in best.items():
+        if key in following:
+            clip.trend = True
+    if following:
+        print(f"[trend] following: {', '.join(sorted(following))}; "
+              f"{sum(1 for c in best.values() if c.trend)} have a fresh clip")
 
     from soven.content.clip_learning import Learned
     return mix_platforms(one_per_streamer(best.values()), count, learned or Learned([]))
@@ -358,12 +416,22 @@ def _tag(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", text)
 
 
+def competitor_hashtags() -> list[str]:
+    """The hashtags bigger clip channels use most (soven/studio/competitors.py)."""
+
+    try:
+        from soven.studio import competitors
+        return competitors.hashtags("averageklips")
+    except Exception:
+        return []
+
+
 def caption(clip: Clip, hook: str | None = None) -> str:
     """Hook, credit to the streamer, then hashtags (under 2,200 chars)."""
 
     site = clip.site.lower()
-    tags = [_tag(clip.broadcaster), _tag(clip.game), site, f"{site}clips",
-            "streamer", "clips", "fyp"]
+    tags = [_tag(clip.broadcaster), _tag(clip.game), *competitor_hashtags(),
+            site, f"{site}clips", "streamer", "clips", "fyp"]
     seen, hashtags = set(), []
     for tag in tags:
         if tag and tag.lower() not in seen:

@@ -1,0 +1,63 @@
+name: End-of-day review
+
+# Once a day, after the posting window closes (04:00 UTC = 11 pm Eastern),
+# each channel reviews which posts got views (per platform, best and worst)
+# and follows what's working the next day: the streamers, games, formats and
+# hooks that beat the average. It also studies Shorts like ours on YouTube
+# that got far more views (soven/studio/competitors.py) and copies what they
+# do. Volume stays at full every day.
+# Read it in stats/ops/averageklips-review.md and stats/ops/lost-sheep-review.md.
+# Code: soven/studio/review.py.
+
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write  # to save the review
+
+concurrency:
+  group: daily-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Review both channels
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLIPS_DAILY_MIN: ${{ vars.CLIPS_DAILY_MIN }}
+          CLIPS_DAILY_MAX: ${{ vars.CLIPS_DAILY_MAX }}
+          LOST_SHEEP_DAILY_MIN: ${{ vars.LOST_SHEEP_DAILY_MIN }}
+          LOST_SHEEP_DAILY_MAX: ${{ vars.LOST_SHEEP_DAILY_MAX }}
+        run: python -m soven.studio.review
+
+      - name: Save the review
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/ops 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "End-of-day review $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep 5
+          done
+          echo "Could not save the review"; exit 1

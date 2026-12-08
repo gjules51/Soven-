@@ -27,6 +27,7 @@ import base64
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from soven.content.tiktok_uploader import build_caption
@@ -305,6 +306,86 @@ def status(post_ids, api_key=None) -> int:
     return failed
 
 
+STATS_SCHEMA = """
+query Schema {
+  postsField: __type(name: "Query") { fields { name args { name type { name kind ofType { name } } } } }
+  postsInput: __type(name: "PostsInput") { inputFields { name type { name kind ofType { name kind ofType { name } } } } }
+  filters: __type(name: "PostsFiltersInput") { inputFields { name type { name kind ofType { name kind ofType { name } } } } }
+  post: __type(name: "Post") { fields { name type { name kind ofType { name kind ofType { name } } } } }
+}"""
+
+ONE_POST_METRICS = """
+query Post($id: PostId!) {
+  post(input: { id: $id }) { id channelService status sentAt metricsUpdatedAt metrics { type value } }
+}"""
+
+POSTS_VARIANT = """
+query Posts($org: OrganizationId!) {
+  posts(first: 20, input: { organizationId: $org, filter: %s }) {
+    edges { node { id channelService status sentAt dueAt metricsUpdatedAt metrics { type value } } }
+  }
+}"""
+
+
+def _type_name(t):
+    names = []
+    while t:
+        names.append(t.get("name") or t.get("kind"))
+        t = t.get("ofType")
+    return "/".join(n for n in names if n)
+
+
+def stats_report(api_key=None, post_ids=()) -> int:
+    """Why view stats aren't coming back: Buffer's post filters, what a few
+    filter variants return, and the stats on known posts. Prints counts,
+    field names and numbers only."""
+
+    poster = BufferPoster(api_key=api_key)
+    org = poster.organization_id
+    try:
+        schema = poster.graphql(STATS_SCHEMA)
+        for field in (schema.get("postsField") or {}).get("fields") or []:
+            if field["name"] == "posts":
+                print("posts args: " + ", ".join(f"{a['name']}:{_type_name(a['type'])}" for a in field["args"]))
+        for key in ("postsInput", "filters"):
+            fields = (schema.get(key) or {}).get("inputFields") or []
+            print(f"{key}: " + ", ".join(f"{x['name']}:{_type_name(x['type'])}" for x in fields))
+        for x in (schema.get("post") or {}).get("fields") or []:
+            if x["name"] in ("metrics", "status", "sentAt"):
+                print(f"Post.{x['name']}: {_type_name(x['type'])}")
+    except Exception as error:
+        print(f"Schema lookup failed: {error}")
+    from soven.content import performance
+    found = performance.fetch_metrics(poster)
+    print(f"Stats the runs will read (last {performance.LOOKBACK_DAYS} days): "
+          f"{len(found)} posts, {sum(1 for m in found.values() if m.get('views'))} with views")
+    variants = {
+        "no filter": "{}",
+        "status sent": "{ status: [sent] }",
+    }
+    for label, filt in variants.items():
+        try:
+            edges = poster.graphql(POSTS_VARIANT % filt, {"org": org})["posts"]["edges"]
+            nodes = [e["node"] for e in edges]
+            print(f"[{label}] {len(nodes)} posts; statuses "
+                  f"{sorted(set(n.get('status') for n in nodes))}; with stats "
+                  f"{sum(1 for n in nodes if n.get('metrics'))}")
+            for n in nodes[:3]:
+                print(f"   {n.get('channelService')} {n.get('status')} sent={n.get('sentAt')} "
+                      f"due={n.get('dueAt')} updated={n.get('metricsUpdatedAt')} metrics={n.get('metrics')}")
+        except Exception as error:
+            print(f"[{label}] failed: {error}")
+    for post_id in post_ids:
+        try:
+            one = poster.graphql(ONE_POST_METRICS, {"id": post_id})["post"]
+            print(f"post {post_id}: {one.get('channelService')} {one.get('status')} "
+                  f"sent={one.get('sentAt')} updated={one.get('metricsUpdatedAt')} "
+                  f"metrics={one.get('metrics')}")
+        except Exception as error:
+            print(f"post {post_id}: lookup failed: {error}")
+    return 0
+
+
 def check() -> bool:
     if not enabled():
         print("Buffer is not set up (BUFFER_API_KEY missing); skipping.")
@@ -334,6 +415,10 @@ def main(argv=None):
         ids = [i for arg in argv[1:] if arg != "--clips"
                for i in arg.replace(",", " ").split()]
         return 1 if status(ids, api_key=key) else 0
+    if command == "stats":
+        key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
+        ids = [i for arg in argv[1:] if arg != "--clips" for i in arg.replace(",", " ").split()]
+        return stats_report(api_key=key, post_ids=ids)
     print(__doc__)
     return 1
 

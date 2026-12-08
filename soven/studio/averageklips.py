@@ -1,5 +1,5 @@
 """
-AVERAGEKLIPS: high-volume streamer clips (15-20 a day).
+AVERAGEKLIPS: high-volume streamer clips (20 a day).
 
     research    ClipScout: the most-viewed fresh clips from streamers live
                 right now and from the games everyone is watching (Twitch,
@@ -32,6 +32,7 @@ import re
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from soven.content import clip_learning, clips
 from soven.studio.core import (
@@ -39,6 +40,7 @@ from soven.studio.core import (
     PublishingAgent, QualityAgent, ResearchAgent, Verdict, OPS_DIR, batch_size,
     batches_left, env_int, is_limit_error, parse_window, spread_slots,
 )
+from soven.studio import review
 from soven.studio.quality import video_problems
 
 CHANNEL = "averageklips"
@@ -235,7 +237,7 @@ class ClipAnalyst(AnalyticsAgent):
         day = moment.date()
         low = env_int("CLIPS_DAILY_MIN", 15)
         high = max(low, env_int("CLIPS_DAILY_MAX", 20))
-        target, reason = clip_learning.plan_volume(learned.scored, low, high)
+        target, reason = review.full_volume(CHANNEL, low, high)
         today = _today_entries(clip_learning.performance.load_history(self.history),
                                day.isoformat())
         done = len(today)

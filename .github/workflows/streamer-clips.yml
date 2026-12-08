@@ -1,6 +1,6 @@
 name: Streamer clips
 
-# AVERAGEKLIPS (soven/studio/averageklips.py): 15-20 clips a day, made in
+# AVERAGEKLIPS (soven/studio/averageklips.py): 20 clips a day, made in
 # seven batches so they're fresh. Its own research, production, quality
 # control, publishing and analytics agents: the most-viewed recent Twitch and
 # Kick clips from trending streamers and trending games, made vertical and
@@ -14,7 +14,7 @@ name: Streamer clips
 #   uploads clips past Buffer's 3 a day straight to YouTube; how to get
 #   them: docs/averageklips-youtube.md).
 # Pause: Settings > Secrets and variables > Actions > Variables,
-#   set CLIPS_PAUSED to 1. Volume: CLIPS_DAILY_MIN / CLIPS_DAILY_MAX (15 / 20).
+#   set CLIPS_PAUSED to 1. Volume: CLIPS_DAILY_MAX (20; always the top of the range).
 #   Other settings: soven/studio/averageklips.py and soven/content/clips.py.
 # What each run did: stats/ops/averageklips.md. What works: stats/clips-report.md.
 
@@ -32,7 +32,7 @@ on:
         options: [post, list, build, post-now]
         default: post
       count:
-        description: "How many clips (blank = the plan: its share of the day's 15-20)"
+        description: "How many clips (blank = the plan: its share of the day's 20)"
         required: false
 
 permissions:
