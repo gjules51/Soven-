@@ -187,26 +187,6 @@ class Learned:
         return best[index % min(2, len(best))]
 
 
-def plan_volume(scored: list[dict], low: int, high: int) -> tuple[int, str]:
-    """How many posts a day, between low and high: start at low, go up while
-    views per post hold up as volume grows, back down when they slip (more
-    posts that each do worse is not growth)."""
-
-    if high <= low:
-        return low, "fixed target"
-    window = max(low * 2, 6)
-    if len(scored) < window * 2:
-        return low, f"starting at {low} until {window * 2} posts have stats"
-    by_date = sorted(scored, key=lambda v: (v.get("date", ""), v.get("hour", "")))
-    recent, earlier = by_date[-window:], by_date[-2 * window:-window]
-    avg = lambda vs: sum(v["views"] for v in vs) / len(vs)  # noqa: E731
-    ratio = avg(recent) / max(avg(earlier), 1)
-    share = min(1.0, max(0.0, (ratio - 0.9) / 0.2))  # 0.9x -> low, 1.1x -> high
-    count = low + round((high - low) * share)
-    return count, (f"views per post {ratio:.2f}x the {window} posts before "
-                   f"-> {count} a day")
-
-
 def learn(poster, path=HISTORY) -> Learned:
     videos = performance.load_history(path)
     scored = performance.score(videos, performance.fetch_metrics(poster)) if videos else []

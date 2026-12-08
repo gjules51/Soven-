@@ -36,6 +36,7 @@ from soven.studio.core import (
     AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
     PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
 )
+from soven.studio import review
 from soven.studio.quality import video_problems
 from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 
@@ -233,6 +234,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         self.day = day
         self.history, self.report_path = history, report_path
         self.long_day = long_day
+        # end-of-day review decisions live next to the history: stats/ops
+        self.ops_dir = Path(history).parent / "ops"
 
     def _learned(self, scored):
         for video in scored:
@@ -258,7 +261,7 @@ class LostSheepAnalyst(AnalyticsAgent):
         day = self.day or datetime.now(timezone.utc).date()
         low = env_int("LOST_SHEEP_DAILY_MIN", 5)
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
-        target, reason = clip_learning.plan_volume(learned.scored, low, high)
+        target, reason = review.target_for(CHANNEL, day, low, high, self.ops_dir)
         today = [v for v in performance.load_history(self.history)
                  if v.get("date") == day.isoformat()]
         done = len(today)

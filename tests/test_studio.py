@@ -141,17 +141,6 @@ def test_limits_setting_beats_learned_and_learned_expires(tmp_path, monkeypatch)
     assert core.is_limit_error("You have already scheduled the maximum number of posts")
 
 
-def test_volume_follows_views_per_post():
-    def posts(views):
-        return [{"views": v, "date": f"2026-11-{i + 1:02d}", "hour": "15"}
-                for i, v in enumerate(views)]
-    assert clip_learning.plan_volume(posts([100] * 5), 15, 20)[0] == 15
-    rising = posts([100] * 30 + [150] * 30)
-    falling = posts([150] * 30 + [100] * 30)
-    assert clip_learning.plan_volume(rising, 15, 20)[0] == 20
-    assert clip_learning.plan_volume(falling, 15, 20)[0] == 15
-
-
 # ---------- averageklips ----------
 
 def clip(cid, login="streamer", game="Fortnite", views=5000, origin="streamer"):

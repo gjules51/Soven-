@@ -120,9 +120,12 @@ decided to an operations journal. The channels never share learning.
 | Learns | games, streamers, talking vs gameplay, platform, trending-streamer vs trending-game, length, hook kind, hour | format, opening kind, length, hour |
 | Workflow | *Streamer clips* | *Daily content* |
 | Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
+| End-of-day review | `stats/ops/averageklips-review.md` | `stats/ops/lost-sheep-review.md` |
 
-Volume starts at the low end and moves up while views per post hold up as it
-grows (and back down when they slip). One pick and one hook a batch are always
+Every night (*End-of-day review* workflow, 04:37 UTC) each channel reviews
+how its posts did, per platform, and sets the next day's volume: up one when
+the day's posts got more views per post than the days before, down one when
+fewer, within its min..max. One pick and one hook a batch are always
 experiments, so each channel keeps finding new winners.
 
     python -m soven.studio averageklips --list    # what it would post now

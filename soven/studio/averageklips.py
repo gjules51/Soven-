@@ -32,6 +32,7 @@ import re
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from soven.content import clip_learning, clips
 from soven.studio.core import (
@@ -39,6 +40,7 @@ from soven.studio.core import (
     PublishingAgent, QualityAgent, ResearchAgent, Verdict, OPS_DIR, batch_size,
     batches_left, env_int, is_limit_error, parse_window, spread_slots,
 )
+from soven.studio import review
 from soven.studio.quality import video_problems
 
 CHANNEL = "averageklips"
@@ -221,6 +223,8 @@ class ClipAnalyst(AnalyticsAgent):
         self.poster, self.limits, self.direct = poster, limits, direct
         self.history, self.report_path = history, report_path
         self.clock = clock or (lambda: datetime.now(timezone.utc))
+        # end-of-day review decisions live next to the history: stats/ops
+        self.ops_dir = Path(history).parent / "ops"
 
     def learn(self):
         if self.poster is None:
@@ -235,7 +239,7 @@ class ClipAnalyst(AnalyticsAgent):
         day = moment.date()
         low = env_int("CLIPS_DAILY_MIN", 15)
         high = max(low, env_int("CLIPS_DAILY_MAX", 20))
-        target, reason = clip_learning.plan_volume(learned.scored, low, high)
+        target, reason = review.target_for(CHANNEL, day, low, high, self.ops_dir)
         today = _today_entries(clip_learning.performance.load_history(self.history),
                                day.isoformat())
         done = len(today)
