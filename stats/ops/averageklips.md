@@ -5,10 +5,11 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 ## Needs attention (latest run)
 
 - youtube: 1 of the last 6 posts failed in Buffer: You've hit the daily video upload limit for an unverified YouTube account. Verify your account and retry sharing your post.
-- youtube: 1 of the last 6 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
+- youtube: 2 of the last 6 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-08 20:11 | post | 20 / 11 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 3 run(s) left today |
 | 2026-12-08 17:59 | post | 20 / 7 | 4 | 4 | 1 | 0 | full volume, 20 a day; views steer what gets made; 4 run(s) left today |
 | 2026-12-08 16:11 | post | 15 / 5 | 2 | 2 | 0 | 0 | starting at 15 until 60 posts have stats; 5 run(s) left today |
 | 2026-12-08 14:25 | post | 15 / 3 | 2 | 2 | 0 | 0 | starting at 15 until 60 posts have stats; 6 run(s) left today |
@@ -25,3 +26,4 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 - 2026-12-08 limit LittleMildPorpoiseCoolStoryBro-9iXRgT1pDnX8QCJb: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
 - 2026-12-08 limit DifferentRockyNoodleWutFace-oQfo2U2XdddbSSVQ: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
 - 2026-12-08 rejected AgileObedientIguanaBCouch-AIQddorch3esdJ2h: Almost silent (average -52 dB).
+- 2026-12-08 limit BlitheResourcefulDolphinBudStar-rH0q1xfExejr9O2G: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 

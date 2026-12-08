@@ -1,10 +1,10 @@
 # Streamer clips: what's working
 
-Updated 2026-12-08 18:04 UTC from 27 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
+Updated 2026-12-08 20:14 UTC from 29 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
 
-**Today:** 11 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 4 run(s) left today.
+**Today:** 14 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 3 run(s) left today.
 
-**Average views, last 7 posts: 72** (the 7 before: 154)
+**Average views, last 7 posts: 24** (the 7 before: 166)
 
 ## Best posts
 
@@ -18,12 +18,12 @@ Updated 2026-12-08 18:04 UTC from 27 posts with stats (TikTok + Instagram + YouT
 
 ## What works (1.00 = average)
 
-- **Games / categories:** Just Chatting 1.25, IRL 1.07, Thief: The Dark Project Remastered 1.06, Fortnite 1.06, League of Legends 1.03, ROB RUN 1.03
-- **Streamers:** stableronaldo 1.22, 2xrakai 1.18, tastyteacups 1.09, ohnepixel 1.08, moonmoon 1.06, jynxzi 1.05
-- **Talking vs gameplay clips:** talking 1.24, gameplay 0.85
-- **Clip length:** under 20s 1.27, 20-35s 0.92, 35s+ 0.89
-- **Where the clip came from:** twitch 1.01, kick 0.97
-- **Found via (trending streamer / trending game):** streamer 1.06, game 0.88
-- **Layout:** full 1.10, split 0.97
-- **Kinds of hook:** stakes 1.14, question 1.12, tease 1.07, reaction 0.99, bold claim 0.72
-- **Posting hour (UTC):** 04 1.11, 15 1.11, 21 1.10, 02 1.09, 01 1.06, 23 1.06
+- **Games / categories:** Fortnite 1.11, IRL 1.11, Thief: The Dark Project Remastered 1.09, Just Chatting 1.08, League of Legends 1.05, ROB RUN 1.05
+- **Streamers:** stableronaldo 1.27, tastyteacups 1.12, ohnepixel 1.11, moonmoon 1.09, jynxzi 1.08, aryssa614 1.08
+- **Talking vs gameplay clips:** talking 1.11, gameplay 0.91
+- **Clip length:** under 20s 1.20, 35s+ 0.95, 20-35s 0.89
+- **Where the clip came from:** kick 1.01, twitch 1.00
+- **Found via (trending streamer / trending game):** streamer 1.12, game 0.82
+- **Layout:** full 1.16, split 0.96
+- **Kinds of hook:** question 1.17, tease 1.12, reaction 1.05, stakes 1.03, bold claim 0.68
+- **Posting hour (UTC):** 04 1.18, 21 1.15, 15 1.14, 02 1.12, 17 1.10, 01 1.09
