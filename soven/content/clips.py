@@ -205,9 +205,16 @@ def trend_streamers(platform: str, path=None) -> list[str]:
     try:
         focus = json.loads(Path(path or FOCUS_FILE).read_text())
     except (OSError, ValueError):
-        return []
-    return [s["login"].lower() for s in focus.get("streamers") or []
-            if (s.get("platform") or "twitch") == platform and s.get("login")]
+        focus = {}
+    names = [s["login"].lower() for s in focus.get("streamers") or []
+             if (s.get("platform") or "twitch") == platform and s.get("login")]
+    if path is None:  # plus the streamers in bigger clip channels' top Shorts
+        try:
+            from soven.studio import competitors
+            names += [n for n in competitors.names("averageklips") if n not in names]
+        except Exception:
+            pass
+    return names
 
 
 def kick_stars() -> list[str]:
@@ -409,12 +416,22 @@ def _tag(text: str) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", text)
 
 
+def competitor_hashtags() -> list[str]:
+    """The hashtags bigger clip channels use most (soven/studio/competitors.py)."""
+
+    try:
+        from soven.studio import competitors
+        return competitors.hashtags("averageklips")
+    except Exception:
+        return []
+
+
 def caption(clip: Clip, hook: str | None = None) -> str:
     """Hook, credit to the streamer, then hashtags (under 2,200 chars)."""
 
     site = clip.site.lower()
-    tags = [_tag(clip.broadcaster), _tag(clip.game), site, f"{site}clips",
-            "streamer", "clips", "fyp"]
+    tags = [_tag(clip.broadcaster), _tag(clip.game), *competitor_hashtags(),
+            site, f"{site}clips", "streamer", "clips", "fyp"]
     seen, hashtags = set(), []
     for tag in tags:
         if tag and tag.lower() not in seen:

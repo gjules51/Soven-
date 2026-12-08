@@ -207,7 +207,8 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
                *following, "",
                "Views from Buffer (YouTube direct uploads aren't counted; Instagram "
                "sometimes reports 0 views through Buffer, so check the app for it).", "",
-               *platform_table(history, metrics, shown),
+               *platform_table(history, metrics, shown), "",
+               *competitors_lines(channel, folder),
                *best_and_worst(history, metrics, judged), ""]
     path = folder / f"{channel}-review.md"
     old = path.read_text(encoding="utf-8") if path.exists() else ""
@@ -219,6 +220,41 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
     body = "\n".join(section) + "".join("\n## " + s for s in sections[:REVIEWS_KEPT - 1])
     path.write_text("\n".join(header) + "\n" + body.rstrip() + "\n", encoding="utf-8")
     return {"channel": channel, "target": target, "focus": focus, "average": average}
+
+
+def competitors_lines(channel: str, folder) -> list[str]:
+    from soven.studio import competitors
+    return competitors.report_lines(channel, folder)
+
+
+def research_competitors(channel: str, history=None, metrics=None) -> dict | None:
+    """Look at bigger videos like ours on YouTube (soven/studio/competitors.py)."""
+
+    from soven.studio import competitors
+    if not os.getenv("YOUTUBE_API_KEY"):
+        print(f"[{channel}] YOUTUBE_API_KEY not set; skipping competitor research.")
+        return None
+    ours = []
+    for entry in history or []:
+        total, per = views_of(entry, metrics or {})
+        if per:
+            ours.append({"hook": entry.get("hook") or entry.get("title", ""), "views": total,
+                         "day": entry_day(entry)})
+    ours.sort(key=lambda o: o["day"], reverse=True)
+    router = None
+    if os.getenv("ANTHROPIC_API_KEY"):
+        from soven.runtime import create_runtime
+        router = create_runtime().router
+    try:
+        found = competitors.research(channel, competitors.YouTubeSearch(), ours, router)
+    except Exception as error:
+        print(f"[{channel}] competitor research failed: {error}")
+        return None
+    who = found.get(competitors.WHO[channel][0]) or []
+    print(f"[{channel}] competitors: {len(found.get('top', []))} top Shorts, median "
+          f"{found.get('median_views', 0):,} views, {found.get('median_seconds', '?')}s; "
+          f"featuring: {', '.join(who[:6]) or '-'}")
+    return found
 
 
 def run(channel: str, today: date_type | None = None) -> dict | None:
@@ -233,6 +269,7 @@ def run(channel: str, today: date_type | None = None) -> dict | None:
     today = today or (datetime.now(timezone.utc) - timedelta(hours=6)).date()
     history = performance.load_history(PROJECT_ROOT / "stats" / history_name)
     metrics = performance.fetch_metrics(buffer_poster.BufferPoster(api_key=key))
+    research_competitors(channel, history, metrics)
     result = review(channel, history, metrics, today)
     focus = result["focus"]
     print(f"[{channel}] tomorrow: {result['target']} posts; average {result['average']:,.0f} "

@@ -28,6 +28,8 @@ jobs:
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           POST_IDS: ${{ inputs.post_ids }}
           ACCOUNT: ${{ inputs.account }}
         run: |
@@ -35,7 +37,7 @@ jobs:
           if [ "$POST_IDS" = "review" ]; then
             pip install -q -r requirements.txt
             python -m soven.studio.review
-            for f in stats/ops/*-review.md; do echo "== $f"; cat "$f"; done
+            for f in stats/ops/*-review.md stats/ops/*-competitors.json; do echo "== $f"; cat "$f"; done
             exit 0
           fi
           if [ -z "$POST_IDS" ] || [ "${POST_IDS#stats}" != "$POST_IDS" ]; then

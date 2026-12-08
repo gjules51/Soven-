@@ -241,7 +241,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         learned = clip_learning.Learned(scored, features=FEATURES, pick_keys=("angle",),
                                         hook_styles=performance.HOOK_STYLES, channel=CHANNEL)
         learned.note = "\n\n".join(n for n in (performance.insights_note(scored),
-                                                 learned.recipe.get("hook_rules", "")) if n)
+                                                 learned.recipe.get("hook_rules", ""),
+                                                 learned.competitor_note) if n)
         return learned
 
     def learn(self):

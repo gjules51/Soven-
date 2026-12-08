@@ -85,3 +85,54 @@ def test_lost_sheep_formats_follow_the_story_recipe_without_data():
     picks = research.choose_pillars(learned, 5, TODAY, calendar_ok=True)
     assert picks[0] == "saint"                              # calendar slot: the saint's story
     assert picks.index("saints") < 3 and "church fathers" in picks[:4]
+
+
+class FakeYouTube:
+    def __init__(self):
+        self.paths = []
+
+    def get(self, path, params):
+        self.paths.append(path)
+        if path == "search":
+            return [{"id": {"videoId": "a"}}, {"id": {"videoId": "b"}}, {"id": {"videoId": "long"}}]
+        return [
+            {"id": "a", "snippet": {"title": "Kai Cenat can't believe this #kaicenat #streamer",
+                                    "channelTitle": "ClipsHub", "description": "#twitchclips"},
+             "statistics": {"viewCount": "900000"}, "contentDetails": {"duration": "PT18S"}},
+            {"id": "b", "snippet": {"title": "xQc loses it #xqc #streamer", "channelTitle": "Clipz",
+                                    "description": "#twitchclips"},
+             "statistics": {"viewCount": "400000"}, "contentDetails": {"duration": "PT24S"}},
+            {"id": "long", "snippet": {"title": "full stream"}, "statistics": {"viewCount": "5000000"},
+             "contentDetails": {"duration": "PT1H2M"}},
+        ]
+
+
+class FakeRouter:
+    def route(self, task, prompt):
+        assert "Kai Cenat" in prompt and "my hook" in prompt
+        return ('Here: {"patterns": ["Name the streamer first"], "example_hooks": ["Kai Cenat '
+                'was NOT ready"], "streamers": ["Kai Cenat", "xQc"], "notes": ["under 25s"]}')
+
+
+def test_competitor_research_feeds_hooks_hashtags_streamers_and_length(isolated_ops):
+    from soven.content import clip_learning, clips
+    from soven.studio import competitors as comp
+
+    search = comp.YouTubeSearch(key="k")
+    search.get = FakeYouTube().get
+    found = comp.research("averageklips", search, [{"hook": "my hook", "views": 50}], FakeRouter(),
+                          folder=isolated_ops)
+    assert [v["id"] for v in found["top"]] == ["a", "b"]            # the 1-hour video is not a Short
+    assert found["median_seconds"] == 24 and "streamer" in found["hashtags"]
+    assert comp.names("averageklips") == ["kaicenat", "xqc"]
+    assert "kaicenat" in clips.trend_streamers("twitch")
+    assert "#streamer" in clips.caption(clips.Clip("c", "u", "t", "B", "b", "IRL", 1, 20, ""))
+    learned = clip_learning.Learned([])
+    assert "Name the streamer first" in learned.hook_note()
+    assert learned.recipe["prefer"]["length"]["20-35s"] > learned.recipe["prefer"]["length"]["35s+"]
+    assert "What bigger channels" in "\n".join(comp.report_lines("averageklips"))
+
+
+def test_seconds_of_iso_durations():
+    from soven.studio.competitors import seconds_of
+    assert seconds_of("PT58S") == 58 and seconds_of("PT1M5S") == 65 and seconds_of("") == 0

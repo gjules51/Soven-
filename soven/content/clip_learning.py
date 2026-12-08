@@ -141,6 +141,18 @@ class Learned:
         self.scored = scored
         self.channel = channel
         self.recipe = recipes.recipe(channel)
+        self.competitor_note = ""
+        try:  # what bigger channels like this one do (soven/studio/competitors.py)
+            from soven.studio import competitors
+            self.competitor_note = competitors.writer_note(channel)
+            bucket = competitors.length_bucket_of(channel)
+            lengths = self.recipe.get("prefer", {}).get("length")
+            if bucket and lengths and bucket in lengths:
+                self.recipe = {**self.recipe, "prefer": {
+                    **self.recipe["prefer"],
+                    "length": {b: (1.2 if b == bucket else 0.9) for b in lengths}}}
+        except Exception:
+            pass
         self.features = features or FEATURES
         self.pick_keys = tuple(pick_keys or PICK_KEYS)
         self.hook_styles = hook_styles or HOOK_STYLES
@@ -198,7 +210,8 @@ class Learned:
             ([] if self.clear("hook_style") else ["hook_style"])
 
     def hook_note(self) -> str:
-        rules = self.recipe.get("hook_rules", "")
+        rules = "\n\n".join(n for n in (self.recipe.get("hook_rules", ""),
+                                          self.competitor_note) if n)
         if not self.ready:
             return rules
         best, worst = self.scored[:3], self.scored[-3:]
