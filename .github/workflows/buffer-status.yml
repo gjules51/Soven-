@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post_ids:
-        description: "Buffer post ids (comma separated); empty, or "stats id1,id2", to check view stats instead"
+        description: "Buffer post ids (comma separated). Empty, or stats id1,id2, checks view stats instead"
         required: false
       account:
         description: "main = Lost Sheep, clips = Averageklips"
