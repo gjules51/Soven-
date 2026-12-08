@@ -112,11 +112,19 @@ def decide(history: list[dict], metrics: dict, reviewed: str, current: int,
         target = max(low, current - STEP)
     else:
         target = current
-    move = ("up" if target > current else "down" if target < current else "same")
-    capped = " (at the limit)" if move == "same" and (ratio >= BETTER or ratio <= WORSE) else ""
+    if target > current:
+        move = "up one"
+    elif target < current:
+        move = "down one"
+    elif ratio >= BETTER:
+        move = "already at the most"
+    elif ratio <= WORSE:
+        move = "already at the least"
+    else:
+        move = "about the same, no change"
     return target, (f"{reviewed}: {info['reviewed_avg']:,.0f} views a post vs "
                     f"{info['before_avg']:,.0f} the {len(before)} day(s) before "
-                    f"({ratio:.2f}x) -> {target} a day ({move}{capped})"), info
+                    f"({ratio:.2f}x) -> {target} a day ({move})"), info
 
 
 def platform_table(history: list[dict], metrics: dict, day_list: list[str]) -> list[str]:
