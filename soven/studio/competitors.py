@@ -75,6 +75,17 @@ def hashtags_of(*texts: str) -> list[str]:
     return [t.lower() for text in texts for t in re.findall(r"#(\w{2,30})", text or "")]
 
 
+def english(snippet: dict) -> bool:
+    """English videos only: the stated language when there is one, and no
+    title mostly in another script."""
+
+    from soven.content.clips import foreign_title
+    stated = (snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or "").lower()
+    if stated and not stated.startswith("en"):
+        return False
+    return not foreign_title(snippet.get("title", ""))
+
+
 class YouTubeSearch:
     def __init__(self, session=None, key=None):
         if session is None:
@@ -110,7 +121,7 @@ class YouTubeSearch:
                                             "id": ",".join(ids[start:start + 50])}):
                 snippet, stats = item.get("snippet") or {}, item.get("statistics") or {}
                 seconds = seconds_of((item.get("contentDetails") or {}).get("duration", ""))
-                if not seconds or seconds > MAX_SHORT_SECONDS:
+                if not seconds or seconds > MAX_SHORT_SECONDS or not english(snippet):
                     continue
                 videos.append({
                     "id": item["id"], "title": snippet.get("title", ""),

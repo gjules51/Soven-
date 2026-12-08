@@ -104,6 +104,8 @@ class FakeYouTube:
              "statistics": {"viewCount": "400000"}, "contentDetails": {"duration": "PT24S"}},
             {"id": "long", "snippet": {"title": "full stream"}, "statistics": {"viewCount": "5000000"},
              "contentDetails": {"duration": "PT1H2M"}},
+            {"id": "es", "snippet": {"title": "La pregunta tiene truco", "defaultAudioLanguage": "es"},
+             "statistics": {"viewCount": "800000"}, "contentDetails": {"duration": "PT20S"}},
         ]
 
 
@@ -122,7 +124,7 @@ def test_competitor_research_feeds_hooks_hashtags_streamers_and_length(isolated_
     search.get = FakeYouTube().get
     found = comp.research("averageklips", search, [{"hook": "my hook", "views": 50}], FakeRouter(),
                           folder=isolated_ops)
-    assert [v["id"] for v in found["top"]] == ["a", "b"]            # the 1-hour video is not a Short
+    assert [v["id"] for v in found["top"]] == ["a", "b"]      # not the 1-hour video or the Spanish one
     assert found["median_seconds"] == 24 and "streamer" in found["hashtags"]
     assert comp.names("averageklips") == ["kaicenat", "xqc"]
     assert "kaicenat" in clips.trend_streamers("twitch")
