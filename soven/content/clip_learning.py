@@ -24,7 +24,7 @@ and changes the picks once MIN_POSTS posts have stats.
 
 import json
 import math
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from soven.content import performance
@@ -36,6 +36,8 @@ REPORT = PROJECT_ROOT / "stats" / "clips-report.md"
 MIN_POSTS = 6      # below this, too little data to change anything
 SHRINK = 3         # a group needs this many posts before it counts fully
 MAX_EFFECT = 1.6   # one learned trait can at most boost/cut a pick this much
+HALF_LIFE_DAYS = 3  # follow the trend: a post's weight halves every 3 days
+TREND_BOOST = 1.5  # a fresh clip from a streamer whose posts are getting views
 
 HOOK_STYLES = {
     "tease": "make people wait for the payoff (e.g. 'Wait for it...')",
@@ -108,6 +110,19 @@ def entry_for(clip, kind: str, hook: str, hook_style: str, seconds: float,
 
 # ---------- learning ----------
 
+def recency(video: dict, today=None) -> float:
+    """Weight of a post in learning: recent results count more, so picks
+    follow what is working now (half-life HALF_LIFE_DAYS)."""
+
+    day = video.get("day") or video.get("date") or ""
+    try:
+        posted = date.fromisoformat(day[:10])
+    except ValueError:
+        return 1.0
+    age = max(0, ((today or datetime.now(timezone.utc).date()) - posted).days)
+    return 0.5 ** (age / HALF_LIFE_DAYS)
+
+
 class Learned:
     """What the results so far say. Empty (changes nothing) without data.
 
@@ -130,15 +145,18 @@ class Learned:
 
         if not self.scored:
             return {}
-        overall = sum(v["score"] for v in self.scored) / len(self.scored) or 1e-9
+        weights = [recency(v) for v in self.scored]
+        overall = (sum(w * v["score"] for w, v in zip(weights, self.scored))
+                   / max(sum(weights), 1e-9)) or 1e-9
         groups = {}
-        for video in self.scored:
+        for w, video in zip(weights, self.scored):
             if video.get(key):
-                groups.setdefault(str(video[key]), []).append(video["score"])
+                groups.setdefault(str(video[key]), []).append((w, video["score"]))
         effects = {}
-        for value, scores in groups.items():
-            ratio = (sum(scores) / len(scores)) / overall
-            weight = len(scores) / (len(scores) + SHRINK)
+        for value, pairs in groups.items():
+            total = sum(w for w, _ in pairs)
+            ratio = (sum(w * s for w, s in pairs) / max(total, 1e-9)) / overall
+            weight = total / (total + SHRINK)
             effect = 1 + (ratio - 1) * weight
             effects[value] = max(1 / MAX_EFFECT, min(MAX_EFFECT, effect))
         return effects
@@ -202,7 +220,8 @@ def rank(candidates: list, count: int, learned: Learned, kind_of) -> list:
     (the best candidate whose game hasn't been tried yet, if any)."""
 
     def expected(clip):
-        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip)))
+        boost = TREND_BOOST if getattr(clip, "trend", False) else 1.0
+        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
 
     ordered = sorted(candidates, key=lambda c: (-expected(c), -c.views))
     if not learned.ready or count < 2 or len(ordered) <= count:

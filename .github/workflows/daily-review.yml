@@ -1,9 +1,9 @@
 name: End-of-day review
 
 # Once a day, after the posting window closes (04:00 UTC = 11 pm Eastern),
-# each channel reviews how its posts did (views per post, per platform, best
-# and worst) and sets the next day's volume: up one if the day's posts did
-# better than the days before, down one if worse, within its daily min..max.
+# each channel reviews which posts got views (per platform, best and worst)
+# and follows what's working the next day: the streamers, games, formats and
+# hooks that beat the average. Volume stays at full every day.
 # Read it in stats/ops/averageklips-review.md and stats/ops/lost-sheep-review.md.
 # Code: soven/studio/review.py.
 

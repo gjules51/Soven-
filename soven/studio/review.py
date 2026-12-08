@@ -1,21 +1,21 @@
 """
 SOVEN Studio: the end-of-day review.
 
-Once a day, after the posting window closes, each channel looks back at
-how its posts did and decides the next day's volume:
+Volume always stays at the top of each channel's range: views decide WHAT
+gets made, not how much. Once a day, after the posting window closes, each
+channel looks at the posts of the last few days that have had time to
+collect views and follows what is getting them:
 
     - views per post, per platform (TikTok, Instagram, YouTube via Buffer)
-    - the best and worst posts of the last few days
-    - tomorrow's target: up one when the reviewed day's posts got more
-      views per post than the days before it, down one when fewer, the
-      same otherwise, always within the channel's daily min..max
+    - the best and worst posts
+    - what is trending up: the streamers, games, kinds of clip, formats and
+      kinds of opening whose posts beat the channel's average
 
-The reviewed day is the day BEFORE the one that just ended, so every post
-being compared has had a full day to collect views (a post from an hour
-ago would always look worse). The day that just ended is shown too.
-
-Written to stats/ops/<channel>-review.md (newest first); the decision is
-saved to stats/ops/<channel>-volume.json, which the next runs read.
+The winners are saved to stats/ops/<channel>-focus.json. The next day's
+Averageklips runs look up the winning streamers first and rank their new
+clips higher (soven/content/clips.py); both channels' picks and hooks also
+lean on recent results more than old ones (soven/content/clip_learning.py).
+Written to stats/ops/<channel>-review.md (newest first).
 
     python -m soven.studio.review                 # both channels
     python -m soven.studio.review averageklips
@@ -30,10 +30,9 @@ from pathlib import Path
 from soven.studio.core import OPS_DIR, env_int
 
 REVIEWS_KEPT = 30
-STEP = 1          # posts a day the target moves per review
-BETTER = 1.10     # reviewed day's views per post vs the days before it
-WORSE = 0.90
-COMPARE_DAYS = 3
+TREND_DAYS = 3      # the days reviewed (the day that just ended is too fresh)
+WINNER = 1.25       # a group whose posts beat the channel average by this much
+FOCUS_STREAMERS = 8
 
 CHANNELS = {
     # channel: (history file, min env, max env, defaults, Buffer key env)
@@ -44,8 +43,8 @@ CHANNELS = {
 }
 
 
-def volume_file(channel: str, folder=OPS_DIR) -> Path:
-    return Path(folder) / f"{channel}-volume.json"
+def focus_file(channel: str, folder=OPS_DIR) -> Path:
+    return Path(folder) / f"{channel}-focus.json"
 
 
 def bounds(channel: str) -> tuple[int, int]:
@@ -54,22 +53,17 @@ def bounds(channel: str) -> tuple[int, int]:
     return low, max(low, env_int(high_env, high))
 
 
-def target_for(channel: str, day: date_type, low: int, high: int,
-               folder=OPS_DIR) -> tuple[int, str]:
-    """Today's target from the last end-of-day review (kept within low..high);
-    low until the first review has run."""
+def full_volume(channel: str, low: int, high: int) -> tuple[int, str]:
+    """Every day at the top of the range: views steer what is made."""
 
-    path = volume_file(channel, folder)
+    return high, f"full volume, {high} a day; views steer what gets made"
+
+
+def load_focus(channel: str, folder=OPS_DIR) -> dict:
     try:
-        saved = json.loads(path.read_text())
+        return json.loads(focus_file(channel, folder).read_text())
     except (OSError, ValueError):
-        return low, f"{low} a day until the first end-of-day review"
-    target = min(high, max(low, int(saved.get("target", low))))
-    when = saved.get("for", "")
-    note = saved.get("reason", "")
-    if when and when < day.isoformat():
-        note = f"last review {saved.get('reviewed', '?')}: {note}"
-    return target, f"end-of-day review: {note}" if note else "end-of-day review"
+        return {}
 
 
 def entry_day(entry: dict) -> str:
@@ -87,44 +81,39 @@ def views_of(entry: dict, metrics: dict) -> tuple[int, dict]:
     return sum(per.values()), per
 
 
-def decide(history: list[dict], metrics: dict, reviewed: str, current: int,
-           low: int, high: int) -> tuple[int, str, dict]:
-    """Next target from the reviewed day's views per post vs the days before."""
+TRAITS = {
+    "averageklips": [("streamer", "Streamers"), ("game", "Games"), ("kind", "Talking vs gameplay"),
+                     ("hook_style", "Hook kinds"), ("length", "Lengths"), ("platform", "Source")],
+    "lost-sheep": [("angle", "Formats"), ("hook_style", "Opening kinds"), ("length", "Lengths")],
+}
 
-    days = {}
+
+def trends(channel: str, history: list[dict], metrics: dict, days: list[str]) -> tuple[dict, float]:
+    """{trait: [(value, views per post, posts)]} for groups beating the
+    channel's average over `days`, best first; and that average."""
+
+    rows = []
     for entry in history:
-        total, per = views_of(entry, metrics)
-        if per:
-            days.setdefault(entry_day(entry), []).append(total)
-    day_avg = {d: sum(v) / len(v) for d, v in days.items() if v}
-    before = sorted(d for d in day_avg if d < reviewed)[-COMPARE_DAYS:]
-    info = {"reviewed_avg": day_avg.get(reviewed), "before": before,
-            "before_avg": (sum(day_avg[d] for d in before) / len(before)) if before else None}
-    if info["reviewed_avg"] is None:
-        return current, f"no stats for {reviewed} yet; staying at {current}", info
-    if info["before_avg"] is None:
-        return current, (f"{reviewed}: {info['reviewed_avg']:,.0f} views a post; nothing "
-                         f"earlier to compare, staying at {current}"), info
-    ratio = info["reviewed_avg"] / max(info["before_avg"], 1)
-    if ratio >= BETTER:
-        target = min(high, current + STEP)
-    elif ratio <= WORSE:
-        target = max(low, current - STEP)
-    else:
-        target = current
-    if target > current:
-        move = "up one"
-    elif target < current:
-        move = "down one"
-    elif ratio >= BETTER:
-        move = "already at the most"
-    elif ratio <= WORSE:
-        move = "already at the least"
-    else:
-        move = "about the same, no change"
-    return target, (f"{reviewed}: {info['reviewed_avg']:,.0f} views a post vs "
-                    f"{info['before_avg']:,.0f} the {len(before)} day(s) before "
-                    f"({ratio:.2f}x) -> {target} a day ({move})"), info
+        if entry_day(entry) in days:
+            total, per = views_of(entry, metrics)
+            if per:
+                rows.append((total, entry))
+    if not rows:
+        return {}, 0.0
+    average = sum(t for t, _ in rows) / len(rows)
+    found = {}
+    for key, _label in TRAITS[channel]:
+        groups = {}
+        for total, entry in rows:
+            value = entry.get(key)
+            if key == "streamer" and value:
+                value = f"{entry.get('platform') or 'twitch'}:{str(value).lower()}"
+            if value:
+                groups.setdefault(str(value), []).append(total)
+        winners = [(v, sum(t) / len(t), len(t)) for v, t in groups.items()
+                   if sum(t) / len(t) >= average * WINNER]
+        found[key] = sorted(winners, key=lambda w: -w[1])
+    return found, average
 
 
 def platform_table(history: list[dict], metrics: dict, day_list: list[str]) -> list[str]:
@@ -164,37 +153,55 @@ def best_and_worst(history: list[dict], metrics: dict, day_list: list[str]) -> l
 
 def review(channel: str, history: list[dict], metrics: dict, today: date_type,
            folder=OPS_DIR) -> dict:
-    """Review the channel and save tomorrow's target. `today` is the day that
-    just ended (UTC); the day before it is the one judged."""
+    """Review the channel and save what to follow tomorrow. `today` is the
+    day that just ended (UTC); the TREND_DAYS before it are judged."""
 
     low, high = bounds(channel)
-    current, _ = target_for(channel, today, low, high, folder)
-    reviewed = (today - timedelta(days=1)).isoformat()
-    target, reason, info = decide(history, metrics, reviewed, current, low, high)
+    target, _ = full_volume(channel, low, high)
+    judged = [(today - timedelta(days=n)).isoformat() for n in range(1, TREND_DAYS + 1)]
+    found, average = trends(channel, history, metrics, judged)
     tomorrow = (today + timedelta(days=1)).isoformat()
+    streamers = [{"platform": v.split(":", 1)[0], "login": v.split(":", 1)[1],
+                  "views": round(avg)} for v, avg, _ in found.get("streamer", [])[:FOCUS_STREAMERS]]
+    focus = {"for": tomorrow, "judged": judged, "average": round(average),
+             "streamers": streamers,
+             **{key: [v for v, _, _ in found.get(key, [])] for key, _ in TRAITS[channel]
+                if key != "streamer"}}
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    volume_file(channel, folder).write_text(json.dumps(
-        {"for": tomorrow, "target": target, "reason": reason, "reviewed": reviewed,
-         "at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")}, indent=1) + "\n")
+    focus_file(channel, folder).write_text(json.dumps(focus, indent=1) + "\n")
 
+    following = []
+    for key, label in TRAITS[channel]:
+        winners = found.get(key) or []
+        if winners:
+            following.append(f"- **{label}:** " + ", ".join(
+                f"{v.split(':', 1)[-1]} ({avg:,.0f} views a post, {n} post{'s' if n > 1 else ''})"
+                for v, avg, n in winners[:6]))
+    if not found:
+        following = ["- Nothing to follow yet: no stats for those days."]
+    elif not following:
+        following = ["- Nothing clearly beat the average; picks stay on fresh trending clips."]
     shown = [(today - timedelta(days=n)).isoformat() for n in range(0, 7)]
     section = [f"## {today.isoformat()} (reviewed {datetime.now(timezone.utc):%H:%M} UTC)", "",
-               f"**Tomorrow ({tomorrow}): {target} posts.** {reason}.", "",
+               f"**Tomorrow ({tomorrow}): {target} posts (full volume).** "
+               f"Average over {judged[-1]}..{judged[0]}: {average:,.0f} views a post.", "",
+               f"Following tomorrow (beat the average by {WINNER - 1:.0%} or more):", "",
+               *following, "",
                "Views from Buffer (YouTube direct uploads aren't counted; Instagram "
-               "often reports 0 views through Buffer, so check the app for it).", "",
+               "sometimes reports 0 views through Buffer, so check the app for it).", "",
                *platform_table(history, metrics, shown),
-               *best_and_worst(history, metrics, shown[1:4]), ""]
+               *best_and_worst(history, metrics, judged), ""]
     path = folder / f"{channel}-review.md"
     old = path.read_text(encoding="utf-8") if path.exists() else ""
     sections = [s for s in old.split("\n## ")[1:]]
     sections = [s for s in sections if not s.startswith(today.isoformat())]
     header = [f"# End-of-day review: {channel}", "",
-              "Newest first. Each night the channel looks at how its posts did and "
-              "sets the next day's volume (soven/studio/review.py).", ""]
+              "Newest first. Each night the channel looks at which posts got views and "
+              "follows what's working the next day, at full volume (soven/studio/review.py).", ""]
     body = "\n".join(section) + "".join("\n## " + s for s in sections[:REVIEWS_KEPT - 1])
     path.write_text("\n".join(header) + body.rstrip() + "\n", encoding="utf-8")
-    return {"channel": channel, "target": target, "reason": reason, **info}
+    return {"channel": channel, "target": target, "focus": focus, "average": average}
 
 
 def run(channel: str, today: date_type | None = None) -> dict | None:
@@ -210,7 +217,10 @@ def run(channel: str, today: date_type | None = None) -> dict | None:
     history = performance.load_history(PROJECT_ROOT / "stats" / history_name)
     metrics = performance.fetch_metrics(buffer_poster.BufferPoster(api_key=key))
     result = review(channel, history, metrics, today)
-    print(f"[{channel}] tomorrow: {result['target']} posts. {result['reason']}")
+    focus = result["focus"]
+    print(f"[{channel}] tomorrow: {result['target']} posts; average {result['average']:,.0f} "
+          f"views a post; following streamers: "
+          + (", ".join(s["login"] for s in focus["streamers"]) or "none yet"))
     return result
 
 

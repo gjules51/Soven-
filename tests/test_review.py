@@ -1,53 +1,49 @@
-"""End-of-day review: tomorrow's volume from how the posts did."""
+"""End-of-day review: full volume, and follow what is getting views."""
 
 import json
 from datetime import date
 
+from soven.content import clip_learning, clips
 from soven.studio import review as rv
 
-TODAY = date(2026, 12, 8)          # the day that just ended; 12-07 is judged
+TODAY = date(2026, 12, 8)          # the day that just ended; 12-05..12-07 are judged
 
 
-def entry(day, n, service="tiktok"):
-    return {"id": f"{day}-{n}", "day": day, "posts": {service: f"{day}-{n}-{service}"},
-            "streamer": f"s{n}", "hook": f"hook {n}"}
+def entry(day, n, streamer, views_key):
+    return {"id": f"{day}-{n}", "day": day, "posts": {"tiktok": views_key},
+            "streamer": streamer, "platform": "twitch", "game": "IRL",
+            "hook_style": "tease", "hook": f"hook {n}"}
 
 
-def setup(days_views):
+def setup(rows):
     history, metrics = [], {}
-    for day, views in days_views.items():
-        for n, v in enumerate(views):
-            e = entry(day, n)
-            history.append(e)
-            metrics[e["posts"]["tiktok"]] = {"views": v}
+    for n, (day, streamer, views) in enumerate(rows):
+        key = f"p{n}"
+        history.append(entry(day, n, streamer, key))
+        metrics[key] = {"views": views}
     return history, metrics
 
 
-def test_better_day_moves_target_up_and_runs_read_it(tmp_path, monkeypatch):
-    monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
+def test_review_follows_streamers_that_beat_the_average(tmp_path, monkeypatch):
     monkeypatch.delenv("CLIPS_DAILY_MAX", raising=False)
-    history, metrics = setup({"2026-12-05": [100, 100], "2026-12-06": [100],
-                              "2026-12-07": [300, 300], "2026-12-08": [5]})
+    history, metrics = setup([("2026-12-06", "StableRonaldo", 900), ("2026-12-07", "stableronaldo", 700),
+                              ("2026-12-07", "odablock", 30), ("2026-12-06", "rprx", 0),
+                              ("2026-12-08", "fresh", 5000)])        # too fresh: not judged
     result = rv.review("averageklips", history, metrics, TODAY, folder=tmp_path)
-    assert result["target"] == 16                       # 15 -> 16
-    saved = json.loads((tmp_path / "averageklips-volume.json").read_text())
-    assert saved["for"] == "2026-12-09" and saved["target"] == 16
-    target, reason = rv.target_for("averageklips", date(2026, 12, 9), 15, 20, tmp_path)
-    assert target == 16 and "end-of-day review" in reason
+    assert result["target"] == 20                                    # always full volume
+    focus = json.loads((tmp_path / "averageklips-focus.json").read_text())
+    assert focus["for"] == "2026-12-09"
+    assert [s["login"] for s in focus["streamers"]] == ["stableronaldo"]
     text = (tmp_path / "averageklips-review.md").read_text()
-    assert "Tomorrow (2026-12-09): 16 posts" in text and "| 2026-12-07 | 2 |" in text
+    assert "Tomorrow (2026-12-09): 20 posts (full volume)" in text and "stableronaldo (800" in text
+    assert clips.trend_streamers("twitch", tmp_path / "averageklips-focus.json") == ["stableronaldo"]
+    assert clips.trend_streamers("kick", tmp_path / "averageklips-focus.json") == []
 
 
-def test_worse_day_moves_down_but_not_below_min(tmp_path, monkeypatch):
-    monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
-    history, metrics = setup({"2026-12-06": [500], "2026-12-07": [100]})
-    assert rv.review("averageklips", history, metrics, TODAY, folder=tmp_path)["target"] == 15
-
-
-def test_no_stats_keeps_target_and_first_day_uses_min(tmp_path):
-    assert rv.target_for("averageklips", TODAY, 15, 20, tmp_path)[0] == 15
-    result = rv.review("averageklips", [], {}, TODAY, folder=tmp_path)
-    assert result["target"] == 15 and "no stats" in result["reason"]
+def test_no_stats_still_full_volume(tmp_path):
+    result = rv.review("lost-sheep", [], {}, TODAY, folder=tmp_path)
+    assert result["target"] == 5 and result["focus"]["streamers"] == []
+    assert "Nothing to follow yet" in (tmp_path / "lost-sheep-review.md").read_text()
 
 
 def test_review_file_keeps_one_section_per_day(tmp_path):
@@ -56,3 +52,27 @@ def test_review_file_keeps_one_section_per_day(tmp_path):
     rv.review("lost-sheep", [], {}, date(2026, 12, 9), folder=tmp_path)
     text = (tmp_path / "lost-sheep-review.md").read_text()
     assert text.count("## 2026-12-08") == 1 and text.index("## 2026-12-09") < text.index("## 2026-12-08")
+
+
+def test_recent_results_count_more():
+    today = date(2026, 12, 8)
+    assert clip_learning.recency({"day": "2026-12-08"}, today) == 1.0
+    assert clip_learning.recency({"day": "2026-12-05"}, today) == 0.5
+    assert clip_learning.recency({}, today) == 1.0
+
+
+def test_trending_streamer_clip_ranks_higher():
+    def c(cid, views, trend=False):
+        clip = clips.Clip(cid, "u", "t", "B", "b" + cid, "IRL", views, 30, "2026-12-08T00:00:00Z")
+        clip.trend = trend
+        return clip
+    picked = clip_learning.rank([c("big", 3000), c("hot", 800, trend=True)], 1,
+                                clip_learning.Learned([]), lambda clip: "talking")
+    assert picked[0].id == "hot"
+
+
+def test_foreign_titles_are_skipped(monkeypatch):
+    monkeypatch.delenv("CLIPS_LANGUAGE", raising=False)
+    assert clips.foreign_title("この家族、空気が読めなさすぎる")
+    assert not clips.foreign_title("Stable Ronaldo completely lost it")
+    assert not clips.foreign_title("xQc reacts 😂")

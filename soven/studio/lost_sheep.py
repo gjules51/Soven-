@@ -234,8 +234,6 @@ class LostSheepAnalyst(AnalyticsAgent):
         self.day = day
         self.history, self.report_path = history, report_path
         self.long_day = long_day
-        # end-of-day review decisions live next to the history: stats/ops
-        self.ops_dir = Path(history).parent / "ops"
 
     def _learned(self, scored):
         for video in scored:
@@ -261,7 +259,7 @@ class LostSheepAnalyst(AnalyticsAgent):
         day = self.day or datetime.now(timezone.utc).date()
         low = env_int("LOST_SHEEP_DAILY_MIN", 5)
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
-        target, reason = review.target_for(CHANNEL, day, low, high, self.ops_dir)
+        target, reason = review.full_volume(CHANNEL, low, high)
         today = [v for v in performance.load_history(self.history)
                  if v.get("date") == day.isoformat()]
         done = len(today)

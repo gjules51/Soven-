@@ -38,6 +38,7 @@ class Clip:
     platform: str = "twitch"
     media: str = ""           # direct video link, when the site gives one
     origin: str = "streamer"  # how it was found: "streamer" or "game" (trending game)
+    trend: bool = False       # streamer whose posts are getting views right now
 
     @property
     def site(self) -> str:

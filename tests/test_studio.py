@@ -163,9 +163,10 @@ class FakePoster:
                 for s in only}
 
 
-def test_averageklips_plans_its_share_of_15_a_day(tmp_path, monkeypatch):
+def test_averageklips_plans_its_share_of_a_full_day(tmp_path, monkeypatch):
     monkeypatch.setenv("CLIPS_BATCH_HOURS_UTC", "13,18,23")
     monkeypatch.delenv("CLIPS_DAILY_MIN", raising=False)
+    monkeypatch.delenv("CLIPS_DAILY_MAX", raising=False)
     history = tmp_path / "clips.jsonl"
     for n in range(2):
         clip_learning.record(clip_learning.entry_for(
@@ -175,11 +176,11 @@ def test_averageklips_plans_its_share_of_15_a_day(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.target == 15 and plan.done == 2
-    assert plan.batch == 5                     # (15 - 2) over 3 runs left
+    assert plan.target == 20 and plan.done == 2   # always full volume
+    assert plan.batch == 6                     # (20 - 2) over 3 runs left
     assert plan.allowance == {"youtube": 1, "tiktok": 2}   # 1 of 3 YouTube left; 6 TikTok - 2 over 3 runs
     assert plan.extra["streamers_today"]["lacy"] == 2
-    assert len(plan.slots) == 5 and all(plan.slots)
+    assert len(plan.slots) == 6 and all(plan.slots)
     test = analyst.plan(analyst.empty(), "post", None, True)
     assert test.batch == ak.NOW_TEST_COUNT and test.slots == [None] * 3
 

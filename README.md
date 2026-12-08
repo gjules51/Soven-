@@ -112,7 +112,7 @@ decided to an operations journal. The channels never share learning.
 | | **Averageklips** | **Lost Sheep** |
 |---|---|---|
 | Goal | high-volume discovery | meaningful Orthodox Christian content |
-| Per day | 15–20 (`CLIPS_DAILY_MIN/MAX`), 7 batches | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
+| Per day | 20, always the top of `CLIPS_DAILY_MIN/MAX` (15–20), 7 batches | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
 | Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends); at least a quarter from Kick when it has usable clips (`CLIPS_KICK_SHARE`) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
 | Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
 | Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |
@@ -122,10 +122,12 @@ decided to an operations journal. The channels never share learning.
 | Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
 | End-of-day review | `stats/ops/averageklips-review.md` | `stats/ops/lost-sheep-review.md` |
 
-Every night (*End-of-day review* workflow, 04:37 UTC) each channel reviews
-how its posts did, per platform, and sets the next day's volume: up one when
-the day's posts got more views per post than the days before, down one when
-fewer, within its min..max. One pick and one hook a batch are always
+Volume always stays at the top of each channel's range: views decide what
+gets made, not how much. Every night (*End-of-day review* workflow, 04:37
+UTC) each channel looks at which of the last 3 days' posts got views, per
+platform, and follows what's working the next day: Averageklips looks up the
+streamers whose clips beat the average first and ranks their new clips
+higher, and both channels' picks and hooks weigh recent results most. One pick and one hook a batch are always
 experiments, so each channel keeps finding new winners.
 
     python -m soven.studio averageklips --list    # what it would post now

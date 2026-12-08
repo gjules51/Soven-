@@ -1,5 +1,5 @@
 """
-AVERAGEKLIPS: high-volume streamer clips (15-20 a day).
+AVERAGEKLIPS: high-volume streamer clips (20 a day).
 
     research    ClipScout: the most-viewed fresh clips from streamers live
                 right now and from the games everyone is watching (Twitch,
@@ -223,8 +223,6 @@ class ClipAnalyst(AnalyticsAgent):
         self.poster, self.limits, self.direct = poster, limits, direct
         self.history, self.report_path = history, report_path
         self.clock = clock or (lambda: datetime.now(timezone.utc))
-        # end-of-day review decisions live next to the history: stats/ops
-        self.ops_dir = Path(history).parent / "ops"
 
     def learn(self):
         if self.poster is None:
@@ -239,7 +237,7 @@ class ClipAnalyst(AnalyticsAgent):
         day = moment.date()
         low = env_int("CLIPS_DAILY_MIN", 15)
         high = max(low, env_int("CLIPS_DAILY_MAX", 20))
-        target, reason = review.target_for(CHANNEL, day, low, high, self.ops_dir)
+        target, reason = review.full_volume(CHANNEL, low, high)
         today = _today_entries(clip_learning.performance.load_history(self.history),
                                day.isoformat())
         done = len(today)
