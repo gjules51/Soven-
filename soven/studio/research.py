@@ -239,9 +239,32 @@ def is_new(subject: dict, ledger: list[dict], day: date_type) -> bool:
 
 # ---------- the agent ----------
 
-def discovery_prompt(covered: list[str], pillars: list[str], count: int) -> str:
+def trending_hint() -> str:
+    """What similar Christian Shorts with far more views are about this week
+    (soven/studio/competitors.py), for the discovery prompt."""
+
+    try:
+        from soven.studio import competitors
+        found = competitors.load("lost-sheep")
+    except Exception:
+        return ""
+    subjects, patterns = found.get("subjects") or [], found.get("patterns") or []
+    if not subjects and not patterns:
+        return ""
+    lines = ["", "GETTING MANY VIEWS on similar channels this week (lean toward subjects like",
+             "these when they are true to Orthodox teaching; never copy a video):"]
+    lines += [f"- {t}" for t in subjects[:8]]
+    if patterns:
+        lines.append("What makes those videos pull viewers:")
+        lines += [f"- {p}" for p in patterns[:4]]
+    return "\n".join(lines) + "\n"
+
+
+def discovery_prompt(covered: list[str], pillars: list[str], count: int,
+                     trending: str | None = None) -> str:
     lines = "\n".join(f"- {t}" for t in covered[-120:]) or "- (nothing yet)"
     kinds = "\n".join(f"- {p}: {PILLARS[p]['label']}" for p in pillars)
+    trending = trending_hint() if trending is None else trending
     return f"""You research subjects for "Lost Sheep", an Eastern Orthodox
 Christian channel of short videos (about a minute each) for people far from
 the Church or new to it.
@@ -253,7 +276,7 @@ everyday life. Each must be specific enough for one short video.
 
 Kinds of subject:
 {kinds}
-
+{trending}
 ALREADY COVERED (do not repeat these or anything close to them):
 {lines}
 

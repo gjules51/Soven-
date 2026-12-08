@@ -136,3 +136,12 @@ def test_competitor_research_feeds_hooks_hashtags_streamers_and_length(isolated_
 def test_seconds_of_iso_durations():
     from soven.studio.competitors import seconds_of
     assert seconds_of("PT58S") == 58 and seconds_of("PT1M5S") == 65 and seconds_of("") == 0
+
+
+def test_lost_sheep_discovery_leans_on_subjects_getting_views(isolated_ops):
+    from soven.studio import research
+    (isolated_ops / "lost-sheep-competitors.json").write_text(json.dumps(
+        {"subjects": ["Ascetics living in caves (stylites)"], "patterns": ["Name a famous saint"]}))
+    prompt = research.discovery_prompt([], ["saints"], 5)
+    assert "GETTING MANY VIEWS" in prompt and "stylites" in prompt and "Name a famous saint" in prompt
+    assert "GETTING MANY VIEWS" not in research.discovery_prompt([], ["saints"], 5, trending="")
