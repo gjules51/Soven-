@@ -27,6 +27,7 @@ import base64
 import os
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from soven.content.tiktok_uploader import build_caption
@@ -305,6 +306,64 @@ def status(post_ids, api_key=None) -> int:
     return failed
 
 
+STATS_FIELDS = """
+query Fields {
+  post: __type(name: "Post") { fields { name } }
+  metric: __type(name: "PostMetric") { fields { name } }
+}"""
+
+ONE_POST_METRICS = """
+query Post($id: PostId!) {
+  post(input: { id: $id }) { id channelService status sentAt metrics { type value } }
+}"""
+
+
+def stats_report(api_key=None, days=30) -> int:
+    """Why clip stats are or aren't coming back: what Buffer returns for
+    recent sent posts, by service. Prints counts and metric names only."""
+
+    from collections import Counter
+    from soven.content import performance
+
+    poster = BufferPoster(api_key=api_key)
+    start = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat() \
+        .replace("+00:00", "Z")
+    total, with_metrics, kinds, nodes = Counter(), Counter(), Counter(), []
+    try:
+        data = poster.graphql(performance.POSTS, {"org": poster.organization_id,
+                                                  "start": start, "after": None})["posts"]
+    except Exception as error:
+        print(f"Stats query failed: {error}")
+        return 1
+    for edge in data.get("edges") or []:
+        node = edge["node"]
+        nodes.append(node)
+        total[node.get("channelService")] += 1
+        metrics = node.get("metrics") or []
+        if metrics:
+            with_metrics[node.get("channelService")] += 1
+            kinds.update(m["type"] for m in metrics)
+    print(f"Sent posts in the last {days} days (first page): {sum(total.values())}"
+          f" (more pages: {bool((data.get('pageInfo') or {}).get('hasNextPage'))})")
+    for service in sorted(total):
+        print(f"  {service}: {total[service]} sent, {with_metrics[service]} with stats")
+    print("Stat types: " + (", ".join(f"{k} x{n}" for k, n in kinds.most_common()) or "none"))
+    for node in nodes[:3]:
+        try:
+            one = poster.graphql(ONE_POST_METRICS, {"id": node["id"]})["post"]
+            print(f"  sample {one.get('channelService')} {one.get('status')} "
+                  f"sent {one.get('sentAt')}: metrics={one.get('metrics')}")
+        except Exception as error:
+            print(f"  sample post lookup failed: {error}")
+    try:
+        fields = poster.graphql(STATS_FIELDS)
+        print("Post fields: " + ", ".join(f["name"] for f in (fields.get("post") or {}).get("fields") or []))
+        print("PostMetric fields: " + ", ".join(f["name"] for f in (fields.get("metric") or {}).get("fields") or []))
+    except Exception as error:
+        print(f"Schema lookup failed: {error}")
+    return 0
+
+
 def check() -> bool:
     if not enabled():
         print("Buffer is not set up (BUFFER_API_KEY missing); skipping.")
@@ -334,6 +393,9 @@ def main(argv=None):
         ids = [i for arg in argv[1:] if arg != "--clips"
                for i in arg.replace(",", " ").split()]
         return 1 if status(ids, api_key=key) else 0
+    if command == "stats":
+        key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
+        return stats_report(api_key=key)
     print(__doc__)
     return 1
 
