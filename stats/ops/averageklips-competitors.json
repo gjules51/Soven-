@@ -1,0 +1,132 @@
+{
+ "at": "2026-12-08 16:59",
+ "searched": [
+  "streamer clips",
+  "twitch clips funny",
+  "kick stream clip",
+  "streamer reacts clip",
+  "just chatting clip"
+ ],
+ "median_seconds": 36,
+ "seconds_range": [
+  25,
+  59
+ ],
+ "hashtags": [
+  "clips",
+  "streamer",
+  "funny",
+  "memes",
+  "twitch",
+  "lospollostv",
+  "zackrawrr",
+  "asmongoldclips"
+ ],
+ "median_views": 1247002,
+ "patterns": [
+  "They state the specific thing that happens (\"Lacy brought Jason a taco while he was crying\") instead of teasing it with 'Wait for...' or 'You need to see this', which we use in about half our titles.",
+  "They quote the streamer's own words or write in the streamer's voice (\"Welcome Comrade\", \"Am I Good??\", \"WhEN i builD logos, i slaY!\"), so the title feels like part of the clip.",
+  "They hang the clip on whatever is trending that week (GTA 6, a Drake Fortnite leak, the Jupiter 2011 edit), not just a streamer name plus an event.",
+  "They use reaction emojis (😭🙏💀😡🤯) as the emotional cue; our titles carry no emotion markers at all.",
+  "They stay short and punchy, often 1-5 words or a caps question (\"Does Shvfty Eat BLACK FOOD?!\", \"GTA 5 💀\"). Ours read like full explanatory sentences."
+ ],
+ "example_hooks": [
+  "Stable Ronaldo completely lost it 😭🙏",
+  "Clix finally got the pirate token 🏴‍☠️",
+  "Jynxzi's aura is unmatched 💀",
+  "RaKai can't stop smiling now that Reece is here 😭",
+  "CaseOh's face after this mistake 💀",
+  "Nyanners did NOT mean to do that 😭",
+  "Aurora closed out Cache like THIS 🤯",
+  "ohnePixel watching a Major on the line 😭🙏"
+ ],
+ "streamers": [
+  "Scout",
+  "Lacy",
+  "LosPollosTv",
+  "Asmongold",
+  "Jynxzi",
+  "caseoh",
+  "mayahiga",
+  "Charlie",
+  "Jason",
+  "Shvfty"
+ ],
+ "notes": [
+  "Single-streamer niche channels dominate: LosPollosTv and Asmongold Shorts each have 4 entries, and austintheclipman has 2. Our best result was Stable Ronaldo (533 views), part of the same Jynxzi/Stable/Los/Lacy circle that's pulling millions. Concentrate on that group rather than scattering across Japanese clips and smaller names like Tminnzy, Nyanners or Odablock, which got 0-33 views.",
+  "Ride the topic of the week. GTA 6 shows up in three top videos and the Drake leak drove 4.2M, so clip the moment your streamers react to whatever is trending and say so in the title.",
+  "Length is flexible: hits range from 9s side-eye clips to 60-100s full bits. Cut to the punchline. Very short clips work if the reaction lands in the first second, and longer ones only work as a complete story. Also add the streamer's name as hashtags (#lospollostv, #caseoh, #jynxzi), as the top channels do."
+ ],
+ "top": [
+  {
+   "title": "Old Roman was peak! #funny #funnymoments #streamerclips",
+   "channel": "Clipcity",
+   "views": 14678053,
+   "seconds": 59,
+   "id": "uQpN38hIOSM"
+  },
+  {
+   "title": "Kaashvi's Angry Reaction on Scout😡 Scout & Kaashvi Cute Moment🫶🏻👀 II ft: @officialscoutop #scout",
+   "channel": "Scroll With Prince7 ",
+   "views": 7010668,
+   "seconds": 16,
+   "id": "yQQSDBrhRQA"
+  },
+  {
+   "title": "Fortnite Leaked Drake Is Captain X On Lacy's Stream🤯",
+   "channel": "ClipzyCore",
+   "views": 4265327,
+   "seconds": 27,
+   "id": "NQR6ubxvnjE"
+  },
+  {
+   "title": "\"Welcome Comrade\" 😭🙏 #lospollostv #fyp #foryou #foryoupage #streamer #clips #viral",
+   "channel": "LosPollosTv",
+   "views": 1956687,
+   "seconds": 31,
+   "id": "5wb-lX2FSVI"
+  },
+  {
+   "title": "Wait A Second…",
+   "channel": "Asmongold Shorts",
+   "views": 1847987,
+   "seconds": 61,
+   "id": "DB8WaslVgms"
+  },
+  {
+   "title": "GTA 5 💀",
+   "channel": "Asmongold Shorts",
+   "views": 1727904,
+   "seconds": 84,
+   "id": "LznB4Az26a4"
+  },
+  {
+   "title": "Jynxzi Gets Emotional Over the Saddest Jupiter 2011 Edit! 😭🚀",
+   "channel": "Uncapped Moments",
+   "views": 1654293,
+   "seconds": 36,
+   "id": "C3ju68BaUoc"
+  },
+  {
+   "title": "#mayahiga #maya #caseoh #caseohfunnymoments #twitch #clips",
+   "channel": "Quality Highlights",
+   "views": 1491581,
+   "seconds": 33,
+   "id": "rcV0P3aKsBU"
+  },
+  {
+   "title": "CHARLIE MEETS NIKO BELLIC IN GTA 6  #moistcritikal #penguinz0 #gta6",
+   "channel": "Cr1tikally Online",
+   "views": 1398102,
+   "seconds": 37,
+   "id": "VYwLRU1W4hU"
+  },
+  {
+   "title": "Lacy brought Jason a taco while he was crying 😭❤️‍🩹 #Shorts",
+   "channel": "Streamer Clips",
+   "views": 1391210,
+   "seconds": 27,
+   "id": "tr2OqcqKK7Y"
+  }
+ ]
+}

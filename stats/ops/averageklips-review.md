@@ -1,0 +1,52 @@
+# End-of-day review: averageklips
+
+Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
+
+## 2026-12-08 (reviewed 17:00 UTC)
+
+**Tomorrow (2026-12-09): 20 posts (full volume).** Average over 2026-12-05..2026-12-07: 172 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Streamers:** stableronaldo (392 views a post, 2 posts)
+- **Games:** Just Chatting (237 views a post, 8 posts)
+- **Talking vs gameplay:** talking (222 views a post, 10 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 20s, 20-35s; hook kinds: tease, reaction, stakes
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-08 | 7 | 0 views / 2 posts | - | 0 views / 1 posts |
+| 2026-12-07 | 15 | - | 1,327 views / 10 posts | 4 views / 2 posts |
+| 2026-12-06 | 15 | 879 views / 11 posts | 2,080 views / 15 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 1,247,002 views, median length 36s (most between 25-59s).
+
+- They state the specific thing that happens ("Lacy brought Jason a taco while he was crying") instead of teasing it with 'Wait for...' or 'You need to see this', which we use in about half our titles.
+- They quote the streamer's own words or write in the streamer's voice ("Welcome Comrade", "Am I Good??", "WhEN i builD logos, i slaY!"), so the title feels like part of the clip.
+- They hang the clip on whatever is trending that week (GTA 6, a Drake Fortnite leak, the Jupiter 2011 edit), not just a streamer name plus an event.
+- They use reaction emojis (😭🙏💀😡🤯) as the emotional cue; our titles carry no emotion markers at all.
+- They stay short and punchy, often 1-5 words or a caps question ("Does Shvfty Eat BLACK FOOD?!", "GTA 5 💀"). Ours read like full explanatory sentences.
+- **In the top videos:** Scout, Lacy, LosPollosTv, Asmongold, Jynxzi, caseoh, mayahiga, Charlie
+- **Their hashtags:** #clips #streamer #funny #memes #twitch #lospollostv
+
+Biggest:
+- 14,678,053 views, 59s: Old Roman was peak! #funny #funnymoments #streamerclips (Clipcity)
+- 7,010,668 views, 16s: Kaashvi's Angry Reaction on Scout😡 Scout & Kaashvi Cute Moment🫶🏻👀 II ft: @officialscoutop #scout (Scroll With Prince7 )
+- 4,265,327 views, 27s: Fortnite Leaked Drake Is Captain X On Lacy's Stream🤯 (ClipzyCore)
+- 1,956,687 views, 31s: "Welcome Comrade" 😭🙏 #lospollostv #fyp #foryou #foryoupage #streamer #clips #viral (LosPollosTv)
+- 1,847,987 views, 61s: Wait A Second… (Asmongold Shorts)
+
+
+Best:
+- 533 views: Stable Ronaldo - "Wait for it... Stable Ronaldo completely lost it"
+- 351 views: ow_esports - "Wait for Jake's reaction to this Primal"
+- 250 views: stableronaldo - "How did Ronaldo react to this loss?"
+
+Worst:
+- 45 views: ow_esports - "This is why Overwatch esports hits different"
+- 33 views: Odablock - "Odablock's reaction to this HC death says everything"
+- 0 views: rprx - "この家族、空気が読めなさすぎる"
