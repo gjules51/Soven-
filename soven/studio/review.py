@@ -181,7 +181,9 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
     if not found:
         following = ["- Nothing to follow yet: no stats for those days."]
     elif not following:
-        following = ["- Nothing clearly beat the average; picks stay on fresh trending clips."]
+        following = ["- Nothing clearly beat the average yet; " + (
+            "picks stay on the freshest, most-viewed clips." if channel == "averageklips"
+            else "the research agent keeps rotating formats and subjects.")]
     shown = [(today - timedelta(days=n)).isoformat() for n in range(0, 7)]
     section = [f"## {today.isoformat()} (reviewed {datetime.now(timezone.utc):%H:%M} UTC)", "",
                f"**Tomorrow ({tomorrow}): {target} posts (full volume).** "
@@ -200,7 +202,7 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
               "Newest first. Each night the channel looks at which posts got views and "
               "follows what's working the next day, at full volume (soven/studio/review.py).", ""]
     body = "\n".join(section) + "".join("\n## " + s for s in sections[:REVIEWS_KEPT - 1])
-    path.write_text("\n".join(header) + body.rstrip() + "\n", encoding="utf-8")
+    path.write_text("\n".join(header) + "\n" + body.rstrip() + "\n", encoding="utf-8")
     return {"channel": channel, "target": target, "focus": focus, "average": average}
 
 
