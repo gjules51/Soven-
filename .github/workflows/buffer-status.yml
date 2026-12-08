@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post_ids:
-        description: "Buffer post ids (comma separated). Empty, or stats id1,id2, checks view stats instead"
+        description: "Buffer post ids (comma separated). Empty, or stats id1,id2, checks view stats; review = preview the end-of-day review (saves nothing)"
         required: false
       account:
         description: "main = Lost Sheep, clips = Averageklips"
@@ -32,6 +32,12 @@ jobs:
           ACCOUNT: ${{ inputs.account }}
         run: |
           FLAG=""; [ "$ACCOUNT" = "clips" ] && FLAG="--clips"
+          if [ "$POST_IDS" = "review" ]; then
+            pip install -q -r requirements.txt
+            python -m soven.studio.review
+            for f in stats/ops/*-review.md; do echo "== $f"; cat "$f"; done
+            exit 0
+          fi
           if [ -z "$POST_IDS" ] || [ "${POST_IDS#stats}" != "$POST_IDS" ]; then
             python -m soven.content.buffer_poster stats ${POST_IDS#stats} $FLAG
             exit 0
