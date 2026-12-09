@@ -4,10 +4,11 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Needs attention (latest run)
 
-- youtube: 2 of the last 3 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
+- youtube: 2 of the last 4 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 15:01 | post | 20 / 3 | 4 | 4 | 0 | 0 | full volume, 20 a day; views steer what gets made; 5 run(s) left today |
 | 2026-12-09 12:42 | post | 20 / 0 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 7 run(s) left today |
 | 2026-12-08 23:05 | post | 20 / 20 | 0 | 0 | 0 | 0 | full volume, 20 a day; views steer what gets made; 1 run(s) left today |
 | 2026-12-08 22:01 | post | 20 / 14 | 6 | 6 | 0 | 0 | full volume, 20 a day; views steer what gets made; 1 run(s) left today |
@@ -24,7 +25,5 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Recent problems
 
-- 2026-12-08 limit DifferentRockyNoodleWutFace-oQfo2U2XdddbSSVQ: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
-- 2026-12-08 rejected AgileObedientIguanaBCouch-AIQddorch3esdJ2h: Almost silent (average -52 dB).
 - 2026-12-08 limit BlitheResourcefulDolphinBudStar-rH0q1xfExejr9O2G: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
 - 2026-12-08 limit BillowingHeadstrongPigBrokeBack-jywq7JbSJEID5SFq: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
