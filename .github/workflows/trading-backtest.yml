@@ -16,6 +16,9 @@ name: Trading backtest
 #                  small-account simulation (soven/trading/reversal.py); symbols
 #                  default to QQQ SPY TQQQ, days counts back from today (default
 #                  since 2018). Research only: it never places orders.
+#   mode daytrade-lab: ORB, VWAP trend, noise-area momentum, reversal, their
+#                  combinations and a small-account replay on the same 1-minute
+#                  data (soven/trading/daytrade.py). Research only.
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -26,7 +29,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -90,18 +93,23 @@ jobs:
       - name: Swing paper trader, dry run
         if: inputs.mode == 'paper-dry-run'
         run: python -m soven.trading.swing_paper --mode evening --universe ${{ inputs.universe || 'active100' }}
-      - name: Morning reversal research
-        if: inputs.mode == 'reversal'
+      - name: Morning reversal research / day-trading lab
+        if: inputs.mode == 'reversal' || inputs.mode == 'daytrade-lab'
         run: |
           start=2018-01-01
           if [ -n "${{ inputs.days }}" ]; then start=$(date -u -d "-${{ inputs.days }} days" +%F); fi
           python -m soven.trading.reversal fetch ${{ inputs.symbols || 'QQQ SPY TQQQ' }} --start "$start" --out data/minute
-          python -m soven.trading.reversal backtest data/minute/*.csv --account ${{ inputs.account || '40' }} \
-            --out research.md --json research.json > /dev/null
+          if [ "${{ inputs.mode }}" = "daytrade-lab" ]; then
+            python -m soven.trading.daytrade data/minute/*.csv --account ${{ inputs.account || '40' }} \
+              --out research.md --json research.json > /dev/null
+          else
+            python -m soven.trading.reversal backtest data/minute/*.csv --account ${{ inputs.account || '40' }} \
+              --out research.md --json research.json > /dev/null
+          fi
           cat research.md
           cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Download bars
-        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
