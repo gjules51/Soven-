@@ -177,7 +177,8 @@ the market, cancelled at once. All of them were confirmed cancelled.
 | repeated `client_order_id` refused (422, code 40010001) | pass, so a re-run cannot double an order |
 | order lookup by `client_order_id` | pass |
 | order history paging / reconciling positions from order IDs | pass (account empty, so only trivially tested) |
-| evening dry run of the trader (`paper-dry-run`) | ran end to end; Sunday, so it correctly stopped at "no bar for today" |
+| evening dry run of the trader (`paper-dry-run`) | ran end to end. Sunday: correctly stopped at "no bar for today". Monday 2026-12-07, 7:36pm ET: read today's bars and found SPY below its 200-day average, so no signals and nothing would be submitted (correct under the SPY filter) |
+| today's SIP daily bar exists after the close (Monday 2026-12-07, 7:36pm ET) | pass: the 2026-12-07 bar was there, from SIP |
 
 **Fixed in this round**
 
@@ -201,8 +202,10 @@ the market, cancelled at once. All of them were confirmed cancelled.
 
 **Still unverified (needs a weekday or a real fill)**
 
-1. That today's SIP daily bar is there at 7:20pm on a trading day. A check
-   is scheduled for Monday 2026-12-07 at 7:35pm ET.
+1. What a market-on-open entry looks like in the dry-run log on a real
+   evening. On the first weekday check SPY was below its 200-day average, so
+   the filter allowed no entries. (Today's SIP bar being there after the
+   close is now verified.)
 2. Opening-auction fill prices against the backtest's open + 0.05%.
 3. Protective stop and OCO orders on a **real position**. Alpaca only takes
    these against shares held, so they can't be tested without a fill.
@@ -239,8 +242,10 @@ the market, cancelled at once. All of them were confirmed cancelled.
    overlay*, holding SPY with idle cash and the swing trades on top, instead
    of competing with SPY. Separately, test the sell-off clustering hypothesis
    directly, for example by spreading entries across days.
-4. **Before switching orders on:** reset the paper account to $100k
-   (Alpaca dashboard → Paper account → Reset). Run `paper-dry-run` on a few
+4. **Before switching orders on:** the account owner has chosen to keep the
+   paper account at $250. At that size the 20% cap allows positions of $50,
+   so the trader will rarely find a stock it can buy until the sizing rules
+   or the account change. Run `paper-dry-run` on a few
    weekday evenings and compare its signals with the backtest's. Then set
    `SOVEN_SWING_SEND_ORDERS=1` to verify items 2–5 with paper fills. Live
    trading is not built and should not be until paper fills match the
