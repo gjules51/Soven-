@@ -19,6 +19,12 @@ name: Trading backtest
 #   mode daytrade-lab: ORB, VWAP trend, noise-area momentum, reversal, their
 #                  combinations and a small-account replay on the same 1-minute
 #                  data (soven/trading/daytrade.py). Research only.
+#   mode daytrade-paper: the noise-breakout day trader (soven/trading/noise_paper.py)
+#                  on the PAPER account with a small virtual budget (account input),
+#                  long only. Dry run unless send_orders is ticked. Start it before
+#                  10:00 New York time: the morning part runs to 12:50, then starts
+#                  the afternoon part itself (a job can run at most 6 hours).
+#                  Every run ends with the ledger of all its paper round trips.
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -29,7 +35,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab, daytrade-paper]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -51,8 +57,12 @@ on:
         type: boolean
         default: false
       account:
-        description: "reversal only: starting account size in dollars"
+        description: "reversal / daytrade: account size (daytrade-paper: virtual budget) in dollars"
         default: "40"
+      send_orders:
+        description: "daytrade-paper only: place PAPER orders (otherwise a dry run)"
+        type: boolean
+        default: false
       feed:
         description: "Alpaca data feed: sip (all exchanges, longer history; falls back to iex) or iex"
         default: "sip"
@@ -60,7 +70,10 @@ on:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: ${{ inputs.mode == 'daytrade-paper' && 355 || 90 }}
+    permissions:
+      contents: read
+      actions: write        # daytrade-paper starts its own afternoon part
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
@@ -93,6 +106,31 @@ jobs:
       - name: Swing paper trader, dry run
         if: inputs.mode == 'paper-dry-run'
         run: python -m soven.trading.swing_paper --mode evening --universe ${{ inputs.universe || 'active100' }}
+      - name: Noise-breakout paper day trader
+        if: inputs.mode == 'daytrade-paper'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          symbols="${{ inputs.symbols || 'QQQ SPY' }}"
+          budget="${{ inputs.account || '40' }}"
+          send="${{ inputs.send_orders && '--send-orders' || '' }}"
+          now=$(TZ=America/New_York date +%H%M)
+          if [ "$now" -lt 1230 ]; then
+            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send \
+              --until 12:50 --log trader.log
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/trading-backtest.yml/dispatches" \
+              -f ref="${{ github.ref_name }}" -f 'inputs[mode]=daytrade-paper' -f "inputs[symbols]=$symbols" \
+              -f "inputs[account]=$budget" -f "inputs[send_orders]=${{ inputs.send_orders }}"
+            echo "Started the afternoon part."
+          else
+            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send --log trader.log
+          fi
+          { echo '```'; cat trader.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Paper ledger
+        if: always() && inputs.mode == 'daytrade-paper'
+        run: |
+          python -m soven.trading.noise_paper ledger --budget "${{ inputs.account || '40' }}" --out research.md
+          cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Morning reversal research / day-trading lab
         if: inputs.mode == 'reversal' || inputs.mode == 'daytrade-lab'
         run: |
@@ -109,7 +147,7 @@ jobs:
           cat research.md
           cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Download bars
-        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab' && inputs.mode != 'daytrade-paper'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
@@ -158,4 +196,5 @@ jobs:
             research.md
             research.json
             api_check.json
+            trader.log
           if-no-files-found: ignore
