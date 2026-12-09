@@ -125,14 +125,14 @@ jobs:
           send="${{ inputs.send_orders && '--send-orders' || '' }}"
           now=$(TZ=America/New_York date +%H%M)
           if [ "$now" -lt 1230 ]; then
-            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send \
+            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send --max-trades 3 \
               --until 12:50 --log trader.log
             gh api -X POST "repos/${{ github.repository }}/actions/workflows/trading-backtest.yml/dispatches" \
               -f ref="${{ github.ref_name }}" -f 'inputs[mode]=daytrade-paper' -f "inputs[symbols]=$symbols" \
               -f "inputs[account]=$budget" -f "inputs[send_orders]=${{ inputs.send_orders }}"
             echo "Started the afternoon part."
           else
-            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send --log trader.log
+            python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send --max-trades 3 --log trader.log
           fi
           { echo '```'; cat trader.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: MNQ signal alerts (no orders)

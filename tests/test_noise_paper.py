@@ -97,6 +97,18 @@ def test_dry_run_buys_then_closes_and_sends_nothing(monkeypatch):
     assert text.count("would buy QQQ") == 1              # one entry per symbol a day
 
 
+def test_max_trades_caps_entries_in_symbol_order(monkeypatch):
+    clock = Clock(datetime.combine(TODAY, time(9, 50), NEW_YORK))
+    monkeypatch.setattr(noise_paper.time_module, "sleep", clock.sleep)
+    data = FakeAlpaca(clock, [d.reg for d in history_days()] + [breakout_day()])
+    trader = noise_paper.Trader(["TSLA", "QQQ", "SPY"], 40.0, send=False, client=data, live_data=data,
+                                now=clock.now, max_trades=2)
+    trader.run()
+    text = "\n".join(trader.log)
+    assert "would buy TSLA $20.00" in text and "would buy QQQ $20.00" in text
+    assert "would buy SPY" not in text and "SPY buy skipped: 2 trades already today" in text
+
+
 def test_until_stops_before_the_afternoon(monkeypatch):
     clock = Clock(datetime.combine(TODAY, time(9, 50), NEW_YORK))
     monkeypatch.setattr(noise_paper.time_module, "sleep", clock.sleep)

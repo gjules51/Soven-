@@ -61,3 +61,8 @@ def test_describe_and_alerts_without_github(capsys):
     alerts = mnq_signals.Alerts(repo="", token="")
     alerts.send("hello")
     assert alerts.log == ["hello"] and "hello" in capsys.readouterr().out
+
+
+def test_max_entries_per_day():
+    events, _, _ = mnq_signals.replay(wave(True).reg, CLOSE_OUT, [0.001] * 390, 100.0, 3, max_entries=1)
+    assert [e.action for e in events if e.action in ("BUY", "SELL SHORT")] == ["BUY"]

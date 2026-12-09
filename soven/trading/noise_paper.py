@@ -9,7 +9,8 @@ half hour from 10:00 to 15:30 New York time:
 - long and the close is below max(band, VWAP): sell
 - anything still open is sold at 15:55 (or 5 minutes before an early close)
 
-Sizing: a virtual budget (default $40) split equally across the symbols, whole
+Sizing: a virtual budget (default $40) split equally across the symbols (or across
+--max-trades, the most entries a day, taken in symbol order), whole
 slice per trade with fractional shares, at most one entry per symbol a day (a
 real cash account would otherwise trade unsettled money). Only positions this
 trader opened are touched (orders are tagged "noise-").
@@ -81,12 +82,14 @@ def decide(today: list[reversal.Minute], k: int, sigma: list[float], prior_close
 
 class Trader:
 
-    def __init__(self, symbols: list[str], budget: float, send: bool, client=None, live_data=None, now=None):
+    def __init__(self, symbols: list[str], budget: float, send: bool, client=None, live_data=None, now=None,
+                 max_trades: int | None = None):
         self.symbols, self.budget, self.send = symbols, budget, send
+        self.max_trades = max_trades            # most entries a day across all symbols (first in symbol order)
         self.client = client or Alpaca(feed="sip")
         self.live = live_data or Alpaca(feed="iex")          # real-time on the free plan
         self.now = now or (lambda: datetime.now(NEW_YORK))
-        self.slice = round(budget / len(symbols), 2)
+        self.slice = round(budget / min(len(symbols), max_trades or len(symbols)), 2)
         self.log: list[str] = []
         self.dry_bought: set[str] = set()       # dry run: what would have been bought / is held
         self.dry_held: set[str] = set()
@@ -164,8 +167,11 @@ class Trader:
             action, info = decide(self.today_bars(symbol, today), k, sigma, prior_close, ours,
                                   entered_today=symbol in bought)
             self.say(f"{symbol} {action} {info}")
-            if action == "buy":
+            if action == "buy" and self.max_trades is not None and len(bought) >= self.max_trades:
+                self.say(f"{symbol} buy skipped: {self.max_trades} trades already today")
+            elif action == "buy":
                 self.order(symbol, "buy", today, k)
+                bought.add(symbol)
             elif action == "sell":
                 self.order(symbol, "sell", today, k, held.get(symbol))
 
@@ -240,6 +246,7 @@ def main(argv=None):
     r = sub.add_parser("run")
     r.add_argument("--symbols", nargs="+", default=["QQQ", "SPY"])
     r.add_argument("--budget", type=float, default=40.0)
+    r.add_argument("--max-trades", type=int, help="At most this many entries a day (symbols earlier in the list first)")
     r.add_argument("--until", help="Stop after this New York time (HH:MM); default: through the close")
     r.add_argument("--send-orders", action="store_true", help="Place paper orders (default: dry run)")
     r.add_argument("--log", help="Also write the log here")
@@ -256,7 +263,7 @@ def main(argv=None):
             Path(args.out).write_text(text)
         return
     until = time.fromisoformat(args.until) if args.until else None
-    trader = Trader([s.upper() for s in args.symbols], args.budget, args.send_orders)
+    trader = Trader([s.upper() for s in args.symbols], args.budget, args.send_orders, max_trades=args.max_trades)
     try:
         trader.run(until)
     finally:

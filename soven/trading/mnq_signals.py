@@ -8,6 +8,7 @@ QQQ 1-minute bars (Alpaca IEX feed, real time) and turned into MNQ instructions:
   flat and price > upper band: BUY;  flat and price < lower band: SELL SHORT
 - anything open is closed at 15:55
 - prop-firm daily loss cap: no new entries once the day's realised loss reaches it
+- at most 3 entries a day
 
 Nothing is sent to any broker. Each change is posted as an alert (a comment on a GitHub
 issue when GITHUB_TOKEN and GITHUB_REPOSITORY are set, which reaches the GitHub app on
@@ -56,7 +57,8 @@ def minute_of(t: datetime) -> int:
 
 
 def replay(today: list[reversal.Minute], up_to: int, sigma: list[float], prior_close: float,
-           contracts: int, daily_cap: float = 1000.0) -> tuple[list[Event], int, float]:
+           contracts: int, daily_cap: float = 1000.0,
+           max_entries: int = 3) -> tuple[list[Event], int, float]:
     """All decisions from 10:00 through minute up_to, using bars before each decision.
 
     Returns (events, position side at the end, realised P&L in dollars).
@@ -84,7 +86,8 @@ def replay(today: list[reversal.Minute], up_to: int, sigma: list[float], prior_c
             pnl += pos * (px - entry) * per_dollar - COST_PER_CONTRACT * contracts
             events.append(Event(k, "EXIT LONG" if pos > 0 else "EXIT SHORT", px, info))
             pos = 0
-        if pos == 0 and pnl > -daily_cap:
+        entries = sum(e.action in ("BUY", "SELL SHORT") for e in events)
+        if pos == 0 and pnl > -daily_cap and entries < max_entries:
             want = 1 if price > ub else (-1 if price < lb else 0)
             if want:
                 pos, entry = want, fill(k)
