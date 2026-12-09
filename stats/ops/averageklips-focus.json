@@ -1,24 +1,25 @@
 {
- "for": "2026-12-09",
+ "for": "2026-12-10",
  "judged": [
+  "2026-12-08",
   "2026-12-07",
-  "2026-12-06",
-  "2026-12-05"
+  "2026-12-06"
  ],
- "average": 172,
+ "average": 159,
  "streamers": [
   {
    "platform": "twitch",
    "login": "stableronaldo",
-   "views": 392
+   "views": 276
+  },
+  {
+   "platform": "twitch",
+   "login": "bewitching",
+   "views": 201
   }
  ],
- "game": [
-  "Just Chatting"
- ],
- "kind": [
-  "talking"
- ],
+ "game": [],
+ "kind": [],
  "hook_style": [],
  "length": [],
  "platform": []

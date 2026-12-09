@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08 17:00",
+ "at": "2026-12-09 06:12",
  "searched": [
   "orthodox christian",
   "orthodox saint story",
@@ -8,126 +8,126 @@
   "bible story explained",
   "christian philosophy"
  ],
- "median_seconds": 54,
+ "median_seconds": 70,
  "seconds_range": [
   40,
-  110
+  147
  ],
  "hashtags": [
   "orthodox",
-  "christianity",
   "catholic",
-  "jesus",
-  "christian",
   "churchfathers",
-  "orthodoxchristianity",
-  "funny"
+  "christianity",
+  "christian",
+  "catholicfaith",
+  "trenthorn",
+  "jesus"
  ],
- "median_views": 35702,
+ "median_views": 44845,
  "patterns": [
-  "They name a famous person or saint up front (Aquinas, St. Nicholas, St. Sabbas, Trent Horn, Bart Ehrman). Ours rarely name anyone, and 'The Emperor' and 'the bishop' stay anonymous.",
-  "They pose a sharp question the viewer wants answered ('Is Judas in heaven?', 'Who ran the universe while He was a baby?', 'Would Jesus be Catholic, Orthodox or Protestant?'). Ours open with a gentle rhetorical question or a quoted verse.",
-  "They take on an objection or conflict ('They say we worship Mary & 3 Gods…', 'EXPOSES the Flaw', 'Has No Answer'). Ours are devotional statements with no tension.",
-  "They promise to reveal or settle something ('What do they REALLY believe?', 'Every Source Shown', 'The GOAT of Christian Philosophy?'). Our posts that open with a Scripture quote give no reason to keep watching, and two got 0 views.",
-  "They compare Orthodoxy with Catholics, Protestants or Muslims, or tie it to the season (Christmas, Santa Claus). Ours stand alone, with no comparison and no timing."
+  "They pose a disputed question and promise to settle it ('Was Mary Sinless? The Orthodox Answer', 'Would Jesus Be Catholic, Orthodox or Protestant?'), while ours open with gentle, relatable questions or a plain Scripture quote.",
+  "They push back on a misconception or accusation directly ('They Say We Worship Mary & 3 Gods… But What Do Ethiopian Orthodox Christians REALLY Believe?'). Ours never name a misunderstanding to correct.",
+  "They name a big, recognizable person or rivalry up front (Aquinas, Trent Horn, Bart Ehrman, St. Nicholas). Ours hide the subject ('One of the Church's great theologians…', 'the Emperor', 'the bishop').",
+  "They pack a whole transformation or paradox into one line ('Reluctant bride to almost a Saint', 'who ran the universe while He was a baby?', '36 months in a cave'). Ours start with background like a date or setting ('In 1905, a revolutionary's bomb…') instead of the surprising outcome.",
+  "They use punchy modern framing and a personal stake ('The GOAT of Christian Philosophy? 🐐', 'I Debated Trent Horn. Now I'm Reading The Church Fathers', numbered 'Day 1/Day 2' series). Ours read like formal narration with no voice or series hook."
  ],
  "example_hooks": [
-  "A bishop blocked the Emperor at the church door. Why?",
-  "Who held the universe together while Jesus was a baby?",
-  "Do Orthodox Christians worship Mary? Here's what the Fathers say.",
-  "Saint Nicholas: the real bishop behind Santa Claus.",
-  "Judas and Peter both denied Jesus. Why different endings?",
-  "She crossed the Jordan with three loaves. Stayed 47 years.",
-  "Chrysostom: not sharing your wealth is stealing from the poor.",
-  "Saint Sabbas lived alone in a cave. Then thousands came."
+  "Who ran the universe while Jesus slept? Athanasius answered.",
+  "Do Orthodox Christians worship icons? St. John of Damascus answers.",
+  "She visited her husband's murderer in prison and forgave him.",
+  "A bishop barred the emperor from church. The emperor repented.",
+  "St. Basil thought his brilliant brother was hopeless at church politics.",
+  "St. Simeon lived about 37 years on top of a pillar.",
+  "St. Nicholas: the real bishop behind Santa Claus.",
+  "St. Mary of Egypt: from a life of lust to a desert saint."
  ],
  "subjects": [
-  "Christmas and the Nativity",
-  "Church philosophers and theologians (Aquinas; for us, the Cappadocians, Maximus, John of Damascus)",
-  "Morality and God (can there be morality without God?)",
-  "Christ the King",
-  "Reading the Church Fathers",
-  "Mary and the Holy Trinity (answering 'they worship Mary / 3 Gods')",
-  "Humility and fasting",
-  "Jesus is God (the Incarnation, 'Jesus is Yahweh')",
-  "Honor your father and mother (5th Commandment)",
-  "St. Sabbas and St. Nicholas (both featured this week; Nicholas's feast is Dec 6)"
+  "Christmas / the Nativity and Incarnation",
+  "Women saints with dramatic conversions (reluctant bride turned holy woman)",
+  "St. Thomas Aquinas / 'greatest Christian philosopher' framing",
+  "Reading the Church Fathers as a Protestant / authority of the early Church",
+  "Veneration of Mary vs. worship, and the Trinity (answering misconceptions)",
+  "Honoring parents (the 5th Commandment)",
+  "Humility through fasting and hunger",
+  "Divinity of Christ (Jesus is Yahweh)",
+  "Hermits and ascetics (years in a cave)",
+  "St. Sabbas and St. Nicholas"
  ],
  "notes": [
-  "Length: most top videos run 30-60s for a single hook and answer, and 100-180s for explainers. Put the question in the first 3 seconds and answer it with a named source on screen (e.g., 'St. Athanasius, On the Incarnation 17'). Showing sources is part of the appeal, and it fits our accuracy rule.",
-  "Series formats ('Day 0', 'Day 1', 'Ask Aquinas') build return viewers. Try a recurring series like 'Ask the Fathers' or 'Saint of the Day' with a numbered episode in the title.",
-  "Timing and comparison drive views. Tie posts to the current feast (St. Nicholas, the Nativity Fast, Christmas), and make some videos that calmly answer common questions from Catholics, Protestants or skeptics instead of only devotional reflections."
+  "Length splits two ways. Very short hooks of 7–48s, or full explanations of 100–180s that fully answer one question. Pick one length on purpose for each video, and in long ones give the answer early and then the sources.",
+  "Series and source-showing formats work ('Day 1, Day 2' through the Fathers; 'Ask Aquinas… With Every Source Shown'). A recurring 'What the Fathers Actually Said' series, with the citation on screen, fits our accuracy standard and builds repeat viewers.",
+  "Apologetics and comparison topics (Orthodox vs. Catholic vs. Protestant, Mary, icons, early Church authority) clearly beat devotional reflection right now. Frame saints' lives around a question people already argue about, and name the saint in the first line."
  ],
  "top": [
   {
    "title": "Logically funny 😁 #christmas #catholic #orthodox #christian #funny #couplecomedy #kerala #malayalam",
    "channel": "SHANI SHAJU",
-   "views": 335548,
+   "views": 344489,
    "seconds": 26,
    "id": "ZOLd_ifzSno"
   },
   {
+   "title": "Reluctant bride to almost a Saint #womeninhistory #truehistory #historyforall #historylover",
+   "channel": "Femmelore_AI",
+   "views": 189995,
+   "seconds": 170,
+   "id": "jQm6tgPg1Os"
+  },
+  {
    "title": "St. Thomas Aquinas: The GOAT of Christian Philosophy? 🐐",
    "channel": "40 Days for Life",
-   "views": 171182,
+   "views": 171257,
    "seconds": 121,
    "id": "6z89Ldap-Dw"
   },
   {
-   "title": "Christian EXPOSES the Flaw in Godless Morality…",
-   "channel": "RattlesnakeTV",
-   "views": 134565,
-   "seconds": 48,
-   "id": "VlVs5ynZtaU"
-  },
-  {
-   "title": "Christ is King 💿 CHRISTE REX #jesuschrist #christianity #christianfaith #orthodoxy #orthodoxchurch",
-   "channel": "HARDKNOCK MUSIC",
-   "views": 99317,
-   "seconds": 20,
-   "id": "0s4-j0I6NqQ"
-  },
-  {
    "title": "I Debated Trent Horn. Now I'm Reading The Church Fathers | Day 0",
    "channel": "Walk the Word Be the Witness",
-   "views": 94308,
+   "views": 103841,
    "seconds": 158,
    "id": "NVJUxhFlNec"
   },
   {
    "title": "They Say We Worship Mary & 3 Gods… But What Do Ethiopian Orthodox Christians REALLY Believe? 🙏✝️",
    "channel": "Ezira Tube ",
-   "views": 86289,
+   "views": 91466,
    "seconds": 110,
    "id": "JKZwdr2KQBU"
   },
   {
+   "title": "All about the 5th Commandment.",
+   "channel": "Tewado Haymanot ተዋህዶ ሀይማኖት",
+   "views": 75280,
+   "seconds": 40,
+   "id": "UjKehzGeQ2Q"
+  },
+  {
    "title": "Learning Humility Through Hunger",
    "channel": "MK English Media",
-   "views": 72243,
+   "views": 74168,
    "seconds": 171,
    "id": "Etugdt6gfyE"
   },
   {
    "title": "Jesus is Yahweh @bartdehrman",
    "channel": "InspiringPhilosophy",
-   "views": 62570,
+   "views": 64421,
    "seconds": 102,
    "id": "yCCwuWxzv_Q"
   },
   {
-   "title": "All about the 5th Commandment.",
-   "channel": "Tewado Haymanot ተዋህዶ ሀይማኖት",
-   "views": 59826,
-   "seconds": 40,
-   "id": "UjKehzGeQ2Q"
-  },
-  {
    "title": "36 महीने गुफा में #shorts #sadhu #saint",
    "channel": "Tejas K Vlogs",
-   "views": 59151,
+   "views": 59375,
    "seconds": 48,
    "id": "yFzTsu1gZyQ"
+  },
+  {
+   "title": "Should Protestants Trust the 4th Century Church? | Trent Horn",
+   "channel": "Altar Ego",
+   "views": 50005,
+   "seconds": 62,
+   "id": "cnvvTU7c-b4"
   }
  ]
 }
