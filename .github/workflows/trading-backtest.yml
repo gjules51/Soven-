@@ -21,6 +21,8 @@ name: Trading backtest
 #                  data (soven/trading/daytrade.py). Research only.
 #   mode daytrade-exits: hard-stop / take-profit study on the paper trader's rules
 #                  (soven/trading/exit_study.py), research only.
+#   mode mnq-signals: MNQ alerts from the noise breakout, both sides, posted to an issue
+#                  (soven/trading/mnq_signals.py); contracts input. No orders.
 #   mode prop-sim: prop-firm evaluation simulation, noise breakout on MNQ (soven/trading/prop_sim.py).
 #   mode daytrade-paper: the noise-breakout day trader (soven/trading/noise_paper.py)
 #                  on the PAPER account with a small virtual budget (account input),
@@ -38,7 +40,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab, daytrade-paper, daytrade-exits, prop-sim]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab, daytrade-paper, daytrade-exits, prop-sim, mnq-signals]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -62,6 +64,9 @@ on:
       account:
         description: "reversal / daytrade: account size (daytrade-paper: virtual budget) in dollars"
         default: "40"
+      contracts:
+        description: "mnq-signals only: MNQ contracts per signal"
+        default: "3"
       send_orders:
         description: "daytrade-paper only: place PAPER orders (otherwise a dry run)"
         type: boolean
@@ -73,10 +78,11 @@ on:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ inputs.mode == 'daytrade-paper' && 355 || 90 }}
+    timeout-minutes: ${{ (inputs.mode == 'daytrade-paper' || inputs.mode == 'mnq-signals') && 355 || 90 }}
     permissions:
       contents: read
-      actions: write        # daytrade-paper starts its own afternoon part
+      actions: write        # daytrade-paper / mnq-signals start their own afternoon part
+      issues: write         # mnq-signals posts alerts to an issue
     env:
       ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
       ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
@@ -129,6 +135,23 @@ jobs:
             python -m soven.trading.noise_paper run --symbols $symbols --budget "$budget" $send --log trader.log
           fi
           { echo '```'; cat trader.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: MNQ signal alerts (no orders)
+        if: inputs.mode == 'mnq-signals'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          contracts="${{ inputs.contracts || '3' }}"
+          now=$(TZ=America/New_York date +%H%M)
+          if [ "$now" -lt 1230 ]; then
+            python -m soven.trading.mnq_signals run --contracts "$contracts" --until 12:50 --log trader.log
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/trading-backtest.yml/dispatches" \
+              -f ref="${{ github.ref_name }}" -f 'inputs[mode]=mnq-signals' -f "inputs[contracts]=$contracts"
+            echo "Started the afternoon part."
+          else
+            python -m soven.trading.mnq_signals run --contracts "$contracts" --log trader.log
+          fi
+          { echo '```'; cat trader.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Paper ledger
         if: always() && inputs.mode == 'daytrade-paper'
         run: |
@@ -155,7 +178,7 @@ jobs:
           cat research.md
           cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Download bars
-        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab' && inputs.mode != 'daytrade-paper' && inputs.mode != 'daytrade-exits' && inputs.mode != 'prop-sim'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab' && inputs.mode != 'daytrade-paper' && inputs.mode != 'daytrade-exits' && inputs.mode != 'prop-sim' && inputs.mode != 'mnq-signals'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
