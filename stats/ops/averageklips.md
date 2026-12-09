@@ -9,6 +9,7 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-09 18:25 | post | 20 / 10 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 4 run(s) left today |
 | 2026-12-09 16:51 | post | 20 / 7 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 5 run(s) left today |
 | 2026-12-09 15:01 | post | 20 / 3 | 4 | 4 | 0 | 0 | full volume, 20 a day; views steer what gets made; 5 run(s) left today |
 | 2026-12-09 12:42 | post | 20 / 0 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 7 run(s) left today |
@@ -27,4 +28,4 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Recent problems
 
-- 2026-12-08 limit BillowingHeadstrongPigBrokeBack-jywq7JbSJEID5SFq: youtube_api refused after 2 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
+- 2026-12-09 limit clip_01M99NDAWJKC8228FGGF6A3MYA: youtube_api refused after 8 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
