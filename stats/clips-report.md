@@ -1,10 +1,10 @@
 # Streamer clips: what's working
 
-Updated 2026-12-09 18:29 UTC from 48 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
+Updated 2026-12-09 20:27 UTC from 60 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
 
-**Today:** 13 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 4 run(s) left today.
+**Today:** 16 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 3 run(s) left today.
 
-**Average views, last 7 posts: 50** (the 7 before: 136)
+**Average views, last 7 posts: 131** (the 7 before: 141)
 
 ## Best posts
 
@@ -14,16 +14,16 @@ Updated 2026-12-09 18:29 UTC from 48 posts with stats (TikTok + Instagram + YouT
 | 148 | 95% | Buddha | Grand Theft Auto V (GTA) | What makes Tony the GOAT this time? |
 | 220 | 77% | 2xRaKai | Just Chatting | Reece coming over has RaKai absolutely glowing |
 | 534 | 51% | Stable Ronaldo | Just Chatting | Wait for it... Stable Ronaldo completely lost it |
-| 178 | 71% | Lacy | Fortnite | What just happened to Lacy in Fortnite? |
+| 165 | 78% | Lacy | Fortnite | Lacy's reaction to this Fortnite play tho |
 
 ## What works (1.00 = average)
 
-- **Games / categories:** Grand Theft Auto V (GTA) 1.15, IRL 1.08, Thief: The Dark Project Remastered 1.06, Warhammer 40,000: Dawn of War IV 1.06, ROB RUN 1.03, League of Legends 1.03
-- **Streamers:** 2xrakai 1.19, buddha 1.15, tastyteacups 1.08, ohnepixel 1.07, moonmoon 1.06, grubby 1.06
-- **Talking vs gameplay clips:** talking 1.02, gameplay 0.98
-- **Clip length:** under 20s 1.30, 35s+ 0.92, 20-35s 0.89
-- **Where the clip came from:** kick 1.13, twitch 0.98
-- **Found via (trending streamer / trending game):** game 1.00, streamer 0.94
-- **Layout:** full 1.10, split 0.98
-- **Kinds of hook:** question 1.10, reaction 1.07, bold claim 1.01, stakes 0.98, tease 0.81
-- **Posting hour (UTC):** 01 1.18, 20 1.13, 21 1.13, 02 1.12, 04 1.11, 17 1.09
+- **Games / categories:** Fortnite 1.10, Grand Theft Auto V (GTA) 1.04, IRL 1.04, Thief: The Dark Project Remastered 1.03, Warhammer 40,000: Dawn of War IV 1.03, Just Chatting 1.02
+- **Streamers:** stableronaldo 1.13, 2xrakai 1.11, lacy 1.08, jasontheween 1.07, squchan 1.06, deenthegreat 1.06
+- **Talking vs gameplay clips:** talking 1.03, gameplay 0.97
+- **Clip length:** under 20s 1.14, 20-35s 1.04, 35s+ 0.84
+- **Where the clip came from:** kick 1.04, twitch 0.99
+- **Found via (trending streamer / trending game):** streamer 1.10, game 0.85
+- **Layout:** full 1.04, split 1.00
+- **Kinds of hook:** question 1.13, tease 1.03, stakes 0.97, reaction 0.95, bold claim 0.93
+- **Posting hour (UTC):** 14 1.09, 20 1.07, 17 1.06, 00 1.06, 21 1.05, 15 1.05
