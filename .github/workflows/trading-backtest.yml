@@ -12,6 +12,10 @@ name: Trading backtest
 #                  cannot fill (buy limits at half price) and cancels them at once
 #   mode paper-dry-run: the swing paper trader's evening decision on real data,
 #                  sending nothing (soven/trading/swing_paper.py without --send-orders)
+#   mode reversal: morning reversal day-trading research on 1-minute bars with a
+#                  small-account simulation (soven/trading/reversal.py); symbols
+#                  default to QQQ SPY TQQQ, days counts back from today (default
+#                  since 2018). Research only: it never places orders.
 # SPY is always downloaded for the market filter. The combined table is on the
 # run's summary page; per-stock tables are in the log and the attached results.
 # Secrets: ALPACA_API_KEY_ID, ALPACA_API_SECRET_KEY (paper account keys).
@@ -22,7 +26,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -43,6 +47,9 @@ on:
         description: "paper-api-check only: also place and cancel orders that cannot fill"
         type: boolean
         default: false
+      account:
+        description: "reversal only: starting account size in dollars"
+        default: "40"
       feed:
         description: "Alpaca data feed: sip (all exchanges, longer history; falls back to iex) or iex"
         default: "sip"
@@ -83,8 +90,18 @@ jobs:
       - name: Swing paper trader, dry run
         if: inputs.mode == 'paper-dry-run'
         run: python -m soven.trading.swing_paper --mode evening --universe ${{ inputs.universe || 'active100' }}
+      - name: Morning reversal research
+        if: inputs.mode == 'reversal'
+        run: |
+          start=2018-01-01
+          if [ -n "${{ inputs.days }}" ]; then start=$(date -u -d "-${{ inputs.days }} days" +%F); fi
+          python -m soven.trading.reversal fetch ${{ inputs.symbols || 'QQQ SPY TQQQ' }} --start "$start" --out data/minute
+          python -m soven.trading.reversal backtest data/minute/*.csv --account ${{ inputs.account || '40' }} \
+            --out research.md --json research.json > /dev/null
+          cat research.md
+          cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Download bars
-        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
