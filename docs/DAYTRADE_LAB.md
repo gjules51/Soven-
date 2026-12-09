@@ -53,3 +53,23 @@ Sharpe in-sample (2018-2022) / out-of-sample (2023-2026):
 
 Thirteen symbols tested means some will look good by luck; only TSLA is clearly beyond that.
 Paper-test set: QQQ, SPY, TSLA, AMD, SMH, XLK (about 3 trades a day together).
+
+## Exit study: hard stop and take-profit (paper rules, 6 paper symbols)
+
+Full tables: [daytrade_exit_study.md](daytrade_exit_study.md). Paper rules: long only, one entry per
+symbol per day, out at 15:55. Budget split equally across QQQ SPY TSLA AMD SMH XLK:
+
+| exit rule | Sharpe | IS | OOS | max DD % |
+|---|---|---|---|---|
+| as traded (trail only) | 1.03 | 1.48 | 0.35 | 8.4 |
+| **hard stop 1.0%** | **1.11** | **1.42** | **0.66** | **6.3** |
+| stop 1.0% + target 2.0% | 1.00 | 1.20 | 0.71 | 5.6 |
+| stop 0.5% | 0.97 | 1.21 | 0.61 | 5.7 |
+| target 1.0% | 0.79 | 0.96 | 0.57 | 4.3 |
+| target 0.5% | 0.71 | 0.48 | 0.99 | 5.4 |
+
+- A 1% hard stop keeps the full return, nearly doubles the out-of-sample Sharpe and cuts the
+  worst single trade from about -5.6% (TSLA) to about -1.2%. It mostly hits on TSLA and AMD.
+- Fixed take-profits cut the big trend days that pay for the losers: lower in-sample everywhere.
+  The 0.5% target's good out-of-sample number comes with a bad in-sample one, so it is not trusted.
+- Tight stops (0.3%) get hit by normal noise on the volatile names (TSLA 525 of 682 trades).
