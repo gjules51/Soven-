@@ -1,10 +1,10 @@
 # Streamer clips: what's working
 
-Updated 2026-12-10 15:04 UTC from 66 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
+Updated 2026-12-10 16:46 UTC from 67 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
 
-**Today:** 6 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 6 run(s) left today.
+**Today:** 9 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 5 run(s) left today.
 
-**Average views, last 7 posts: 72** (the 7 before: 163)
+**Average views, last 7 posts: 48** (the 7 before: 164)
 
 ## Best posts
 
@@ -18,12 +18,12 @@ Updated 2026-12-10 15:04 UTC from 66 posts with stats (TikTok + Instagram + YouT
 
 ## What works (1.00 = average)
 
-- **Games / categories:** Fortnite 1.14, Grand Theft Auto V (GTA) 1.05, Thief: The Dark Project Remastered 1.03, Warhammer 40,000: Dawn of War IV 1.03, Grand Theft Auto VI 1.02, Rainbow Six Siege 1.02
-- **Streamers:** deenthegreat 1.14, lacy 1.12, jasontheween 1.07, jynxzi 1.07, squchan 1.06, aryssa614 1.06
-- **Talking vs gameplay clips:** gameplay 1.02, talking 0.98
-- **Clip length:** under 20s 1.18, 20-35s 1.00, 35s+ 0.84
-- **Where the clip came from:** kick 1.11, twitch 0.97
-- **Found via (trending streamer / trending game):** streamer 1.04, game 0.91
-- **Layout:** full 1.05, split 0.99
-- **Kinds of hook:** question 1.04, stakes 1.01, tease 1.00, reaction 0.97, bold claim 0.96
-- **Posting hour (UTC):** 21 1.13, 14 1.10, 17 1.08, 00 1.08, 15 1.06, 20 1.06
+- **Games / categories:** Fortnite 1.16, Grand Theft Auto V (GTA) 1.06, Thief: The Dark Project Remastered 1.04, Grand Theft Auto VI 1.04, Warhammer 40,000: Dawn of War IV 1.04, Rainbow Six Siege 1.03
+- **Streamers:** lacy 1.13, jynxzi 1.09, jasontheween 1.08, aryssa614 1.07, squchan 1.07, buddha 1.06
+- **Talking vs gameplay clips:** gameplay 1.05, talking 0.96
+- **Clip length:** under 20s 1.20, 20-35s 0.97, 35s+ 0.85
+- **Where the clip came from:** kick 1.02, twitch 1.00
+- **Found via (trending streamer / trending game):** streamer 1.02, game 0.93
+- **Layout:** full 1.06, split 0.99
+- **Kinds of hook:** question 1.06, stakes 1.03, tease 1.02, bold claim 0.98, reaction 0.92
+- **Posting hour (UTC):** 21 1.14, 14 1.11, 17 1.10, 00 1.09, 20 1.08, 04 1.07
