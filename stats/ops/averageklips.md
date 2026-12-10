@@ -4,11 +4,11 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Needs attention (latest run)
 
-- youtube: 1 of the last 5 posts failed in Buffer: It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.
-- youtube: 1 of the last 5 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
+- youtube: 1 of the last 4 posts failed in Buffer: The daily posting limit for this channel has been reached! Please try reducing the amount of times per day in your schedule and try again later.
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10 20:33 | post | 20 / 12 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 3 run(s) left today |
 | 2026-12-10 18:32 | post | 20 / 9 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 4 run(s) left today |
 | 2026-12-10 16:44 | post | 20 / 6 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 5 run(s) left today |
 | 2026-12-10 14:58 | post | 20 / 3 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 6 run(s) left today |
@@ -28,9 +28,8 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 | 2026-12-08 12:08 | post | 15 / 0 | 3 | 3 | 0 | 0 | starting at 15 until 60 posts have stats; 7 run(s) left today |
 | 2026-12-07 23:09 | post | 15 / 15 | 0 | 0 | 0 | 0 | starting at 15 until 60 posts have stats; 1 run(s) left today |
 | 2026-12-07 22:05 | post | 15 / 8 | 7 | 7 | 0 | 0 | starting at 15 until 60 posts have stats; 1 run(s) left today |
-| 2026-12-07 14:33 | post | 15 / 4 | 4 | 4 | 0 | 0 | starting at 15 until 60 posts have stats; 3 run(s) left today |
 
 ## Recent problems
 
-- 2026-12-09 limit TiredDifferentNikudonNinjaGrumpy-UjU1M6xdzYvoxolS: youtube_api refused after 8 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
 - 2026-12-10 limit clip_01M9A8C903Y6N9YM1M1S5SHAG8: youtube_api refused after 0 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 
+- 2026-12-10 limit AuspiciousDistinctEggAliens-CiuHi6cBVTpwHzQf: youtube_api refused after 8 today: error: <HttpError 400 when requesting None returned "The user has exceeded the number of videos they may upload.". Details: "[{'message': 'The user has exceeded the 

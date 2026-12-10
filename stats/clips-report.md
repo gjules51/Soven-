@@ -1,10 +1,10 @@
 # Streamer clips: what's working
 
-Updated 2026-12-10 18:36 UTC from 68 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
+Updated 2026-12-10 20:37 UTC from 79 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
 
-**Today:** 12 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 4 run(s) left today.
+**Today:** 15 of 20 posted. Daily volume: full volume, 20 a day; views steer what gets made; 3 run(s) left today.
 
-**Average views, last 7 posts: 31** (the 7 before: 159)
+**Average views, last 7 posts: 134** (the 7 before: 185)
 
 ## Best posts
 
@@ -12,18 +12,18 @@ Updated 2026-12-10 18:36 UTC from 68 posts with stats (TikTok + Instagram + YouT
 |---|---|---|---|---|
 | 250 | 84% | stableronaldo | Just Chatting | How did Ronaldo react to this loss? |
 | 148 | 95% | Buddha | Grand Theft Auto V (GTA) | What makes Tony the GOAT this time? |
+| 211 | 83% | qoqsik | Just Chatting | Why is Hugo only qoqsik's friend for now? |
+| 246 | 79% | 2xRaKai | IRL | What happens now that RaKai's permit expired? |
 | 220 | 77% | 2xRaKai | Just Chatting | Reece coming over has RaKai absolutely glowing |
-| 534 | 51% | Stable Ronaldo | Just Chatting | Wait for it... Stable Ronaldo completely lost it |
-| 165 | 78% | Lacy | Fortnite | Lacy's reaction to this Fortnite play tho |
 
 ## What works (1.00 = average)
 
-- **Games / categories:** Fortnite 1.18, Grand Theft Auto V (GTA) 1.07, Grand Theft Auto VI 1.05, Thief: The Dark Project Remastered 1.04, Warhammer 40,000: Dawn of War IV 1.04, Rainbow Six Siege 1.04
-- **Streamers:** jynxzi 1.10, jasontheween 1.09, aryssa614 1.08, squchan 1.08, buddha 1.07, tastyteacups 1.06
-- **Talking vs gameplay clips:** gameplay 1.07, talking 0.95
-- **Clip length:** under 20s 1.15, 20-35s 0.99, 35s+ 0.87
-- **Where the clip came from:** kick 1.03, twitch 0.99
-- **Found via (trending streamer / trending game):** streamer 1.01, game 0.95
-- **Layout:** full 1.07, split 0.99
-- **Kinds of hook:** question 1.08, stakes 1.05, tease 1.03, bold claim 0.99, reaction 0.88
-- **Posting hour (UTC):** 21 1.16, 14 1.12, 00 1.11, 20 1.09, 04 1.08, 03 1.07
+- **Games / categories:** IRL 1.10, Fortnite 1.06, ROB RUN 1.05, League of Legends 1.04, Grand Theft Auto V (GTA) 1.02, Thief: The Dark Project Remastered 1.02
+- **Streamers:** 2xrakai 1.14, deenthegreat 1.11, qoqsik 1.11, stableronaldo 1.09, tfue 1.05, lacy 1.05
+- **Talking vs gameplay clips:** talking 1.03, gameplay 0.96
+- **Clip length:** under 20s 1.18, 20-35s 1.01, 35s+ 0.83
+- **Where the clip came from:** kick 1.07, twitch 0.98
+- **Found via (trending streamer / trending game):** streamer 1.07, game 0.86
+- **Layout:** full 1.02, split 1.00
+- **Kinds of hook:** question 1.14, tease 1.04, bold claim 0.96, reaction 0.96, stakes 0.95
+- **Posting hour (UTC):** 00 1.10, 21 1.08, 14 1.07, 03 1.06, 17 1.05, 23 1.04
