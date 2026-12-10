@@ -4,10 +4,11 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Needs attention (latest run)
 
-- youtube: 1 of the last 3 posts failed in Buffer: It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.
+- youtube: 1 of the last 4 posts failed in Buffer: It looks like Buffer has lost authorization to post on your behalf. Please refresh your channel to resume scheduling.
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-10 14:58 | post | 20 / 3 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 6 run(s) left today |
 | 2026-12-10 12:40 | post | 20 / 0 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 7 run(s) left today |
 | 2026-12-09 22:17 | post | 20 / 16 | 4 | 4 | 0 | 0 | full volume, 20 a day; views steer what gets made; 1 run(s) left today |
 | 2026-12-09 20:25 | post | 20 / 13 | 3 | 3 | 0 | 0 | full volume, 20 a day; views steer what gets made; 3 run(s) left today |
