@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09 06:11",
+ "at": "2026-12-10 06:20",
  "searched": [
   "streamer clips",
   "twitch clips funny",
@@ -9,124 +9,124 @@
  ],
  "median_seconds": 27,
  "seconds_range": [
-  19,
-  56
+  20,
+  47
  ],
  "hashtags": [
   "clips",
   "streamer",
   "funny",
-  "twitch",
   "memes",
-  "reaction",
+  "twitch",
   "asmongold",
-  "zackrawrr"
+  "funnyclips",
+  "reaction"
  ],
- "median_views": 945081,
+ "median_views": 505473,
  "patterns": [
-  "They state the payoff as a punchline ('He was telling the truth😮', 'the sideye tho') instead of teasing with 'Wait for...' or 'Did...?' questions.",
-  "They almost always end with a reaction emoji (😭🙏, 💀, 😂, 🤯) that sets the tone. Ours use none.",
-  "They name one specific, surprising detail (Drake as Captain X, a taco for crying Jason, BLACK FOOD, Old Roman) instead of vague words like 'this moment' or 'what just happened'.",
-  "They sound like chat talking: lowercase, slang ('ngl', 'w choir', 'tho', 'peak'), quoted lines from the clip ('Welcome Comrade', 'Am I Good??'), and CAPS on one key word ('NO WAY', 'GOES TOO FAR').",
-  "They put streamer names in hashtags (#lospollostv #caseoh #jynxzi #streamerclips) so search can find the clip. Ours have no hashtags or tags."
+  "They state what happened as a plain fact ('Kai Cenat Found Out Reece CHEATED On Rakai', 'Lacy brought Jason a taco while he was crying'). Ours tease with 'wait till', 'watch his face', or 'keep your eyes on'.",
+  "Almost every top title ends in an emotion emoji (😭, 🙏, 💀, 😂, 🥀). None of ours use one.",
+  "They name two or more people and the drama or relationship between them (Kai/Reece/Rakai, Lacy/Jason, Reggie on Duke Dennis and AMP). Most of ours name one streamer reacting to an unexplained 'this' or 'it'.",
+  "They quote a line from the clip or describe the streamer's feeling ('Mr Beast made me feel bad', 'He was telling the truth', 'Los was in DISBELIEF'). We keep repeating the formula 'X's reaction to Y'.",
+  "They are short and confident, often just 2-6 words or an emoji. When they use caps, it's on the key event word (CHEATED, BLACK FOOD, GOES TOO FAR). Ours are longer and lean on question or cliffhanger structures."
  ],
  "example_hooks": [
-  "CaseOh did NOT see that coming 😭",
-  "Hasan really is his own biggest fan 💀",
-  "Jynxzi's vape took the L 💀",
-  "Kai Cenat thanking chat for his Marvel movie 😭🙏",
-  "Nyanners did NOT mean to do that 💀",
-  "Tminnzy and Swae Lee linking up 🤝🔥",
-  "Kai's face when Marvel dropped this 🤯",
-  "Lacy vs the new Fortnite season 💀"
+  "Deen called cuh STUPID to his face 😭",
+  "Joe Bart hit Ronaldo's chat 😭🙏",
+  "Lacy watched Braeden CRASH 💀",
+  "RaKai's permit EXPIRED 😭",
+  "Nora noped out on Hachu 💀",
+  "n3on officially became a trick 😭🥀",
+  "jynxzi thought he had the clutch 💀",
+  "jynxzi could NOT keep it together 😂"
  ],
  "streamers": [
-  "Lacy",
-  "lospollostv",
-  "mayahiga",
-  "caseoh",
+  "Kai Cenat",
+  "Reece",
+  "Rakai",
   "Shvfty",
+  "Lacy",
   "Jason",
+  "Los",
   "Joe Bart",
   "jynxzi",
-  "stableronaldo",
-  "Deonowens"
+  "stableronaldo"
  ],
  "notes": [
-  "Start on the funniest or biggest second and cut the build-up. Many top clips run only 9-33s, so lean shorter (around 10-30s) unless the story really needs a full minute.",
-  "Pick topics with a crossover or news angle: celebrity appearances (Drake on Lacy's stream), leaks and new seasons (Fortnite, GTA), and wholesome moments (Lacy's taco). Post them fast while people are searching.",
-  "Several top channels focus on one streamer (LosPollosTv, Asmongold Shorts, austintheclipman) and post often with the same hashtag set. Consider picking 1-3 streamers (Lacy, LosPollosTv, CaseOh, Jynxzi) and clipping them consistently, with the same hashtags every time."
+  "Length: most top hits are 7-30 seconds, and some 9-second clips pulled 500K-700K views. Cut to only the moment and its payoff, with no setup. Save 45-60 second clips for full story beats.",
+  "Topic choice: ride the current storylines of the biggest names, such as Kai Cenat/Rakai drama, Lacy and Jason, and Joe Bart with jynxzi and Ronaldo. Wholesome and dramatic relationship moments are outperforming plain gameplay reactions. LosPollosTv and Asmongold Shorts also win by posting several clips of the same creator every day.",
+  "Pacing: the top clips open on the peak reaction or quote within the first second, and the title just labels it. Make sure your on-screen hook says the event itself, not 'wait for it'. Your 0-view posts suggest you should also check for upload, visibility, or claim issues on those three videos."
  ],
  "top": [
   {
-   "title": "Old Roman was peak! #funny #funnymoments #streamerclips",
-   "channel": "Clipcity",
-   "views": 14760782,
-   "seconds": 59,
-   "id": "uQpN38hIOSM"
+   "title": "Kai Cenat Found Out Reece CHEATED On Rakai! 😭🥀",
+   "channel": "ClipMadeHim",
+   "views": 4376908,
+   "seconds": 26,
+   "id": "_5fe9Qja7G8"
   },
   {
-   "title": "Fortnite Leaked Drake Is Captain X On Lacy's Stream🤯",
-   "channel": "ClipzyCore",
-   "views": 4287085,
-   "seconds": 27,
-   "id": "NQR6ubxvnjE"
-  },
-  {
-   "title": "\"Welcome Comrade\" 😭🙏 #lospollostv #fyp #foryou #foryoupage #streamer #clips #viral",
-   "channel": "LosPollosTv",
-   "views": 1985587,
-   "seconds": 31,
-   "id": "5wb-lX2FSVI"
+   "title": "Does Shvfty Eat BLACK FOOD?! #shvfty #clips #streamer",
+   "channel": "Shvfty Clips",
+   "views": 2114797,
+   "seconds": 15,
+   "id": "kivytcDu3XU"
   },
   {
    "title": "GTA 5 💀",
    "channel": "Asmongold Shorts",
-   "views": 1795352,
+   "views": 1924144,
    "seconds": 84,
    "id": "LznB4Az26a4"
   },
   {
    "title": "He was telling the truth😮",
    "channel": "austintheclipman",
-   "views": 1616919,
+   "views": 1738949,
    "seconds": 19,
    "id": "fthT6D2zX_w"
   },
   {
-   "title": "#mayahiga #maya #caseoh #caseohfunnymoments #twitch #clips",
-   "channel": "Quality Highlights",
-   "views": 1541580,
-   "seconds": 33,
-   "id": "rcV0P3aKsBU"
-  },
-  {
-   "title": "Does Shvfty Eat BLACK FOOD?! #shvfty #clips #streamer",
-   "channel": "Shvfty Clips",
-   "views": 1490415,
-   "seconds": 15,
-   "id": "kivytcDu3XU"
-  },
-  {
    "title": "Lacy brought Jason a taco while he was crying 😭❤️‍🩹 #Shorts",
    "channel": "Streamer Clips",
-   "views": 1434075,
+   "views": 1455831,
    "seconds": 27,
    "id": "tr2OqcqKK7Y"
   },
   {
    "title": "Los already up 😭🙏 #lospollostv #fyp #foryou #foryoupage #streamer #clips #viral",
    "channel": "LosPollosTv",
-   "views": 1302078,
+   "views": 1347432,
    "seconds": 47,
    "id": "h6KzTob1SfY"
   },
   {
-   "title": "I can't think of a pun, sorry Chat😭✌🏻",
-   "channel": "austintheclipman",
-   "views": 1284261,
-   "seconds": 42,
-   "id": "5u6qSaE8l5w"
+   "title": "NO WAY 😭🙏 #lospollostv #fyp #foryou #foryoupage #streamer #clips #viral",
+   "channel": "LosPollosTv",
+   "views": 1198333,
+   "seconds": 25,
+   "id": "mF7tNKfjDjY"
+  },
+  {
+   "title": "Joe Bart GOES TOO FAR!? 🍺 #joebart #joebartclips #jynxzi #stableronaldo #lospollostv #vegas",
+   "channel": "JoeFartz",
+   "views": 1159423,
+   "seconds": 56,
+   "id": "CVlhXwRgQ2A"
+  },
+  {
+   "title": "That’s Funny 💀",
+   "channel": "Asmongold Shorts",
+   "views": 1096857,
+   "seconds": 44,
+   "id": "6CD4wQryWjM"
+  },
+  {
+   "title": "💀",
+   "channel": "Asmongold Shorts",
+   "views": 932955,
+   "seconds": 25,
+   "id": "QNVfa2bKZDw"
   }
  ]
 }

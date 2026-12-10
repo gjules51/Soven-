@@ -1,24 +1,36 @@
 {
- "for": "2026-12-10",
+ "for": "2026-12-11",
  "judged": [
+  "2026-12-09",
   "2026-12-08",
-  "2026-12-07",
-  "2026-12-06"
+  "2026-12-07"
  ],
- "average": 159,
+ "average": 144,
  "streamers": [
   {
-   "platform": "twitch",
-   "login": "stableronaldo",
-   "views": 276
+   "platform": "kick",
+   "login": "deenthegreat",
+   "views": 198
   },
   {
    "platform": "twitch",
-   "login": "bewitching",
-   "views": 201
+   "login": "jasontheween",
+   "views": 194
+  },
+  {
+   "platform": "twitch",
+   "login": "squchan",
+   "views": 194
+  },
+  {
+   "platform": "twitch",
+   "login": "grubby",
+   "views": 188
   }
  ],
- "game": [],
+ "game": [
+  "Warhammer 40,000: Dawn of War IV"
+ ],
  "kind": [],
  "hook_style": [],
  "length": [],

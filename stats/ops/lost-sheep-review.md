@@ -2,6 +2,52 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-10 (reviewed 06:21 UTC)
+
+**Tomorrow (2026-12-11): 5 posts (full volume).** Average over 2026-12-07..2026-12-09: 276 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-09 | 5 | 506 views / 5 posts | 568 views / 5 posts | - |
+| 2026-12-08 | 5 | 916 views / 5 posts | 629 views / 5 posts | - |
+| 2026-12-07 | 3 | 522 views / 3 posts | 453 views / 3 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 45,791 views, median length 59s (most between 31-162s).
+
+- They name a famous figure in the first words (St. Thomas Aquinas, St. Nicholas, St. Sabbas, Symeon the New Theologian). Ours hide the name ('Saint Anna' is buried, and Elizabeth, Gregory of Nyssa and Ambrose go unnamed or unrecognizable).
+- They take on a controversy or misconception people argue about ('They Say We Worship Mary & 3 Gods…', 'Was Mary Sinless? The Orthodox Answer', 'Jesus is Yahweh'). Ours are quiet devotional setups with no tension.
+- They tell a complete low-point-then-reversal arc in two short beats ('He Was Dropped as a Boy. Then the King Sent for Him', 'Reluctant bride to almost a Saint'). Ours give only the setup and never promise the turn.
+- They make a bold ranking or claim with a question mark ('The GOAT of Christian Philosophy?'). Ours make no claim worth clicking to check.
+- They ask a doctrinal puzzle the viewer can't answer ('If Jesus was God… who ran the universe while He was a baby?') and label the answer as Orthodox ('The Orthodox Answer', 'What Orthodox REALLY believe'). Our questions are generic self-help ('Have you ever picked up your phone…') that any channel could post.
+- **In the top videos:** St. Thomas Aquinas / 'greatest Christian philosopher' framing, Mephibosheth and King David (2 Samuel 4 and 9), A reluctant bride who almost became a saint (holy women in history), Misconceptions about Orthodox beliefs on Mary and the Trinity, The Fifth Commandment: honor your father and mother, The Christian family tree: how the churches split, The divinity of Christ: Jesus is Yahweh, Apostolic authority and 2,000 years of Church history
+- **Their hashtags:** #christianity #jesus #orthodox #churchfathers #orthodoxchristian #catholicfaith
+
+Biggest:
+- 394,356 views, 121s: St. Thomas Aquinas: The GOAT of Christian Philosophy? 🐐 (40 Days for Life)
+- 305,461 views, 164s: He Was Dropped as a Boy. Then the King Sent for Him (Your Daily Verses)
+- 209,280 views, 170s: Reluctant bride to almost a Saint #womeninhistory #truehistory #historyforall #historylover (Femmelore_AI)
+- 104,066 views, 110s: They Say We Worship Mary & 3 Gods… But What Do Ethiopian Orthodox Christians REALLY Believe? 🙏✝️ (Ezira Tube )
+- 94,546 views, 40s: All about the 5th Commandment. (Tewado Haymanot ተዋህዶ ሀይማኖት)
+
+
+Best:
+- 336 views: philosophy - "And God saw every thing that he had made, and, behold, it was very good."
+- 334 views: saint - "The Emperor climbed the cathedral steps for the Liturgy, and the bishop stood in his way."
+- 325 views: reflection - "Have you ever picked up your phone without knowing why?"
+
+Worst:
+- 221 views: church fathers - "Can you draw near to God but not your neighbor? Abba Dorotheos answered."
+- 132 views: scripture - "Paul stood to make his defense. Every friend had fled."
+- 119 views: practice - "Why celebrate a conception in the middle of a fast?"
+
 ## 2026-12-09 (reviewed 06:12 UTC)
 
 **Tomorrow (2026-12-10): 5 posts (full volume).** Average over 2026-12-06..2026-12-08: 280 views a post.
