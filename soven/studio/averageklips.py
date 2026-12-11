@@ -44,12 +44,12 @@ from soven.studio import review
 from soven.studio.quality import video_problems
 
 CHANNEL = "averageklips"
-# Buffer refuses a 4th YouTube post in a day. Direct uploads: YouTube's API
-# gives each project ~100 uploads a day now, so the cap is the day's volume
-# (every clip goes to YouTube: the first 3 through Buffer, the rest direct).
+# Buffer can no longer post to YouTube, so every YouTube Short is uploaded
+# directly. A new (verified) channel is refused after about 8-10 uploads a
+# day; raise youtube_api with CLIPS_DAILY_CAPS as the channel grows.
 # TikTok refuses posts for 24 hours when too many come through apps in a
 # day (15 + 4 did it): stay well under with 6 (also lets a shadow-banned account recover).
-DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 6}
+DEFAULT_CAPS = {"youtube": 0, "youtube_api": 10, "tiktok": 6}
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
 # Matches the cron in streamer-clips.yml.
 BATCH_HOURS = "11,13,15,17,19,21,22"
@@ -109,17 +109,20 @@ class ClipEditor(ProductionAgent):
         learned = plan.learned
         style = learned.hook_style(item.data["index"], plan.batch, plan.day)
         hook = clips.write_hook(clip, self.router(), style, learned.hook_note())
+        title = clips.write_title(clip, hook, self.router(),
+                                  getattr(learned, "competitor_note", ""))
         work = clips.DATA_DIR / "work" / clip.id
         raw = clips.download(clip, work / "source.mp4")
         background = clips.background_for(clip, work) if clips.wants_split(clip) else None
         video = clips.make_vertical(raw, clips.VIDEO_DIR / f"{clip.id}.mp4", hook, clip,
                                     work, background=background,
                                     words=clips.transcribe(raw, work))
-        item.data.update(hook=hook, style=style, video=str(video),
+        item.data.update(hook=hook, title=title, style=style, video=str(video),
                          background=str(background) if background else None,
                          layout="split" if background else "full")
         item.traits.update(layout=item.data["layout"], hook_style=style)
-        plan.journal.note("made", item.id, f"{item.data['layout']}, {style} hook: {hook}")
+        plan.journal.note("made", item.id, f"{item.data['layout']}, {style} hook: {hook}"
+                                           + (f" | title: {title}" if title != hook else ""))
         return item
 
 
@@ -161,8 +164,8 @@ class ClipPublisher(PublishingAgent):
                               f"{', '.join(sorted(skipped))}: daily limit reached")
         results = self.poster.post(
             item.data["video"], {}, due_at=due, only=only,
-            caption=clips.caption(clip, item.data["hook"]),
-            title=clips.shorts_title(clip, item.data["hook"]),
+            caption=clips.caption(clip, item.data["hook"], item.data.get("title")),
+            title=clips.shorts_title(clip, item.data["hook"], item.data.get("title")),
             youtube_category="24" if clips.is_talk(clip) else "20")
         results = dict(results)
         if self.youtube is not None and not _ok(results.get("youtube")) \
@@ -186,7 +189,8 @@ class ClipPublisher(PublishingAgent):
         clip = item.subject
         try:
             return self.youtube.upload_with(item.data["video"], youtube_body(
-                clip, item.data["hook"], due, clock=datetime.now(timezone.utc)))
+                clip, item.data["hook"], due, clock=datetime.now(timezone.utc),
+                title=item.data.get("title")))
         except Exception as error:
             return f"error: {error}"
 
@@ -195,7 +199,7 @@ def _ok(result) -> bool:
     return result is not None and not str(result).startswith("error")
 
 
-def youtube_body(clip, hook, due=None, clock=None) -> dict:
+def youtube_body(clip, hook, due=None, clock=None, title=None) -> dict:
     """The YouTube video resource for a clip uploaded directly: same title
     and caption as through Buffer; a future go-live time is kept by
     uploading it private with publishAt."""
@@ -207,8 +211,8 @@ def youtube_body(clip, hook, due=None, clock=None) -> dict:
         if when > clock:
             status.update(privacyStatus="private", publishAt=due)
     tags = [t for t in (clip.broadcaster, clip.game, clip.site, "clips", "shorts") if t]
-    return {"snippet": {"title": clips.shorts_title(clip, hook),
-                        "description": clips.caption(clip, hook)[:5000],
+    return {"snippet": {"title": clips.shorts_title(clip, hook, title),
+                        "description": clips.caption(clip, hook, title)[:5000],
                         "tags": tags,
                         "categoryId": "24" if clips.is_talk(clip) else "20"},
             "status": status}

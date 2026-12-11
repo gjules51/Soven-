@@ -178,7 +178,7 @@ def test_averageklips_plans_its_share_of_a_full_day(tmp_path, monkeypatch):
     plan = analyst.plan(analyst.empty(), "post", None, False)
     assert plan.target == 20 and plan.done == 2   # always full volume
     assert plan.batch == 6                     # (20 - 2) over 3 runs left
-    assert plan.allowance == {"youtube": 1, "tiktok": 2}   # 1 of 3 YouTube left; 6 TikTok - 2 over 3 runs
+    assert plan.allowance == {"youtube": 0, "tiktok": 2}   # YouTube only direct now; 6 TikTok - 2 over 3 runs
     assert plan.extra["streamers_today"]["lacy"] == 2
     assert len(plan.slots) == 6 and all(plan.slots)
     test = analyst.plan(analyst.empty(), "post", None, True)
@@ -480,7 +480,7 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.allowance == {"youtube": 1, ak.DIRECT: 7, "tiktok": 2}   # 3, 20, 6 over 3 runs
+    assert plan.allowance == {"youtube": 0, ak.DIRECT: 4, "tiktok": 2}   # 0, 10, 6 over 3 runs
 
 
 def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
@@ -488,6 +488,7 @@ def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
     monkeypatch.delenv("CLIPS_KICK_STARS", raising=False)
     monkeypatch.delenv("CLIPS_STREAMERS", raising=False)
     monkeypatch.setenv("CLIPS_TRENDING_GAMES", "0")
+    monkeypatch.setenv("CLIPS_NICHE", "off")
     windows = {}
 
     class FakeKick:
@@ -499,7 +500,7 @@ def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
         def trending_streamers(self, language, limit):
             return [{"login": "smallguy", "name": "smallguy"}]
 
-        def top_clips(self, streamer, since, until):
+        def top_clips(self, streamer, since, until, count=10):
             windows[streamer["login"]] = until - since
             return [kick_clip(f"k-{streamer['login']}", streamer["login"], 5000)]
 

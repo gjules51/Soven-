@@ -147,3 +147,70 @@ def test_lost_sheep_discovery_leans_on_subjects_getting_views(isolated_ops):
     prompt = research.discovery_prompt([], ["saints"], 5)
     assert "GETTING MANY VIEWS" in prompt and "stylites" in prompt and "Name a famous saint" in prompt
     assert "GETTING MANY VIEWS" not in research.discovery_prompt([], ["saints"], 5, trending="")
+
+
+# ---------- speed, titles, niche ----------
+
+from datetime import datetime, timezone  # noqa: E402
+
+NOW = datetime(2026, 12, 11, 18, 0, tzinfo=timezone.utc)
+
+
+def aged(cid, views, hours, login="s"):
+    made = (NOW.timestamp() - hours * 3600)
+    return clips.Clip(cid, "u", "t", login.title(), login, "IRL", views, 25,
+                      datetime.fromtimestamp(made, timezone.utc).isoformat().replace("+00:00", "Z"))
+
+
+def test_fresh_spreading_clip_beats_older_bigger_one(monkeypatch):
+    fresh, old = aged("fresh", 900, 2), aged("old", 6000, 40)
+    assert fresh.heat(NOW) > old.heat(NOW)
+    assert clips.acceptable(fresh, 1000, NOW)          # floor drops for clips under 12h
+    assert not clips.acceptable(aged("slow", 900, 30), 1000, NOW)
+
+
+def test_niche_first_then_widen_when_short(monkeypatch):
+    monkeypatch.setenv("CLIPS_TRENDING_GAMES", "0")
+    monkeypatch.setenv("CLIPS_NICHE", "lacy,jynxzi")
+    looked = []
+
+    class Source:
+        platform = "twitch"
+
+        def users(self, names):
+            looked.append(list(names))
+            return [{"login": n, "name": n} for n in names]
+
+        def trending_streamers(self, language, limit):
+            return [{"login": "random1", "name": "random1"}]
+
+        def top_clips(self, streamer, since, until, count=10):
+            return [aged(f"c-{streamer['login']}", 5000, 5, streamer["login"])]
+
+    picks = clips.pick_clips([Source()], 1, {}, now=NOW)        # 2 niche clips >= 1 x 2: no widening
+    assert {c.broadcaster_login for c in picks} <= {"lacy", "jynxzi"} and all(c.niche for c in picks)
+    picks = clips.pick_clips([Source()], 3, {}, now=NOW)        # needs 6: widens to trending
+    assert "random1" in {c.broadcaster_login for c in picks}
+
+
+class TitleRouter:
+    def __init__(self, reply):
+        self.reply = reply
+
+    def route(self, task, prompt):
+        assert "Lacy" in prompt and "emoji" in prompt
+        return self.reply
+
+
+def test_chat_style_title_used_in_caption_and_youtube(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    clip = aged("c", 5000, 3, "lacy")
+    clip.broadcaster = "Lacy"
+    title = clips.write_title(clip, "What just happened to Lacy?", TitleRouter("lacy did NOT see that coming 💀"))
+    assert title == "lacy did NOT see that coming 💀"
+    caption = clips.caption(clip, "What just happened to Lacy?", title)
+    assert caption.startswith(title) and "#Lacy #streamerclips" in caption
+    assert clips.shorts_title(clip, "hook", title).startswith(title)
+    # bad replies fall back to the hook
+    assert clips.write_title(clip, "hook", TitleRouter("#lacy #fyp")) == "hook"
+    assert clips.write_title(clip, "hook", None) == "hook"

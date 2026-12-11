@@ -156,8 +156,21 @@ def foreign_title(title: str) -> bool:
     return foreign >= 2 and foreign >= len(letters) / 3
 
 
-def acceptable(clip: Clip, min_views: int) -> bool:
-    if clip.views < min_views:
+FULL_FLOOR_HOURS = 12  # a clip younger than this needs fewer views (it's still spreading)
+
+
+def floor_for(clip: Clip, min_views: int, now=None) -> int:
+    """The view floor, lowered for very fresh clips: a 3-hour-old clip with
+    300 views is spreading faster than a 2-day-old one with 1,000."""
+
+    age = clip.age_hours(now)
+    if age is None:
+        return min_views
+    return int(min_views * min(1.0, max(0.25, age / FULL_FLOOR_HOURS)))
+
+
+def acceptable(clip: Clip, min_views: int, now=None) -> bool:
+    if clip.views < floor_for(clip, min_views, now):
         return False
     if foreign_title(clip.title):
         return False
@@ -194,6 +207,14 @@ KICK_STARS = ["cuffem", "adinross", "n3on", "iceposeidon", "sneako", "jackdohert
               "hstikkytokky", "amouranth", "xqc", "cheesur"]
 STAR_DAYS = 7
 FRESH_DAYS = 2
+# The account's core: big streamers who share one young US gaming/reaction
+# audience, so the apps learn who to show the clips to. Always looked up
+# first; the broad trending search only fills in when they don't have enough
+# fresh clips. CLIPS_NICHE replaces the list ("twitch:name" / "kick:name",
+# plain = Twitch); CLIPS_NICHE=off goes back to the broad search.
+NICHE = ["stableronaldo", "lacy", "jynxzi", "caseoh", "lospollostv", "shvfty",
+         "mayahiga", "kaicenat", "asmongold", "jasontheween"]
+BROAD_IF_UNDER = 2   # broad search when the niche gives fewer than count x this
 TREND_DAYS = 3   # streamers the end-of-day review says are getting views
 FOCUS_FILE = PROJECT_ROOT / "stats" / "ops" / "averageklips-focus.json"
 
@@ -217,16 +238,42 @@ def trend_streamers(platform: str, path=None) -> list[str]:
     return names
 
 
+def niche_names(platform: str) -> list[str]:
+    raw = _list("CLIPS_NICHE")
+    if raw and raw[0].lower() in ("off", "0", "none", "no"):
+        return []
+    names = []
+    for entry in raw or NICHE:
+        where, _, name = entry.rpartition(":")
+        if (where or "twitch").lower() == platform and name:
+            names.append(name.lower())
+    return names
+
+
 def kick_stars() -> list[str]:
     return [n.lower() for n in (_list("CLIPS_KICK_STARS") or KICK_STARS)]
 
 
-def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
+def gather_streamers(source, count: int, trend_names: list[str], broad=True) -> list[dict]:
+    """Who to take clips from: the account's niche, then streamers whose
+    clips are getting views (our review, bigger channels), the big Kick
+    names, and, when broad, whoever is trending right now."""
+
     if _list("CLIPS_STREAMERS"):
         names = wanted_names(source.platform)
         return source.users(names) if names else []
     language = os.getenv("CLIPS_LANGUAGE") or "en"
     streamers = []
+    niche = niche_names(source.platform)
+    if niche:
+        try:
+            found = source.users(niche)
+        except Exception as error:
+            found = []
+            logger.error(f"{source.platform} lookup of the niche: {error}")
+        for streamer in found:
+            streamer["niche"] = True
+        streamers += found
     trending = trend_streamers(source.platform)
     if trending:  # follow what's getting views: always looked up first
         try:
@@ -247,8 +294,9 @@ def gather_streamers(source, count: int, trend_names: list[str]) -> list[dict]:
         for streamer in found:
             streamer["star"] = True
         streamers += found
-    streamers += source.trending_streamers(language, limit=max(15, count * 4))
-    if trend_names:
+    if broad or not niche:
+        streamers += source.trending_streamers(language, limit=max(15, count * 4))
+    if trend_names and (broad or not niche):
         try:
             streamers += source.users(trend_names)
         except Exception as error:
@@ -272,45 +320,70 @@ def pick_clips(sources, count: int, posted: dict, now=None,
     blocked = set(_list("CLIPS_BLOCKED"))
     min_views = _int("CLIPS_MIN_VIEWS", 1000)
 
-    best = {}  # streamer login -> their best unposted clip on any platform
-    for source in sources:
-        try:
-            streamers = gather_streamers(source, count, trend_names or [])
-        except Exception as error:
-            print(f"[{source.platform}] skipped: {error}")
-            continue
-        print(f"[{source.platform}] {len(streamers)} streamers: "
-              + ", ".join(s["login"] for s in streamers[:30]))
-        floor = min_views_for(source.platform, min_views)
-        seen = usable = failed = 0
-        for streamer in streamers:
-            login = streamer["login"].lower()
-            if login in blocked:
-                continue
-            days = (STAR_DAYS if streamer.get("star")
-                    else TREND_DAYS if streamer.get("trend") else FRESH_DAYS)
+    best = {}  # platform:login -> their hottest unposted clip
+    scanned = set()
+
+    def better(clip, key):
+        return key not in best or clip.heat(now) > best[key].heat(now)
+
+    def scan(broad):
+        for source in sources:
             try:
-                clips = source.top_clips(streamer, now - timedelta(days=days), now)
+                streamers = gather_streamers(source, count, trend_names or [], broad=broad)
             except Exception as error:
-                failed += 1
-                logger.error(f"Clips for {source.platform}/{login}: {error}")
+                print(f"[{source.platform}] skipped: {error}")
                 continue
-            seen += len(clips)
-            for clip in clips:
-                if clip.id not in posted and acceptable(clip, floor):
-                    usable += 1
-                    clip.trend = bool(streamer.get("trend"))
-                    key = f"{source.platform}:{login}"
-                    if key not in best or clip.views > best[key].views:
-                        best[key] = clip
-                    break  # this streamer's best unposted clip here
-        print(f"[{source.platform}] {seen} recent clips, {usable} streamers with a usable one"
-              f" (min {floor:,} views)" + (f", {failed} failed to load" if failed else ""))
+            streamers = [s for s in streamers
+                         if f"{source.platform}:{s['login'].lower()}" not in scanned]
+            if not streamers:
+                continue
+            print(f"[{source.platform}] {len(streamers)} streamers"
+                  + (" (niche first)" if not broad else "") + ": "
+                  + ", ".join(s["login"] for s in streamers[:30]))
+            floor = min_views_for(source.platform, min_views)
+            seen = usable = failed = 0
+            for streamer in streamers:
+                login = streamer["login"].lower()
+                scanned.add(f"{source.platform}:{login}")
+                if login in blocked:
+                    continue
+                days = (STAR_DAYS if streamer.get("star")
+                        else TREND_DAYS if streamer.get("trend") else FRESH_DAYS)
+                try:
+                    found = source.top_clips(streamer, now - timedelta(days=days), now, count=20)
+                except Exception as error:
+                    failed += 1
+                    logger.error(f"Clips for {source.platform}/{login}: {error}")
+                    continue
+                seen += len(found)
+                fresh = [c for c in found if c.id not in posted and acceptable(c, floor, now)]
+                if not fresh:
+                    continue
+                usable += 1
+                clip = max(fresh, key=lambda c: c.heat(now))  # spreading fastest right now
+                clip.trend = bool(streamer.get("trend"))
+                key = f"{source.platform}:{login}"
+                if better(clip, key):
+                    best[key] = clip
+            print(f"[{source.platform}] {seen} recent clips, {usable} streamers with a usable one"
+                  f" (min {floor:,} views, less for clips under {FULL_FLOOR_HOURS}h old)"
+                  + (f", {failed} failed to load" if failed else ""))
+
+    niche = bool(niche_names("twitch") or niche_names("kick")) and not _list("CLIPS_STREAMERS")
+    broad = not niche
+    if niche:
+        scan(broad=False)
+        if len(best) < count * BROAD_IF_UNDER:
+            print(f"[niche] {len(best)} streamers with a fresh clip; widening the search")
+            broad = True
+    if broad:
+        scan(broad=True)
 
     # Trending moments: the most-clipped moments in the games everyone is
     # watching right now, from any streamer (Twitch). CLIPS_TRENDING_GAMES
-    # sets how many games (0 = off); skipped when CLIPS_STREAMERS is set.
-    games = 0 if _list("CLIPS_STREAMERS") else _int("CLIPS_TRENDING_GAMES", 8)
+    # sets how many games (0 = off); skipped when CLIPS_STREAMERS is set, and
+    # when the niche alone has enough clips.
+    games = 0 if (_list("CLIPS_STREAMERS") or not broad) else _int("CLIPS_TRENDING_GAMES", 8)
     for source in sources:
         if not games or not hasattr(source, "top_games"):
             continue
@@ -330,10 +403,15 @@ def pick_clips(sources, count: int, posted: dict, now=None,
                 login = clip.broadcaster_login.lower()
                 key = f"{source.platform}:{login}"
                 if (login in blocked or clip.id in posted
-                        or not acceptable(clip, min_views_for(source.platform, min_views))):
+                        or not acceptable(clip, min_views_for(source.platform, min_views), now)):
                     continue
-                if key not in best or clip.views > best[key].views:
+                if better(clip, key):
                     best[key] = clip
+
+    niche_keys = {f"twitch:{n}" for n in niche_names("twitch")} | \
+        {f"kick:{n}" for n in niche_names("kick")}
+    for key, clip in best.items():
+        clip.niche = key in niche_keys
 
     following = {f"twitch:{n}" for n in trend_streamers("twitch")} \
         | {f"kick:{n}" for n in trend_streamers("kick")}
@@ -426,32 +504,72 @@ def competitor_hashtags() -> list[str]:
         return []
 
 
-def caption(clip: Clip, hook: str | None = None) -> str:
-    """Hook, credit to the streamer, then hashtags (under 2,200 chars)."""
+def caption(clip: Clip, hook: str | None = None, title: str | None = None) -> str:
+    """Post title (or the hook), credit to the streamer, then hashtags led by
+    the streamer's name (under 2,200 chars)."""
 
     site = clip.site.lower()
-    tags = [_tag(clip.broadcaster), _tag(clip.game), *competitor_hashtags(),
+    tags = [_tag(clip.broadcaster), "streamerclips", _tag(clip.game), *competitor_hashtags(),
             site, f"{site}clips", "streamer", "clips", "fyp"]
     seen, hashtags = set(), []
     for tag in tags:
         if tag and tag.lower() not in seen:
             seen.add(tag.lower())
             hashtags.append("#" + tag)
-    lines = [hook or clip.title,
+    lines = [title or hook or clip.title,
              f"🎥 {clip.broadcaster} on {clip.site}: {clip.channel_url}",
              " ".join(hashtags)]
     return "\n\n".join(lines)[:2200]
 
 
-def shorts_title(clip: Clip, hook: str | None = None) -> str:
-    """YouTube Shorts title: the hook, the streamer, #shorts (max 100)."""
+def shorts_title(clip: Clip, hook: str | None = None, title: str | None = None) -> str:
+    """YouTube Shorts title: the post title (or the hook), the streamer,
+    #shorts (max 100)."""
 
     from soven.content.buffer_poster import youtube_title
 
-    hook = hook or clip.title
+    hook = title or hook or clip.title
     name = clip.broadcaster
     title = hook if name.lower() in hook.lower() else f"{hook} | {name}"
     return youtube_title(f"{title} #shorts" if len(title) <= 92 else title)
+
+
+TITLE_EXAMPLES = ['He was telling the truth😮', '"Welcome Comrade" 😭🙏',
+                  'Lacy did NOT see that coming 💀', 'jynxzi chat went crazy ngl 😭']
+
+
+def write_title(clip: Clip, hook: str, router=None, note: str = "") -> str:
+    """The post's title and first caption line, written the way the big clip
+    channels write theirs: like chat talking, the punchline or the
+    streamer's own words, one word in CAPS at most, one emoji at the end.
+    (The on-screen hook stays plain: the video font has no emoji.)
+    Falls back to the hook."""
+
+    if router is None or not os.getenv("ANTHROPIC_API_KEY"):
+        return hook
+    prompt = (
+        "Write the TITLE for a short streamer clip on TikTok, Instagram Reels and "
+        "YouTube Shorts, the way the biggest clip channels write them.\n"
+        f"Streamer: {clip.broadcaster}. Game/category: {clip.game or 'n/a'}. "
+        f"Clip title on {clip.site}: \"{clip.title}\". On-screen hook: \"{hook}\".\n"
+        "Rules: max 60 characters; sound like chat talking, not an ad (lowercase and "
+        "slang are fine); say the punchline or quote what the streamer says, don't ask "
+        "a question or say 'wait for it'; name the streamer; at most one word in CAPS; "
+        "end with ONE emoji that fits (😭 💀 😂 🤯 😮 🙏); no hashtags; nothing that "
+        "isn't in the clip title.\n"
+        "Examples of the style: " + " | ".join(TITLE_EXAMPLES) + "\n"
+        "Reply with the title only."
+        + (f"\n\n{note}" if note else ""))
+    try:
+        title = str(router.route("content", prompt)).strip().strip('"').splitlines()[0].strip()
+    except Exception as error:
+        logger.error(f"Title for {clip.id}: {error}")
+        return hook
+    if (not title or "[MOCK" in title or "[BACKUP" in title or len(title) > 80
+            or "#" in title
+            or any(re.search(p, title, re.IGNORECASE) for p in BLOCKED_TITLE_WORDS)):
+        return hook
+    return title
 
 
 def write_hook(clip: Clip, router=None, style: str = "", note: str = "") -> str:

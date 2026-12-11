@@ -38,6 +38,7 @@ SHRINK = 3         # a group needs this many posts before it counts fully
 MAX_EFFECT = 1.6   # one learned trait can at most boost/cut a pick this much
 HALF_LIFE_DAYS = 3  # follow the trend: a post's weight halves every 3 days
 TREND_BOOST = 1.5  # a fresh clip from a streamer whose posts are getting views
+NICHE_BOOST = 1.3  # a clip from one of the account's core streamers (clips.NICHE)
 CLEAR = 1.10       # the account's own result counts as a clear winner from here;
                    # below it, the proven recipe is used (soven/content/recipes.py)
 
@@ -262,13 +263,16 @@ def learn(poster, path=HISTORY) -> Learned:
 
 
 def rank(candidates: list, count: int, learned: Learned, kind_of) -> list:
-    """Order the day's candidates. Without data: most-viewed first. With
-    data: views times what has worked, and the last slot is an experiment
+    """Order the day's candidates. Without data: fastest-spreading first
+    (views per day). With data: that times what has worked, and the last slot is an experiment
     (the best candidate whose game hasn't been tried yet, if any)."""
 
     def expected(clip):
-        boost = TREND_BOOST if getattr(clip, "trend", False) else 1.0
-        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
+        boost = (TREND_BOOST if getattr(clip, "trend", False) else 1.0) \
+            * (NICHE_BOOST if getattr(clip, "niche", False) else 1.0)
+        # how fast it is gaining views now (views per day), not total views
+        heat = clip.heat() if hasattr(clip, "heat") else clip.views
+        return math.log10(heat + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
 
     ordered = sorted(candidates, key=lambda c: (-expected(c), -c.views))
     if not learned.ready or count < 2 or len(ordered) <= count:

@@ -17,7 +17,7 @@ top_clips(streamer, since, until).
 import os
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 
 from soven.logger import logger
 
@@ -39,6 +39,26 @@ class Clip:
     media: str = ""           # direct video link, when the site gives one
     origin: str = "streamer"  # how it was found: "streamer" or "game" (trending game)
     trend: bool = False       # streamer whose posts are getting views right now
+    niche: bool = False       # one of the account's core streamers (clips.NICHE)
+
+    def age_hours(self, now: datetime | None = None) -> float | None:
+        made = _parse_time(self.created_at) if self.created_at else None
+        if made is None:
+            return None
+        if made.tzinfo is None:
+            made = made.replace(tzinfo=timezone.utc)
+        now = now or datetime.now(timezone.utc)
+        return max(0.0, (now - made).total_seconds() / 3600)
+
+    def heat(self, now: datetime | None = None) -> float:
+        """How fast the clip is gaining views, as views per day: a moment that
+        is spreading right now beats an older clip with more views in total.
+        Clips without a known age count their total views."""
+
+        age = self.age_hours(now)
+        if age is None:
+            return float(self.views)
+        return self.views * 24 / max(1.0, age)
 
     @property
     def site(self) -> str:
