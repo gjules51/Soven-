@@ -96,6 +96,8 @@ jobs:
           CLIPS_KICK_MIN_VIEWS: ${{ vars.CLIPS_KICK_MIN_VIEWS }}
           CLIPS_KICK_SHARE: ${{ vars.CLIPS_KICK_SHARE }}
           CLIPS_KICK_STARS: ${{ vars.CLIPS_KICK_STARS }}
+          CLIPS_NICHE: ${{ vars.CLIPS_NICHE }}
+          CLIPS_TIKTOK_MODE: ${{ vars.CLIPS_TIKTOK_MODE }}
           CLIPS_SPLIT: ${{ vars.CLIPS_SPLIT }}
           CLIPS_SOURCES: ${{ vars.CLIPS_SOURCES }}
           CLIPS_YOUTUBE_TRENDS: ${{ vars.CLIPS_YOUTUBE_TRENDS }}

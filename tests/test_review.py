@@ -214,3 +214,11 @@ def test_chat_style_title_used_in_caption_and_youtube(monkeypatch):
     # bad replies fall back to the hook
     assert clips.write_title(clip, "hook", TitleRouter("#lacy #fyp")) == "hook"
     assert clips.write_title(clip, "hook", None) == "hook"
+
+
+def test_averageklips_sends_tiktok_to_the_phone_by_default(monkeypatch):
+    from soven.studio import averageklips as ak
+    monkeypatch.delenv("CLIPS_TIKTOK_MODE", raising=False)
+    assert ak.tiktok_by_hand() == {"tiktok"} and ak.DEFAULT_CAPS["tiktok"] == 3
+    monkeypatch.setenv("CLIPS_TIKTOK_MODE", "automatic")
+    assert ak.tiktok_by_hand() == set()

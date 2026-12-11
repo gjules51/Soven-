@@ -237,14 +237,17 @@ class BufferPoster:
 
     def post(self, video_path, package: dict, due_at: str | None = None,
              caption: str | None = None, title: str = "",
-             youtube_category: str = "24", only=None) -> dict:
+             youtube_category: str = "24", only=None, notify=()) -> dict:
         """Post one Short to every channel. Returns {service: post id or error}.
 
         due_at (RFC 3339, UTC) schedules it, matching the YouTube go-live time;
         None posts right away. caption replaces the usual SOVEN caption;
         title and youtube_category are used for YouTube Shorts. only (a set
         of services) limits which channels get it, e.g. to stay under a
-        platform's daily limit.
+        platform's daily limit. notify (a set of services) sends those posts
+        as a reminder to the Buffer phone app instead of publishing them:
+        the person publishes them in the app, so they're normal posts there
+        (TikTok holds back accounts that post a lot through apps).
         """
 
         channels = [c for c in self.channels()
@@ -261,7 +264,7 @@ class BufferPoster:
             post_input = {
                 "text": caption,
                 "channelId": channel["id"],
-                "schedulingType": "automatic",
+                "schedulingType": "notification" if service in notify else "automatic",
                 "mode": "customScheduled" if due_at else "shareNow",
                 "aiAssisted": self.ai_generated,
                 "assets": [{"video": {"id": asset_id}}],

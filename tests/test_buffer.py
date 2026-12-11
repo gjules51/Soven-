@@ -112,6 +112,15 @@ def test_scheduled_with_youtube_go_live_time(tmp_path, key):
         assert p["dueAt"] == "2026-12-06T18:00:00Z"
 
 
+def test_tiktok_can_go_to_the_phone_to_publish_by_hand(tmp_path, key):
+    fake = FakeBuffer()
+    bp.BufferPoster(session=fake, sleep=lambda s: None).post(
+        video(tmp_path), PACKAGE, due_at="2026-12-06T18:00:00Z", notify={"tiktok"})
+    sent = {p["channelId"]: p for p in posts(fake)}
+    assert sent["c-tt"]["schedulingType"] == "notification"
+    assert sent["c-ig"]["schedulingType"] == "automatic"
+
+
 def test_waits_until_video_is_processed(tmp_path, key):
     fake = FakeBuffer(asset_status="processing", poll=("processing", "ready"))
     bp.BufferPoster(session=fake, sleep=lambda s: None).post(video(tmp_path), PACKAGE)

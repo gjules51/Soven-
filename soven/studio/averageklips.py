@@ -47,9 +47,16 @@ CHANNEL = "averageklips"
 # Buffer can no longer post to YouTube, so every YouTube Short is uploaded
 # directly. A new (verified) channel is refused after about 8-10 uploads a
 # day; raise youtube_api with CLIPS_DAILY_CAPS as the channel grows.
-# TikTok refuses posts for 24 hours when too many come through apps in a
-# day (15 + 4 did it): stay well under with 6 (also lets a shadow-banned account recover).
-DEFAULT_CAPS = {"youtube": 0, "youtube_api": 10, "tiktok": 6}
+# TikTok refused posts for 24 hours after 19 came through apps in a day, and
+# its views stopped. Now only the best 3 a day go to TikTok, and they're sent
+# to the Buffer phone app to publish by hand (CLIPS_TIKTOK_MODE=notification),
+# so they're normal app posts; set CLIPS_TIKTOK_MODE=automatic to auto-post.
+DEFAULT_CAPS = {"youtube": 0, "youtube_api": 10, "tiktok": 3}
+
+
+def tiktok_by_hand() -> set:
+    mode = (os.getenv("CLIPS_TIKTOK_MODE") or "notification").strip().lower()
+    return {"tiktok"} if mode == "notification" else set()
 DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
 # Matches the cron in streamer-clips.yml.
 BATCH_HOURS = "11,13,15,17,19,21,22"
@@ -166,7 +173,8 @@ class ClipPublisher(PublishingAgent):
             item.data["video"], {}, due_at=due, only=only,
             caption=clips.caption(clip, item.data["hook"], item.data.get("title")),
             title=clips.shorts_title(clip, item.data["hook"], item.data.get("title")),
-            youtube_category="24" if clips.is_talk(clip) else "20")
+            youtube_category="24" if clips.is_talk(clip) else "20",
+            notify=tiktok_by_hand())
         results = dict(results)
         if self.youtube is not None and not _ok(results.get("youtube")) \
                 and plan.allowance.get(DIRECT, 0) > 0:

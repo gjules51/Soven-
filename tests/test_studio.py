@@ -156,8 +156,9 @@ class FakePoster:
         return {"tiktok", "instagram", "youtube"}
 
     def post(self, video, package, due_at=None, caption=None, title="",
-             youtube_category="24", only=None):
+             youtube_category="24", only=None, notify=()):
         self.calls.append(only)
+        self.notify = set(notify)
         return {s: ("error: You have already scheduled the maximum number of posts "
                     "YouTube allows in a day (3)." if s in self.refuse else f"id-{s}")
                 for s in only}
@@ -178,7 +179,7 @@ def test_averageklips_plans_its_share_of_a_full_day(tmp_path, monkeypatch):
     plan = analyst.plan(analyst.empty(), "post", None, False)
     assert plan.target == 20 and plan.done == 2   # always full volume
     assert plan.batch == 6                     # (20 - 2) over 3 runs left
-    assert plan.allowance == {"youtube": 0, "tiktok": 2}   # YouTube only direct now; 6 TikTok - 2 over 3 runs
+    assert plan.allowance == {"youtube": 0, "tiktok": 1}   # YouTube only direct now; 3 TikTok - 2 over 3 runs
     assert plan.extra["streamers_today"]["lacy"] == 2
     assert len(plan.slots) == 6 and all(plan.slots)
     test = analyst.plan(analyst.empty(), "post", None, True)
@@ -480,7 +481,7 @@ def test_plan_counts_direct_youtube_uploads(tmp_path, monkeypatch):
     analyst = ak.ClipAnalyst("averageklips", FakePoster(), limits, history,
                              tmp_path / "r.md", clock=lambda: NOON, direct=True)
     plan = analyst.plan(analyst.empty(), "post", None, False)
-    assert plan.allowance == {"youtube": 0, ak.DIRECT: 4, "tiktok": 2}   # 0, 10, 6 over 3 runs
+    assert plan.allowance == {"youtube": 0, ak.DIRECT: 4, "tiktok": 1}   # 0, 10, 3 over 3 runs
 
 
 def test_kick_stars_are_looked_up_and_get_a_week(monkeypatch):
