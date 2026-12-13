@@ -1,5 +1,5 @@
 """
-AVERAGEKLIPS (public name: NAME, "Sword & Scroll"): philosophy and mindset
+AVERAGEKLIPS (public name: NAME, "YourDailyMindEater"): philosophy and mindset
 Shorts (5 a day), original and narrated, about warrior-philosophers,
 philosopher-kings, Stoics and great thinkers; plus an in-depth YouTube video
 on one person's life on AVERAGEKLIPS_LONG_DAYS (default Wednesday and
@@ -82,7 +82,7 @@ WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 # The channel's public name (its files, secrets and workflow keep the id
 # "averageklips"). Change it here or with the AVERAGEKLIPS_NAME variable.
-NAME = os.getenv("AVERAGEKLIPS_NAME") or "Sword & Scroll"
+NAME = os.getenv("AVERAGEKLIPS_NAME") or "YourDailyMindEater"
 ABOUT = (f"{NAME}, a philosophy and mindset channel about warrior-philosophers, "
          "philosopher-kings, Stoics and great thinkers: how they lived, what they "
          "believed, what they did, and what a person today can learn from them")

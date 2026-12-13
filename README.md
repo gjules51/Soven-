@@ -108,7 +108,7 @@ operator that plans each run from the channel's own results, swaps in a spare
 when a video fails, stays under each platform's daily limit, and writes what it
 decided to an operations journal. The channels never share learning.
 
-| | **Sword & Scroll** (id `averageklips`) | **Lost Sheep** |
+| | **YourDailyMindEater** (id `averageklips`) | **Lost Sheep** |
 |---|---|---|
 | Goal | warrior-philosophers, philosopher-kings, Stoics and great thinkers: how they lived, their mindset, what they did, what to learn | meaningful Orthodox Christian content |
 | Per day | 5 Shorts (`AVERAGEKLIPS_DAILY_MIN/MAX`), + an in-depth 10-12 minute YouTube video on one person's life on Wed and Sat (`AVERAGEKLIPS_LONG_DAYS`) | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
