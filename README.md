@@ -30,7 +30,6 @@ SOVEN is an expandable personal AI companion and command system designed to coor
 Build an automated content-production system for:
 - Motivation and philosophy
 - Christianity and scripture
-- Streamer clips and commentary
 
 Initial target: 5–10 quality-controlled videos daily across supported platforms.
 
@@ -111,102 +110,45 @@ decided to an operations journal. The channels never share learning.
 
 | | **Averageklips** | **Lost Sheep** |
 |---|---|---|
-| Goal | high-volume discovery | meaningful Orthodox Christian content |
-| Per day | 20, always the top of `CLIPS_DAILY_MIN/MAX` (15–20), 7 batches | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
-| Research | most-viewed fresh Twitch/Kick clips from trending streamers and trending games (+ YouTube Gaming trends); at least a quarter from Kick when it has usable clips (`CLIPS_KICK_SHARE`) | the day's saint/readings/feast + subjects it discovers: Church Fathers, saints, scripture study, Christian philosophy, reflections; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
-| Production | hook in the kind that works, split screen with gameplay, word-by-word captions | script from the sources only (fact-checked and rewritten), voice, painted scenes, music |
-| Quality control | size, length, sound, black frames, hook text | fact-check again, no repeated titles, size, length, sound, black frames |
-| Publishing | TikTok, Instagram, YouTube Shorts (clips Buffer: 3 YouTube a day; with its own YouTube login, the rest uploaded directly, so every clip is on YouTube) | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
-| Learns | games, streamers, talking vs gameplay, platform, trending-streamer vs trending-game, length, hook kind, hour | format, opening kind, length, hour |
-| Workflow | *Streamer clips* | *Daily content* |
-| Journal / report | `stats/ops/averageklips.md`, `stats/clips-report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
-| End-of-day review | `stats/ops/averageklips-review.md` | `stats/ops/lost-sheep-review.md` |
+| Goal | philosophy and mindset: one sharp idea a video | meaningful Orthodox Christian content |
+| Per day | 5 (`AVERAGEKLIPS_DAILY_MIN/MAX`) | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
+| Research | Stoics, great thinkers, true stories, big ideas, discipline; grounded in verified quotes (Wikiquote, without its disputed/misattributed sections) and Wikipedia; searches the web for what is pulling views and for each subject; never repeats a subject within a year | the day's saint/readings/feast + subjects it discovers; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
+| Production | script from the sources only (every quote word for word), deep calm narrator, painted cinematic scenes, piano | script from the sources only (fact-checked and rewritten), voice, painted scenes, chant |
+| Quality control | exact quotes, no hype/advice it must not give, no repeated titles, size, length, sound, black frames | fact-check again, no repeated titles, size, length, sound, black frames |
+| Publishing | its own Buffer (TikTok, Instagram, YouTube) and, with its own YouTube login, YouTube directly | YouTube (scheduled) + TikTok, Instagram, Facebook (main Buffer) |
+| Learns | format, opening kind, length, hour + lessons from best vs worst posts | the same |
+| Workflow | *Averageklips* | *Daily content* |
+| Journal / report | `stats/ops/averageklips.md`, `stats/averageklips/report.md` | `stats/ops/lost-sheep.md`, `stats/lost-sheep/report.md` |
 
-Volume always stays at the top of each channel's range: views decide what
-gets made, not how much. Every night (*End-of-day review* workflow, 04:37
-UTC) each channel looks at which of the last 3 days' posts got views, per
-platform, and follows what's working the next day: Averageklips looks up the
-streamers whose clips beat the average first and ranks their new clips
-higher, and both channels' picks and hooks weigh recent results most. One pick and one hook a batch are always
-experiments, so each channel keeps finding new winners.
-
-    python -m soven.studio averageklips --list    # what it would post now
+    python -m soven.studio averageklips --list    # today's subjects
     python -m soven.studio lost-sheep --list
     python -m soven.studio agents                 # all ten agents
+    python -m soven.knowledge                     # what each channel has learned
 
-Kill switches: repository variables `CLIPS_PAUSED=1`, `SOVEN_CONTENT_PAUSED=1`.
+Kill switches: repository variables `AVERAGEKLIPS_PAUSED=1`, `SOVEN_CONTENT_PAUSED=1`.
 
-More Averageklips Shorts: Buffer takes only 3 YouTube posts a day. Add
-`CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
+### How the agents get smarter
+
+- **Web research** (`soven/web.py`): agents search the live web with Claude's
+  web search tool (uses `ANTHROPIC_API_KEY`). If that fails, they fall back to
+  Wikipedia search, and the journal records which route worked and why the
+  other failed. The tools are also registered in SOVEN's tool registry.
+- **Memory that survives** (`soven/knowledge.py`): GitHub wipes its machines
+  after every job, so each channel's knowledge lives in the repo
+  (`stats/knowledge/<channel>.jsonl`) and is saved at the end of each run:
+  lessons, research findings, and problems with the workaround that worked.
+- **Learning from results**: every two days, once 6 posts have stats, Claude
+  compares the channel's best and worst posts using the real numbers and
+  writes 2-4 lessons. Every later script is told them; a lesson that keeps
+  being confirmed gets stronger, and one the numbers contradict is replaced.
+- **Nightly review** (*End-of-day review*, 04:37 UTC): which formats and
+  openings beat the average, and what bigger channels like ours are doing.
+
+Tests run in their own *Tests* workflow on every push, so a failing test is
+flagged there and never stops a day's videos.
+
+More Averageklips Shorts on YouTube: Buffer takes only 3 YouTube posts a day.
+Add `CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
 `CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
-[docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and clips past
-the 3 go straight to YouTube.
-
-## Trading Desk (System 002) — day trading stocks on Alpaca
-
-`soven/trading/` tests and paper-trades intraday stock strategies.
-Targets: **3:1 reward:risk preferred, 2:1 good, never below 1.5:1** (the code
-refuses anything lower), and a 60% win-rate goal over 100+ trades.
-
-| Target | Breakeven win rate | Profit per trade at 60% wins |
-|-------:|-------------------:|-----------------------------:|
-| 1.5R   | 40.0%              | +0.50R                       |
-| 2R     | 33.3%              | +0.80R                       |
-| 3R     | 25.0%              | +1.40R                       |
-
-Bigger targets get hit less often, so expect the win rate to drop as the
-target rises. The backtest shows all three side by side.
-
-**Setup:** in GitHub, Settings > Secrets and variables > Actions, add
-`ALPACA_API_KEY_ID` and `ALPACA_API_SECRET_KEY` from your Alpaca *paper*
-account.
-
-1. **Backtest** — Actions > *Trading backtest* > Run. Downloads 5-minute bars
-   and prints a table per stock (all data, plus the last 30% held out).
-   Locally: `python -m soven.trading.fetch SPY QQQ --days 730` then
-   `python -m soven.trading.backtest data/bars/*.csv`.
-2. **Paper trade** — set the variable `SOVEN_TRADING_ENABLED=1` (and optionally
-   `SOVEN_TRADING_SYMBOLS`, `SOVEN_TRADING_REWARD_R`). Every weekday it trades
-   the opening-range breakout with bracket orders (stop + take-profit), at most
-   one trade per stock, 1% account risk per trade, stops for the day at −3%,
-   and closes everything by 3:00 pm New York. The log is attached to each run.
-
-Strategies (all tested at 1.5R, 2R and 3R; `+spy` = only trade with SPY's trend):
-- `orb`, `orb+spy` — opening-range breakout (first 30 min) with VWAP/volume filters
-- `gap-orb`, `gap-orb+spy` — the breakout only on stocks that gapped 1%+ on 1.5x
-  normal opening volume, in the gap's direction
-- `vwap-pullback`, `vwap-pullback+spy` — buy dips to a rising VWAP (sell rips
-  to a falling one)
-
-The report counts a "hit" only when the take-profit is reached (end-of-day
-exits are listed separately), and gives a luck check (t ≥ 2 means the average
-profit is unlikely to be chance). Fills in the backtest are pessimistic (next-bar entry, slippage, stop assumed
-first when a bar touches both, flat by the close).
-
-**Swing test** — Actions > *Trading backtest* > Run with mode `swing`. Daily bars, long
-only, trades held up to 15 days (`--max-hold`), stop 2x ATR, targets 1.5R/2R/3R:
-- `pullback` — uptrend (above 50- and 200-day averages) with a sharp 2-day dip (RSI(2) < 10)
-- `breakout` — close at a new 20-day high on 1.5x volume, above the 200-day average
-- `ema-bounce` — dip to a rising 20-day EMA that closes back above it
-- `+spy` versions only buy while SPY is above its 200-day average
-
-Locally: `python -m soven.trading.fetch --universe active100 --timeframe 1Day --days 2500 --out data/daily`
-then `python -m soven.trading.swing data/daily/*.csv --market data/daily/SPY.csv`.
-
-**Swing engine (stage 1)** — `swing_engine.py`, `swing_portfolio.py`,
-`swing_validate.py` and `swing_paper.py`: the RSI(2) pullback with the SPY
-filter, four exit rules (including Connors' original close-above-5-day-average
-exit), validation against a buy-any-day baseline, a $100k portfolio backtest
-and an end-of-day paper trader that holds overnight. Results and limitations:
-[docs/SWING_RESULTS.md](docs/SWING_RESULTS.md).
-
-**Swing research (stage 1b)** — `swing_research.py` compares portfolio selection
-methods (RSI, distance below the 5-day average, relative strength, low
-volatility, random, each with and without a correlation cap) and re-tests on
-every S&P 500 member since 2015 with point-in-time membership
-(`universes/sp500_membership.csv`). `swing_api_check.py` checks the Alpaca paper
-API. Actions > *Trading backtest* > modes `swing-research`, `paper-api-check`,
-`paper-dry-run`. Findings: [docs/SWING_PORTFOLIO_RESEARCH.md](docs/SWING_PORTFOLIO_RESEARCH.md).
-The swing paper trader sends no orders unless `SOVEN_SWING_SEND_ORDERS=1`.
-
-Orders only go to Alpaca's paper endpoint; live trading is not built in.
+[docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and every video
+goes straight to YouTube.

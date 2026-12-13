@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - music/tracks.txt
+      - music/*/tracks.txt
       - .github/workflows/fetch-music.yml
 
 permissions:

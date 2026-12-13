@@ -135,11 +135,12 @@ class Learned:
     proven recipe (soven/content/recipes.py) is followed instead."""
 
     def __init__(self, scored: list[dict], features=None, pick_keys=None,
-                 hook_styles=None, channel="averageklips"):
+                 hook_styles=None, channel="averageklips", today=None):
         from soven.content import recipes
 
         self.scored = scored
         self.channel = channel
+        self.today = today  # the day recency is measured from (default: today, UTC)
         self.recipe = recipes.recipe(channel)
         self.competitor_note = ""
         try:  # what bigger channels like this one do (soven/studio/competitors.py)
@@ -165,7 +166,7 @@ class Learned:
 
         if not self.scored:
             return {}
-        weights = [recency(v) for v in self.scored]
+        weights = [recency(v, self.today) for v in self.scored]
         overall = (sum(w * v["score"] for w, v in zip(weights, self.scored))
                    / max(sum(weights), 1e-9)) or 1e-9
         groups = {}

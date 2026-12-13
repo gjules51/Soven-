@@ -60,13 +60,14 @@ class ContentPipeline:
         output_dir=OUTPUT_DIR,
         insights="",
         hook_styles=None,
+        writer=None,
     ):
         # From soven.content.performance: what worked before, and which
         # kind of opening line each of today's Shorts should try.
         self.insights = insights
         self.hook_styles = list(hook_styles or [])
         self.calendar = calendar or OrthodoxCalendar()
-        self.writer = ScriptWriter(router)
+        self.writer = writer or ScriptWriter(router)
         self.safety = safety or ContentSafety()
         self.output_dir = Path(output_dir)
 

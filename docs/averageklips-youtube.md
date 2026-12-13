@@ -1,8 +1,9 @@
 # More Averageklips Shorts: direct YouTube uploads
 
 Buffer posts only 3 YouTube Shorts a day. With these three GitHub secrets,
-every clip after those 3 is uploaded straight to the Averageklips YouTube
-channel, at the same go-live time as on TikTok and Instagram:
+every Averageklips video is uploaded straight to its YouTube channel
+(scheduled to go live through the day) and Buffer posts only to TikTok and
+Instagram:
 
     CLIPS_YOUTUBE_CLIENT_ID
     CLIPS_YOUTUBE_CLIENT_SECRET
@@ -21,9 +22,9 @@ channel, at the same go-live time as on TikTok and Instagram:
 4. Put the Client ID and Client secret in the GitHub secrets
    `CLIPS_YOUTUBE_CLIENT_ID` and `CLIPS_YOUTUBE_CLIENT_SECRET`.
 
-YouTube's API allows about 100 uploads a day per project, so every clip
-goes to YouTube: the first 3 through Buffer, the rest directly (up to 20 a
-day; change with CLIPS_DAILY_CAPS, e.g. youtube_api=25).
+YouTube's default API quota covers at least 6 uploads a day per project, more
+than the channel's 5 (change with the AVERAGEKLIPS_DAILY_CAPS variable,
+e.g. youtube=8, after raising the quota).
 
 ## 2. Refresh token (GitHub, no terminal)
 
@@ -47,8 +48,8 @@ the logs.
 
 ## After that
 
-- The next Streamer clips run checks the login.
-- Direct uploads show up as "direct" lines in `stats/ops/averageklips.md`
+- The next Averageklips run checks the login.
+- Uploads show up as "youtube" results in `stats/ops/averageklips.md`
   and in the Actions log.
 - When the day's quota runs out, direct uploads stop until the next day.
   TikTok and Instagram keep posting.

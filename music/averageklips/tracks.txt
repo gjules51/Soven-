@@ -1,0 +1,6 @@
+# Averageklips' own background music: calm piano, public domain recordings
+# from Wikimedia Commons (Musopen), so no credit is needed. One per line:
+#   file name | license | download link
+# Run the "Fetch music" workflow on GitHub after adding a line. Add more
+# tracks so the day's videos don't all share one.
+Satie - Gymnopedie No 1 - Musopen.ogg | Public domain | https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg

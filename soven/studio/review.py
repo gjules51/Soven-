@@ -8,13 +8,12 @@ collect views and follows what is getting them:
 
     - views per post, per platform (TikTok, Instagram, YouTube via Buffer)
     - the best and worst posts
-    - what is trending up: the streamers, games, kinds of clip, formats and
-      kinds of opening whose posts beat the channel's average
+    - what is trending up: the formats, kinds of opening and lengths whose
+      posts beat the channel's average
 
-The winners are saved to stats/ops/<channel>-focus.json. The next day's
-Averageklips runs look up the winning streamers first and rank their new
-clips higher (soven/content/clips.py); both channels' picks and hooks also
-lean on recent results more than old ones (soven/content/clip_learning.py).
+The winners are saved to stats/ops/<channel>-focus.json, and both channels'
+picks and openings lean on recent results more than old ones
+(soven/content/clip_learning.py).
 Written to stats/ops/<channel>-review.md (newest first).
 
     python -m soven.studio.review                 # both channels
@@ -36,8 +35,8 @@ FOCUS_STREAMERS = 8
 
 CHANNELS = {
     # channel: (history file, min env, max env, defaults, Buffer key env)
-    "averageklips": ("clips.jsonl", "CLIPS_DAILY_MIN", "CLIPS_DAILY_MAX", (15, 20),
-                     "BUFFER_CLIPS_API_KEY"),
+    "averageklips": ("averageklips/videos.jsonl", "AVERAGEKLIPS_DAILY_MIN",
+                     "AVERAGEKLIPS_DAILY_MAX", (5, 5), "BUFFER_CLIPS_API_KEY"),
     "lost-sheep": ("videos.jsonl", "LOST_SHEEP_DAILY_MIN", "LOST_SHEEP_DAILY_MAX", (5, 5),
                    "BUFFER_API_KEY"),
 }
@@ -82,8 +81,7 @@ def views_of(entry: dict, metrics: dict) -> tuple[int, dict]:
 
 
 TRAITS = {
-    "averageklips": [("streamer", "Streamers"), ("game", "Games"), ("kind", "Talking vs gameplay"),
-                     ("hook_style", "Hook kinds"), ("length", "Lengths"), ("platform", "Source")],
+    "averageklips": [("angle", "Formats"), ("hook_style", "Opening kinds"), ("length", "Lengths")],
     "lost-sheep": [("angle", "Formats"), ("hook_style", "Opening kinds"), ("length", "Lengths")],
 }
 
@@ -197,8 +195,7 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
         following = ["- Nothing to follow yet: no stats for those days."]
     elif not following:
         following = ["- Nothing clearly beat the average yet; " + (
-            "picks stay on the freshest, most-viewed clips." if channel == "averageklips"
-            else "the research agent keeps rotating formats and subjects.")]
+            "the research agent keeps rotating formats and subjects.")]
     shown = [(today - timedelta(days=n)).isoformat() for n in range(0, 7)]
     section = [f"## {today.isoformat()} (reviewed {datetime.now(timezone.utc):%H:%M} UTC)", "",
                f"**Tomorrow ({tomorrow}): {target} posts (full volume).** "
@@ -273,8 +270,8 @@ def run(channel: str, today: date_type | None = None) -> dict | None:
     result = review(channel, history, metrics, today)
     focus = result["focus"]
     print(f"[{channel}] tomorrow: {result['target']} posts; average {result['average']:,.0f} "
-          f"views a post; following streamers: "
-          + (", ".join(s["login"] for s in focus["streamers"]) or "none yet"))
+          f"views a post; following formats: "
+          + (", ".join(focus.get("angle") or []) or "none yet"))
     return result
 
 

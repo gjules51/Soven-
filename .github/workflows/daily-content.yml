@@ -76,8 +76,8 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-voice-v1
 
-      - name: Run tests
-        run: python -m pytest -q
+      # Tests run in their own workflow (tests.yml), so a broken test is
+      # flagged there and never stops the day's videos.
 
       - name: Make and upload today's videos
         env:

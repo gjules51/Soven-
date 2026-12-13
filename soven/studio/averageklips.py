@@ -1,376 +1,792 @@
 """
-AVERAGEKLIPS: high-volume streamer clips (20 a day).
+AVERAGEKLIPS: philosophy and mindset Shorts (5 a day), original and narrated.
 
-    research    ClipScout: the most-viewed fresh clips from streamers live
-                right now and from the games everyone is watching (Twitch,
-                Kick; YouTube Gaming trends add names), ranked by what has
-                worked on this account, max CLIPS_MAX_PER_STREAMER a day
-    production  ClipEditor: hook (Claude, in the kind that works), vertical
-                split-screen with gameplay below, word-by-word captions
-    quality     ClipInspector: size, length, sound, black frames, hook text
-    publishing  ClipPublisher: TikTok, Instagram, YouTube Shorts through the
-                clips Buffer account, spread through the day, under each
-                platform's daily limit (YouTube: 3 through Buffer). With a
-                YouTube login for the channel (CLIPS_YOUTUBE_REFRESH_TOKEN),
-                clips past Buffer's 3 go straight to YouTube, so every
-                clip is on YouTube (youtube_api=20 a day)
-    analytics   ClipAnalyst: views and watch time from Buffer, how many a
-                day (CLIPS_DAILY_MIN..CLIPS_DAILY_MAX), report
+    research    ThinkerResearcher: picks one sharp idea per video from the
+                Stoics and other great thinkers, true stories from their
+                lives, and big ideas (memento mori, amor fati...). Grounds
+                each in real text: the person's verified quotes (Wikiquote,
+                without its disputed and misattributed sections) and the
+                Wikipedia article. When the backlog runs low it searches
+                the web for what philosophy and mindset videos are pulling
+                views now and proposes new subjects; never repeats one
+                within a year.
+    production  MindsetMaker: searches the web for each subject (Claude web
+                search, Wikipedia as backup), then Claude writes from the
+                sources only; voice, painted cinematic scenes, music, video
+    quality     MindsetInspector: every quote word for word in the verified
+                quotes, no hype or advice the channel must not give, no
+                repeated titles, and the video itself (size, length, sound,
+                black frames)
+    publishing  the same publisher as Lost Sheep, on Averageklips' own
+                accounts: its Buffer (BUFFER_CLIPS_API_KEY: TikTok,
+                Instagram, YouTube) and, with its own YouTube login
+                (CLIPS_YOUTUBE_REFRESH_TOKEN), YouTube directly
+    analytics   MindsetAnalyst: views and watch time per format and opening,
+                how many a day (AVERAGEKLIPS_DAILY_MIN..MAX), the report,
+                and lessons distilled from the best vs worst posts that every
+                later script is told (stats/knowledge/averageklips.jsonl)
 
-Runs in batches (CLIPS_BATCH_HOURS_UTC, default 11,13,...,22): each batch makes
-its share of what's left of the day's target, so clips are fresh.
-
-    python -m soven.studio averageklips            # this batch
-    python -m soven.studio averageklips --list     # show the picks only
+    python -m soven.studio averageklips            # today's videos
+    python -m soven.studio averageklips --list     # show today's subjects
     python -m soven.studio averageklips --build    # make videos, don't post
-    python -m soven.studio averageklips --now      # post 3 right away (test)
+    python -m soven.studio averageklips --now      # post 1 right away (test)
+
+Pause: repository variable AVERAGEKLIPS_PAUSED=1.
 """
 
 import json
 import os
 import re
-from collections import Counter
-from dataclasses import asdict
-from datetime import datetime, timedelta, timezone
+from datetime import date as date_type, datetime, timezone
 from pathlib import Path
 
-from soven.content import clip_learning, clips
-from soven.studio.core import (
-    AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
-    PublishingAgent, QualityAgent, ResearchAgent, Verdict, OPS_DIR, batch_size,
-    batches_left, env_int, is_limit_error, parse_window, spread_slots,
-)
+from soven.content import clip_learning, performance
+from soven.content.orthodox_calendar import CalendarDay, Reading
+from soven.knowledge import Knowledge
 from soven.studio import review
+from soven.studio.core import (
+    PROJECT_ROOT, AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
+    QualityAgent, ResearchAgent, Verdict, OPS_DIR, env_int,
+)
+from soven.studio.lost_sheep import LostSheepPublisher, length_bucket, spread_hours
 from soven.studio.quality import video_problems
+from soven.studio.research import (
+    SourceMissing, _append, _read, choose_pillars, is_new, subject_key,
+)
+from soven.web import WebResearcher, is_real, web_off, wikipedia_search
 
 CHANNEL = "averageklips"
-# Buffer refuses a 4th YouTube post in a day. Direct uploads: YouTube's API
-# gives each project ~100 uploads a day now, so the cap is the day's volume
-# (every clip goes to YouTube: the first 3 through Buffer, the rest direct).
-# TikTok refuses posts for 24 hours when too many come through apps in a
-# day (15 + 4 did it): stay well under with 6 (also lets a shadow-banned account recover).
-DEFAULT_CAPS = {"youtube": 3, "youtube_api": 20, "tiktok": 6}
-DIRECT = "youtube_api"  # results/posts key for direct YouTube uploads
-# Matches the cron in streamer-clips.yml.
-BATCH_HOURS = "11,13,15,17,19,21,22"
-YOUTUBE_PREFIX = "CLIPS_"  # CLIPS_YOUTUBE_REFRESH_TOKEN etc.
-NOW_TEST_COUNT = 3
+FOLDER = PROJECT_ROOT / "stats" / CHANNEL
+HISTORY = FOLDER / "videos.jsonl"
+LEDGER = FOLDER / "topics.jsonl"
+BACKLOG = FOLDER / "backlog.jsonl"
+REPORT = FOLDER / "report.md"
+WORK = PROJECT_ROOT / "data" / CHANNEL
+MUSIC_DIR = PROJECT_ROOT / "music" / CHANNEL
+YOUTUBE_PREFIX = "CLIPS_"          # the channel's own YouTube login secrets
+
+DEFAULT_CAPS = {"youtube": 6}      # YouTube API uploads a day (10,000-unit quota)
+BACKLOG_LOW = 15
+MIN_SOURCE_CHARS = 400
+MAX_QUOTE_CHARS = 5000
+
+ABOUT = ("Averageklips, a philosophy and mindset channel of short vertical videos "
+         "(Stoicism, great thinkers, true stories, one sharp idea a video)")
+
+PILLARS = {
+    "stoic": {
+        "label": "Stoic lesson",
+        "brief": "Teach ONE idea from the Stoic in the subject: who they were in a "
+                 "sentence, what they taught, and exactly how to use it today."},
+    "thinker": {
+        "label": "Great thinker",
+        "brief": "Teach ONE idea from the thinker in the subject, made clear in plain "
+                 "words: what they meant, why it is hard, and what it changes in a "
+                 "person's life today."},
+    "idea": {
+        "label": "Big idea",
+        "brief": "Explain the idea in the subject: where it comes from, what it really "
+                 "means (not the cliché version), and one way to live it today."},
+    "story": {
+        "label": "True story",
+        "brief": "Tell the true story in the subject as a story: open in its most "
+                 "dramatic moment, then what happened, then the lesson it teaches."},
+    "discipline": {
+        "label": "Discipline and habits",
+        "brief": "Teach the discipline or habit in the subject as its source describes "
+                 "it: what it is, why it works, and one small way to start today."},
+}
+
+HOOK_STYLES = {
+    "bold truth": "open with a hard, true statement about the viewer's life",
+    "story moment": "open in the middle of the most dramatic moment of the story",
+    "question": "open with a short question the video answers",
+    "quote first": "open with the thinker's real words, copied from the quotes",
+    "surprising fact": "open with a true, little-known fact from the sources",
+}
+
+FEATURES = {
+    "angle": "Formats",
+    "hook_style": "Kinds of opening",
+    "length": "Video length",
+    "hour": "Posting hour (UTC)",
+}
+
+# Starting catalogue: (pillar, title, Wikipedia article, Wikiquote page).
+CATALOG = [
+    ("stoic", "Marcus Aurelius: the obstacle is the way", "Meditations", "Marcus Aurelius"),
+    ("stoic", "Epictetus: some things are up to you, some are not",
+     "Discourses of Epictetus", "Epictetus"),
+    ("stoic", "Seneca: we suffer more in imagination than in reality",
+     "Epistulae Morales ad Lucilium", "Seneca the Younger"),
+    ("stoic", "Seneca on the shortness of life", "De Brevitate Vitae", "Seneca the Younger"),
+    ("stoic", "Zeno lost everything in a shipwreck and found philosophy",
+     "Zeno of Citium", "Zeno of Citium"),
+    ("stoic", "The Enchiridion: a manual for hard days", "Enchiridion of Epictetus", "Epictetus"),
+    ("stoic", "Musonius Rufus: practice beats theory", "Gaius Musonius Rufus", "Musonius Rufus"),
+    ("stoic", "Cato the Younger: the man who would not bend", "Cato the Younger",
+     "Cato the Younger"),
+    ("thinker", "Nietzsche: become who you are", "Friedrich Nietzsche", "Friedrich Nietzsche"),
+    ("thinker", "Schopenhauer on why we are never satisfied", "Arthur Schopenhauer",
+     "Arthur Schopenhauer"),
+    ("thinker", "Aristotle: you become what you repeatedly do", "Nicomachean Ethics", "Aristotle"),
+    ("thinker", "Socrates: the unexamined life", "Socrates", "Socrates"),
+    ("thinker", "Lao Tzu and the strength of water", "Tao Te Ching", "Laozi"),
+    ("thinker", "Confucius on learning and reflecting", "Analects", "Confucius"),
+    ("thinker", "Musashi's rules for walking alone", "Dokkōdō", "Miyamoto Musashi"),
+    ("thinker", "Sun Tzu: win before the battle starts", "The Art of War", "Sun Tzu"),
+    ("thinker", "Kierkegaard: anxiety is the dizziness of freedom", "The Concept of Anxiety",
+     "Søren Kierkegaard"),
+    ("thinker", "Camus: one must imagine Sisyphus happy", "The Myth of Sisyphus", "Albert Camus"),
+    ("thinker", "Pascal: the trouble with sitting quietly in a room", "Pensées", "Blaise Pascal"),
+    ("thinker", "Emerson on trusting yourself", "Self-Reliance", "Ralph Waldo Emerson"),
+    ("thinker", "Thoreau: why he went to the woods", "Walden", "Henry David Thoreau"),
+    ("thinker", "Epicurus: what you actually need to be happy", "Epicurus", "Epicurus"),
+    ("thinker", "Heraclitus: you never step in the same river twice", "Heraclitus", "Heraclitus"),
+    ("thinker", "Plato's cave: are you seeing shadows?", "Allegory of the cave", "Plato"),
+    ("idea", "Memento mori: remember you will die", "Memento mori", ""),
+    ("idea", "Amor fati: love your fate", "Amor fati", "Friedrich Nietzsche"),
+    ("idea", "The hedonic treadmill: why more never feels like enough", "Hedonic treadmill", ""),
+    ("idea", "Eudaimonia: what the Greeks meant by a good life", "Eudaimonia", "Aristotle"),
+    ("idea", "Wu wei: the power of not forcing it", "Wu wei", "Laozi"),
+    ("idea", "The ship of Theseus: are you still the same person?", "Ship of Theseus", ""),
+    ("idea", "The sunk cost trap", "Sunk cost", ""),
+    ("idea", "Stoic virtue: the only thing that is truly yours", "Stoicism", "Epictetus"),
+    ("story", "Diogenes tells Alexander the Great to move out of his sun",
+     "Diogenes", "Diogenes of Sinope"),
+    ("story", "The trial and death of Socrates", "Trial of Socrates", "Socrates"),
+    ("story", "Epictetus was born a slave", "Epictetus", "Epictetus"),
+    ("story", "Seneca's eight years of exile", "Seneca the Younger", "Seneca the Younger"),
+    ("story", "Marcus Aurelius ruled through a plague", "Antonine Plague", "Marcus Aurelius"),
+    ("story", "Stockdale: seven years as a prisoner of war", "James Stockdale", "James Stockdale"),
+    ("story", "Boethius wrote his greatest book waiting for execution",
+     "The Consolation of Philosophy", "Boethius"),
+    ("story", "Viktor Frankl and the last human freedom", "Man's Search for Meaning",
+     "Viktor Frankl"),
+    ("story", "Musashi's sixty duels", "Miyamoto Musashi", "Miyamoto Musashi"),
+    ("story", "Cincinnatus gave up absolute power and went back to his farm", "Cincinnatus", ""),
+    ("discipline", "Benjamin Franklin's thirteen virtues", "The Autobiography of Benjamin Franklin",
+     "Benjamin Franklin"),
+    ("discipline", "The Spartan training of the agoge", "Agoge", ""),
+    ("discipline", "Kaizen: one small improvement a day", "Kaizen", ""),
+    ("discipline", "Hagakure: the way of the samurai", "Hagakure", "Yamamoto Tsunetomo"),
+    ("discipline", "Bushido's code of conduct", "Bushido", ""),
+]
+
+VISUAL_STYLE = (
+    "Cinematic painted digital art, dark and moody with dramatic chiaroscuro light: "
+    "deep blacks, stormy blues and warm gold highlights. Ancient Greek, Roman, "
+    "Japanese or old-world settings when the story has them; marble statues, lone "
+    "figures on cliffs, candlelit studies, stormy seas, mountains at dawn. Serious, "
+    "timeless and powerful, never cheesy. Historical figures look like their "
+    "classical busts and portraits. No gore. No text, letters, words or watermarks "
+    "anywhere in the image."
+)
+
+VOICE = (
+    "Voice: a deep, calm, masculine narrator for a philosophy channel, like a wise "
+    "mentor speaking to one person late at night. Tone: grounded, steady and "
+    "serious, quietly intense, never shouting, hyped or preachy. Pacing: measured, "
+    "with short pauses after key lines so they land. Pronounce the names of "
+    "thinkers and places carefully (Epictetus, Seneca, Nietzsche, Musashi)."
+)
+
+BASE_TAGS = ["philosophy", "stoicism", "mindset"]
+DISCLOSURE = ("This video was made with the help of AI. Quotes are checked word for word "
+              "against Wikiquote; facts come from the sources researched for it.")
+
+# Things this channel never says, whatever the results reward.
+BLOCKED = [
+    (r"\b(sigma|alpha male|beta male)\b", "hustle-culture labels"),
+    (r"\bget rich\b|\bguaranteed (income|results|success)\b", "money or success promises"),
+    (r"\b(cure|cures|treat|treats) (your )?(depression|anxiety|adhd)\b", "medical claims"),
+    (r"\b(women|men) are (all|just)\b", "contempt for a group"),
+]
 
 
-def _today_entries(history, day_iso: str) -> list[dict]:
-    return [e for e in history
-            if (e.get("day") or e.get("date")) == day_iso and e.get("posts")]
+# ---------- the script ----------
+
+def rejected_note(problems) -> str:
+    if not problems:
+        return ""
+    lines = "\n".join(f"- {p}" for p in problems)
+    return ("\nYOUR LAST DRAFT WAS REJECTED FOR:\n" + lines + "\n"
+            "Write a new draft that fixes this. A 'scripture quote' problem means the\n"
+            "quote was not copied exactly from QUOTES: copy it character for\n"
+            "character, or leave scripture_quote empty and paraphrase instead.\n")
 
 
-class ClipScout(ResearchAgent):
-    summary = ("Finds the most-viewed fresh clips from trending streamers and "
-               "trending games on Twitch and Kick, ranked by what works here.")
+def earlier_note(earlier) -> str:
+    if not earlier:
+        return ""
+    lines = "\n".join(f"- \"{e.get('title', '')}\" (opening: \"{e.get('hook', '')}\")"
+                      for e in earlier)
+    return ("\nALREADY MADE TODAY (do not repeat)\n" + lines + "\n"
+            "This video needs a different idea, title and opening line.\n")
+
+
+def build_prompt(day: CalendarDay, fmt="short", angle="idea", earlier=None, rejected=None,
+                 insights="", hook_style="", brief="") -> str:
+    quotes = "\n\n".join(f"[{r.reference}]\n{r.text}" for r in day.readings) \
+        or "(none: do not quote anyone; paraphrase)"
+    sources = "\n\n".join(f"{s['title']}:\n{s['story']}" for s in day.stories)[:9000] \
+        or "(none provided)"
+    style = (f"- Opening style for this video: {hook_style}, that is "
+             f"{HOOK_STYLES[hook_style]}. It must still be true.\n"
+             if hook_style in HOOK_STYLES else "")
+    return f"""You write scripts for {ABOUT}. The audience wants to think
+clearly, get disciplined and live better. Date: {day.date}.
+
+TASK
+Write one 45-60 second vertical video script. {brief or PILLARS.get(angle, {}).get("brief", "")}
+{earlier_note(earlier)}{rejected_note(rejected)}
+SUBJECT
+{day.title}
+
+QUOTES (verified; the ONLY place a quote may come from)
+{quotes}
+
+SOURCES (facts, dates and stories may come only from here)
+{sources}
+
+RULES
+- Never invent a quote, story, date or statistic. Famous lines you remember
+  are often fake: quote ONLY words that appear in QUOTES, character for
+  character; otherwise paraphrase ("Seneca wrote that...").
+- scripture_quote: one or two sentences copied exactly from QUOTES (this
+  channel uses the field for the thinker's quote), or an empty string.
+- scripture_reference: who said it and where, e.g. "Seneca, Letters to Lucilius".
+- Speak to the viewer's real life: work, discipline, fear, anger, loss,
+  purpose. One idea, made sharp, then one thing to do or think about today.
+- No hype or hustle clichés ("grind", "sigma", "alpha"), no promises of
+  money or success, no medical, legal or money advice, no contempt for any
+  group of people.
+- hook: one short opening line, under 12 words, that makes people stay.
+{style}- narration: 110-160 words, spoken aloud, plain sentences, no headings or
+  stage directions. The hook is spoken first and the narration carries on
+  from it, so never repeat the hook or say the same point twice. Ask any
+  question only once, then answer it. End on a line worth rewatching.
+- title: under 70 characters, honest, no clickbait. description: 2-3 sentences.
+- tags: 5-8 lowercase tags without '#'.
+- icon_subject: the thinker's name (for pictures of their statue or portrait),
+  or the idea's name if there is no person.
+- visual_keywords: 4-6 short stock-footage searches that fit the narration
+  (for example "stormy sea", "marble statue", "man walking alone at dawn").
+- scenes: 5-6 picture descriptions in the same order as the narration, each
+  showing exactly what is being said at that moment (who, where, doing
+  what), in one or two sentences. No text or words in the pictures.
+
+{insights}
+Reply with ONLY a JSON object with keys:
+title, hook, narration, scripture_quote, scripture_reference,
+description, tags, icon_subject, visual_keywords, scenes
+"""
+
+
+# ---------- research ----------
+
+def discovery_prompt(covered: list[str], count: int, trending: str, knowledge: str) -> str:
+    lines = "\n".join(f"- {t}" for t in covered[-150:]) or "- (nothing yet)"
+    kinds = "\n".join(f"- {p}: {v['label']}" for p, v in PILLARS.items())
+    return f"""You research subjects for {ABOUT}.
+
+Propose {count} NEW subjects. Each is ONE idea, person or true story, specific
+enough for a 45-60 second video, with real depth (not generic motivation).
+Mix well-known thinkers with less-known ones that have a strong story.
+
+Kinds of subject:
+{kinds}
+
+WHAT IS PULLING VIEWS NOW (from a web search; lean toward these when they
+are true and have depth, never copy a video):
+{trending or "- (no web results this time)"}
+
+{knowledge}
+
+ALREADY COVERED (do not repeat these or anything close to them):
+{lines}
+
+Each subject needs real sources:
+- "wiki": the exact title of an English Wikipedia article about it
+- "quotes": the exact title of the English Wikiquote page of the person
+  (or work) whose words fit, or "" if there is none
+Do not invent page titles you are not sure of.
+
+Reply with ONLY a JSON array of objects with keys: pillar, title, why, wiki, quotes
+"""
+
+
+def parse_subjects(text: str) -> list[dict]:
+    match = re.search(r"\[.*\]", text or "", re.DOTALL)
+    if not match or not is_real(text):
+        return []
+    try:
+        raw = json.loads(match.group(0))
+    except ValueError:
+        return []
+    found = []
+    for entry in raw if isinstance(raw, list) else []:
+        if not isinstance(entry, dict):
+            continue
+        pillar = str(entry.get("pillar", "")).strip().lower()
+        title = str(entry.get("title", "")).strip()
+        wiki = str(entry.get("wiki") or "").strip()
+        if pillar in PILLARS and title and len(title) <= 120 and wiki:
+            found.append({"pillar": pillar, "title": title, "wiki": wiki,
+                          "quotes": str(entry.get("quotes") or "").strip(),
+                          "why": str(entry.get("why", ""))[:300], "found_by": "research"})
+    return found
+
+
+class ThinkerResearcher(ResearchAgent):
+    summary = ("Finds one sharp idea per video (Stoics, great thinkers, true stories, "
+               "big ideas), grounded in verified quotes and Wikipedia; never repeats.")
+
+    def __init__(self, channel=CHANNEL, router=None, web=None, knowledge=None,
+                 ledger=LEDGER, backlog=BACKLOG):
+        super().__init__(channel)
+        self.router = router
+        self.web = web or WebResearcher()
+        self.knowledge = knowledge or Knowledge(channel)
+        self.ledger_path, self.backlog_path = Path(ledger), Path(backlog)
+        self.network_failures = 0
+
+    def ledger(self) -> list[dict]:
+        return _read(self.ledger_path)
+
+    def remember(self, subject: dict, day: date_type, status: str = "posted") -> None:
+        _append(self.ledger_path, {"date": day.isoformat(), "status": status,
+                                   "pillar": subject.get("pillar", ""),
+                                   "title": subject.get("title", ""),
+                                   "key": subject_key(subject),
+                                   "wiki": subject.get("wiki", ""),
+                                   "quotes": subject.get("quotes", "")})
+
+    def waiting(self, day: date_type) -> list[dict]:
+        ledger = self.ledger()
+        catalogue = [{"pillar": p, "title": t, "wiki": w, "quotes": q, "found_by": "catalogue"}
+                     for p, t, w, q in CATALOG]
+        seen, out = set(), []
+        for subject in _read(self.backlog_path) + catalogue:
+            key = subject_key(subject)
+            if key in seen or not is_new(subject, ledger, day):
+                continue
+            seen.add(key)
+            out.append(subject)
+        return out
+
+    def trending(self, plan) -> str:
+        """What philosophy and mindset Shorts are getting views right now."""
+
+        finding = self.web.search(
+            "Which philosophy, Stoicism and mindset topics, thinkers and video formats "
+            "are getting the most views on YouTube Shorts and TikTok right now? List "
+            "specific subjects and what makes those videos work, briefly.")
+        for failure in finding.tried:
+            plan.journal.note("research", detail=f"web search workaround: {failure}")
+        if finding.ok:
+            plan.journal.note("research", detail=f"trends found via {finding.route}")
+            self.knowledge.add("finding", "Trending now: " + finding.text[:380],
+                               source=", ".join(finding.links[:3]))
+        return finding.note(2000)
+
+    def discover_more(self, day: date_type, plan, count: int = 15) -> int:
+        if self.router is None:
+            return 0
+        covered = [r["title"] for r in self.ledger()] + [s["title"] for s in self.waiting(day)]
+        prompt = discovery_prompt(covered, count, self.trending(plan), self.knowledge.note())
+        try:
+            reply = self.router.route("research", prompt)
+        except Exception as error:
+            plan.journal.note("research", detail=f"subject discovery failed: {error}")
+            return 0
+        added, ledger = 0, self.ledger()
+        known = {subject_key(s) for s in _read(self.backlog_path)}
+        for subject in parse_subjects(reply):
+            if subject_key(subject) in known or not is_new(subject, ledger, day):
+                continue
+            known.add(subject_key(subject))
+            _append(self.backlog_path, {**subject, "added": day.isoformat()})
+            added += 1
+        return added
+
+    def source_pack(self, subject: dict, day: date_type) -> CalendarDay:
+        """Verified quotes (as 'readings', so the quote check uses them) and
+        the Wikipedia article. A missing article is looked up by search
+        before the subject is given up."""
+
+        readings, stories = [], []
+        if subject.get("quotes"):
+            quotes = self.web.wikiquote(subject["quotes"], MAX_QUOTE_CHARS)
+            if quotes:
+                readings.append(Reading(f"{subject['quotes']} (Wikiquote)", quotes, "Wikiquote"))
+        article = self.web.wikipedia(subject["wiki"]) if subject.get("wiki") else ""
+        if not article and not web_off():
+            # Workaround: the page title was wrong; search Wikipedia for the subject.
+            found = wikipedia_search(subject["title"], self.web.fetch_json)
+            if len(found.text) >= MIN_SOURCE_CHARS:
+                article = found.text
+                self.knowledge.add("workaround", "When a Wikipedia title is wrong, searching "
+                                   "Wikipedia for the subject finds usable sources.")
+        if len(article) >= MIN_SOURCE_CHARS:
+            stories.append({"title": subject.get("wiki") or subject["title"], "story": article})
+        if not stories:
+            raise SourceMissing("no Wikipedia article with enough text")
+        return CalendarDay(date=day.isoformat(), title=subject["title"],
+                           feast_level="research", readings=readings, stories=stories)
 
     def discover(self, count, learned, plan):
-        sources = clips.default_sources()
-        if not sources:
-            raise RuntimeError("No clip sources: add TWITCH_CLIENT_ID/TWITCH_CLIENT_SECRET "
-                               "or allow Kick in CLIPS_SOURCES.")
-        posted = clips.load_posted()
-        today = plan.extra.get("streamers_today", Counter())
-        per_streamer = env_int("CLIPS_MAX_PER_STREAMER", 2)
-        picks = clips.pick_clips(sources, count + len(today), posted,
-                                 trend_names=clips.youtube_trend_names(),
-                                 learned=learned)
-        items = []
-        for clip in picks:
-            if today[clip.broadcaster_login.lower()] >= per_streamer:
+        day = plan.day
+        pillars = choose_pillars(learned, plan.batch or count, day, False, PILLARS)
+        plan.journal.note("research", detail="formats today: " + ", ".join(pillars))
+        waiting = self.waiting(day)
+        if sum(1 for s in waiting if s.get("found_by") == "research") < BACKLOG_LOW \
+                and plan.mode != "list":
+            added = self.discover_more(day, plan)
+            plan.journal.note("research", detail=f"{added} new subjects found")
+            waiting = self.waiting(day)
+
+        items, used = [], set()
+        for pillar in pillars:
+            item = self._item(pillar, waiting, used, day, plan)
+            if item:
+                items.append(item)
+        # Spares, any format, in case one fails; then any subject at all.
+        for pillar in list(PILLARS) * 2:
+            if len(items) >= count:
+                break
+            item = self._item(pillar, waiting, used, day, plan)
+            if item:
+                items.append(item)
+        return items
+
+    def _item(self, pillar, waiting, used, day, plan):
+        for subject in waiting:
+            key = subject_key(subject)
+            if subject["pillar"] != pillar or key in used:
                 continue
-            kind = clips.clip_kind(clip)
-            items.append(Item(clip.id, clip, clip_learning.traits(clip, kind), {
-                "kind": kind,
-                "label": f"{clip.site} {clip.broadcaster} ({clip.game}) {clip.views:,} views, "
-                         f"{clip.seconds:.0f}s, via {clip.origin}: {clip.title} {clip.url}"}))
-        return items[:count]
+            if self.network_failures >= 3:
+                return None
+            used.add(key)
+            try:
+                pack = self.source_pack(subject, day)
+            except SourceMissing as error:
+                if plan.mode != "list":
+                    self.remember(subject, day, "unusable")
+                plan.journal.note("research", detail=f"dropped \"{subject['title']}\": {error}")
+                continue
+            except Exception as error:
+                self.network_failures += 1
+                if self.network_failures == 3:
+                    plan.journal.attention(f"Wikipedia/Wikiquote unreachable ({error}); "
+                                           "fewer subjects this run.")
+                continue
+            slug = re.sub(r"[^a-z0-9]+", "-", subject["title"].lower()).strip("-")[:40]
+            return Item(f"{slug}-{day.isoformat()}", subject, {"angle": pillar},
+                        {"pack": pack, "brief": PILLARS[pillar]["brief"], "angle": pillar,
+                         "label": f"{PILLARS[pillar]['label']}: {subject['title']} "
+                                  f"({subject.get('found_by')})"})
+        return None
 
 
-class ClipEditor(ProductionAgent):
-    summary = "Makes the vertical split-screen video with a hook and word-by-word captions."
+# ---------- production ----------
 
-    def __init__(self, channel):
+class MindsetMaker(ProductionAgent):
+    summary = ("Researches the subject on the web, writes from the sources only "
+               "(quotes checked, rewritten when blocked), then voice, painted scenes, video.")
+
+    def __init__(self, channel=CHANNEL, router=None, web=None, knowledge=None, workroot=None):
         super().__init__(channel)
-        self._router = False
+        self.router = router
+        self.web = web or WebResearcher()
+        self.knowledge = knowledge or Knowledge(channel)
+        self.workroot = workroot or WORK / "work"
+        self.pipeline = None
+        self.voice = self.finder = None
+        self.earlier = []
 
-    def router(self):
-        if self._router is False:
-            self._router = None
-            if os.getenv("ANTHROPIC_API_KEY"):
-                from soven.runtime import create_runtime
-                self._router = create_runtime().router
-        return self._router
+    def _setup(self, plan):
+        if self.pipeline is None:
+            from soven.content.pipeline import ContentPipeline
+            from soven.content.script_writer import ScriptWriter
+            insights = "\n\n".join(n for n in (getattr(plan.learned, "note", ""),
+                                               self.knowledge.note()) if n)
+            self.pipeline = ContentPipeline(
+                self.router, calendar=object(), insights=insights, output_dir=WORK / "content",
+                writer=ScriptWriter(self.router, prompt_builder=build_prompt),
+                safety=MindsetSafety())
+
+    def research(self, item, plan) -> None:
+        """Add what the web says about the subject to its sources."""
+
+        subject = item.subject
+        finding = self.web.search(
+            f"{subject['title']}: give the key facts, context and the most useful "
+            f"insight for someone applying it to their life today. Be accurate; "
+            f"say where each fact comes from.")
+        for failure in finding.tried:
+            plan.journal.note("research", item.id, f"web search workaround: {failure}")
+        if finding.ok:
+            item.data["pack"].stories.append(
+                {"title": f"Web research ({finding.route}; background only, not for quotes)",
+                 "story": finding.note(3000)})
+            item.data["web_route"] = finding.route
+        elif finding.tried:
+            self.knowledge.add("workaround", "Web research failed for a subject ("
+                               + "; ".join(finding.tried)[:200]
+                               + "); the video was written from Wikipedia and Wikiquote only.")
+
+    def write(self, item, plan) -> dict:
+        self._setup(plan)
+        self.research(item, plan)
+        index = item.data.get("index", 0)
+        style = plan.learned.hook_style(index, plan.batch, plan.day)
+        slot = f"ak-short-{plan.done + index + 1}"
+        package = self.pipeline._make(
+            item.data["pack"], plan.day, "short", item.data["angle"], slot,
+            earlier=self.earlier, hook_style=style, brief=item.data.get("brief", ""),
+            subject=item.subject)
+        package.update(base_tags=BASE_TAGS, disclosure=DISCLOSURE, category_id="27",
+                       channel=CHANNEL)
+        item.data["package"] = package
+        return package
 
     def produce(self, item, plan):
-        clip = item.subject
-        learned = plan.learned
-        style = learned.hook_style(item.data["index"], plan.batch, plan.day)
-        hook = clips.write_hook(clip, self.router(), style, learned.hook_note())
-        work = clips.DATA_DIR / "work" / clip.id
-        raw = clips.download(clip, work / "source.mp4")
-        background = clips.background_for(clip, work) if clips.wants_split(clip) else None
-        video = clips.make_vertical(raw, clips.VIDEO_DIR / f"{clip.id}.mp4", hook, clip,
-                                    work, background=background,
-                                    words=clips.transcribe(raw, work))
-        item.data.update(hook=hook, style=style, video=str(video),
-                         background=str(background) if background else None,
-                         layout="split" if background else "full")
-        item.traits.update(layout=item.data["layout"], hook_style=style)
-        plan.journal.note("made", item.id, f"{item.data['layout']}, {style} hook: {hook}")
+        package = self.write(item, plan)
+        if package["status"] != "approved":
+            return item
+        if self.voice is None:
+            from soven.content.visuals import VisualFinder
+            from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
+            self.voice = FallbackVoice(OpenAIVoice(instructions=VOICE), KokoroVoice())
+            self.finder = VisualFinder(style=VISUAL_STYLE, icon_query="{subject} bust")
+        from soven.content import daily_run
+        video = daily_run.produce(package, self.voice, self.finder, Path(self.workroot),
+                                  music_dir=MUSIC_DIR)
+        package["video_path"] = item.data["video"] = str(video)
+        self.pipeline.save(package)
+        self.earlier.append(package["script"])
+        plan.journal.note("made", item.id, f"{item.data['angle']}: "
+                                           f"{package['script'].get('title', '')}")
         return item
 
 
-class ClipInspector(QualityAgent):
-    summary = "Checks every clip video and its hook before it can be posted."
+# ---------- quality ----------
+
+def _normal(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+class MindsetSafety:
+    """Lost Sheep's checks (length, exact quotes, no repetition, no test
+    text) plus what this channel must never say."""
+
+    def review(self, script, day):
+        from soven.content.safety import ContentSafety, SafetyResult
+        result = ContentSafety().review(script, day)
+        problems = list(result.problems)
+        text = " ".join([script.title, script.hook, script.narration, script.description])
+        for pattern, why in BLOCKED:
+            if re.search(pattern, text, re.IGNORECASE):
+                problems.append(f"Not for this channel ({why}): matched {pattern}")
+        if script.scripture_quote and not day.readings:
+            problems.append("Quote given but there are no verified quotes for this subject.")
+        return SafetyResult(approved=not problems, problems=problems)
+
+
+class MindsetInspector(QualityAgent):
+    summary = "Checks every quote word for word, what the channel must not say, and the video."
+
+    def __init__(self, channel=CHANNEL, history=HISTORY):
+        super().__init__(channel)
+        self.history = history
 
     def inspect(self, item, plan):
-        problems = video_problems(item.data["video"], clips.WIDTH, clips.HEIGHT,
-                                  clips.MIN_CLIP_SECONDS - 1, clips.MAX_CLIP_SECONDS + 2)
-        hook = (item.data.get("hook") or "").strip()
-        if not hook:
-            problems.append("No hook text.")
-        elif len(hook) > 90:
-            problems.append("Hook too long to read on screen.")
-        if any(re.search(p, hook, re.IGNORECASE) for p in clips.BLOCKED_TITLE_WORDS):
-            problems.append("Hook has a blocked word.")
-        if "[MOCK" in hook or "[BACKUP" in hook:
-            problems.append("Hook came from a test provider, not a real AI.")
+        from soven.content.script_writer import Script
+
+        package = item.data.get("package") or {}
+        if package.get("status") != "approved":
+            return Verdict(False, [f"script {package.get('status', 'missing')}"]
+                           + list(package.get("problems") or []))
+        script = package["script"]
+        problems = list(MindsetSafety().review(Script(**script), item.data["pack"]).problems)
+        titles = {_normal(v.get("title")) for v in performance.load_history(self.history)}
+        if _normal(script.get("title")) in titles:
+            problems.append("Same title as an earlier video.")
+        problems += video_problems(item.data.get("video", ""), 1080, 1920, 15, 179)
         return Verdict(not problems, problems)
 
 
-class ClipPublisher(PublishingAgent):
-    summary = "Posts to TikTok, Instagram and YouTube Shorts through Buffer, under daily limits."
+# ---------- analytics ----------
 
-    def __init__(self, channel, poster, limits, youtube=None):
+class MindsetAnalyst(AnalyticsAgent):
+    summary = ("Learns which formats and openings hold people, turns the best vs worst "
+               "posts into lessons for the writers, sets the daily volume, reports.")
+
+    def __init__(self, channel=CHANNEL, buffer=None, limits=None, researcher=None, day=None,
+                 history=HISTORY, report_path=REPORT, router=None, knowledge=None):
         super().__init__(channel)
-        self.poster, self.limits, self.youtube = poster, limits, youtube
+        self.buffer, self.limits, self.researcher = buffer, limits, researcher
+        self.day, self.history, self.report_path = day, history, report_path
+        self.router = router
+        self.knowledge = knowledge or Knowledge(channel)
+        self.lessons_added = 0
 
-    def ready(self):
-        return self.poster is not None
-
-    def publish(self, item, slot, plan):
-        clip = item.subject
-        due = plan.slots[slot] if slot < len(plan.slots) else None
-        only = plan.services_for(self.poster.services())
-        skipped = self.poster.services() - only
-        if skipped:
-            plan.journal.note("held back", item.id,
-                              f"{', '.join(sorted(skipped))}: daily limit reached")
-        results = self.poster.post(
-            item.data["video"], {}, due_at=due, only=only,
-            caption=clips.caption(clip, item.data["hook"]),
-            title=clips.shorts_title(clip, item.data["hook"]),
-            youtube_category="24" if clips.is_talk(clip) else "20")
-        results = dict(results)
-        if self.youtube is not None and not _ok(results.get("youtube")) \
-                and plan.allowance.get(DIRECT, 0) > 0:
-            results[DIRECT] = self.upload_direct(item, due)
-            plan.journal.note("direct", item.id, f"YouTube upload: {results[DIRECT]}")
-        used = plan.extra.setdefault("used", Counter())
-        for service, result in results.items():
-            if str(result).startswith("error") and is_limit_error(result):
-                if service != DIRECT:  # the API quota is shared with Lost Sheep
-                    self.limits.hit(service, used[service], plan.day)  # when the
-                plan.allowance[service] = 0  # project is: what's left varies
-                plan.journal.note("limit", item.id,
-                                  f"{service} refused after {used[service]} today: {result}")
-            elif not str(result).startswith("error"):
-                used[service] += 1
-        item.data["due"] = due
-        return results
-
-    def upload_direct(self, item, due) -> str:
-        clip = item.subject
-        try:
-            return self.youtube.upload_with(item.data["video"], youtube_body(
-                clip, item.data["hook"], due, clock=datetime.now(timezone.utc)))
-        except Exception as error:
-            return f"error: {error}"
-
-
-def _ok(result) -> bool:
-    return result is not None and not str(result).startswith("error")
-
-
-def youtube_body(clip, hook, due=None, clock=None) -> dict:
-    """The YouTube video resource for a clip uploaded directly: same title
-    and caption as through Buffer; a future go-live time is kept by
-    uploading it private with publishAt."""
-
-    status = {"privacyStatus": "public", "selfDeclaredMadeForKids": False}
-    clock = clock or datetime.now(timezone.utc)
-    if due:
-        when = datetime.fromisoformat(due.replace("Z", "+00:00"))
-        if when > clock:
-            status.update(privacyStatus="private", publishAt=due)
-    tags = [t for t in (clip.broadcaster, clip.game, clip.site, "clips", "shorts") if t]
-    return {"snippet": {"title": clips.shorts_title(clip, hook),
-                        "description": clips.caption(clip, hook)[:5000],
-                        "tags": tags,
-                        "categoryId": "24" if clips.is_talk(clip) else "20"},
-            "status": status}
-
-
-class ClipAnalyst(AnalyticsAgent):
-    summary = "Learns from views and watch time, sets the daily volume, writes the report."
-
-    def __init__(self, channel, poster, limits, history=clip_learning.HISTORY,
-                 report_path=clip_learning.REPORT, clock=None, direct=False):
-        super().__init__(channel)
-        self.poster, self.limits, self.direct = poster, limits, direct
-        self.history, self.report_path = history, report_path
-        self.clock = clock or (lambda: datetime.now(timezone.utc))
+    def _learned(self, scored, today=None):
+        for video in scored:
+            video.setdefault("length", length_bucket(video.get("seconds") or 0))
+        learned = clip_learning.Learned(scored, features=FEATURES, pick_keys=("angle",),
+                                        hook_styles=HOOK_STYLES, channel=CHANNEL, today=today)
+        learned.note = "\n\n".join(n for n in (performance.insights_note(scored),
+                                                 learned.recipe.get("hook_rules", ""),
+                                                 learned.competitor_note) if n)
+        return learned
 
     def learn(self):
-        if self.poster is None:
+        if self.buffer is None:
             return self.empty()
-        return clip_learning.learn(self.poster, self.history)
+        videos = performance.load_history(self.history)
+        scored = performance.score(videos, performance.fetch_metrics(self.buffer)) \
+            if videos else []
+        print(f"Learning from {len(scored)} Averageklips videos with stats")
+        self.lessons_added = self.knowledge.distil(
+            self.router, scored,
+            lambda v: f"\"{v.get('title', '')}\" ({v.get('angle', '')}, "
+                      f"{v.get('hook_style') or '?'} opening \"{v.get('hook', '')}\", "
+                      f"{v.get('seconds') or '?'}s, posted {v.get('hour') or '?'}:00 UTC)",
+            ABOUT)
+        return self._learned(scored)
 
     def empty(self):
-        return clip_learning.Learned([])
+        return self._learned([])
 
     def plan(self, learned, mode, count, now):
-        moment = self.clock()
-        day = moment.date()
-        low = env_int("CLIPS_DAILY_MIN", 15)
-        high = max(low, env_int("CLIPS_DAILY_MAX", 20))
+        day = self.day or datetime.now(timezone.utc).date()
+        low, high = review.bounds(CHANNEL)
         target, reason = review.full_volume(CHANNEL, low, high)
-        today = _today_entries(clip_learning.performance.load_history(self.history),
-                               day.isoformat())
+        today = [v for v in performance.load_history(self.history)
+                 if v.get("date") == day.isoformat()]
         done = len(today)
-        hours = [int(h) for h in (os.getenv("CLIPS_BATCH_HOURS_UTC") or BATCH_HOURS).split(",")
-                 if h.strip().isdigit()]
-        left = batches_left(hours, moment)
         if count:
             batch, reason = count, f"asked for {count}"
         elif now:
-            batch, reason = NOW_TEST_COUNT, "post-now test"
+            batch, reason = 1, "post-now test"
         else:
-            batch = batch_size(target, done, left)
-            reason += f"; {left} run(s) left today"
-        window = parse_window(os.getenv("CLIPS_WINDOW_UTC") or "13-28")
-        slots = ([None] * batch if now
-                 else spread_slots(day, max(target, done + batch), done, batch, window, moment))
-        used = Counter(s for e in today for s in e["posts"])
+            batch = max(0, target - done)
+        hours = spread_hours([int(h) for h in (
+            os.getenv("AVERAGEKLIPS_PUBLISH_HOURS_UTC") or "13,16,19,22,1").split(",")
+            if h.strip().isdigit()], done + batch)
+        from soven.content.daily_run import publish_time
+        slots = [publish_time(day, hours[(done + i) % len(hours)]) for i in range(batch)]
         allowance = {}
-        services = set(self.poster.services()) if self.poster else set()
-        if self.direct:
-            services.add(DIRECT)
-        for service in services:
-            cap = self.limits.cap(service, day)
-            if cap is not None:
-                remaining = max(0, cap - used[service])
-                allowance[service] = remaining if now else batch_size(remaining, 0, left)
-        try:
-            sent = self.sent_status(moment) if mode == "post" else {}
-        except Exception as error:
-            sent = {"problems": [f"Couldn't check whether recent posts went out: {error}"]}
-        for service in sent.get("paused", {}):
-            allowance[service] = 0
-        streamers = Counter((e.get("streamer") or "").lower() for e in today)
-        return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots, allowance,
-                    extra={"used": used, "streamers_today": streamers, "sent": sent})
+        cap = self.limits.cap("youtube", day) if self.limits else None
+        if cap is not None:
+            used = sum(1 for v in today if v.get("youtube_id"))
+            allowance["youtube"] = max(0, cap - used)
+        return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
+                    allowance, extra={"youtube_used": 0})
 
     def record(self, item, plan):
-        clip = item.subject
-        from soven.content.video_builder import media_duration
-        try:
-            seconds = media_duration(item.data["video"])
-        except Exception:
-            seconds = min(clip.seconds, clips.MAX_CLIP_SECONDS)
-        clip_learning.record(clip_learning.entry_for(
-            clip, item.data["kind"], item.data["hook"], item.data["style"], seconds,
-            item.data.get("due"), item.results, item.data["layout"],
-            day=plan.day.isoformat()), self.history)
-        posted = clips.load_posted()
-        posted[clip.id] = plan.day.isoformat()
-        clips.save_posted(posted)
-        clips.DATA_DIR.mkdir(parents=True, exist_ok=True)
-        (clips.DATA_DIR / f"{clip.id}.json").write_text(json.dumps(
-            {**asdict(clip), **{k: v for k, v in item.data.items() if k != "index"},
-             "buffer": item.results}, indent=1))
-
-    def sent_status(self, moment, limit=40) -> dict:
-        """Did the last day's Buffer posts actually go out? Buffer accepts a
-        post and can fail it later (e.g. TikTok refusing it).
-        Returns {"problems": [...], "paused": {service: reason}}: a service
-        that refused a post in the last 24 hours for posting too much is
-        paused (TikTok asks for 24 hours)."""
-
-        result = {"problems": [], "paused": {}}
-        if self.poster is None or not hasattr(self.poster, "post_status"):
-            return result
-        since = moment - timedelta(hours=36)
-        recent = []
-        for e in clip_learning.performance.load_history(self.history):
-            try:
-                when = datetime.fromisoformat(f"{e.get('date')}T{e.get('hour') or '00'}:00+00:00")
-            except ValueError:
-                continue
-            if since <= when <= moment + timedelta(hours=1):
-                recent += [(s, pid, when) for s, pid in (e.get("posts") or {}).items()
-                           if s != DIRECT]
-        failed, checked = Counter(), Counter()
-        for service, post_id, when in recent[-limit:]:
-            try:
-                post = self.poster.post_status(post_id)
-            except Exception:
-                continue
-            checked[service] += 1
-            if post.get("error") or str(post.get("status", "")).lower() in ("error", "failed"):
-                message = (post.get("error") or {}).get("message") or post.get("status")
-                failed[(service, message)] += 1
-                if is_limit_error(message) and when >= moment - timedelta(hours=24):
-                    result["paused"][service] = message
-        result["problems"] = [
-            f"{service}: {n} of the last {checked[service]} posts failed in Buffer: {message}"
-            for (service, message), n in failed.items()]
-        return result
+        performance.record([item.data["package"]], self.history)
+        if self.researcher is not None:
+            self.researcher.remember(item.subject, plan.day)
 
     def report(self, learned, plan):
-        sent = plan.extra.get("sent") or {}
-        if plan.journal:
-            for problem in sent.get("problems", []):
-                plan.journal.attention(problem)
-            for service in sent.get("paused", {}):
-                plan.journal.attention(f"{service} paused for this run: it refused posts "
-                                       "in the last 24 hours for posting too much.")
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
-        clip_learning.report(learned, self.report_path, extra=[
-            f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
-            ""])
+        formats = ", ".join(f"{PILLARS[k]['label']} {v:.2f}" for k, v in sorted(
+            learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
+            if k in PILLARS) or "not enough stats yet"
+        lessons = [f"- {r['text']}" for r in self.knowledge.top("lesson", 8)] \
+            or ["- none yet (they start once 6 posts have stats)"]
+        clip_learning.report(
+            learned, self.report_path, title="Averageklips: what's working",
+            platforms="TikTok + Instagram + YouTube", extra=[
+                f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
+                "", f"**Formats (1.00 = average):** {formats}", "",
+                "**Lessons the writers follow** (stats/knowledge/averageklips.jsonl):", "",
+                *lessons, ""])
+
+
+# ---------- the channel ----------
+
+def is_paused() -> bool:
+    return (os.getenv("AVERAGEKLIPS_PAUSED") or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def buffer_account(direct_youtube: bool):
+    """The channel's Buffer account, or None. Buffer posts to YouTube too
+    only when the channel has no YouTube login of its own (no doubles)."""
+
+    from soven.content.buffer_poster import BufferPoster
+
+    key = os.getenv("BUFFER_CLIPS_API_KEY")
+    if not key:
+        print("Averageklips Buffer account not set up (BUFFER_CLIPS_API_KEY missing).")
+        return None
+    services = os.getenv("BUFFER_CLIPS_SERVICES") or "tiktok,instagram,youtube"
+    if direct_youtube:
+        services = ",".join(s for s in services.split(",") if s.strip().lower() != "youtube")
+    poster = BufferPoster(api_key=key, allow_youtube=not direct_youtube, services=services)
+    try:
+        channels = poster.channels()
+    except Exception as error:
+        print(f"Averageklips Buffer login failed: {error}")
+        return None
+    if not channels:
+        print("Averageklips Buffer account has no channels connected.")
+        return None
+    print("Averageklips Buffer account; posting to: " + ", ".join(
+        f"{c['service']} ({c['name']})" for c in channels))
+    return poster
 
 
 def direct_youtube():
-    """The channel's own YouTube login, when it has one (else None)."""
-
     from soven.content import youtube_uploader
-    if not youtube_uploader.has_login(YOUTUBE_PREFIX):
-        return None
-    if not youtube_uploader.check(YOUTUBE_PREFIX):
+    if not youtube_uploader.has_login(YOUTUBE_PREFIX) or not youtube_uploader.check(YOUTUBE_PREFIX):
         return None
     return youtube_uploader.YouTubeUploader(prefix=YOUTUBE_PREFIX)
 
 
-def build(poster=None, connect=True, youtube=None) -> Operator:
-    if poster is None and connect:
-        poster = clips.buffer_account()
-    if youtube is None and connect:
-        youtube = direct_youtube()
+def build(day=None, privacy="public", connect=True, router=None, web=None) -> Operator:
+    """The five Averageklips agents and their operator. connect=False builds
+    without logging in anywhere (list and build runs)."""
+
+    uploader = buffer = None
+    notes = []
+    if connect:
+        uploader = direct_youtube()
+        buffer = buffer_account(uploader is not None)
+        if uploader is None and buffer is None:
+            notes.append("No YouTube login and no Buffer account: nothing can be posted.")
+    if router is None:
+        from soven.runtime import create_runtime
+        router = create_runtime().router
+    web = web or WebResearcher()
+    knowledge = Knowledge(CHANNEL)
     limits = PlatformLimits(OPS_DIR / f"{CHANNEL}-limits.json", DEFAULT_CAPS,
-                            "CLIPS_DAILY_CAPS")
-    return Operator(CHANNEL, ClipScout(CHANNEL), ClipEditor(CHANNEL),
-                    ClipInspector(CHANNEL), ClipPublisher(CHANNEL, poster, limits, youtube),
-                    ClipAnalyst(CHANNEL, poster, limits, direct=youtube is not None))
+                            "AVERAGEKLIPS_DAILY_CAPS")
+    researcher = ThinkerResearcher(CHANNEL, router, web, knowledge)
+    operator = Operator(
+        CHANNEL, researcher, MindsetMaker(CHANNEL, router, web, knowledge),
+        MindsetInspector(CHANNEL),
+        LostSheepPublisher(CHANNEL, uploader, buffer, None, limits, privacy),
+        MindsetAnalyst(CHANNEL, buffer, limits, researcher, day, router=router,
+                       knowledge=knowledge))
+    for note in notes:
+        operator.journal.attention(note)
+    return operator
 
 
 def main(args) -> int:
-    if clips.is_paused():
-        print("Paused (CLIPS_PAUSED).")
+    if is_paused():
+        print("Paused (AVERAGEKLIPS_PAUSED).")
         return 0
+    day = (date_type.fromisoformat(args.date) if getattr(args, "date", None)
+           else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
-    operator = build(connect=mode == "post")
-    return operator.run(mode, args.count, args.now)
+    operator = build(day, args.privacy, connect=mode == "post")
+    code = operator.run(mode, args.count, args.now)
+    added = operator.analytics.lessons_added
+    if added:
+        print(f"{added} new lessons learned from the results.")
+    return code

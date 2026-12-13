@@ -1,0 +1,143 @@
+name: Averageklips
+
+# AVERAGEKLIPS (soven/studio/averageklips.py): 5 philosophy and mindset
+# Shorts a day, original and narrated, from its own research, production,
+# quality control, publishing and analytics agents. Research and writing
+# search the web (Claude web search, Wikipedia as backup); every quote is
+# checked word for word against Wikiquote. What the results teach is kept
+# in stats/knowledge/averageklips.jsonl and used by every later script.
+# Secrets: ANTHROPIC_API_KEY, OPENAI_API_KEY, PEXELS_API_KEY (already set),
+#   BUFFER_CLIPS_API_KEY (its Buffer: TikTok, Instagram, YouTube),
+#   optional CLIPS_YOUTUBE_REFRESH_TOKEN (+ CLIPS_YOUTUBE_CLIENT_ID/SECRET):
+#   uploads to YouTube directly (docs/averageklips-youtube.md).
+# Pause: Settings > Secrets and variables > Actions > Variables,
+#   set AVERAGEKLIPS_PAUSED to 1. Volume: AVERAGEKLIPS_DAILY_MIN / MAX (5 / 5).
+# What each run did: stats/ops/averageklips.md. What works: stats/averageklips/report.md.
+
+on:
+  schedule:
+    - cron: "41 10 * * *"  # 10:41 UTC daily; videos go live through the day
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post = today's videos, list = show subjects only, build = make videos (no posting), post-now = post 1 right away"
+        type: choice
+        options: [post, list, build, post-now]
+        default: post
+      count:
+        description: "How many videos (blank = the plan)"
+        required: false
+
+permissions:
+  contents: write  # to save stats and knowledge (for learning)
+
+concurrency:
+  group: averageklips
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"  # backup voice (Kokoro) needs < 3.13
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-voice.txt
+
+      - name: Install FFmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Install backup voice
+        continue-on-error: true
+        run: pip install -r requirements-voice.txt
+
+      - name: Cache backup voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: kokoro-voice-v1
+
+      - name: Make and post today's videos
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
+          BUFFER_CLIPS_SERVICES: ${{ vars.BUFFER_CLIPS_SERVICES }}
+          CLIPS_YOUTUBE_CLIENT_ID: ${{ secrets.CLIPS_YOUTUBE_CLIENT_ID }}
+          CLIPS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CLIPS_YOUTUBE_CLIENT_SECRET }}
+          CLIPS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.CLIPS_YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          AVERAGEKLIPS_PAUSED: ${{ vars.AVERAGEKLIPS_PAUSED }}
+          AVERAGEKLIPS_DAILY_MIN: ${{ vars.AVERAGEKLIPS_DAILY_MIN }}
+          AVERAGEKLIPS_DAILY_MAX: ${{ vars.AVERAGEKLIPS_DAILY_MAX }}
+          AVERAGEKLIPS_DAILY_CAPS: ${{ vars.AVERAGEKLIPS_DAILY_CAPS }}
+          AVERAGEKLIPS_PUBLISH_HOURS_UTC: ${{ vars.AVERAGEKLIPS_PUBLISH_HOURS_UTC }}
+          SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
+          SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
+          SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
+          SOVEN_IMAGE_QUALITY: ${{ vars.SOVEN_IMAGE_QUALITY }}
+          SOVEN_VOICE_PITCH: ${{ vars.SOVEN_VOICE_PITCH }}
+          SOVEN_VOICE_SMOOTH: ${{ vars.SOVEN_VOICE_SMOOTH }}
+          SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME }}
+          SOVEN_WEB_SEARCH_USES: ${{ vars.SOVEN_WEB_SEARCH_USES }}
+          MODE: ${{ inputs.mode || 'post' }}
+          COUNT: ${{ inputs.count }}
+          # Philosophy music isn't slowed into church reverb.
+          SOVEN_MUSIC_EFFECT: none
+        run: |
+          ARGS=""
+          if [ -n "$COUNT" ]; then ARGS="$ARGS --count $COUNT"; fi
+          case "$MODE" in
+            list) ARGS="$ARGS --list" ;;
+            build) ARGS="$ARGS --build" ;;
+            post-now) ARGS="$ARGS --now" ;;
+          esac
+          python -m soven.studio averageklips $ARGS
+
+      # Learning: what was posted, how it did, what it learned and what each
+      # run decided, saved to the repo so the next run starts smarter.
+      - name: Save stats and knowledge
+        if: always() && (inputs.mode || 'post') != 'list'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats/averageklips stats/knowledge stats/ops 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Averageklips stats $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep 5
+          done
+          echo "Could not save stats"; exit 1
+
+      - name: Save scripts and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: averageklips-${{ github.run_id }}
+          path: |
+            data/averageklips/content/*.json
+            logs/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save videos (build-only runs)
+        if: always() && inputs.mode == 'build'
+        uses: actions/upload-artifact@v4
+        with:
+          name: averageklips-videos-${{ github.run_id }}
+          path: data/videos/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore

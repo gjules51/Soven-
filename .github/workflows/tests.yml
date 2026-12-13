@@ -1,0 +1,38 @@
+name: Tests
+
+# Runs the test suite on every push and pull request. Publishing workflows
+# no longer run tests themselves, so a broken test can flag a problem here
+# without ever stopping a day's videos.
+
+on:
+  push:
+    paths: ["soven/**", "tests/**", "tools/**", "requirements.txt", ".github/workflows/tests.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        env:
+          SOVEN_WEB_OFF: "1"
+        run: python -m pytest -q

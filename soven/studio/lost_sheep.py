@@ -99,8 +99,11 @@ class SermonMaker(ProductionAgent):
     def _setup(self, plan):
         if self.pipeline is None:
             from soven.content.pipeline import ContentPipeline
-            self.pipeline = ContentPipeline(self.router,
-                                            insights=getattr(plan.learned, "note", ""))
+            from soven.knowledge import Knowledge
+            # what the results taught, kept between runs (soven/knowledge.py)
+            insights = "\n\n".join(n for n in (getattr(plan.learned, "note", ""),
+                                               Knowledge(self.channel).note()) if n)
+            self.pipeline = ContentPipeline(self.router, insights=insights)
 
     def write(self, item, plan) -> dict:
         self._setup(plan)
@@ -228,8 +231,10 @@ class LostSheepAnalyst(AnalyticsAgent):
     summary = "Learns which formats and openings hold people, sets the daily volume, reports."
 
     def __init__(self, channel, buffer, limits, researcher, day=None,
-                 history=performance.HISTORY, report_path=REPORT, long_day=False):
+                 history=performance.HISTORY, report_path=REPORT, long_day=False,
+                 router=None):
         super().__init__(channel)
+        self.router = router  # for turning results into lessons (soven/knowledge.py)
         self.buffer, self.limits, self.researcher = buffer, limits, researcher
         self.day = day
         self.history, self.report_path = history, report_path
@@ -252,6 +257,13 @@ class LostSheepAnalyst(AnalyticsAgent):
         scored = performance.score(videos, performance.fetch_metrics(self.buffer)) \
             if videos else []
         print(f"Learning from {len(scored)} Lost Sheep videos with stats")
+        from soven.knowledge import Knowledge
+        Knowledge(self.channel).distil(
+            self.router, scored,
+            lambda v: f"\"{v.get('title', '')}\" ({v.get('angle', '')}, "
+                      f"{v.get('hook_style') or '?'} opening \"{v.get('hook', '')}\", "
+                      f"{v.get('seconds') or '?'}s)",
+            "Lost Sheep, an Eastern Orthodox Christian channel of short videos")
         return self._learned(scored)
 
     def empty(self):
@@ -329,7 +341,8 @@ def build(day=None, privacy="public", connect=True, long_day=False, router=None)
     operator = Operator(
         CHANNEL, researcher, SermonMaker(CHANNEL, router), LostSheepInspector(CHANNEL),
         LostSheepPublisher(CHANNEL, uploader, buffer, tiktok, limits, privacy),
-        LostSheepAnalyst(CHANNEL, buffer, limits, researcher, day, long_day=long_day))
+        LostSheepAnalyst(CHANNEL, buffer, limits, researcher, day, long_day=long_day,
+                         router=router))
     for note in journal_notes:
         operator.journal.attention(note)
     return operator

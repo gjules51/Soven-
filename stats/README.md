@@ -7,10 +7,16 @@ matches it with TikTok and Instagram results from Buffer and tells the
 writer which openings and topics kept people watching
 (see `soven/content/performance.py`).
 
-`clips.jsonl` does the same for the streamer clips account (streamer, game,
-talking or gameplay, length, hook, kind of hook, hour, Buffer post ids), and
-`clips-report.md` is the readable summary: best posts, what works, and
-whether views are going up (see `soven/content/clip_learning.py`).
+`averageklips/` holds the same for the philosophy and mindset channel:
+`videos.jsonl` (what was posted), `topics.jsonl` (subjects covered, never
+repeated within a year), `backlog.jsonl` (subjects found, not used yet) and
+`report.md` (what works).
+
+`knowledge/<channel>.jsonl` is what each channel's agents have learned and
+keep between runs (GitHub wipes its machines after every job, so this file
+is their memory): lessons from the best vs worst posts, useful research
+findings, and problems with the workaround that worked
+(see `soven/knowledge.py`; `python -m soven.knowledge` prints it).
 
 `lost-sheep/topics.jsonl` is the Lost Sheep research agent's ledger of
 subjects covered (and ones whose sources couldn't be found), so nothing is

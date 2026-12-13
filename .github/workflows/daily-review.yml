@@ -2,7 +2,7 @@ name: End-of-day review
 
 # Once a day, after the posting window closes (04:00 UTC = 11 pm Eastern),
 # each channel reviews which posts got views (per platform, best and worst)
-# and follows what's working the next day: the streamers, games, formats and
+# and follows what's working the next day: the formats, openings and
 # hooks that beat the average. It also studies Shorts like ours on YouTube
 # that got far more views (soven/studio/competitors.py) and copies what they
 # do. Volume stays at full every day.
@@ -42,8 +42,8 @@ jobs:
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLIPS_DAILY_MIN: ${{ vars.CLIPS_DAILY_MIN }}
-          CLIPS_DAILY_MAX: ${{ vars.CLIPS_DAILY_MAX }}
+          AVERAGEKLIPS_DAILY_MIN: ${{ vars.AVERAGEKLIPS_DAILY_MIN }}
+          AVERAGEKLIPS_DAILY_MAX: ${{ vars.AVERAGEKLIPS_DAILY_MAX }}
           LOST_SHEEP_DAILY_MIN: ${{ vars.LOST_SHEEP_DAILY_MIN }}
           LOST_SHEEP_DAILY_MAX: ${{ vars.LOST_SHEEP_DAILY_MAX }}
         run: python -m soven.studio.review

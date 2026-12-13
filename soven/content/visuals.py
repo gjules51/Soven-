@@ -116,16 +116,19 @@ def parse_pexels(data: dict, portrait: bool, limit: int) -> list:
 
 class VisualFinder:
 
-    def __init__(self, fetch_json=_get_json, download=_download, painter=None):
+    def __init__(self, fetch_json=_get_json, download=_download, painter=None,
+                 style="", icon_query="{subject} icon"):
         self.fetch_json = fetch_json
         self.download = download
         self._painter = painter
+        self.style = style            # painted-scene look (pixel_art.STYLE by default)
+        self.icon_query = icon_query  # Wikimedia Commons search for the subject's pictures
 
     @property
     def painter(self):
         if self._painter is None:
             from soven.content.pixel_art import PixelArtMaker
-            self._painter = PixelArtMaker()
+            self._painter = PixelArtMaker(style=self.style)
         return self._painter
 
     def scenes(self, script: dict, folder: Path, portrait=True) -> list:
@@ -159,7 +162,7 @@ class VisualFinder:
             "action": "query",
             "format": "json",
             "generator": "search",
-            "gsrsearch": f"{subject} icon filetype:bitmap",
+            "gsrsearch": self.icon_query.format(subject=subject) + " filetype:bitmap",
             "gsrnamespace": "6",
             "gsrlimit": str(limit * 3),
             "prop": "imageinfo",

@@ -11,7 +11,7 @@ def list_agents() -> int:
     from soven.studio import averageklips, lost_sheep
 
     registry = AgentRegistry()
-    averageklips.build(connect=False).register(registry)
+    averageklips.build(connect=False, router=object()).register(registry)
     lost_sheep.build(connect=False, router=object()).register(registry)
     for agent_id, info in registry.get_agent_information().items():
         print(f"{agent_id:28} {info['description']}")
@@ -26,10 +26,10 @@ def main(argv=None) -> int:
     parser.add_argument("--build", action="store_true", help="make videos, don't post")
     parser.add_argument("--now", action="store_true", help="post right away (test)")
     parser.add_argument("--count", type=int, help="make this many instead of the plan")
-    parser.add_argument("--date", help="lost-sheep: YYYY-MM-DD, default today (UTC)")
+    parser.add_argument("--date", help="YYYY-MM-DD, default today (UTC)")
     parser.add_argument("--long", action="store_true", help="lost-sheep: also the long video")
     parser.add_argument("--privacy", default="public",
-                        choices=["public", "unlisted", "private"], help="lost-sheep YouTube")
+                        choices=["public", "unlisted", "private"], help="YouTube privacy")
     args = parser.parse_args(argv)
 
     if args.channel == "agents":

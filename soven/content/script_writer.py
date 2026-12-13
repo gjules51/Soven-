@@ -263,15 +263,16 @@ def parse_script(text: str) -> Script:
 
 class ScriptWriter:
 
-    def __init__(self, router, task_type="content", attempts=2):
+    def __init__(self, router, task_type="content", attempts=2, prompt_builder=None):
         self.router = router
         self.task_type = task_type
         self.attempts = attempts
+        self.prompt_builder = prompt_builder or build_prompt  # a channel's own voice
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
               earlier=None, rejected=None, insights="", hook_style="",
               brief="") -> Script:
-        prompt = build_prompt(day, fmt=fmt, angle=angle, earlier=earlier,
+        prompt = self.prompt_builder(day, fmt=fmt, angle=angle, earlier=earlier,
                               rejected=rejected, insights=insights,
                               hook_style=hook_style, brief=brief)
         last_error = None
