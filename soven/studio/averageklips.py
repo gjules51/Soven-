@@ -1,5 +1,9 @@
 """
-AVERAGEKLIPS: philosophy and mindset Shorts (5 a day), original and narrated.
+AVERAGEKLIPS (public name: NAME, "Sword & Scroll"): philosophy and mindset
+Shorts (5 a day), original and narrated, about warrior-philosophers,
+philosopher-kings, Stoics and great thinkers; plus an in-depth YouTube video
+on one person's life on AVERAGEKLIPS_LONG_DAYS (default Wednesday and
+Saturday): how they lived, their mindset, what they did, what to learn.
 
     research    ThinkerResearcher: picks one sharp idea per video from the
                 Stoics and other great thinkers, true stories from their
@@ -30,6 +34,7 @@ AVERAGEKLIPS: philosophy and mindset Shorts (5 a day), original and narrated.
     python -m soven.studio averageklips --list     # show today's subjects
     python -m soven.studio averageklips --build    # make videos, don't post
     python -m soven.studio averageklips --now      # post 1 right away (test)
+    python -m soven.studio averageklips --long     # also make the in-depth video today
 
 Pause: repository variable AVERAGEKLIPS_PAUSED=1.
 """
@@ -61,6 +66,8 @@ HISTORY = FOLDER / "videos.jsonl"
 LEDGER = FOLDER / "topics.jsonl"
 BACKLOG = FOLDER / "backlog.jsonl"
 REPORT = FOLDER / "report.md"
+LIVES_LEDGER = FOLDER / "lives.jsonl"     # in-depth YouTube videos made (one per person)
+LONG_HISTORY = FOLDER / "long-videos.jsonl"
 WORK = PROJECT_ROOT / "data" / CHANNEL
 MUSIC_DIR = PROJECT_ROOT / "music" / CHANNEL
 YOUTUBE_PREFIX = "CLIPS_"          # the channel's own YouTube login secrets
@@ -69,9 +76,16 @@ DEFAULT_CAPS = {"youtube": 6}      # YouTube API uploads a day (10,000-unit quot
 BACKLOG_LOW = 15
 MIN_SOURCE_CHARS = 400
 MAX_QUOTE_CHARS = 5000
+MAX_LIFE_CHARS = 16000     # Wikipedia text for an in-depth video
+LONG_DAYS = "wed,sat"      # AVERAGEKLIPS_LONG_DAYS: days with an in-depth YouTube video
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
-ABOUT = ("Averageklips, a philosophy and mindset channel of short vertical videos "
-         "(Stoicism, great thinkers, true stories, one sharp idea a video)")
+# The channel's public name (its files, secrets and workflow keep the id
+# "averageklips"). Change it here or with the AVERAGEKLIPS_NAME variable.
+NAME = os.getenv("AVERAGEKLIPS_NAME") or "Sword & Scroll"
+ABOUT = (f"{NAME}, a philosophy and mindset channel about warrior-philosophers, "
+         "philosopher-kings, Stoics and great thinkers: how they lived, what they "
+         "believed, what they did, and what a person today can learn from them")
 
 PILLARS = {
     "stoic": {
@@ -91,6 +105,13 @@ PILLARS = {
         "label": "True story",
         "brief": "Tell the true story in the subject as a story: open in its most "
                  "dramatic moment, then what happened, then the lesson it teaches."},
+    "ruler": {
+        "label": "Rulers and warriors",
+        "brief": "Tell the moment in the subject when this ruler or warrior had to "
+                 "choose between power and principle (or fear and duty): open in that "
+                 "moment, show what they chose and what it cost, then the lesson for "
+                 "a person today. Be honest about their cruelty or failures when the "
+                 "sources show them: learn from them, never excuse or glorify them."},
     "discipline": {
         "label": "Discipline and habits",
         "brief": "Teach the discipline or habit in the subject as its source describes "
@@ -165,6 +186,41 @@ CATALOG = [
      "Viktor Frankl"),
     ("story", "Musashi's sixty duels", "Miyamoto Musashi", "Miyamoto Musashi"),
     ("story", "Cincinnatus gave up absolute power and went back to his farm", "Cincinnatus", ""),
+    ("ruler", "Ashoka saw the dead at Kalinga and gave up conquest", "Kalinga War", "Ashoka"),
+    ("ruler", "Frederick the Great: the king as first servant of the state",
+     "Frederick the Great", "Frederick the Great"),
+    ("ruler", "Emperor Wu of Han built an empire on Confucian learning", "Emperor Wu of Han", ""),
+    ("ruler", "Suleiman the Magnificent, the lawgiver", "Suleiman the Magnificent",
+     "Suleiman the Magnificent"),
+    ("ruler", "Alexander the Great and his teacher Aristotle", "Alexander the Great",
+     "Alexander the Great"),
+    ("ruler", "Cyrus the Great let the captives of Babylon go home", "Cyrus the Great",
+     "Cyrus the Great"),
+    ("ruler", "Hadrian: the emperor who walked his whole empire", "Hadrian", "Hadrian"),
+    ("ruler", "Caesar at the Rubicon: the point of no return", "Crossing the Rubicon",
+     "Julius Caesar"),
+    ("ruler", "Alfred the Great learned to read as a grown king", "Alfred the Great",
+     "Alfred the Great"),
+    ("ruler", "Akbar invited every faith to argue in his hall", "Akbar", "Akbar"),
+    ("ruler", "Saladin's mercy at Jerusalem", "Saladin", "Saladin"),
+    ("ruler", "Charlemagne kept a slate under his pillow to learn to write", "Charlemagne",
+     "Charlemagne"),
+    ("ruler", "George Washington gave up power twice", "George Washington", "George Washington"),
+    ("ruler", "Pericles' funeral oration", "Pericles' Funeral Oration", "Pericles"),
+    ("ruler", "Leonidas at Thermopylae", "Battle of Thermopylae", "Leonidas I"),
+    ("ruler", "Epaminondas, the general who broke Sparta", "Epaminondas", "Epaminondas"),
+    ("ruler", "Xenophon led ten thousand men home", "Anabasis (Xenophon)", "Xenophon"),
+    ("ruler", "Hannibal crosses the Alps", "Hannibal's crossing of the Alps", "Hannibal"),
+    ("ruler", "Scipio beat Hannibal by studying him", "Scipio Africanus", "Scipio Africanus"),
+    ("ruler", "Admiral Yi: thirteen ships against more than a hundred",
+     "Battle of Myeongnyang", "Yi Sun-sin"),
+    ("ruler", "Tokugawa Ieyasu: patience won Japan", "Tokugawa Ieyasu", "Tokugawa Ieyasu"),
+    ("ruler", "Genghis Khan: discipline, loyalty and the cost of conquest", "Genghis Khan",
+     "Genghis Khan"),
+    ("ruler", "Napoleon: ambition, discipline and downfall", "Napoleon", "Napoleon"),
+    ("ruler", "Belisarius stayed loyal to an emperor who never trusted him", "Belisarius", ""),
+    ("ruler", "Julian, the philosopher emperor", "Julian (emperor)", "Julian (emperor)"),
+    ("ruler", "Bruce Lee: be like water", "Bruce Lee", "Bruce Lee"),
     ("discipline", "Benjamin Franklin's thirteen virtues", "The Autobiography of Benjamin Franklin",
      "Benjamin Franklin"),
     ("discipline", "The Spartan training of the agoge", "Agoge", ""),
@@ -172,6 +228,60 @@ CATALOG = [
     ("discipline", "Hagakure: the way of the samurai", "Hagakure", "Yamamoto Tsunetomo"),
     ("discipline", "Bushido's code of conduct", "Bushido", ""),
 ]
+
+# In-depth YouTube videos: one person's life, how they lived, their mindset,
+# what they did and what to learn. (title, Wikipedia article, Wikiquote page)
+LIVES = [
+    ("Marcus Aurelius", "Marcus Aurelius", "Marcus Aurelius"),
+    ("Seneca", "Seneca the Younger", "Seneca the Younger"),
+    ("Epictetus", "Epictetus", "Epictetus"),
+    ("Socrates", "Socrates", "Socrates"),
+    ("Miyamoto Musashi", "Miyamoto Musashi", "Miyamoto Musashi"),
+    ("Sun Tzu", "Sun Tzu", "Sun Tzu"),
+    ("Ashoka", "Ashoka", "Ashoka"),
+    ("Frederick the Great", "Frederick the Great", "Frederick the Great"),
+    ("Emperor Wu of Han", "Emperor Wu of Han", ""),
+    ("Suleiman the Magnificent", "Suleiman the Magnificent", "Suleiman the Magnificent"),
+    ("Alexander the Great", "Alexander the Great", "Alexander the Great"),
+    ("Cyrus the Great", "Cyrus the Great", "Cyrus the Great"),
+    ("Hadrian", "Hadrian", "Hadrian"),
+    ("Julius Caesar", "Julius Caesar", "Julius Caesar"),
+    ("Alfred the Great", "Alfred the Great", "Alfred the Great"),
+    ("Akbar", "Akbar", "Akbar"),
+    ("Saladin", "Saladin", "Saladin"),
+    ("Charlemagne", "Charlemagne", "Charlemagne"),
+    ("George Washington", "George Washington", "George Washington"),
+    ("Leonidas", "Leonidas I", "Leonidas I"),
+    ("Xenophon", "Xenophon", "Xenophon"),
+    ("Hannibal", "Hannibal", "Hannibal"),
+    ("Scipio Africanus", "Scipio Africanus", "Scipio Africanus"),
+    ("Admiral Yi Sun-sin", "Yi Sun-sin", "Yi Sun-sin"),
+    ("Tokugawa Ieyasu", "Tokugawa Ieyasu", "Tokugawa Ieyasu"),
+    ("Genghis Khan", "Genghis Khan", "Genghis Khan"),
+    ("Napoleon", "Napoleon", "Napoleon"),
+    ("Cato the Younger", "Cato the Younger", "Cato the Younger"),
+    ("Diogenes", "Diogenes", "Diogenes of Sinope"),
+    ("Confucius", "Confucius", "Confucius"),
+    ("Benjamin Franklin", "Benjamin Franklin", "Benjamin Franklin"),
+    ("Frederick Douglass", "Frederick Douglass", "Frederick Douglass"),
+    ("Theodore Roosevelt", "Theodore Roosevelt", "Theodore Roosevelt"),
+    ("Viktor Frankl", "Viktor Frankl", "Viktor Frankl"),
+    ("Bruce Lee", "Bruce Lee", "Bruce Lee"),
+    ("Julian the Philosopher", "Julian (emperor)", "Julian (emperor)"),
+]
+
+LONG_BRIEF = (
+    "Write a 10-12 minute in-depth YouTube video about this person's life. "
+    "Structure, in this order: (1) a cold open in the most dramatic moment of "
+    "their life; (2) who they were and the world they were born into; (3) how "
+    "they actually lived day to day: habits, routines, discipline, what they ate, "
+    "read or trained, when the sources say; (4) their mindset: what they "
+    "believed and how they thought, with their real words where QUOTES has them; "
+    "(5) what they did: the turning points, the hardest decisions and what they "
+    "cost; (6) their failures and dark side, honestly; (7) 4-5 clear lessons a "
+    "person today can use, each tied to something from their life; (8) a short "
+    "closing that lands. Use smooth spoken transitions, no headings."
+)
 
 VISUAL_STYLE = (
     "Cinematic painted digital art, dark and moody with dramatic chiaroscuro light: "
@@ -191,7 +301,7 @@ VOICE = (
     "thinkers and places carefully (Epictetus, Seneca, Nietzsche, Musashi)."
 )
 
-BASE_TAGS = ["philosophy", "stoicism", "mindset"]
+BASE_TAGS = ["philosophy", "stoicism", "mindset", "history"]
 DISCLOSURE = ("This video was made with the help of AI. Quotes are checked word for word "
               "against Wikiquote; facts come from the sources researched for it.")
 
@@ -227,10 +337,28 @@ def earlier_note(earlier) -> str:
 
 def build_prompt(day: CalendarDay, fmt="short", angle="idea", earlier=None, rejected=None,
                  insights="", hook_style="", brief="") -> str:
+    long_form = fmt == "long"
     quotes = "\n\n".join(f"[{r.reference}]\n{r.text}" for r in day.readings) \
         or "(none: do not quote anyone; paraphrase)"
-    sources = "\n\n".join(f"{s['title']}:\n{s['story']}" for s in day.stories)[:9000] \
-        or "(none provided)"
+    sources = "\n\n".join(f"{s['title']}:\n{s['story']}" for s in day.stories)[
+        :24000 if long_form else 9000] or "(none provided)"
+    if long_form:
+        task = LONG_BRIEF
+        spoken = ("- narration: 1500-1900 words, spoken aloud, plain sentences, no\n"
+                  "  headings or stage directions. The hook is spoken first and the\n"
+                  "  narration carries on from it; never say the same point twice.")
+        title_rule = ("- title: under 90 characters, compelling and honest, with the "
+                      "person's name. description: 3-5 sentences.")
+        scene_rule = "12-16"
+    else:
+        task = ("Write one 45-60 second vertical video script. "
+                + (brief or PILLARS.get(angle, {}).get("brief", "")))
+        spoken = ("- narration: 110-160 words, spoken aloud, plain sentences, no headings or\n"
+                  "  stage directions. The hook is spoken first and the narration carries on\n"
+                  "  from it, so never repeat the hook or say the same point twice. Ask any\n"
+                  "  question only once, then answer it. End on a line worth rewatching.")
+        title_rule = "- title: under 70 characters, honest, no clickbait. description: 2-3 sentences."
+        scene_rule = "5-6"
     style = (f"- Opening style for this video: {hook_style}, that is "
              f"{HOOK_STYLES[hook_style]}. It must still be true.\n"
              if hook_style in HOOK_STYLES else "")
@@ -238,7 +366,7 @@ def build_prompt(day: CalendarDay, fmt="short", angle="idea", earlier=None, reje
 clearly, get disciplined and live better. Date: {day.date}.
 
 TASK
-Write one 45-60 second vertical video script. {brief or PILLARS.get(angle, {}).get("brief", "")}
+{task}
 {earlier_note(earlier)}{rejected_note(rejected)}
 SUBJECT
 {day.title}
@@ -262,21 +390,20 @@ RULES
   money or success, no medical, legal or money advice, no contempt for any
   group of people.
 - hook: one short opening line, under 12 words, that makes people stay.
-{style}- narration: 110-160 words, spoken aloud, plain sentences, no headings or
-  stage directions. The hook is spoken first and the narration carries on
-  from it, so never repeat the hook or say the same point twice. Ask any
-  question only once, then answer it. End on a line worth rewatching.
-- title: under 70 characters, honest, no clickbait. description: 2-3 sentences.
+{style}{spoken}
+{title_rule}
+- Rulers and warriors: be honest about cruelty and failure when the sources
+  show it; learn from it, never excuse or glorify it.
 - tags: 5-8 lowercase tags without '#'.
 - icon_subject: the thinker's name (for pictures of their statue or portrait),
   or the idea's name if there is no person.
 - visual_keywords: 4-6 short stock-footage searches that fit the narration
   (for example "stormy sea", "marble statue", "man walking alone at dawn").
-- scenes: 5-6 picture descriptions in the same order as the narration, each
+- scenes: {scene_rule} picture descriptions in the same order as the narration, each
   showing exactly what is being said at that moment (who, where, doing
   what), in one or two sentences. No text or words in the pictures.
 
-{insights}
+{insights if not long_form else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
 description, tags, icon_subject, visual_keywords, scenes
@@ -343,12 +470,13 @@ class ThinkerResearcher(ResearchAgent):
                "big ideas), grounded in verified quotes and Wikipedia; never repeats.")
 
     def __init__(self, channel=CHANNEL, router=None, web=None, knowledge=None,
-                 ledger=LEDGER, backlog=BACKLOG):
+                 ledger=LEDGER, backlog=BACKLOG, lives=LIVES_LEDGER):
         super().__init__(channel)
         self.router = router
         self.web = web or WebResearcher()
         self.knowledge = knowledge or Knowledge(channel)
         self.ledger_path, self.backlog_path = Path(ledger), Path(backlog)
+        self.lives_path = Path(lives)
         self.network_failures = 0
 
     def ledger(self) -> list[dict]:
@@ -435,6 +563,103 @@ class ThinkerResearcher(ResearchAgent):
         return CalendarDay(date=day.isoformat(), title=subject["title"],
                            feast_level="research", readings=readings, stories=stories)
 
+    # --- in-depth YouTube videos: one person's whole life ---
+
+    def lives_done(self) -> set[str]:
+        return {r.get("wiki", "") for r in _read(self.lives_path)}
+
+    def lives_waiting(self) -> list[dict]:
+        done = self.lives_done()
+        people = [{"title": t, "wiki": w, "quotes": q, "found_by": "catalogue"}
+                  for t, w, q in LIVES]
+        people += [r for r in _read(self.lives_path.with_name("lives-backlog.jsonl"))]
+        seen, out = set(), []
+        for person in people:
+            if person["wiki"] in done or person["wiki"] in seen:
+                continue
+            seen.add(person["wiki"])
+            out.append(person)
+        return out
+
+    def find_more_people(self, plan, count: int = 10) -> int:
+        """When every listed person has had their video: ask for more like them."""
+
+        if self.router is None:
+            return 0
+        done = [r.get("title", "") for r in _read(self.lives_path)]
+        prompt = f"""You research subjects for {ABOUT}.
+Propose {count} more historical people like these for in-depth videos about
+their lives: warrior-philosophers, philosopher-kings, great generals and
+rulers who thought deeply, Stoics and thinkers whose lives teach something.
+Each must have a long English Wikipedia article.
+
+ALREADY DONE (do not repeat):
+{chr(10).join("- " + t for t in done) or "- (none)"}
+
+Reply with ONLY a JSON array of objects with keys: title, wiki, quotes
+("quotes" = the exact English Wikiquote page title, or "")."""
+        try:
+            reply = self.router.route("research", prompt)
+            match = re.search(r"\[.*\]", reply or "", re.DOTALL)
+            people = json.loads(match.group(0)) if match and is_real(reply) else []
+        except Exception as error:
+            plan.journal.note("research", detail=f"finding more people failed: {error}")
+            return 0
+        added, known = 0, self.lives_done() | {p["wiki"] for p in self.lives_waiting()}
+        for person in people if isinstance(people, list) else []:
+            if not isinstance(person, dict) or not person.get("wiki") or person["wiki"] in known:
+                continue
+            known.add(person["wiki"])
+            _append(self.lives_path.with_name("lives-backlog.jsonl"),
+                    {"title": str(person.get("title") or person["wiki"])[:80],
+                     "wiki": str(person["wiki"]), "quotes": str(person.get("quotes") or ""),
+                     "found_by": "research"})
+            added += 1
+        return added
+
+    def life_pack(self, person: dict, day: date_type) -> CalendarDay:
+        readings, stories = [], []
+        if person.get("quotes"):
+            quotes = self.web.wikiquote(person["quotes"], MAX_QUOTE_CHARS)
+            if quotes:
+                readings.append(Reading(f"{person['quotes']} (Wikiquote)", quotes, "Wikiquote"))
+        article = self.web.wikipedia(person["wiki"], MAX_LIFE_CHARS)
+        if len(article) < 3000:
+            raise SourceMissing("Wikipedia article too short for an in-depth video")
+        stories.append({"title": person["wiki"], "story": article})
+        return CalendarDay(date=day.isoformat(), title=f"The life of {person['title']}",
+                           feast_level="research", readings=readings, stories=stories)
+
+    def life_item(self, plan) -> Item | None:
+        """The next person for an in-depth video, with their sources."""
+
+        waiting = self.lives_waiting()
+        if not waiting and plan.mode != "list":
+            plan.journal.note("research", detail=f"{self.find_more_people(plan)} more people found")
+            waiting = self.lives_waiting()
+        for person in waiting[:5]:
+            try:
+                pack = self.life_pack(person, plan.day)
+            except SourceMissing as error:
+                if plan.mode != "list":
+                    self.remember_life(person, plan.day, "unusable")
+                plan.journal.note("research", detail=f"dropped life of {person['title']}: {error}")
+                continue
+            except Exception as error:
+                plan.journal.note("research", detail=f"sources unreachable for "
+                                                     f"{person['title']}: {error}")
+                return None
+            slug = re.sub(r"[^a-z0-9]+", "-", person["title"].lower()).strip("-")[:40]
+            return Item(f"life-{slug}-{plan.day.isoformat()}",
+                        {**person, "pillar": "life"}, {"angle": "life"},
+                        {"pack": pack, "angle": "life", "fmt": "long", "index": 0,
+                         "label": f"In-depth: the life of {person['title']}"})
+        return None
+
+    def remember_life(self, person: dict, day: date_type, status: str = "posted") -> None:
+        _append(self.lives_path, {"date": day.isoformat(), "status": status,
+                                  "title": person.get("title", ""), "wiki": person.get("wiki", "")})
+
     def discover(self, count, learned, plan):
         day = plan.day
         pillars = choose_pillars(learned, plan.batch or count, day, False, PILLARS)
@@ -520,16 +745,23 @@ class MindsetMaker(ProductionAgent):
         """Add what the web says about the subject to its sources."""
 
         subject = item.subject
-        finding = self.web.search(
-            f"{subject['title']}: give the key facts, context and the most useful "
-            f"insight for someone applying it to their life today. Be accurate; "
-            f"say where each fact comes from.")
+        if item.data.get("fmt") == "long":
+            question = (f"{subject['title']}: research this person's life in depth. How did "
+                        f"they live day to day (habits, routines, training, discipline)? What "
+                        f"was their mindset and philosophy? Their key decisions, turning points "
+                        f"and failures? Be accurate, separate legend from fact, and say where "
+                        f"each fact comes from.")
+        else:
+            question = (f"{subject['title']}: give the key facts, context and the most useful "
+                        f"insight for someone applying it to their life today. Be accurate; "
+                        f"say where each fact comes from.")
+        finding = self.web.search(question)
         for failure in finding.tried:
             plan.journal.note("research", item.id, f"web search workaround: {failure}")
         if finding.ok:
             item.data["pack"].stories.append(
                 {"title": f"Web research ({finding.route}; background only, not for quotes)",
-                 "story": finding.note(3000)})
+                 "story": finding.note(6000 if item.data.get("fmt") == "long" else 3000)})
             item.data["web_route"] = finding.route
         elif finding.tried:
             self.knowledge.add("workaround", "Web research failed for a subject ("
@@ -540,11 +772,15 @@ class MindsetMaker(ProductionAgent):
         self._setup(plan)
         self.research(item, plan)
         index = item.data.get("index", 0)
-        style = plan.learned.hook_style(index, plan.batch, plan.day)
-        slot = f"ak-short-{plan.done + index + 1}"
+        fmt = item.data.get("fmt", "short")
+        if fmt == "long":
+            style, slot, earlier = "", "ak-long", None
+        else:
+            style = plan.learned.hook_style(index, plan.batch, plan.day)
+            slot, earlier = f"ak-short-{plan.done + index + 1}", self.earlier
         package = self.pipeline._make(
-            item.data["pack"], plan.day, "short", item.data["angle"], slot,
-            earlier=self.earlier, hook_style=style, brief=item.data.get("brief", ""),
+            item.data["pack"], plan.day, fmt, item.data["angle"], slot,
+            earlier=earlier, hook_style=style, brief=item.data.get("brief", ""),
             subject=item.subject)
         package.update(base_tags=BASE_TAGS, disclosure=DISCLOSURE, category_id="27",
                        channel=CHANNEL)
@@ -565,7 +801,8 @@ class MindsetMaker(ProductionAgent):
                                   music_dir=MUSIC_DIR)
         package["video_path"] = item.data["video"] = str(video)
         self.pipeline.save(package)
-        self.earlier.append(package["script"])
+        if package["format"] == "short":
+            self.earlier.append(package["script"])
         plan.journal.note("made", item.id, f"{item.data['angle']}: "
                                            f"{package['script'].get('title', '')}")
         return item
@@ -610,10 +847,13 @@ class MindsetInspector(QualityAgent):
                            + list(package.get("problems") or []))
         script = package["script"]
         problems = list(MindsetSafety().review(Script(**script), item.data["pack"]).problems)
-        titles = {_normal(v.get("title")) for v in performance.load_history(self.history)}
+        long_form = package.get("format") == "long"
+        history = LONG_HISTORY if long_form else self.history
+        titles = {_normal(v.get("title")) for v in performance.load_history(history)}
         if _normal(script.get("title")) in titles:
             problems.append("Same title as an earlier video.")
-        problems += video_problems(item.data.get("video", ""), 1080, 1920, 15, 179)
+        size = (1920, 1080, 240, 1500) if long_form else (1080, 1920, 15, 179)
+        problems += video_problems(item.data.get("video", ""), *size)
         return Verdict(not problems, problems)
 
 
@@ -624,8 +864,10 @@ class MindsetAnalyst(AnalyticsAgent):
                "posts into lessons for the writers, sets the daily volume, reports.")
 
     def __init__(self, channel=CHANNEL, buffer=None, limits=None, researcher=None, day=None,
-                 history=HISTORY, report_path=REPORT, router=None, knowledge=None):
+                 history=HISTORY, report_path=REPORT, router=None, knowledge=None,
+                 long_day=False):
         super().__init__(channel)
+        self.long_day = long_day
         self.buffer, self.limits, self.researcher = buffer, limits, researcher
         self.day, self.history, self.report_path = day, history, report_path
         self.router = router
@@ -682,12 +924,21 @@ class MindsetAnalyst(AnalyticsAgent):
         cap = self.limits.cap("youtube", day) if self.limits else None
         if cap is not None:
             used = sum(1 for v in today if v.get("youtube_id"))
-            allowance["youtube"] = max(0, cap - used)
+            allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
                     allowance, extra={"youtube_used": 0})
 
     def record(self, item, plan):
-        performance.record([item.data["package"]], self.history)
+        package = item.data["package"]
+        if package.get("format") == "long":
+            _append(LONG_HISTORY, {"id": package["id"], "date": package["date"],
+                                   "person": item.subject.get("title", ""),
+                                   "title": package["script"].get("title", ""),
+                                   "youtube_id": package.get("youtube_id", "")})
+            if self.researcher is not None:
+                self.researcher.remember_life(item.subject, plan.day)
+            return
+        performance.record([package], self.history)
         if self.researcher is not None:
             self.researcher.remember(item.subject, plan.day)
 
@@ -747,7 +998,8 @@ def direct_youtube():
     return youtube_uploader.YouTubeUploader(prefix=YOUTUBE_PREFIX)
 
 
-def build(day=None, privacy="public", connect=True, router=None, web=None) -> Operator:
+def build(day=None, privacy="public", connect=True, router=None, web=None,
+          long_day=False) -> Operator:
     """The five Averageklips agents and their operator. connect=False builds
     without logging in anywhere (list and build runs)."""
 
@@ -771,10 +1023,51 @@ def build(day=None, privacy="public", connect=True, router=None, web=None) -> Op
         MindsetInspector(CHANNEL),
         LostSheepPublisher(CHANNEL, uploader, buffer, None, limits, privacy),
         MindsetAnalyst(CHANNEL, buffer, limits, researcher, day, router=router,
-                       knowledge=knowledge))
+                       knowledge=knowledge, long_day=long_day))
     for note in notes:
         operator.journal.attention(note)
     return operator
+
+
+def is_long_day(day: date_type) -> bool:
+    days = (os.getenv("AVERAGEKLIPS_LONG_DAYS") or LONG_DAYS).lower()
+    wanted = {d.strip()[:3] for d in days.split(",") if d.strip()}
+    return WEEKDAYS[day.weekday()] in wanted
+
+
+def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
+    """The in-depth YouTube video: one person's life (same research,
+    checks and publishing as the Shorts, YouTube only)."""
+
+    journal = operator.journal
+    publisher = operator.publishing
+    if mode == "post" and not getattr(publisher, "uploader", None):
+        journal.attention("In-depth video skipped: it needs the channel's own YouTube login "
+                          "(CLIPS_YOUTUBE_REFRESH_TOKEN; docs/averageklips-youtube.md).")
+        return True
+    item = operator.research.life_item(plan)
+    if item is None:
+        journal.attention("In-depth video skipped: no person with enough sources today.")
+        return False
+    journal.note("research", item.id, item.data["label"])
+    try:
+        operator.production.produce(item, plan)
+    except Exception as error:
+        journal.note("failed", item.id, f"production: {error}")
+        return False
+    verdict = operator.quality.inspect(item, plan)
+    if not verdict.passed:
+        journal.note("rejected", item.id, "; ".join(verdict.problems))
+        return False
+    if mode == "build":
+        journal.note("built", item.id, item.data["video"])
+        return True
+    results = publisher.publish(item, 0, plan)
+    journal.note("published", item.id, results)
+    if str(results.get("youtube", "error")).startswith("error"):
+        return False
+    operator.analytics.record(item, plan)
+    return True
 
 
 def main(args) -> int:
@@ -784,8 +1077,11 @@ def main(args) -> int:
     day = (date_type.fromisoformat(args.date) if getattr(args, "date", None)
            else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
-    operator = build(day, args.privacy, connect=mode == "post")
-    code = operator.run(mode, args.count, args.now)
+    long_day = (bool(getattr(args, "long", False)) or is_long_day(day)) \
+        and mode != "list" and not args.now
+    operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
+    after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    code = operator.run(mode, args.count, args.now, after=after)
     added = operator.analytics.lessons_added
     if added:
         print(f"{added} new lessons learned from the results.")

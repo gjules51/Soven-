@@ -283,7 +283,7 @@ class ScriptWriter:
             try:
                 script = parse_script(response)
                 script.format = fmt
-                script.angle = angle if fmt == "short" else "gospel"
+                script.angle = angle  # Lost Sheep's long video passes "gospel"
                 script.hook_style = hook_style if fmt == "short" else ""
                 return script
             except ScriptParseError as error:

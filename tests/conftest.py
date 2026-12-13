@@ -14,7 +14,7 @@ def isolated_ops(tmp_path_factory, monkeypatch):
     folder = tmp_path_factory.mktemp("ops")
     monkeypatch.setattr(competitors, "OPS_DIR", folder)
     monkeypatch.setattr(knowledge, "FOLDER", folder / "knowledge")
-    for name in ("HISTORY", "LEDGER", "BACKLOG", "REPORT"):
+    for name in ("HISTORY", "LEDGER", "BACKLOG", "REPORT", "LIVES_LEDGER", "LONG_HISTORY"):
         monkeypatch.setattr(averageklips, name, folder / "averageklips" / f"{name.lower()}")
     monkeypatch.setenv("SOVEN_WEB_OFF", "1")
     return folder

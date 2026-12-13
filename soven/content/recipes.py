@@ -26,7 +26,7 @@ RECIPES = {
         # multipliers for a video's traits when the account's own data has
         # no clear winner for that trait
         "prefer": {
-            "angle": {"story": 1.15, "stoic": 1.1, "idea": 1.05},  # stories and one sharp idea
+            "angle": {"story": 1.15, "ruler": 1.15, "stoic": 1.1, "idea": 1.05},  # stories first
             "length": {"under 45s": 1.15, "45-60s": 1.0, "60s+": 0.85},
         },
         "hook_styles": ["bold truth", "story moment", "question"],

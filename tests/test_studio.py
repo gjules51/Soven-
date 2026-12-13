@@ -428,3 +428,62 @@ def test_averageklips_workflow_runs_the_channel_and_saves_knowledge():
     text = (Path(__file__).resolve().parents[1] / ".github/workflows/averageklips.yml").read_text()
     assert "python -m soven.studio averageklips" in text and "stats/knowledge" in text
     assert "pytest" not in text                               # tests never block publishing
+
+
+# ---------- Sword & Scroll: rulers, warriors and in-depth videos ----------
+
+def test_rulers_and_warriors_format_and_name():
+    assert "ruler" in ak.PILLARS and sum(1 for p, *_ in ak.CATALOG if p == "ruler") >= 20
+    assert ak.NAME in ak.ABOUT
+    day = CalendarDay("2026-12-07", "Ashoka at Kalinga", feast_level="research",
+                      stories=[{"title": "Kalinga War", "story": "x"}])
+    prompt = ak.build_prompt(day, angle="ruler", brief=ak.PILLARS["ruler"]["brief"])
+    assert "never excuse or glorify" in prompt and "45-60 second" in prompt
+
+
+def test_long_video_prompt_covers_the_whole_life():
+    day = CalendarDay("2026-12-09", "The life of Marcus Aurelius", feast_level="research",
+                      readings=[Reading("Marcus Aurelius (Wikiquote)", "Waste no more time.")],
+                      stories=[{"title": "Marcus Aurelius", "story": "Emperor. " * 3000}])
+    prompt = ak.build_prompt(day, fmt="long", angle="life")
+    assert "10-12 minute" in prompt and "how they actually lived day to day" in prompt
+    assert "1500-1900 words" in prompt and "12-16 picture" in prompt
+    assert len(prompt) > 20000                               # the long article is used
+
+
+def test_long_days_default_wednesday_and_saturday(monkeypatch):
+    monkeypatch.delenv("AVERAGEKLIPS_LONG_DAYS", raising=False)
+    assert ak.is_long_day(date(2026, 12, 9)) and ak.is_long_day(date(2026, 12, 12))
+    assert not ak.is_long_day(date(2026, 12, 7))
+    monkeypatch.setenv("AVERAGEKLIPS_LONG_DAYS", "monday")
+    assert ak.is_long_day(date(2026, 12, 7))
+
+
+def test_life_item_skips_thin_people_and_never_repeats(tmp_path):
+    web = FakeWeb({"Marcus Aurelius": "short", "Seneca the Younger": "Seneca. " * 600},
+                  {"Seneca the Younger": QUOTE})
+    r = thinker_researcher(tmp_path, web)
+    r.lives_path = tmp_path / "lives.jsonl"
+    plan = mindset_plan(tmp_path)
+    item = r.life_item(plan)
+    assert item.subject["title"] == "Seneca" and item.data["fmt"] == "long"
+    assert item.data["pack"].readings[0].text == QUOTE
+    r.remember_life(item.subject, DAY)
+    assert "Seneca the Younger" not in {p["wiki"] for p in r.lives_waiting()}
+    assert "Marcus Aurelius" not in {p["wiki"] for p in r.lives_waiting()}   # unusable, dropped
+
+
+def test_long_video_needs_the_channels_youtube_login(tmp_path):
+    operator = ak.build(connect=False, router=object(), web=FakeWeb())
+    plan = mindset_plan(tmp_path)
+    operator.journal = plan.journal
+    assert ak.make_long(operator, plan, "post")               # skipped, not a failure
+    assert any("YouTube login" in a for a in plan.journal.entry["attention"])
+
+
+def test_long_day_keeps_a_youtube_upload_for_the_long_video(tmp_path, monkeypatch):
+    monkeypatch.delenv("AVERAGEKLIPS_DAILY_MAX", raising=False)
+    monkeypatch.delenv("AVERAGEKLIPS_DAILY_MIN", raising=False)
+    limits = core.PlatformLimits(tmp_path / "l.json", ak.DEFAULT_CAPS, "NONE")
+    analyst = ak.MindsetAnalyst(limits=limits, day=DAY, history=tmp_path / "v.jsonl", long_day=True)
+    assert analyst.plan(analyst.empty(), "post", None, False).allowance == {"youtube": 5}

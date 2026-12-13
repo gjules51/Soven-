@@ -44,7 +44,7 @@ MAX_SHORT_SECONDS = 180
 
 SEARCHES = {
     "averageklips": ["stoicism", "marcus aurelius", "philosophy shorts", "mindset",
-                     "discipline motivation", "stoic quotes", "nietzsche philosophy"],
+                     "warrior philosopher", "philosopher king", "musashi", "ancient leaders lessons"],
     "lost-sheep": ["orthodox christian", "orthodox saint story", "church fathers",
                    "life of a saint", "bible story explained", "christian philosophy"],
 }

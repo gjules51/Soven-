@@ -1,7 +1,9 @@
-name: Averageklips
+name: Sword & Scroll (Averageklips)
 
-# AVERAGEKLIPS (soven/studio/averageklips.py): 5 philosophy and mindset
-# Shorts a day, original and narrated, from its own research, production,
+# AVERAGEKLIPS, public name "Sword & Scroll" (soven/studio/averageklips.py):
+# 5 philosophy and mindset Shorts a day, original and narrated, plus an
+# in-depth YouTube video on one person's life on Wednesdays and Saturdays
+# (AVERAGEKLIPS_LONG_DAYS; needs the CLIPS_YOUTUBE_* login), from its own research, production,
 # quality control, publishing and analytics agents. Research and writing
 # search the web (Claude web search, Wikipedia as backup); every quote is
 # checked word for word against Wikiquote. What the results teach is kept
@@ -27,6 +29,10 @@ on:
       count:
         description: "How many videos (blank = the plan)"
         required: false
+      long:
+        description: "Also make today's in-depth YouTube video (normally Wed and Sat)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write  # to save stats and knowledge (for learning)
@@ -38,7 +44,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
 
@@ -84,6 +90,9 @@ jobs:
           AVERAGEKLIPS_DAILY_MAX: ${{ vars.AVERAGEKLIPS_DAILY_MAX }}
           AVERAGEKLIPS_DAILY_CAPS: ${{ vars.AVERAGEKLIPS_DAILY_CAPS }}
           AVERAGEKLIPS_PUBLISH_HOURS_UTC: ${{ vars.AVERAGEKLIPS_PUBLISH_HOURS_UTC }}
+          AVERAGEKLIPS_LONG_DAYS: ${{ vars.AVERAGEKLIPS_LONG_DAYS }}
+          AVERAGEKLIPS_NAME: ${{ vars.AVERAGEKLIPS_NAME }}
+          SOVEN_LONG_PUBLISH_HOUR_UTC: ${{ vars.AVERAGEKLIPS_LONG_PUBLISH_HOUR_UTC }}
           SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
           SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
           SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
@@ -94,11 +103,13 @@ jobs:
           SOVEN_WEB_SEARCH_USES: ${{ vars.SOVEN_WEB_SEARCH_USES }}
           MODE: ${{ inputs.mode || 'post' }}
           COUNT: ${{ inputs.count }}
+          LONG: ${{ inputs.long }}
           # Philosophy music isn't slowed into church reverb.
           SOVEN_MUSIC_EFFECT: none
         run: |
           ARGS=""
           if [ -n "$COUNT" ]; then ARGS="$ARGS --count $COUNT"; fi
+          if [ "$LONG" = "true" ]; then ARGS="$ARGS --long"; fi
           case "$MODE" in
             list) ARGS="$ARGS --list" ;;
             build) ARGS="$ARGS --build" ;;

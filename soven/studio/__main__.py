@@ -27,7 +27,7 @@ def main(argv=None) -> int:
     parser.add_argument("--now", action="store_true", help="post right away (test)")
     parser.add_argument("--count", type=int, help="make this many instead of the plan")
     parser.add_argument("--date", help="YYYY-MM-DD, default today (UTC)")
-    parser.add_argument("--long", action="store_true", help="lost-sheep: also the long video")
+    parser.add_argument("--long", action="store_true", help="also make the long video today")
     parser.add_argument("--privacy", default="public",
                         choices=["public", "unlisted", "private"], help="YouTube privacy")
     args = parser.parse_args(argv)

@@ -108,10 +108,10 @@ operator that plans each run from the channel's own results, swaps in a spare
 when a video fails, stays under each platform's daily limit, and writes what it
 decided to an operations journal. The channels never share learning.
 
-| | **Averageklips** | **Lost Sheep** |
+| | **Sword & Scroll** (id `averageklips`) | **Lost Sheep** |
 |---|---|---|
-| Goal | philosophy and mindset: one sharp idea a video | meaningful Orthodox Christian content |
-| Per day | 5 (`AVERAGEKLIPS_DAILY_MIN/MAX`) | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
+| Goal | warrior-philosophers, philosopher-kings, Stoics and great thinkers: how they lived, their mindset, what they did, what to learn | meaningful Orthodox Christian content |
+| Per day | 5 Shorts (`AVERAGEKLIPS_DAILY_MIN/MAX`), + an in-depth 10-12 minute YouTube video on one person's life on Wed and Sat (`AVERAGEKLIPS_LONG_DAYS`) | 5 (`LOST_SHEEP_DAILY_MIN/MAX`), + Sunday Gospel video |
 | Research | Stoics, great thinkers, true stories, big ideas, discipline; grounded in verified quotes (Wikiquote, without its disputed/misattributed sections) and Wikipedia; searches the web for what is pulling views and for each subject; never repeats a subject within a year | the day's saint/readings/feast + subjects it discovers; grounded in real texts (Bible, Wikipedia); never repeats a subject within a year |
 | Production | script from the sources only (every quote word for word), deep calm narrator, painted cinematic scenes, piano | script from the sources only (fact-checked and rewritten), voice, painted scenes, chant |
 | Quality control | exact quotes, no hype/advice it must not give, no repeated titles, size, length, sound, black frames | fact-check again, no repeated titles, size, length, sound, black frames |
