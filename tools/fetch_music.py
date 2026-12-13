@@ -2,6 +2,9 @@
 music/<channel>/tracks.txt (each other channel's own music) that aren't
 there yet. Each list downloads into its own folder.
 
+A line may end with a fourth part, a credit line (CC BY tracks): it is
+saved next to the track as <name>.txt so it lands in the video description.
+
 Waits and retries when the site says "too many requests" (HTTP 429).
 Usage: python tools/fetch_music.py
 """
@@ -20,8 +23,10 @@ def entries(list_file=MUSIC / "tracks.txt"):
     for line in list_file.read_text().splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
-            name, _license, url = (part.strip() for part in line.split("|"))
-            yield name, url
+            parts = [part.strip() for part in line.split("|")]
+            name, url = parts[0], parts[2]
+            credit = parts[3] if len(parts) > 3 else ""
+            yield name, url, credit
 
 
 def download(url, tries=6):
@@ -43,8 +48,11 @@ def lists():
 def main():
     failed = 0
     for list_file in lists():
-        for name, url in entries(list_file):
+        for name, url, credit in entries(list_file):
             out = list_file.parent / name
+            note = out.with_suffix(".txt")
+            if credit and not note.exists():
+                note.write_text(credit + "\n")
             if out.exists():
                 continue
             try:

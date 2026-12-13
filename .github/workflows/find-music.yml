@@ -1,0 +1,43 @@
+name: Find music (Openverse)
+
+# Searches Openverse for free music (CC0 / public domain / CC BY only),
+# adds it to the channel's tracks.txt, downloads it and commits it.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "What to search for, e.g. calm piano, choir chant, ambient strings"
+        required: true
+      channel:
+        description: "averageklips or lost-sheep"
+        default: averageklips
+      count:
+        description: "How many tracks to add"
+        default: "3"
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Search Openverse
+        env:
+          OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
+          QUERY: ${{ inputs.query }}
+          CHANNEL: ${{ inputs.channel }}
+          COUNT: ${{ inputs.count }}
+        run: python tools/find_music.py "$QUERY" --channel "$CHANNEL" --count "$COUNT"
+      - run: python tools/fetch_music.py || echo "Some tracks failed; run Fetch music later to retry them."
+      - name: Commit new tracks
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add music
+          git diff --cached --quiet || git commit -m "Add music found on Openverse"
+          git push origin HEAD:${{ github.ref_name }}

@@ -4,6 +4,9 @@ SOVEN Visuals
 Finds and downloads free visuals for a video:
 - Orthodox icons from Wikimedia Commons (public domain / free licenses)
 - Stock video clips from Pexels (needs PEXELS_API_KEY, free)
+- Openly licensed photos from Openverse (no key): tops up the subject's
+  pictures when Wikimedia Commons finds too few, and stands in for stock
+  clips when there is no Pexels key
 
 Credits for images that require attribution are returned so they can be
 added to the video description.
@@ -180,6 +183,27 @@ class VisualFinder:
 
         return visuals
 
+    def open_images(self, query: str, folder: Path, limit=4, prefix="open") -> list:
+        """Openverse photos (CC0 / public domain / CC BY only)."""
+
+        from soven.content import openverse
+
+        if not query or limit <= 0:
+            return []
+
+        fetch = lambda url: self.fetch_json(url, headers=openverse.auth_headers())
+        visuals = []
+
+        for url, credit in openverse.search_images(query, limit, fetch_json=fetch):
+            ext = ".png" if url.lower().split("?")[0].endswith(".png") else ".jpg"
+            try:
+                path = self.download(url, Path(folder) / f"{prefix}{len(visuals)}{ext}")
+            except Exception:  # some hosts refuse; skip that picture only
+                continue
+            visuals.append(Visual(path, "image", credit))
+
+        return visuals
+
     def stock(self, keywords: list, folder: Path, portrait=True, per_keyword=1) -> list:
         api_key = os.getenv("PEXELS_API_KEY")
 
@@ -220,10 +244,20 @@ class VisualFinder:
         if painted:
             return painted
 
-        icons = self._safe(self.icons, script.get("icon_subject", ""), folder,
-                           limit=8 if long_form else 3)
-        stock = self._safe(self.stock, script.get("visual_keywords", []), folder,
+        subject = script.get("icon_subject", "")
+        keywords = script.get("visual_keywords", [])
+        want_icons = 8 if long_form else 3
+
+        icons = self._safe(self.icons, subject, folder, limit=want_icons)
+        icons += self._safe(self.open_images, subject, folder,
+                            limit=want_icons - len(icons), prefix="open")
+        stock = self._safe(self.stock, keywords, folder,
                            portrait=portrait, per_keyword=3 if long_form else 1)
+
+        if not stock:  # no Pexels key or nothing found: Openverse photos instead
+            for index, keyword in enumerate(keywords):
+                stock += self._safe(self.open_images, keyword, folder,
+                                    limit=2 if long_form else 1, prefix=f"openkw{index}_")
 
         mixed = []
         for i in range(max(len(icons), len(stock))):
