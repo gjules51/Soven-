@@ -430,7 +430,7 @@ def test_averageklips_workflow_runs_the_channel_and_saves_knowledge():
     assert "pytest" not in text                               # tests never block publishing
 
 
-# ---------- Sword & Scroll: rulers, warriors and in-depth videos ----------
+# ---------- YourDailyMindEater: rulers, warriors and in-depth videos ----------
 
 def test_rulers_and_warriors_format_and_name():
     assert "ruler" in ak.PILLARS and sum(1 for p, *_ in ak.CATALOG if p == "ruler") >= 20
