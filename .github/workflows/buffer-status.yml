@@ -15,38 +15,16 @@ on:
         options: [main, clips]
         default: main
 
-permissions:
-  contents: write
-  actions: read
-
 jobs:
   status:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Share a test video (post_ids = "share RUN_ID")
-        if: startsWith(inputs.post_ids, 'share ')
-        uses: actions/download-artifact@v4
-        with:
-          run-id: 49913535185
-          github-token: ${{ github.token }}
-          path: shared
-      - name: Save the shared video
-        if: startsWith(inputs.post_ids, 'share ')
-        run: |
-          mkdir -p share && ls -laR shared && cp "$(find shared -name '*.mp4' -printf '%s %p\n' | sort -n | head -1 | cut -d' ' -f2-)" share/test-short.mp4
-          ls -la share
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add share && git commit -m "Test video to share" && git push origin HEAD:${{ github.ref_name }}
-          exit 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-        if: ${{ !startsWith(inputs.post_ids, 'share ') }}
       - name: Check posts
-        if: ${{ !startsWith(inputs.post_ids, 'share ') }}
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
