@@ -386,6 +386,24 @@ def stats_report(api_key=None, post_ids=()) -> int:
     return 0
 
 
+def list_channels(api_key=None) -> int:
+    """Print every channel in the Buffer account, also the ones SOVEN
+    skips (disconnected = log in again in Buffer, locked = over the plan's
+    channel limit, paused = queue paused)."""
+
+    poster = BufferPoster(api_key=api_key)
+    found = poster.graphql(CHANNELS, {"org": poster.organization_id})["channels"]
+    if not found:
+        print("No channels in this Buffer account.")
+    for c in found:
+        problems = [word for word, flag in (("DISCONNECTED", c.get("isDisconnected")),
+                                            ("LOCKED", c.get("isLocked")),
+                                            ("QUEUE PAUSED", c.get("isQueuePaused"))) if flag]
+        print(f"{c['service']} ({c['name']}, {c.get('descriptor', '?')}): "
+              + (", ".join(problems) if problems else "ok"))
+    return 0
+
+
 def check() -> bool:
     if not enabled():
         print("Buffer is not set up (BUFFER_API_KEY missing); skipping.")
@@ -415,6 +433,9 @@ def main(argv=None):
         ids = [i for arg in argv[1:] if arg != "--clips"
                for i in arg.replace(",", " ").split()]
         return 1 if status(ids, api_key=key) else 0
+    if command == "channels":
+        key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
+        return list_channels(api_key=key)
     if command == "stats":
         key = os.getenv("BUFFER_CLIPS_API_KEY") if "--clips" in argv else None
         ids = [i for arg in argv[1:] if arg != "--clips" for i in arg.replace(",", " ").split()]

@@ -793,8 +793,8 @@ class MindsetMaker(ProductionAgent):
             return item
         if self.voice is None:
             from soven.content.visuals import VisualFinder
-            from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
-            self.voice = FallbackVoice(OpenAIVoice(instructions=VOICE), KokoroVoice())
+            from soven.content.voice import narrator
+            self.voice = narrator("averageklips", instructions=VOICE)
             self.finder = VisualFinder(style=VISUAL_STYLE, icon_query="{subject} bust")
         from soven.content import daily_run
         video = daily_run.produce(package, self.voice, self.finder, Path(self.workroot),

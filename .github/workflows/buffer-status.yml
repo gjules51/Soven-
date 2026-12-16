@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       post_ids:
-        description: "Buffer post ids (comma separated). Empty, or stats id1,id2, checks view stats; review = preview the end-of-day review (saves nothing)"
+        description: "Buffer post ids (comma separated). Empty, or stats id1,id2, checks view stats; review = preview the end-of-day review (saves nothing); channels = list every connected account and its problems"
         required: false
       account:
         description: "main = Lost Sheep, clips = Averageklips"
@@ -38,6 +38,10 @@ jobs:
             pip install -q -r requirements.txt
             python -m soven.studio.review
             for f in stats/ops/*-review.md stats/ops/*-competitors.json; do echo "== $f"; cat "$f"; done
+            exit 0
+          fi
+          if [ "$POST_IDS" = "channels" ]; then
+            python -m soven.content.buffer_poster channels $FLAG
             exit 0
           fi
           if [ -z "$POST_IDS" ] || [ "${POST_IDS#stats}" != "$POST_IDS" ]; then

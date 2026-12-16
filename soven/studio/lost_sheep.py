@@ -124,8 +124,8 @@ class SermonMaker(ProductionAgent):
             return item  # quality control turns it down with the reasons
         if self.voice is None:
             from soven.content.visuals import VisualFinder
-            from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
-            self.voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
+            from soven.content.voice import narrator
+            self.voice = narrator("lost-sheep")
             self.finder = VisualFinder()
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"

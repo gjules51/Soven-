@@ -167,3 +167,70 @@ def test_kokoro_voice_writes_mp3_from_pipeline(tmp_path):
 
     assert out.exists() and out.stat().st_size > 0
     assert not (tmp_path / "voice.wav").exists()
+
+
+class _FakeResponse:
+    def __init__(self, status=200, content=b"ID3audio", body=None):
+        self.status_code, self.content, self._body = status, content, body or {}
+        self.text = str(self._body)
+
+    def json(self):
+        return self._body
+
+
+class _FakeSession:
+    def __init__(self, response):
+        self.response, self.calls = response, []
+
+    def post(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        return self.response
+
+
+def test_elevenlabs_writes_audio_with_channel_voice(tmp_path, monkeypatch):
+    from soven.content.voice import ElevenLabsVoice
+
+    monkeypatch.setenv("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", "voice123")
+    session = _FakeSession(_FakeResponse())
+    voice = ElevenLabsVoice(channel="averageklips", api_key="k", session=session)
+    out = voice.synthesize("Hello there.", tmp_path / "v.mp3")
+
+    assert out.read_bytes() == b"ID3audio"
+    url, kwargs = session.calls[0]
+    assert url.endswith("/voice123")
+    assert kwargs["headers"]["xi-api-key"] == "k"
+    assert kwargs["json"]["text"] == "Hello there."
+
+
+def test_elevenlabs_default_voice_when_variable_empty(monkeypatch):
+    from soven.content.voice import ELEVENLABS_DEFAULTS, ElevenLabsVoice
+
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "")
+    assert ElevenLabsVoice(api_key="k").voice_id == ELEVENLABS_DEFAULTS["lost-sheep"][1]
+
+
+def test_elevenlabs_error_and_long_script_raise(tmp_path):
+    from soven.content.voice import ElevenLabsVoice
+
+    refused = ElevenLabsVoice(api_key="k", session=_FakeSession(_FakeResponse(
+        status=401, content=b"", body={"detail": {"message": "quota_exceeded"}})))
+    with pytest.raises(RuntimeError, match="quota_exceeded"):
+        refused.synthesize("Hi.", tmp_path / "a.mp3")
+
+    session = _FakeSession(_FakeResponse())
+    long_voice = ElevenLabsVoice(api_key="k", session=session, max_chars=10)
+    with pytest.raises(RuntimeError, match="saves credits"):
+        long_voice.synthesize("This script is too long.", tmp_path / "b.mp3")
+    assert session.calls == []
+
+
+def test_narrator_uses_elevenlabs_only_with_key(monkeypatch):
+    from soven.content.voice import ElevenLabsVoice, OpenAIVoice, narrator
+
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
+    assert not any(isinstance(v, ElevenLabsVoice) for v in narrator().voices)
+
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "k")
+    voices = narrator("averageklips", instructions="calm").voices
+    assert isinstance(voices[0], ElevenLabsVoice)
+    assert isinstance(voices[1], OpenAIVoice) and voices[1].instructions == "calm"
