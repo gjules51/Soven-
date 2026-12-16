@@ -169,3 +169,23 @@ def test_status_reports_publishing_error(key, monkeypatch, capsys):
 def test_facebook_off_by_default(monkeypatch):
     monkeypatch.delenv("BUFFER_SERVICES", raising=False)
     assert bp.wanted_services() == ["tiktok", "instagram"]
+
+
+def test_channels_lists_skipped_accounts(key, monkeypatch, capsys):
+    class FakeChannels:
+        def post(self, url, json=None, headers=None):
+            if "organizations" in json["query"]:
+                return Resp({"data": {"account": {"organizations": [{"id": "o1", "name": "x"}]}}})
+            return Resp({"data": {"channels": [
+                {"id": "c1", "name": "averageklips", "service": "instagram",
+                 "descriptor": "Instagram", "isDisconnected": False,
+                 "isLocked": False, "isQueuePaused": False},
+                {"id": "c2", "name": "averageklips3", "service": "tiktok",
+                 "descriptor": "TikTok", "isDisconnected": True,
+                 "isLocked": False, "isQueuePaused": False}]}})
+
+    monkeypatch.setattr(bp, "_session", lambda: FakeChannels())
+    assert bp.main(["channels"]) == 0
+    out = capsys.readouterr().out
+    assert "instagram (averageklips, Instagram): ok" in out
+    assert "tiktok (averageklips3, TikTok): DISCONNECTED" in out
