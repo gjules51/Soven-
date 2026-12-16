@@ -37,15 +37,16 @@ def visual_style() -> str:
     return (os.getenv("SOVEN_VISUAL_STYLE") or "pixel").strip().lower()
 
 
-def scene_prompt(scene: str, portrait: bool) -> str:
+def scene_prompt(scene: str, portrait: bool, style: str = "") -> str:
     framing = ("Tall vertical composition, main subject centered."
                if portrait else "Wide horizontal composition.")
-    return f"{STYLE} {framing}\n\nScene: {scene}"
+    return f"{style or STYLE} {framing}\n\nScene: {scene}"
 
 
 class PixelArtMaker:
 
-    def __init__(self, client=None, model=None, quality=None, workers=4):
+    def __init__(self, client=None, model=None, quality=None, workers=4, style=""):
+        self.style = style  # the channel's look; default STYLE (Lost Sheep)
         chosen = model or os.getenv("SOVEN_IMAGE_MODEL")
         self.models = [chosen] if chosen else list(DEFAULT_MODELS)
         self.quality = quality or os.getenv("SOVEN_IMAGE_QUALITY") or "medium"
@@ -72,7 +73,7 @@ class PixelArtMaker:
             try:
                 response = self.client.images.generate(
                     model=model,
-                    prompt=scene_prompt(scene, portrait),
+                    prompt=scene_prompt(scene, portrait, self.style),
                     size="1024x1536" if portrait else "1536x1024",
                     quality=self.quality,
                     n=1,

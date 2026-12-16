@@ -60,8 +60,9 @@ def schedule_for(package: dict, short_index: int) -> str | None:
     return publish_time(day, hour)
 
 
-def produce(package: dict, voice, finder, workroot: Path) -> Path:
-    """Build the MP4 for one approved package."""
+def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Path:
+    """Build the MP4 for one approved package. music_dir: the channel's own
+    music folder (default music/, Lost Sheep's)."""
 
     script = package["script"]
     long_form = package["format"] == "long"
@@ -81,9 +82,9 @@ def produce(package: dict, voice, finder, workroot: Path) -> Path:
     out = VIDEO_DIR / f"{package['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    from soven.content.music import pick_track, track_credit
+    from soven.content.music import MUSIC_DIR, pick_track, track_credit
 
-    music = pick_track(package["id"])
+    music = pick_track(package["id"], music_dir or MUSIC_DIR)
     if music:
         package["music"] = music.name
         if track_credit(music):

@@ -60,7 +60,9 @@ def build_caption(package: dict) -> str:
 
     script = package.get("script") or {}
     title = (script.get("title") or "").strip()
-    tags = ["orthodox", "orthodoxchristian", "faith"] + [
+    # A channel's own base hashtags (package["base_tags"]); Lost Sheep's by default.
+    base = package.get("base_tags") or ["orthodox", "orthodoxchristian", "faith"]
+    tags = list(base) + [
         tag.replace(" ", "") for tag in script.get("tags", [])
     ]
     seen, hashtags = set(), []

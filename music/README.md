@@ -23,3 +23,14 @@ Library (studio.youtube.com > Audio library).
 piece) from Wikimedia Commons, all CC0 or public domain. To download them
 into this folder, open the repo's **Actions** tab, choose **Fetch music**,
 and press **Run workflow**. To remove a track, delete its file and its line.
+
+## Finding more free music (Openverse)
+
+Open **Actions**, choose **Find music (Openverse)**, type what you want
+(e.g. `calm piano`, `ambient strings`, `choir chant`), pick the channel,
+and press **Run workflow**. It searches Openverse for CC0, public domain
+and CC BY music only (no NC / ND / SA, so it's safe on a monetized
+channel), adds the tracks to that channel's `tracks.txt`, downloads them
+and commits them. CC BY tracks get their credit `.txt` automatically.
+
+From a computer: `python tools/find_music.py "calm piano" --channel averageklips --dry-run`

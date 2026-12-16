@@ -23,18 +23,18 @@ RECIPE_MAX = 1.3
 
 RECIPES = {
     "averageklips": {
-        # multipliers for a clip's traits when the account's own data has
+        # multipliers for a video's traits when the account's own data has
         # no clear winner for that trait
         "prefer": {
-            "kind": {"talking": 1.2, "gameplay": 0.95},        # reactions and moments, not raw play
-            "length": {"under 20s": 1.2, "20-35s": 1.15, "35s+": 0.8},
-            "game": {"Just Chatting": 1.15, "IRL": 1.15},
+            "angle": {"story": 1.15, "ruler": 1.15, "stoic": 1.1, "idea": 1.05},  # stories first
+            "length": {"under 45s": 1.15, "45-60s": 1.0, "60s+": 0.85},
         },
-        "hook_styles": ["tease", "reaction", "stakes"],        # curiosity gap, payoff up front
+        "hook_styles": ["bold truth", "story moment", "question"],
         "hook_rules": (
-            "Proven for high views: the hook is 5-10 words and makes people need "
-            "the payoff (a curiosity gap or the reaction that's coming); name the "
-            "streamer when they're known; never promise something the clip doesn't show."),
+            "Proven for high views: the first line is a hard, true statement or the "
+            "middle of a story, under 12 words, aimed at the viewer's own life; one "
+            "idea per video; end on a line worth rewatching; no hype, no empty "
+            "motivational filler, no fake quotes."),
     },
     "lost-sheep": {
         "prefer": {

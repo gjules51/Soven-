@@ -1,9 +1,25 @@
-"""Streamer clips learning from each post's results (Buffer is faked)."""
+"""Learning from each post's results (Buffer is faked). The generic
+learner (cl.Learned) is used by both channels; these tests drive it with
+clip-shaped candidates."""
 
+from dataclasses import dataclass
 from datetime import date
 
 from soven.content import clip_learning as cl
-from soven.content.clip_sources import Clip
+
+
+@dataclass
+class Clip:
+    id: str
+    url: str
+    title: str
+    broadcaster: str
+    broadcaster_login: str
+    game: str
+    views: int
+    seconds: float
+    created_at: str
+    platform: str = "twitch"
 
 
 def clip(cid, views, game="Fortnite", login="a", seconds=30):
@@ -29,21 +45,21 @@ def test_no_data_changes_nothing():
 
 
 def test_recipe_is_followed_until_own_results_are_clear():
-    learned = cl.Learned([])
-    short = clip("short", 1000)
-    short.seconds = 15
-    long = clip("long", 1000)
-    long.seconds = 50
-    picks = cl.rank([long, short], 1, learned, kind)
-    assert picks[0].id == "short"                      # recipe: shorter clips get watched through
-    assert learned.hook_style(0, 5, date(2026, 12, 8)) in ("tease", "reaction", "stakes")
-    assert "length" in learned.recipe_keys()
+    from soven.studio import averageklips as ak
+    learned = cl.Learned([], features=ak.FEATURES, pick_keys=("angle",),
+                         hook_styles=ak.HOOK_STYLES, channel="averageklips")
+    # no own results yet: the channel's proven recipe (stories first)
+    assert learned.multiplier({"angle": "story"}) > learned.multiplier({"angle": "discipline"})
+    assert learned.hook_style(0, 5, date(2026, 12, 8)) in ("bold truth", "story moment", "question")
+    assert "angle" in learned.recipe_keys()
 
 
 def test_games_that_did_well_are_preferred_and_one_slot_explores():
     posts = ([scored_post(i, "Minecraft", 3.0) for i in range(4)]
              + [scored_post(i + 4, "Chess", 1.0) for i in range(4)])
-    learned = cl.Learned(sorted(posts, key=lambda p: -p["score"]))
+    # Learning weighs recent posts most, so pin "today" to the posts' week:
+    # the test must not depend on the real date.
+    learned = cl.Learned(sorted(posts, key=lambda p: -p["score"]), today=date(2026, 12, 9))
     assert learned.ready
     candidates = [clip("chess", 5000, "Chess", "x"), clip("mc", 3000, "Minecraft", "y"),
                   clip("chess2", 4000, "Chess", "z"), clip("new", 2000, "Valorant", "w")]
@@ -54,14 +70,14 @@ def test_games_that_did_well_are_preferred_and_one_slot_explores():
 
 def test_effects_are_shrunk_with_little_data():
     posts = [scored_post(i, "Chess", 1.0) for i in range(6)] + [scored_post(9, "Rare", 10.0)]
-    learned = cl.Learned(posts)
+    learned = cl.Learned(posts, today=date(2026, 12, 9))
     assert 1.0 < learned.effects["game"]["Rare"] <= cl.MAX_EFFECT
 
 
 def test_hook_styles_use_the_best_and_try_one():
     posts = ([scored_post(i, "G", 3.0, style="question") for i in range(4)]
              + [scored_post(i + 4, "G", 1.0, style="tease") for i in range(4)])
-    learned = cl.Learned(posts)
+    learned = cl.Learned(posts, today=date(2026, 12, 9))
     day = date(2026, 12, 7)
     assert learned.hook_style(0, 4, day) == "question"
     assert learned.hook_style(3, 4, day) in {"reaction", "bold claim", "stakes"}

@@ -314,17 +314,21 @@ def parse_subjects(text: str) -> list[dict]:
     return found
 
 
-def choose_pillars(learned, count: int, day: date_type, calendar_ok: bool) -> list[str]:
+def choose_pillars(learned, count: int, day: date_type, calendar_ok: bool,
+                   pillars: dict | None = None) -> list[str]:
     """Which formats today, in order: always one calendar format (the
     channel's daily anchor), the rest the best-performing formats so far,
     and one slot that tries the least-tested format, so learning continues.
-    Before there is enough data, every format takes its turn."""
+    Before there is enough data, every format takes its turn. pillars: the
+    channel's formats (default Lost Sheep's)."""
 
-    names = [p for p in PILLARS if calendar_ok or not PILLARS[p].get("calendar")]
+    pillars = pillars or PILLARS
+
+    names = [p for p in pillars if calendar_ok or not pillars[p].get("calendar")]
     shift = day.toordinal() % len(names)
     rotated = names[shift:] + names[:shift]
-    calendar = [p for p in rotated if PILLARS[p].get("calendar")]
-    research = [p for p in rotated if not PILLARS[p].get("calendar")]
+    calendar = [p for p in rotated if pillars[p].get("calendar")]
+    research = [p for p in rotated if not pillars[p].get("calendar")]
 
     if not learned:
         return (calendar[:1] + research + calendar[1:])[:count]

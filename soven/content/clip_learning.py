@@ -38,7 +38,6 @@ SHRINK = 3         # a group needs this many posts before it counts fully
 MAX_EFFECT = 1.6   # one learned trait can at most boost/cut a pick this much
 HALF_LIFE_DAYS = 3  # follow the trend: a post's weight halves every 3 days
 TREND_BOOST = 1.5  # a fresh clip from a streamer whose posts are getting views
-NICHE_BOOST = 1.3  # a clip from one of the account's core streamers (clips.NICHE)
 CLEAR = 1.10       # the account's own result counts as a clear winner from here;
                    # below it, the proven recipe is used (soven/content/recipes.py)
 
@@ -136,11 +135,12 @@ class Learned:
     proven recipe (soven/content/recipes.py) is followed instead."""
 
     def __init__(self, scored: list[dict], features=None, pick_keys=None,
-                 hook_styles=None, channel="averageklips"):
+                 hook_styles=None, channel="averageklips", today=None):
         from soven.content import recipes
 
         self.scored = scored
         self.channel = channel
+        self.today = today  # the day recency is measured from (default: today, UTC)
         self.recipe = recipes.recipe(channel)
         self.competitor_note = ""
         try:  # what bigger channels like this one do (soven/studio/competitors.py)
@@ -166,7 +166,7 @@ class Learned:
 
         if not self.scored:
             return {}
-        weights = [recency(v) for v in self.scored]
+        weights = [recency(v, self.today) for v in self.scored]
         overall = (sum(w * v["score"] for w, v in zip(weights, self.scored))
                    / max(sum(weights), 1e-9)) or 1e-9
         groups = {}
@@ -263,16 +263,13 @@ def learn(poster, path=HISTORY) -> Learned:
 
 
 def rank(candidates: list, count: int, learned: Learned, kind_of) -> list:
-    """Order the day's candidates. Without data: fastest-spreading first
-    (views per day). With data: that times what has worked, and the last slot is an experiment
+    """Order the day's candidates. Without data: most-viewed first. With
+    data: views times what has worked, and the last slot is an experiment
     (the best candidate whose game hasn't been tried yet, if any)."""
 
     def expected(clip):
-        boost = (TREND_BOOST if getattr(clip, "trend", False) else 1.0) \
-            * (NICHE_BOOST if getattr(clip, "niche", False) else 1.0)
-        # how fast it is gaining views now (views per day), not total views
-        heat = clip.heat() if hasattr(clip, "heat") else clip.views
-        return math.log10(heat + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
+        boost = TREND_BOOST if getattr(clip, "trend", False) else 1.0
+        return math.log10(clip.views + 1) * learned.multiplier(traits(clip, kind_of(clip))) * boost
 
     ordered = sorted(candidates, key=lambda c: (-expected(c), -c.views))
     if not learned.ready or count < 2 or len(ordered) <= count:

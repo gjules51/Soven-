@@ -39,12 +39,12 @@ from soven.studio.core import OPS_DIR
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
 DAYS = 7            # how recent the videos must be
 TOP = 25            # videos kept and studied
-MIN_VIEWS = {"averageklips": 50_000, "lost-sheep": 10_000}
+MIN_VIEWS = {"averageklips": 20_000, "lost-sheep": 10_000}
 MAX_SHORT_SECONDS = 180
 
 SEARCHES = {
-    "averageklips": ["streamer clips", "twitch clips funny", "kick stream clip",
-                     "streamer reacts clip", "just chatting clip"],
+    "averageklips": ["stoicism", "marcus aurelius", "philosophy shorts", "mindset",
+                     "warrior philosopher", "philosopher king", "musashi", "ancient leaders lessons"],
     "lost-sheep": ["orthodox christian", "orthodox saint story", "church fathers",
                    "life of a saint", "bible story explained", "christian philosophy"],
 }
@@ -79,11 +79,21 @@ def english(snippet: dict) -> bool:
     """English videos only: the stated language when there is one, and no
     title mostly in another script."""
 
-    from soven.content.clips import foreign_title
     stated = (snippet.get("defaultAudioLanguage") or snippet.get("defaultLanguage") or "").lower()
     if stated and not stated.startswith("en"):
         return False
     return not foreign_title(snippet.get("title", ""))
+
+
+FOREIGN_SCRIPT = re.compile(r"[^\u0000-\u024F\u1E00-\u1EFF]")
+
+
+def foreign_title(title: str) -> bool:
+    """Mostly written in a non-Latin script."""
+
+    letters = [ch for ch in title if ch.isalpha()]
+    foreign = sum(1 for ch in letters if FOREIGN_SCRIPT.match(ch))
+    return foreign >= 2 and foreign >= len(letters) / 3
 
 
 class YouTubeSearch:
@@ -170,13 +180,14 @@ Reply with JSON only, no other text:
 }}"""
 
 ABOUT = {
-    "averageklips": "vertical clips of Twitch and Kick streamers (reactions, funny and big "
-                    "moments) with an on-screen hook and captions, 15-60 seconds.",
+    "averageklips": "philosophy and mindset Shorts: Stoicism, great thinkers, one idea "
+                    "a video that changes how you live, narrated over painted cinematic "
+                    "scenes; every quote must be real.",
     "lost-sheep": "Eastern Orthodox Christian Shorts: lives of the saints, Scripture, the "
                   "Church Fathers and Christian philosophy, narrated with painted scenes; "
                   "everything must be true to the sources.",
 }
-WHO = {"averageklips": ("streamers", "streamer names (as written in the titles)"),
+WHO = {"averageklips": ("subjects", "thinkers, ideas or themes"),
        "lost-sheep": ("subjects", "saints, Bible stories or themes")}
 
 
@@ -246,7 +257,7 @@ def hashtags(channel: str, folder=None, limit=3) -> list[str]:
 
 
 def names(channel: str, folder=None) -> list[str]:
-    """Streamers (Averageklips) featured in the top videos, as likely logins."""
+    """Names featured in the top videos, simplified."""
 
     found = load(channel, folder).get(WHO[channel][0], [])
     out = []
@@ -264,10 +275,7 @@ def length_bucket_of(channel: str, folder=None) -> str:
     seconds = load(channel, folder).get("median_seconds")
     if not seconds:
         return ""
-    if channel == "averageklips":
-        from soven.content.clip_learning import length_bucket
-    else:
-        from soven.studio.lost_sheep import length_bucket
+    from soven.studio.lost_sheep import length_bucket  # both channels use these buckets
     return length_bucket(seconds)
 
 

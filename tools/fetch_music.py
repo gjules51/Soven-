@@ -1,4 +1,9 @@
-"""Download the tracks listed in music/tracks.txt that aren't there yet.
+"""Download the tracks listed in music/tracks.txt (Lost Sheep) and
+music/<channel>/tracks.txt (each other channel's own music) that aren't
+there yet. Each list downloads into its own folder.
+
+A line may end with a fourth part, a credit line (CC BY tracks): it is
+saved next to the track as <name>.txt so it lands in the video description.
 
 Waits and retries when the site says "too many requests" (HTTP 429).
 Usage: python tools/fetch_music.py
@@ -18,8 +23,10 @@ def entries(list_file=MUSIC / "tracks.txt"):
     for line in list_file.read_text().splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
-            name, _license, url = (part.strip() for part in line.split("|"))
-            yield name, url
+            parts = [part.strip() for part in line.split("|")]
+            name, url = parts[0], parts[2]
+            credit = parts[3] if len(parts) > 3 else ""
+            yield name, url, credit
 
 
 def download(url, tries=6):
@@ -33,19 +40,28 @@ def download(url, tries=6):
             time.sleep(30 * (attempt + 1))
 
 
+def lists():
+    yield MUSIC / "tracks.txt"
+    yield from sorted(MUSIC.glob("*/tracks.txt"))
+
+
 def main():
     failed = 0
-    for name, url in entries():
-        out = MUSIC / name
-        if out.exists():
-            continue
-        try:
-            out.write_bytes(download(url))
-            print(f"got  {name} ({out.stat().st_size // 1024} KB)", flush=True)
-        except Exception as error:
-            failed += 1
-            print(f"FAIL {name}: {error}", flush=True)
-        time.sleep(5)
+    for list_file in lists():
+        for name, url, credit in entries(list_file):
+            out = list_file.parent / name
+            note = out.with_suffix(".txt")
+            if credit and not note.exists():
+                note.write_text(credit + "\n")
+            if out.exists():
+                continue
+            try:
+                out.write_bytes(download(url))
+                print(f"got  {out.relative_to(MUSIC)} ({out.stat().st_size // 1024} KB)", flush=True)
+            except Exception as error:
+                failed += 1
+                print(f"FAIL {name}: {error}", flush=True)
+            time.sleep(5)
     return 1 if failed else 0
 
 

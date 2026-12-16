@@ -66,10 +66,9 @@ def build_metadata(package: dict, privacy: str = "private", publish_at=None) -> 
             f"\n\"{script['scripture_quote']}\" — {script.get('scripture_reference', '')}"
         )
 
-    lines.append(
-        "\nThis video was made with the help of AI. Scripture and the lives "
-        "of the saints are taken from the Orthodox Church calendar."
-    )
+    lines.append("\n" + (package.get("disclosure") or (
+        "This video was made with the help of AI. Scripture and the lives "
+        "of the saints are taken from the Orthodox Church calendar.")))
 
     credits = package.get("credits") or []
 
@@ -98,7 +97,7 @@ def build_metadata(package: dict, privacy: str = "private", publish_at=None) -> 
             "title": title[:MAX_TITLE_CHARS],
             "description": "\n".join(lines)[:MAX_DESCRIPTION_CHARS],
             "tags": script.get("tags", []),
-            "categoryId": DEFAULT_CATEGORY_ID,
+            "categoryId": package.get("category_id") or DEFAULT_CATEGORY_ID,
         },
         "status": status,
     }

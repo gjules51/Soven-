@@ -76,14 +76,15 @@ jobs:
           path: ~/.cache/huggingface
           key: kokoro-voice-v1
 
-      - name: Run tests
-        run: python -m pytest -q
+      # Tests run in their own workflow (tests.yml), so a broken test is
+      # flagged there and never stops the day's videos.
 
       - name: Make and upload today's videos
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}

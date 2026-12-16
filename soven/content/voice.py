@@ -130,10 +130,11 @@ def shift_pitch(path: Path, semitones: float, smooth: bool = False) -> Path:
 
 class OpenAIVoice:
 
-    def __init__(self, client=None, model=None, voice=None):
+    def __init__(self, client=None, model=None, voice=None, instructions=None):
         # "or" so an empty variable (e.g. an unset GitHub variable) uses the default.
         self.model = model or os.getenv("SOVEN_TTS_MODEL") or "gpt-4o-mini-tts"
         self.voice = voice or os.getenv("SOVEN_TTS_VOICE") or "cedar"
+        self.instructions = instructions or VOICE_INSTRUCTIONS  # the channel's narrator
         self._client = client
 
     @property
@@ -160,7 +161,7 @@ class OpenAIVoice:
                 model=self.model,
                 voice=self.voice,
                 input=chunk,
-                instructions=VOICE_INSTRUCTIONS,
+                instructions=self.instructions,
                 response_format="mp3",
             )
             part.write_bytes(response.content)
