@@ -3,11 +3,20 @@ SOVEN Voice
 
 Turns narration into speech.
 
-Primary: OpenAI text-to-speech.
-Backup:  Kokoro, a free open-source voice that runs on the machine itself
-         (no key). Used automatically if OpenAI fails.
+Voices are tried in order; the first that works is used:
+    1. ElevenLabs (only when ELEVENLABS_API_KEY is set), for Shorts.
+       Scripts longer than ELEVENLABS_MAX_CHARS (the long YouTube videos)
+       skip it to save credits.
+    2. OpenAI text-to-speech.
+    3. Kokoro, a free open-source voice that runs on the machine itself
+       (no key).
 
 Settings (environment variables):
+    ELEVENLABS_API_KEY        turns ElevenLabs on (GitHub secret)
+    ELEVENLABS_VOICE_ID       Lost Sheep's voice (default: "George")
+    AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice (default: "Brian")
+    ELEVENLABS_MODEL          default "eleven_multilingual_v2"
+    ELEVENLABS_MAX_CHARS      longest script sent to ElevenLabs, default 3000
     SOVEN_TTS_MODEL   default "gpt-4o-mini-tts"
                       OpenAI has announced this model shuts down 2027-01-06.
                       Set this to its replacement before then.
@@ -177,6 +186,75 @@ class OpenAIVoice:
         return shift_pitch(out_path, voice_pitch(), smooth=voice_smooth())
 
 
+ELEVENLABS_API = "https://api.elevenlabs.io/v1/text-to-speech"
+
+# Ready-made ElevenLabs library voices, used until the channel picks its own
+# (set the *_VOICE_ID variables to any voice id from the ElevenLabs app).
+ELEVENLABS_DEFAULTS = {
+    "lost-sheep": ("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb"),             # George: warm, calm
+    "averageklips": ("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", "nPczCjzI2devNBz1zQrb"),  # Brian: deep, steady
+}
+
+
+def elevenlabs_enabled() -> bool:
+    return bool((os.getenv("ELEVENLABS_API_KEY") or "").strip())
+
+
+class ElevenLabsVoice:
+    """ElevenLabs text-to-speech. The voice is used as designed in
+    ElevenLabs: no pitch change or smoothing afterwards."""
+
+    def __init__(self, channel="lost-sheep", voice_id=None, model=None,
+                 api_key=None, session=None, max_chars=None):
+        env, default = ELEVENLABS_DEFAULTS.get(channel, ELEVENLABS_DEFAULTS["lost-sheep"])
+        self.voice_id = voice_id or (os.getenv(env) or "").strip() or default
+        self.model = model or os.getenv("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
+        self.api_key = api_key or (os.getenv("ELEVENLABS_API_KEY") or "").strip()
+        try:
+            self.max_chars = int(max_chars or os.getenv("ELEVENLABS_MAX_CHARS") or 3000)
+        except ValueError:
+            self.max_chars = 3000
+        self._session = session
+
+    @property
+    def session(self):
+        if self._session is None:
+            import requests
+            self._session = requests.Session()
+        return self._session
+
+    def synthesize(self, text: str, out_path) -> Path:
+        if not self.api_key:
+            raise RuntimeError("ELEVENLABS_API_KEY is not set.")
+        if len(text) > self.max_chars:
+            raise RuntimeError(f"script is {len(text)} characters, over the "
+                               f"{self.max_chars} sent to ElevenLabs (saves credits)")
+
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        response = self.session.post(
+            f"{ELEVENLABS_API}/{self.voice_id}",
+            params={"output_format": "mp3_44100_128"},
+            headers={"xi-api-key": self.api_key, "Content-Type": "application/json",
+                     "Accept": "audio/mpeg"},
+            json={"text": text, "model_id": self.model,
+                  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75,
+                                     "style": 0.0, "use_speaker_boost": True}},
+            timeout=180,
+        )
+        if response.status_code >= 400:
+            try:
+                detail = response.json().get("detail")
+                detail = detail.get("message") if isinstance(detail, dict) else detail
+            except Exception:
+                detail = response.text[:200]
+            raise RuntimeError(f"ElevenLabs HTTP {response.status_code}: {detail}")
+        if not response.content:
+            raise RuntimeError("ElevenLabs returned no audio.")
+        out_path.write_bytes(response.content)
+        return out_path
+
+
 class KokoroVoice:
     """Free local voice. Needs: pip install -r requirements-voice.txt
     and the espeak-ng system package."""
@@ -246,10 +324,24 @@ class FallbackVoice:
 
         for voice in self.voices:
             try:
-                return voice.synthesize(text, out_path)
+                result = voice.synthesize(text, out_path)
+                logger.info(f"Voice: {type(voice).__name__}")
+                return result
             except Exception as error:
                 name = type(voice).__name__
                 logger.warning(f"Voice {name} failed, trying backup: {error}")
                 errors.append(f"{name}: {error}")
 
         raise RuntimeError("All voices failed: " + " | ".join(errors))
+
+
+def narrator(channel="lost-sheep", instructions=None):
+    """The channel's voice: ElevenLabs first (if its key is set), then
+    OpenAI, then the free Kokoro backup."""
+
+    voices = []
+    if elevenlabs_enabled():
+        voices.append(ElevenLabsVoice(channel=channel))
+    voices.append(OpenAIVoice(instructions=instructions))
+    voices.append(KokoroVoice())
+    return FallbackVoice(*voices)

@@ -76,6 +76,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          AVERAGEKLIPS_ELEVENLABS_VOICE_ID: ${{ vars.AVERAGEKLIPS_ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
+          ELEVENLABS_MAX_CHARS: ${{ vars.ELEVENLABS_MAX_CHARS }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

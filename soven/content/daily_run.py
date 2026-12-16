@@ -29,7 +29,7 @@ from pathlib import Path
 from soven.content.pipeline import ContentPipeline, OUTPUT_DIR, is_paused
 from soven.content.video_builder import LONG, SHORT, build_video
 from soven.content.visuals import VisualFinder
-from soven.content.voice import FallbackVoice, KokoroVoice, OpenAIVoice
+from soven.content.voice import narrator
 from soven.logger import logger
 
 VIDEO_DIR = OUTPUT_DIR.parent / "videos"
@@ -171,7 +171,7 @@ def main(argv=None):
         packages = [p for p in packages
                     if p["format"] == "short" and p["status"] == "approved"][:1]
 
-    voice = FallbackVoice(OpenAIVoice(), KokoroVoice())
+    voice = narrator("lost-sheep")
     finder = VisualFinder()
 
     workroot = OUTPUT_DIR.parent / "work"
