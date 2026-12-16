@@ -34,7 +34,7 @@ jobs:
       - name: Save the shared video
         if: startsWith(inputs.post_ids, 'share ')
         run: |
-          mkdir -p share && find shared -name '*antoninus*.mp4' -exec cp {} share/test-short.mp4 \;
+          mkdir -p share && ls -laR shared && cp "$(find shared -name '*.mp4' -printf '%s %p\n' | sort -n | head -1 | cut -d' ' -f2-)" share/test-short.mp4
           ls -la share
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
