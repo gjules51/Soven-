@@ -259,7 +259,9 @@ def parse_script(text: str) -> Script:
         raise ScriptParseError("No JSON object found in model response.")
 
     try:
-        data = json.loads(match.group(0))
+        # strict=False: a narration written with real line breaks (paragraph
+        # pauses) inside the JSON string is still read.
+        data = json.loads(match.group(0), strict=False)
     except json.JSONDecodeError as error:
         raise ScriptParseError(f"Invalid JSON: {error}") from error
 
