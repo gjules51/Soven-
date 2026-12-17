@@ -1,0 +1,240 @@
+{
+ "images": [
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/02.png",
+   "prompt": "Medium shot. Aren sits on a metal bench on an empty underground platform, a worn dark canvas bag at his feet, looking down the dark train tunnel with tired eyes, cold fluorescent light, a tiled pillar slightly blurred in the foreground at the left edge. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred. IMPORTANT: the coat, trousers and boots are flat solid colours with simple cel shading, completely smooth, no texture, no pattern, no print. The coat is dark charcoal grey, not brown.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/03.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/07.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/09.png",
+   "prompt": "Wide shot: Aren steps out onto a rainy city street at night, coat collar up, face lifted slightly to the rain, eyes half closed, heavy rain, wet pavement with mirror-like reflections of cyan and faint crimson neon, all signs blurred and unreadable. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred. IMPORTANT: the coat, trousers and boots are flat solid colours with simple cel shading, completely smooth, no texture, no pattern, no print. The coat is dark charcoal grey, not brown.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/03.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/07.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/03.png",
+   "prompt": "Extreme close-up insert: a man's hand with warm tan-brown skin holding a smartphone, the screen glowing with a plain dark lock screen and no notifications, nothing readable on the screen. Charcoal coat sleeve with crimson lining at the wrist. Background: a blurred dark underground station platform with fluorescent lights; no bars, no thread, no rope, cold light. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred. Natural fingernails, five fingers.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/06.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/01.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/05b.png",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/05.png"
+   ],
+   "prompt": "Edit this exact image: keep everything identical (same framing, face, hair, lighting, style), but now his right hand is raised to his chest, fingers touching the broken silver ring on the chain. Hand has warm tan-brown skin, five fingers. No text."
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/06b.png",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/06.png"
+   ],
+   "prompt": "Edit this exact image: keep everything identical (same framing, board, lighting, style), but the crimson 11:11 time display is now switched off: every line on the board is blank and dark, no glowing numbers at all. No text."
+  }
+ ],
+ "tts": [
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n01.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Nobody is coming.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n02.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Aren didn't know that yet. He was waiting for the eleven-eleven.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n03.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "The train that would take him somewhere better. Someday.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/a01.mp3",
+   "voice": "ZUz290HzBSY7MdseNJrC",
+   "text": "Any minute now.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "style": 0.2
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/s01.mp3",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "Who are you waiting for?",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/a02.mp3",
+   "voice": "ZUz290HzBSY7MdseNJrC",
+   "text": "...What?",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "style": 0.2
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/s02.mp3",
+   "voice": "pqHfZKP75CvOlQylNhV4",
+   "text": "You've been here a long time.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n04.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "The board flickered. Every line went blank.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/a03.mp3",
+   "voice": "ZUz290HzBSY7MdseNJrC",
+   "text": "No. No, it's supposed to come.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "style": 0.2
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n05.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Sartre wrote that \"man is condemned to be free.\" No plan handed down. No one to blame. Every choice, ours.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n06.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Aren had been waiting for permission. From a train. From a message. From anyone.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n07.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "He picked up his bag. He walked to the stairs.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n08.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Outside, it was cold. And raining. And completely his.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/a04.mp3",
+   "voice": "ZUz290HzBSY7MdseNJrC",
+   "text": "Fine. Then I'll go.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "style": 0.2
+   }
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/n09.mp3",
+   "voice": "qKapDUHSW4Kg1S1OnxyU",
+   "text": "Nobody came to save him. Nobody came to stop him either.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.1
+   }
+  }
+ ],
+ "sfx": [
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_hum.mp3",
+   "text": "fluorescent light hum in an empty underground station, low electrical buzz, steady",
+   "seconds": 12
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_tunnel.mp3",
+   "text": "distant low wind through an empty subway tunnel, faint dripping water, hollow",
+   "seconds": 12
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_tap.mp3",
+   "text": "single soft tap on a phone touchscreen",
+   "seconds": 1
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_clink.mp3",
+   "text": "small thin silver chain and ring clinking softly",
+   "seconds": 1.5
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_buzz_cut.mp3",
+   "text": "electrical buzzing of an old departure board that suddenly cuts out to silence",
+   "seconds": 3
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_cello.mp3",
+   "text": "very low sustained cello drone, dark, quiet, slow",
+   "seconds": 12
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_steps.mp3",
+   "text": "slow footsteps climbing concrete stairs in an echoing stairwell",
+   "seconds": 6
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_audio/sfx_city_rain.mp3",
+   "text": "heavy rain on a city street at night, distant traffic, one car passing",
+   "seconds": 12
+  }
+ ]
+}
