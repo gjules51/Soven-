@@ -18,39 +18,13 @@ on:
 jobs:
   status:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: INNER WORLD EP01 Aren voice (temporary)
-        if: inputs.post_ids == 'iw-audio'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
-          python - <<'PY'
-          import os, requests
-          out = "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio"
-          AREN = "ZUz290HzBSY7MdseNJrC"
-          h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"}
-          for name, text in [("a01", "Not yet... I'm not ready yet."), ("a02", "Who tied this?"), ("a03", "...Oh."), ("a04", "Okay.")]:
-            body = {"text": text, "model_id": "eleven_multilingual_v2", "language_code": "en",
-                    "voice_settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.2}}
-            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{AREN}?output_format=mp3_44100_128", headers=h, json=body, timeout=120)
-            print(name, r.status_code, r.text[:300] if r.status_code >= 400 else len(r.content))
-            r.raise_for_status()
-            open(f"{out}/{name}.mp3", "wb").write(r.content)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio
-          git commit -m "INNER WORLD EP01: Aren voice ZUz290HzBSY7MdseNJrC"
-          git push
       - name: Check posts
-        if: inputs.post_ids != 'iw-audio'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
