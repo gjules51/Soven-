@@ -179,8 +179,12 @@ class _FakeResponse:
 
 
 class _FakeSession:
-    def __init__(self, response):
-        self.response, self.calls = response, []
+    def __init__(self, response, gets=None):
+        self.response, self.calls, self.gets = response, [], list(gets or [])
+
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        return self.gets.pop(0)
 
     def post(self, url, **kwargs):
         self.calls.append((url, kwargs))
@@ -202,17 +206,38 @@ def test_elevenlabs_writes_audio_with_channel_voice(tmp_path, monkeypatch):
     assert kwargs["json"]["text"] == "Hello there."
 
 
-def test_elevenlabs_default_voice_when_variable_empty(monkeypatch):
-    from soven.content.voice import ELEVENLABS_DEFAULTS, ElevenLabsVoice
+def test_elevenlabs_default_voice_is_eren_from_library(tmp_path, monkeypatch):
+    from soven.content import voice as voice_module
+    from soven.content.voice import ElevenLabsVoice
 
     monkeypatch.setenv("ELEVENLABS_VOICE_ID", "")
-    assert ElevenLabsVoice(api_key="k").voice_id == ELEVENLABS_DEFAULTS["lost-sheep"][1]
+    monkeypatch.delenv("ELEVENLABS_VOICE_NAME", raising=False)
+    monkeypatch.setattr(voice_module, "_found_voices", {})
+    session = _FakeSession(_FakeResponse(), gets=[
+        _FakeResponse(body={"voices": [{"voice_id": "own1", "name": "George"}]}),
+        _FakeResponse(body={"voices": [
+            {"voice_id": "eren1", "name": "Eren - deep narrator", "public_owner_id": "o1"},
+            {"voice_id": "eren2", "name": "Eren 2", "public_owner_id": "o2"}]}),
+    ])
+    voice = ElevenLabsVoice(api_key="k", session=session)
+    assert voice.voice_id is None and voice.voice_name == "Eren"
+    voice.synthesize("Hello.", tmp_path / "v.mp3")
+
+    urls = [url for url, _ in session.calls]
+    assert urls[1].endswith("/shared-voices")
+    assert urls[2].endswith("/voices/add/o1/eren1")
+    assert urls[3].endswith("/text-to-speech/eren1")
+    # Both channels share it, and the search is not repeated.
+    other = _FakeSession(_FakeResponse())
+    ElevenLabsVoice(channel="averageklips", api_key="k", session=other).synthesize(
+        "Hi.", tmp_path / "w.mp3")
+    assert other.calls[0][0].endswith("/text-to-speech/eren1")
 
 
 def test_elevenlabs_error_and_long_script_raise(tmp_path):
     from soven.content.voice import ElevenLabsVoice
 
-    refused = ElevenLabsVoice(api_key="k", session=_FakeSession(_FakeResponse(
+    refused = ElevenLabsVoice(api_key="k", voice_id="v1", session=_FakeSession(_FakeResponse(
         status=401, content=b"", body={"detail": {"message": "quota_exceeded"}})))
     with pytest.raises(RuntimeError, match="quota_exceeded"):
         refused.synthesize("Hi.", tmp_path / "a.mp3")

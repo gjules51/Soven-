@@ -13,8 +13,10 @@ Voices are tried in order; the first that works is used:
 
 Settings (environment variables):
     ELEVENLABS_API_KEY        turns ElevenLabs on (GitHub secret)
-    ELEVENLABS_VOICE_ID       Lost Sheep's voice (default: "Flint")
-    AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice (default: "James")
+    ELEVENLABS_VOICE_ID       Lost Sheep's voice id (blank = the "Eren" voice)
+    AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice id (blank = "Eren")
+    ELEVENLABS_VOICE_NAME     voice looked up by name when no id is set,
+                              default "Eren" (the first match is used)
     ELEVENLABS_MODEL          default "eleven_multilingual_v2"
     ELEVENLABS_MAX_CHARS      longest script sent to ElevenLabs, default 3000
     SOVEN_TTS_MODEL   default "gpt-4o-mini-tts"
@@ -188,12 +190,58 @@ class OpenAIVoice:
 
 ELEVENLABS_API = "https://api.elevenlabs.io/v1/text-to-speech"
 
-# Ready-made ElevenLabs library voices, used until the channel picks its own
-# (set the *_VOICE_ID variables to any voice id from the ElevenLabs app).
+ELEVENLABS_API_ROOT = "https://api.elevenlabs.io/v1"
+
+# Both channels narrate with the same voice, found by name in ElevenLabs
+# ("Eren": the first match in the account, else in the voice library).
+# A *_VOICE_ID variable set to any voice id overrides it for that channel.
+DEFAULT_VOICE_NAME = "Eren"
 ELEVENLABS_DEFAULTS = {
-    "lost-sheep": ("ELEVENLABS_VOICE_ID", "2Pn556wLX4SxlaY4Bp5S"),             # Flint
-    "averageklips": ("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", "EkK5I93UQWFDigLMpZcX"),  # James: calm, serious storyteller
+    "lost-sheep": "ELEVENLABS_VOICE_ID",
+    "averageklips": "AVERAGEKLIPS_ELEVENLABS_VOICE_ID",
 }
+
+_found_voices = {}  # voice name -> voice id, so the search runs once per run
+
+
+def find_elevenlabs_voice(name, api_key, session) -> str:
+    """The id of the first ElevenLabs voice called `name`: one already in
+    the account, else the first in the shared voice library (added to the
+    account so it can be used)."""
+    key = name.strip().lower()
+    if key in _found_voices:
+        return _found_voices[key]
+    headers = {"xi-api-key": api_key}
+
+    def exact_first(voices):
+        named = [v for v in voices if (v.get("name") or "").strip().lower().startswith(key)]
+        return (named or voices or [None])[0]
+
+    own = session.get(f"{ELEVENLABS_API_ROOT}/voices", headers=headers, timeout=60)
+    if own.status_code < 400:
+        voice = next((v for v in own.json().get("voices", [])
+                      if (v.get("name") or "").strip().lower().startswith(key)), None)
+        if voice:
+            _found_voices[key] = voice["voice_id"]
+            return voice["voice_id"]
+
+    shared = session.get(f"{ELEVENLABS_API_ROOT}/shared-voices", headers=headers,
+                         params={"search": name, "page_size": 30}, timeout=60)
+    if shared.status_code >= 400:
+        raise RuntimeError(f"ElevenLabs voice search HTTP {shared.status_code}")
+    voice = exact_first(shared.json().get("voices", []))
+    if not voice:
+        raise RuntimeError(f'no ElevenLabs voice called "{name}"')
+    voice_id = voice["voice_id"]
+    owner = voice.get("public_owner_id")
+    if owner:
+        # Library voices are used through the account; if adding fails
+        # (already added, or no free slot) the id is still tried.
+        session.post(f"{ELEVENLABS_API_ROOT}/voices/add/{owner}/{voice_id}",
+                     headers=headers, json={"new_name": voice.get("name") or name},
+                     timeout=60)
+    _found_voices[key] = voice_id
+    return voice_id
 
 
 def elevenlabs_enabled() -> bool:
@@ -206,8 +254,9 @@ class ElevenLabsVoice:
 
     def __init__(self, channel="lost-sheep", voice_id=None, model=None,
                  api_key=None, session=None, max_chars=None):
-        env, default = ELEVENLABS_DEFAULTS.get(channel, ELEVENLABS_DEFAULTS["lost-sheep"])
-        self.voice_id = voice_id or (os.getenv(env) or "").strip() or default
+        env = ELEVENLABS_DEFAULTS.get(channel, ELEVENLABS_DEFAULTS["lost-sheep"])
+        self.voice_id = voice_id or (os.getenv(env) or "").strip() or None
+        self.voice_name = (os.getenv("ELEVENLABS_VOICE_NAME") or "").strip() or DEFAULT_VOICE_NAME
         self.model = model or os.getenv("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
         self.api_key = api_key or (os.getenv("ELEVENLABS_API_KEY") or "").strip()
         try:
@@ -229,6 +278,9 @@ class ElevenLabsVoice:
         if len(text) > self.max_chars:
             raise RuntimeError(f"script is {len(text)} characters, over the "
                                f"{self.max_chars} sent to ElevenLabs (saves credits)")
+
+        if not self.voice_id:
+            self.voice_id = find_elevenlabs_voice(self.voice_name, self.api_key, self.session)
 
         out_path = Path(out_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
