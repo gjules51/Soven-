@@ -187,3 +187,10 @@ def test_knowledge_archives_instead_of_deleting(tmp_path, monkeypatch):
 @pytest.mark.parametrize("seconds,fmt,bucket", [(40, "short", "under 45s"), (700, "long", "8-12 min")])
 def test_length_buckets(seconds, fmt, bucket):
     assert analyze.length_bucket(seconds, fmt) == bucket
+
+
+def test_scheduled_video_is_pending_not_negative_age():
+    published = NOW + timedelta(hours=3)
+    ev = analyze.evaluate_one(video(1), "youtube", "youtube_data", 2,
+                              [snap("v1", "youtube", published, -0.1, None)], NOW)
+    assert ev["state"] == "pending" and "not live yet" in ev["reason"]

@@ -106,7 +106,17 @@ def channel_report(channel: str, now, status: dict, evaluations: list, data: dic
     lines.append("")
 
     # 2. Performance of each video (newly judged, plus recent states)
-    recent = [e for e in evaluations if e.get("published_at", "") >= store.iso(now - timedelta(days=9))]
+    # One line per video and platform: its latest judged age, else its next one.
+    latest = {}
+    for e in evaluations:
+        if e.get("published_at", "") < store.iso(now - timedelta(days=9)):
+            continue
+        key = (e["video"], e["platform"], e["source"])
+        best = latest.get(key)
+        rank = (e["state"] == READY, e["checkpoint"] if e["state"] == READY else -e["checkpoint"])
+        if best is None or rank > best[0]:
+            latest[key] = (rank, e)
+    recent = [e for _, e in latest.values()]
     lines += ["### 2. Performance of each video", "",
               "Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each "
               "platform is compared only with itself.", "",

@@ -118,6 +118,9 @@ def evaluate_one(video, platform, source, checkpoint, snaps, now) -> dict:
 
     if age_now is None:
         return result(INSUFFICIENT, "publication time unknown")
+    if age_now < 0:
+        return result(PENDING, f"not live yet (scheduled for {published_at[:16].replace('T', ' ')} "
+                               "UTC): checkpoint not reached")
     if age_now < checkpoint:
         return result(PENDING, f"{checkpoint}-day checkpoint not reached (age {age_now:.1f} days)")
 
