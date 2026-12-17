@@ -13,7 +13,7 @@ with this file, the image is wrong.
 | Name | Aren Voss |
 | Age | 24 |
 | Role | Protagonist and point of view. Not a teacher: a student of his own life. |
-| Voice | Low, calm, slightly tired. Speaks in short sentences. Rarely raises his voice; when he does, it matters. |
+| Voice | Low, calm, slightly tired. Speaks in short sentences. Rarely raises his voice; when he does, it matters. ElevenLabs voice ID: `ZUz290HzBSY7MdseNJrC` (locked). |
 | Core wound | Believes that if he understands everything, nothing can hurt him. Thinking is his armour and his cage. |
 | Core want | To feel certain about who he is. |
 | Core need | To act before he is certain. |

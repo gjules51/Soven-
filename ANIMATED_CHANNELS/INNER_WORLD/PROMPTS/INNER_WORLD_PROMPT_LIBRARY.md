@@ -139,6 +139,13 @@ Template:
 | Aren | Male, early-20s sounding, soft-spoken, tired, slightly husky, understated. Stability ~45% for more emotion. |
 | Fear / Reflection | Aren's voice re-used, pitched down 2–3 semitones in CapCut + light reverb. |
 
-Pick **one** voice per role from the library and never change it.
+**Locked voices (chosen for EP01, keep for every episode):**
+
+| Role | ElevenLabs voice ID | Settings used |
+|---|---|---|
+| Narrator | `qKapDUHSW4Kg1S1OnxyU` (Voice Design: calm, smooth, deep) | Multilingual v2, English, stability 0.5, similarity 0.75, style 0.1 |
+| Aren | `ZUz290HzBSY7MdseNJrC` | Multilingual v2, English, stability 0.4, similarity 0.75, style 0.2 |
+
+Keep both voices in "My voices" in ElevenLabs so they can't disappear.
 Write numbers and pauses for the voice: use "..." or a line break for a
 breath, and spell out numbers ("three years").

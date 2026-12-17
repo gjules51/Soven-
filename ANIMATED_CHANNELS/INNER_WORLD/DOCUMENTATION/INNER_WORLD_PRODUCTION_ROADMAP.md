@@ -18,7 +18,7 @@ Nothing after Phase 1 starts without approval.
 
 | Step | Output | Est. time |
 |---|---|---|
-| 2.1 Choose voices in ElevenLabs (narrator, Aren) | 2 locked voices | 30 min |
+| 2.1 Choose voices in ElevenLabs (narrator, Aren) | 2 locked voices (done: narrator `qKapDUHSW4Kg1S1OnxyU`, Aren `ZUz290HzBSY7MdseNJrC`) | 30 min |
 | 2.2 Generate Sheet A turnaround; regenerate until it passes the 8-point check | 1 approved sheet | 1–2 days (free image limits) |
 | 2.3 Generate Sheets B–E | Expression sheets, poses, details | 2–4 days |
 | 2.4 Generate the environments for EP01 (ENV-02, ENV-08) | 2 approved backgrounds | 1 day |

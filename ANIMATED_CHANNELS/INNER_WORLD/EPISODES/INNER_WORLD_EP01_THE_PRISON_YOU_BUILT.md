@@ -15,7 +15,7 @@ blocks from `PROMPTS/INNER_WORLD_PROMPT_LIBRARY.md` section 1.
 | Scenes | 8 |
 | Spoken words | ~125 |
 | Crimson element | A crimson thread tied to the cell bars. Aren is holding the other end. |
-| Status | Script locked (Phase 1) |
+| Status | Finished: `EP01_final/EP01_The_Prison_You_Built.mp4` (~59 s), approved by the creator |
 
 ## 1. Philosophical concept
 
