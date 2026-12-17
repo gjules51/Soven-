@@ -1,0 +1,87 @@
+{
+ "images": [
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/01.png",
+   "prompt": "Extreme wide symmetrical shot of a long empty underground train station platform at night, tiled walls, cold fluorescent ceiling lights, one tiny lone figure in a long dark coat standing in the centre far away, above him hangs an old departure board with dark blank lines and one glowing crimson digital time display reading 11:11 (the only text allowed in the image). Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/01.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/04.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/02.png",
+   "prompt": "Medium shot. Aren sits on a metal bench on an empty underground platform, a worn dark canvas bag at his feet, looking down the dark train tunnel with tired eyes, cold fluorescent light, a tiled pillar slightly blurred in the foreground at the left edge. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_pose_sitting.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/03.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/03.png",
+   "prompt": "Extreme close-up insert: a man's hand with warm tan-brown skin holding a smartphone, the screen glowing with a plain dark lock screen and no notifications, nothing readable on the screen. Charcoal coat sleeve with crimson lining at the wrist. Dark station background, cold light. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/06.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/04.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/04.png",
+   "prompt": "Wide shot across empty train tracks in an underground station. On the far platform a blurred faceless stranger in plain grey clothes stands very still. On the near platform, Aren stands small in the lower part of the frame, seen from behind and slightly to the side, looking across. Low fog drifts over the tracks. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/07.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/05.png",
+   "prompt": "Close-up of Aren's face, shallow depth of field, caught off guard, eyes slightly wider than usual, lips parted, cold fluorescent light from above, blurred tiled station wall behind. Crimson collar lining visible at the bottom. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/03.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/06.png",
+   "prompt": "Low angle insert shot of an old station departure board hanging from the ceiling, all lines dark and blank except one glowing crimson digital time reading 11:11 (the only text allowed), dark tiles and fluorescent tubes behind. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/04.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/01.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/07.png",
+   "prompt": "Wide shot, backlit silhouette: Aren stands alone at the edge of an empty platform facing a pitch-black train tunnel, cold light behind him, his long shadow stretching across the platform toward the tunnel. The crimson coat lining just visible at the hem. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/08.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/07.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/08.png",
+   "prompt": "Low angle wide shot from below: Aren seen from behind climbing a long narrow concrete staircase out of a station toward a grey rectangle of night light at the top, a dark canvas bag over his shoulder, coat hem swinging. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_pose_walking.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/08.png"
+   ]
+  },
+  {
+   "out": "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP02_images/09.png",
+   "prompt": "Wide shot: Aren steps out onto a rainy city street at night, coat collar up, face lifted slightly to the rain, eyes half closed, heavy rain, wet pavement with mirror-like reflections of cyan and faint crimson neon, all signs blurred and unreadable. The man is Aren Voss: match the attached character sheets exactly. 24 years old, lean, messy medium-length black hair with the fringe falling over his right eye (viewer's left), one thin silver-white streak at his left temple (viewer's right), narrow heavy-lidded muted silver-grey eyes, sharp jaw, a single thin short scar line on his right cheek (viewer's left), warm tan-brown skin. Long open charcoal coat to mid-calf with deep crimson lining and high turned-up collar, plain black crew-neck shirt, slim dark charcoal trousers, worn black leather ankle boots, broken silver ring on a thin silver chain on his chest. All fabric plain, no pattern. No hat, no glasses, no tattoos. Art style: match the attached reference scene frames exactly: dark seinen anime, mature and cinematic, clean confident line art, muted desaturated black, charcoal and steel grey with deep crimson accents, soft cel shading with heavy shadows, atmospheric fog. No text, no letters, no watermark, no logos. Vertical 9:16, subject centred.",
+   "refs": [
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_A.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_sheet_B_expressions.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/CHARACTER/approved/aren_pose_walking.png",
+    "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_images/03.png"
+   ]
+  }
+ ],
+ "tts": []
+}

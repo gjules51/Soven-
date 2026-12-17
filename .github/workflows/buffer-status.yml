@@ -18,13 +18,66 @@ on:
 jobs:
   status:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: INNER WORLD media jobs (temporary)
+        if: startsWith(inputs.post_ids, 'iw-jobs')
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          JOBS: ${{ inputs.post_ids }}
+        run: |
+          pip install -q openai
+          python - <<'PY'
+          import os, json, base64, requests
+          from concurrent.futures import ThreadPoolExecutor
+          from openai import OpenAI
+          path = os.environ["JOBS"].split(":", 1)[1]
+          spec = json.load(open(path))
+          client = OpenAI(timeout=600.0)
+          MODELS = ["gpt-image-2.5-flare", "gpt-image-2", "gpt-image-1.5"]
+          def image(j):
+            last = None
+            for m in MODELS:
+              for extra in ({"input_fidelity": "high"}, {}):
+                try:
+                  fs = [open(r, "rb") for r in j["refs"]]
+                  r = client.images.edit(model=m, image=fs, prompt=j["prompt"], size="1024x1536", quality="high", n=1, **extra)
+                  os.makedirs(os.path.dirname(j["out"]), exist_ok=True)
+                  open(j["out"], "wb").write(base64.b64decode(r.data[0].b64_json))
+                  return f'{j["out"]} ok {m} {extra}'
+                except Exception as e:
+                  last = e
+            return f'{j["out"]} FAILED {last}'
+          with ThreadPoolExecutor(5) as ex:
+            for line in ex.map(image, spec.get("images", [])): print(line, flush=True)
+          h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"}
+          for t in spec.get("tts", []):
+            body = {"text": t["text"], "model_id": "eleven_multilingual_v2", "language_code": "en", "voice_settings": t["settings"]}
+            r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{t["voice"]}?output_format=mp3_44100_128', headers=h, json=body, timeout=120)
+            print(t["out"], r.status_code, r.text[:200] if r.status_code >= 400 else len(r.content), flush=True)
+            if r.ok:
+              os.makedirs(os.path.dirname(t["out"]), exist_ok=True); open(t["out"], "wb").write(r.content)
+          for t in spec.get("sfx", []):
+            r = requests.post("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", headers=h,
+                              json={"text": t["text"], "duration_seconds": t["seconds"], "prompt_influence": 0.5}, timeout=180)
+            print(t["out"], r.status_code, r.text[:200] if r.status_code >= 400 else len(r.content), flush=True)
+            if r.ok:
+              os.makedirs(os.path.dirname(t["out"]), exist_ok=True); open(t["out"], "wb").write(r.content)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add ANIMATED_CHANNELS/INNER_WORLD
+          git commit -m "INNER WORLD: generated media" || true
+          git push
       - name: Check posts
+        if: "!startsWith(inputs.post_ids, 'iw-jobs')"
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
