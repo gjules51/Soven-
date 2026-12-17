@@ -71,6 +71,9 @@ class AnthropicProvider(BaseProvider):
             ],
         )
 
+        from soven import usage
+        usage.record_claude(response, purpose="router")
+
         if response.stop_reason == "refusal":
             raise RuntimeError("Claude declined this request.")
 

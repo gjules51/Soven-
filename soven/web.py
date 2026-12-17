@@ -178,6 +178,8 @@ class ClaudeWebSearch:
             tools=[{"type": self.tool, "name": "web_search", "max_uses": self.uses}],
             messages=[{"role": "user", "content": question}],
         )
+        from soven import usage
+        usage.record_claude(response, purpose="web_search")
         texts, links = [], []
         for block in response.content:
             kind = getattr(block, "type", "")

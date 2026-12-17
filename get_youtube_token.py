@@ -30,8 +30,7 @@ except ImportError:
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
-    "https://www.googleapis.com/auth/yt-analytics.readonly",
-]  # same as soven/content/youtube_uploader.py
+]  # the read-only stats login is made with the Connect YouTube workflow  # same as soven/content/youtube_uploader.py
 TOKEN_KEY = "YOUTUBE_REFRESH_TOKEN"
 DEFAULT_ENV = Path(__file__).resolve().parent / ".env"
 

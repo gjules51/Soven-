@@ -125,12 +125,20 @@ def watch_stats(analytics, video_ids: list, today: date_type) -> dict:
     return result
 
 
-def analytics_service(prefix: str = ""):
-    from googleapiclient.discovery import build
-    from soven.content.youtube_uploader import load_credentials
+def analytics_service(prefix: str = "", read_only_only: bool = False):
+    """YouTube Analytics with the channel's read-only stats login
+    (<prefix>YOUTUBE_STATS_REFRESH_TOKEN). Without it, the publishing login
+    is tried (it works only if it was granted the stats permission), unless
+    read_only_only is set."""
 
-    return build("youtubeAnalytics", "v2", credentials=load_credentials(prefix),
-                 cache_discovery=False)
+    from googleapiclient.discovery import build
+    from soven.content.youtube_uploader import _setting, load_credentials
+
+    if _setting("YOUTUBE_STATS_REFRESH_TOKEN", prefix) or read_only_only:
+        creds = load_credentials(prefix, token="YOUTUBE_STATS_REFRESH_TOKEN")
+    else:
+        creds = load_credentials(prefix)
+    return build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
 
 
 def _fmt(value, digits=0):

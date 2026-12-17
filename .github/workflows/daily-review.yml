@@ -8,6 +8,16 @@ name: End-of-day review
 # do. Volume stays at full every day.
 # Read it in stats/ops/averageklips-review.md and stats/ops/lost-sheep-review.md.
 # Code: soven/studio/review.py.
+#
+# Then the learning review (soven/learning): measures every video on each
+# platform at fixed ages, keeps each channel's learning, runs experiments
+# and writes stats/learning/<channel>/report.md and stats/learning/dashboard.md.
+# LEARNING_MODE (repository variable): "shadow" (default) only reports and
+# PROPOSES changes; production is untouched. It uses read-only access:
+# the YouTube API key, Buffer, and the read-only stats logins
+# (YOUTUBE_STATS_REFRESH_TOKEN / CLIPS_YOUTUBE_STATS_REFRESH_TOKEN), never
+# the publishing logins. When the review fails or can't collect essential
+# stats, it opens (or comments on) a GitHub issue labelled soven-alert.
 
 on:
   schedule:
@@ -16,6 +26,7 @@ on:
 
 permissions:
   contents: write  # to save the review
+  issues: write    # to tell you when the learning review needs attention
 
 concurrency:
   group: daily-review
@@ -24,7 +35,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -48,12 +59,47 @@ jobs:
           LOST_SHEEP_DAILY_MAX: ${{ vars.LOST_SHEEP_DAILY_MAX }}
         run: python -m soven.studio.review
 
+      - name: Learning review
+        id: learning
+        if: always()
+        env:
+          LEARNING_MODE: ${{ vars.LEARNING_MODE || 'shadow' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          CLIPS_YOUTUBE_CLIENT_ID: ${{ secrets.CLIPS_YOUTUBE_CLIENT_ID }}
+          CLIPS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CLIPS_YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_STATS_REFRESH_TOKEN: ${{ secrets.YOUTUBE_STATS_REFRESH_TOKEN }}
+          CLIPS_YOUTUBE_STATS_REFRESH_TOKEN: ${{ secrets.CLIPS_YOUTUBE_STATS_REFRESH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -m soven.learning run
+
+      - name: Tell me if the learning review needs attention
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.learning.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$OUTCOME" != "failure" ] && [ ! -f stats/learning/ALERT.md ]; then exit 0; fi
+          body="$( [ -f stats/learning/ALERT.md ] && cat stats/learning/ALERT.md || echo "The learning review step failed before writing its alert.")"
+          body="$body"$'\n\n'"Run: $RUN_URL (step outcome: $OUTCOME)"
+          number=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=soven-alert" --jq '.[0].number // empty' || true)
+          if [ -n "$number" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$number/comments" -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="SOVEN learning review needs attention" \
+              -f body="$body" -f "labels[]=soven-alert" > /dev/null
+          fi
+
       - name: Save the review
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats/ops 2>/dev/null || true
+          git add stats/ops stats/learning stats/usage 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "End-of-day review $(date -u +%F)"
           for i in 1 2 3; do

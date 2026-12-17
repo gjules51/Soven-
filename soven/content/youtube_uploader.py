@@ -35,14 +35,21 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CLIENT_SECRET_FILE = PROJECT_ROOT / "client_secret.json"
 TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
 
-# Uploading, plus playlists and thumbnails ("youtube") and watch-time stats
-# ("yt-analytics.readonly"). A login made before these were added still
-# uploads; reconnect it (Connect YouTube workflow) to turn the others on.
+# The publishing login: uploading, plus playlists and thumbnails
+# ("youtube"). A login made before "youtube" was added still uploads;
+# reconnect it (Connect YouTube workflow) to turn playlists on.
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
+]
+# The stats login, kept separate and read-only: watch time, retention and
+# the rest of YouTube Analytics. It can't upload, edit or delete anything.
+# Secrets: YOUTUBE_STATS_REFRESH_TOKEN / CLIPS_YOUTUBE_STATS_REFRESH_TOKEN.
+STATS_SCOPES = [
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
+ACCESS = {"publishing": ("YOUTUBE_REFRESH_TOKEN", SCOPES),
+          "stats": ("YOUTUBE_STATS_REFRESH_TOKEN", STATS_SCOPES)}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 # 27 = Education. Change to 22 (People & Blogs) if you prefer.
@@ -140,7 +147,7 @@ def _setting(name: str, prefix: str = "") -> str:
     secret fall back to the main ones (same Google Cloud project)."""
 
     value = _env(prefix + name)
-    if not value and prefix and name != "YOUTUBE_REFRESH_TOKEN":
+    if not value and prefix and not name.endswith("REFRESH_TOKEN"):
         value = _env(name)
     return value
 
@@ -163,16 +170,20 @@ def credential_fingerprints(prefix: str = "") -> dict:
     return {prefix + name: fingerprint(_setting(name, prefix)) for name in CREDENTIAL_NAMES}
 
 
-def load_credentials(prefix: str = ""):
-    """Load OAuth credentials from env vars (CI) or youtube_token.json."""
+def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
+    """Load OAuth credentials from env vars (CI) or youtube_token.json.
+    token="YOUTUBE_STATS_REFRESH_TOKEN" loads the read-only stats login."""
 
     import soven.settings  # noqa: F401  loads .env when present
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
 
-    refresh_token = _setting("YOUTUBE_REFRESH_TOKEN", prefix)
+    refresh_token = _setting(token, prefix)
     saved = token_file(prefix)
 
+    if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
+        raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
+                           "isn't connected (Connect YouTube, access: stats).")
     if refresh_token:
         creds = Credentials(
             token=None,
@@ -230,7 +241,7 @@ REDIRECT_URI = "http://localhost"
 AUTH_URI = "https://accounts.google.com/o/oauth2/auth"
 
 
-def sign_in_link(prefix: str = "") -> str:
+def sign_in_link(prefix: str = "", access: str = "publishing") -> str:
     """The Google sign-in page for this client. After signing in, the
     browser goes to http://localhost/?code=... (the page won't load: that's
     expected); the code is in the address bar."""
@@ -241,7 +252,7 @@ def sign_in_link(prefix: str = "") -> str:
         "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
         "redirect_uri": REDIRECT_URI,
         "response_type": "code",
-        "scope": " ".join(SCOPES),
+        "scope": " ".join(ACCESS[access][1]),
         "access_type": "offline",
         "prompt": "consent select_account",
     })

@@ -879,9 +879,13 @@ class MindsetAnalyst(AnalyticsAgent):
             video.setdefault("length", length_bucket(video.get("seconds") or 0))
         learned = clip_learning.Learned(scored, features=FEATURES, pick_keys=("angle",),
                                         hook_styles=HOOK_STYLES, channel=CHANNEL, today=today)
+        from soven.learning.memory import production_brief
         learned.note = "\n\n".join(n for n in (performance.insights_note(scored),
                                                  learned.recipe.get("hook_rules", ""),
-                                                 learned.competitor_note) if n)
+                                                 learned.competitor_note,
+                                                 # the learning system's brief: empty
+                                                 # until LEARNING_MODE is "active"
+                                                 production_brief(CHANNEL)) if n)
         return learned
 
     def learn(self):
