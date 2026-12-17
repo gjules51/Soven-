@@ -78,7 +78,7 @@ partial and costs him something.
 | Hair | #0D0D0F |
 | Silver streak / ring | #C9CDD2 |
 | Eyes | #8E959C |
-| Skin (neutral, pale-olive) | #C9A98E (shadow #8A6E5A) |
+| Skin (warm tan-brown) | #9C7458 (shadow #5E4232) |
 | Coat | #2B2C2F |
 | Shirt / boots | #111214 |
 | Trousers | #1C1D20 |
@@ -99,7 +99,7 @@ never paraphrase):
 > one thin silver-white streak of hair at his left temple, muted silver-grey
 > narrow heavy-lidded eyes, sharp jaw, slightly hollow cheeks, straight nose
 > with a small bump, low straight dark eyebrows, faint tired shadows under
-> his eyes, pale olive skin. He wears a long open charcoal coat to mid-calf
+> his eyes, warm tan-brown skin. He wears a long open charcoal coat to mid-calf
 > with a high turned-up collar, a plain fitted black crew-neck shirt, slim
 > dark charcoal trousers, worn scuffed black leather ankle boots, and a
 > broken silver ring on a thin silver chain resting on his chest.
