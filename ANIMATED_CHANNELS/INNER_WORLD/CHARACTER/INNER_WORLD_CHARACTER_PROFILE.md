@@ -63,13 +63,13 @@ partial and costs him something.
 | Eyes | Muted silver-grey irises. Narrow, heavy-lidded. Never glowing, never bright. |
 | Hair | Black, messy, medium length. Fringe falls over the forehead and partly over the **right eye** (his right). Ends are uneven, slightly wind-swept. |
 | Silver streak | One thin silver-white streak at his **left temple** (his left, so on the **viewer's right** when he faces camera). About a finger wide. Always the left side. |
-| Coat | Long charcoal coat to mid-calf. High collar, usually turned up. Single row of dark matte buttons, usually worn **open**. Slightly frayed hem. |
+| Coat | Long charcoal coat to mid-calf, with a **deep crimson lining** (his signature; shows when the coat is open or moves). High collar, usually turned up. Single row of dark matte buttons, usually worn **open**. Slightly frayed hem. |
 | Shirt | Plain black shirt, crew neck, fitted. |
 | Trousers | Dark charcoal-black, slim straight fit. |
 | Boots | Worn black leather boots, ankle height, scuffed toes, laces. |
 | Ring | Broken silver ring on a thin silver chain, resting on the centre of his chest, visible against the black shirt. The break faces up. |
 | Hands | Long fingers, a small scar across the back of the **right** hand. |
-| Never | No hat, no glasses, no tattoos, no jewelry besides the ring, no colour on his clothes besides black/charcoal. |
+| Never | No hat, no glasses, no tattoos, no jewelry besides the ring, no colour on his clothes besides black/charcoal and the crimson coat lining. |
 
 ### Colour chips (use these exact values in any design tool)
 
@@ -100,7 +100,7 @@ never paraphrase):
 > narrow heavy-lidded eyes, sharp jaw, slightly hollow cheeks, straight nose
 > with a small bump, low straight dark eyebrows, faint tired shadows under
 > his eyes, warm tan-brown skin. He wears a long open charcoal coat to mid-calf
-> with a high turned-up collar, a plain fitted black crew-neck shirt, slim
+> with a deep crimson lining and a high turned-up collar, a plain fitted black crew-neck shirt, slim
 > dark charcoal trousers, worn scuffed black leather ankle boots, and a
 > broken silver ring on a thin silver chain resting on his chest.
 
@@ -184,7 +184,7 @@ These are the rules that keep Aren the same person in every scene.
 | 1 | Silver streak present, on **his left** temple (viewer's right when facing camera). |
 | 2 | Eyes silver-grey, not blue, not glowing. |
 | 3 | Hair black and messy, fringe over his right eye. |
-| 4 | Coat long, charcoal, open, collar up. |
+| 4 | Coat long, charcoal, open, collar up, deep crimson lining. |
 | 5 | Black shirt with **no** logo, pattern or colour. |
 | 6 | Broken ring on a chain visible when his chest is in frame. |
 | 7 | No extra accessories (no hat, glasses, earrings, rings on fingers). |

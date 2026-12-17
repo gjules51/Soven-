@@ -23,7 +23,8 @@ rain-soaked spaces, where one crimson thing always matters.**
 
 ### The crimson rule
 
-Crimson is the channel's signature. In each scene **exactly one** thing is
+Crimson is the channel's signature. **Aren's coat lining is always crimson**: it is
+part of him and doesn't count. Apart from the lining, in each scene **exactly one** thing is
 crimson, and it is always the thing the episode is about: a door, a
 thread, a light, an umbrella, the faceless figure's eyes, a single leaf.
 Never use crimson as decoration. If the viewer follows the red, they follow

@@ -38,7 +38,7 @@ this list.
 - [ ] Silver streak at his **left** temple (viewer's right when facing us).
 - [ ] Silver-grey eyes, not glowing, not blue.
 - [ ] Black messy hair, fringe over his right eye.
-- [ ] Long open charcoal coat, collar up (unless the scene says no coat).
+- [ ] Long open charcoal coat, collar up, crimson lining (unless the scene says no coat).
 - [ ] Plain black shirt, no logo or pattern.
 - [ ] Broken ring on chain visible when chest is in frame.
 - [ ] No extra accessories.
@@ -47,7 +47,7 @@ this list.
 **Image quality**
 - [ ] Hands: 5 fingers, natural shape (zoom in).
 - [ ] No text, letters, signs, watermarks or logos anywhere.
-- [ ] Exactly one crimson element, and it's the episode's idea.
+- [ ] Exactly one crimson element besides Aren's coat lining, and it's the episode's idea.
 - [ ] Palette: black / charcoal / steel grey; no bright colours.
 - [ ] Nothing that resembles a famous anime's character, logo or scene.
 - [ ] Subject in the centre safe area; top and bottom simple.
@@ -86,5 +86,5 @@ this list.
 | Aren looks like a different person | Regenerate with reference sheet + anchor in a fresh thread |
 | A quote can't be found in the named translation | Remove it; use the idea as interpretation |
 | Video feels like a motivational slideshow | Add the decision as an action and a consequence that costs him |
-| More than one red thing | Desaturate the extras in CapCut |
+| More than one red thing (not counting the coat lining) | Desaturate the extras in CapCut |
 | The hook is a question like "Have you ever…" | Rewrite as a strange image + plain statement |
