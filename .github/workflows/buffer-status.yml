@@ -18,52 +18,13 @@ on:
 jobs:
   status:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: INNER WORLD EP01 narrator voice (temporary)
-        if: inputs.post_ids == 'iw-audio'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
-          python - <<'PY'
-          import os, requests
-          out = "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio"
-          NARR = "qKapDUHSW4Kg1S1OnxyU"
-          h = {"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"}
-          lines = [
-            ("n01", "Aren had been in this cell for three years."),
-            ("n02", "Every night, the same ritual. Check the bars. Wait for the guard."),
-            ("n03", "He had good reasons. He always had good reasons."),
-            ("n04", "Then he noticed the thread. Red. Tied to the bars, running into the dark."),
-            ("n05", "He followed it. Hand over hand. Into the corner he never looked at."),
-            ("n06", "The other end was wrapped around his own fingers."),
-            ("n07", "Epictetus wrote, \"Some things are under our control, while others are not under our control.\""),
-            ("n08", "Aren had spent three years guarding the wrong things."),
-            ("n09", "It was never locked."),
-            ("n10", "Outside, there was no grand freedom. Just his room. Three a.m. One step."),
-            ("n11", "Some prisons don't have guards. Only volunteers."),
-          ]
-          for name, text in lines:
-            body = {"text": text, "model_id": "eleven_multilingual_v2", "language_code": "en",
-                    "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.1}}
-            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{NARR}?output_format=mp3_44100_128", headers=h, json=body, timeout=120)
-            print(name, r.status_code, r.text[:300] if r.status_code >= 400 else len(r.content))
-            r.raise_for_status()
-            open(f"{out}/{name}.mp3", "wb").write(r.content)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio
-          git commit -m "INNER WORLD EP01: narrator voice qKapDUHSW4Kg1S1OnxyU"
-          git push
       - name: Check posts
-        if: inputs.post_ids != 'iw-audio'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
