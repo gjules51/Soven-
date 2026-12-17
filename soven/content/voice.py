@@ -13,8 +13,8 @@ Voices are tried in order; the first that works is used:
 
 Settings (environment variables):
     ELEVENLABS_API_KEY        turns ElevenLabs on (GitHub secret)
-    ELEVENLABS_VOICE_ID       Lost Sheep's voice (default: "George")
-    AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice (default: "Brian")
+    ELEVENLABS_VOICE_ID       Lost Sheep's voice (default: "Flint")
+    AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice (default: "James")
     ELEVENLABS_MODEL          default "eleven_multilingual_v2"
     ELEVENLABS_MAX_CHARS      longest script sent to ElevenLabs, default 3000
     SOVEN_TTS_MODEL   default "gpt-4o-mini-tts"
@@ -191,8 +191,8 @@ ELEVENLABS_API = "https://api.elevenlabs.io/v1/text-to-speech"
 # Ready-made ElevenLabs library voices, used until the channel picks its own
 # (set the *_VOICE_ID variables to any voice id from the ElevenLabs app).
 ELEVENLABS_DEFAULTS = {
-    "lost-sheep": ("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb"),             # George: warm, calm
-    "averageklips": ("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", "nPczCjzI2devNBz1zQrb"),  # Brian: deep, steady
+    "lost-sheep": ("ELEVENLABS_VOICE_ID", "2Pn556wLX4SxlaY4Bp5S"),             # Flint
+    "averageklips": ("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", "EkK5I93UQWFDigLMpZcX"),  # James: calm, serious storyteller
 }
 
 
