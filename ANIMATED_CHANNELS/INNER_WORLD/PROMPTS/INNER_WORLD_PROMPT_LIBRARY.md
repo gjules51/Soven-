@@ -15,7 +15,7 @@ the blocks below, in this order:
 > silver-white streak of hair at his left temple, muted silver-grey narrow
 > heavy-lidded eyes, sharp jaw, slightly hollow cheeks, straight nose with a
 > small bump, low straight dark eyebrows, faint tired shadows under his
-> eyes, warm tan-brown skin. He wears a long open charcoal coat to mid-calf with a deep crimson
+> eyes, a thin short scar on his right cheek below the eye, warm tan-brown skin. He wears a long open charcoal coat to mid-calf with a deep crimson
 > lining and a high turned-up collar, a plain fitted black crew-neck shirt, slim dark
 > charcoal trousers, worn scuffed black leather ankle boots, and a broken
 > silver ring on a thin silver chain resting on his chest.
