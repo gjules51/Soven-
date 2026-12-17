@@ -1,13 +1,17 @@
 {
- "for": "2026-12-17",
+ "for": "2026-12-18",
  "judged": [
+  "2026-12-16",
   "2026-12-15",
-  "2026-12-14",
-  "2026-12-13"
+  "2026-12-14"
  ],
- "average": 0,
+ "average": 258,
  "streamers": [],
- "angle": [],
- "hook_style": [],
+ "angle": [
+  "church fathers"
+ ],
+ "hook_style": [
+  "story moment"
+ ],
  "length": []
 }

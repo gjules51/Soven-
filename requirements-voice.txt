@@ -1,7 +1,0 @@
-# Backup voice (Kokoro). Large download: only the GitHub workflow installs it.
-# Also needs the espeak-ng system package.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-kokoro>=0.9.4  # needs Python < 3.13
-soundfile
-numpy

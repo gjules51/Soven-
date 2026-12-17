@@ -1,13 +1,17 @@
 {
- "for": "2026-12-17",
+ "for": "2026-12-18",
  "judged": [
+  "2026-12-16",
   "2026-12-15",
-  "2026-12-14",
-  "2026-12-13"
+  "2026-12-14"
  ],
- "average": 0,
+ "average": 6,
  "streamers": [],
- "angle": [],
- "hook_style": [],
+ "angle": [
+  "story"
+ ],
+ "hook_style": [
+  "question"
+ ],
  "length": []
 }

@@ -2,6 +2,49 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-17 (reviewed 20:57 UTC)
+
+**Tomorrow (2026-12-18): 5 posts (full volume).** Average over 2026-12-14..2026-12-16: 6 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** story (20 views a post, 1 post)
+- **Opening kinds:** question (20 views a post, 1 post)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-17 | 5 | 110 views / 4 posts | 0 views / 1 posts | - |
+| 2026-12-16 | 5 | - | 30 views / 5 posts | 2 views / 1 posts |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 1,649,049 views, median length 39s (most between 26-51s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #mindset #motivation #discipline #consistency #anime #foryou
+
+Biggest:
+- 35,372,838 views, 22s: Talent vs Motivation vs Discipline #shorts #discipline #motivation (Mind Frame)
+- 11,168,417 views, 36s: Motivation vs Discipline vs Obsession: Who Can Escape The T-Rex First 🦖🚤 #motivation #discipline (DeepThought Animation)
+- 10,680,061 views, 37s: How close are you? (Motive Clips)
+- 9,929,928 views, 27s: When ego loses by one point (Stick Guy)
+- 9,562,697 views, 42s: I Need To Win (Simply Animated)
+
+
+Best:
+- 20 views: story - "Why did Socrates refuse the prize he had earned in battle?"
+- 5 views: ruler - "Fresh from killing his brother, he summoned his rival's adviser."
+- 4 views: discipline - "Most of your day disappears without you ever looking at it."
+
+Worst:
+- 4 views: discipline - "Most of your day disappears without you ever looking at it."
+- 2 views: idea - "His student had to choose: his mother, or the war."
+- 1 views: stoic - "You fear losing comforts you've never once tried living without."
+
 ## 2026-12-16 (reviewed 05:18 UTC)
 
 **Tomorrow (2026-12-17): 5 posts (full volume).** Average over 2026-12-13..2026-12-15: 0 views a post.

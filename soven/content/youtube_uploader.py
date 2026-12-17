@@ -35,7 +35,21 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CLIENT_SECRET_FILE = PROJECT_ROOT / "client_secret.json"
 TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+# The publishing login: uploading, plus playlists and thumbnails
+# ("youtube"). A login made before "youtube" was added still uploads;
+# reconnect it (Connect YouTube workflow) to turn playlists on.
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube",
+]
+# The stats login, kept separate and read-only: watch time, retention and
+# the rest of YouTube Analytics. It can't upload, edit or delete anything.
+# Secrets: YOUTUBE_STATS_REFRESH_TOKEN / CLIPS_YOUTUBE_STATS_REFRESH_TOKEN.
+STATS_SCOPES = [
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
+ACCESS = {"publishing": ("YOUTUBE_REFRESH_TOKEN", SCOPES),
+          "stats": ("YOUTUBE_STATS_REFRESH_TOKEN", STATS_SCOPES)}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 # 27 = Education. Change to 22 (People & Blogs) if you prefer.
@@ -133,7 +147,7 @@ def _setting(name: str, prefix: str = "") -> str:
     secret fall back to the main ones (same Google Cloud project)."""
 
     value = _env(prefix + name)
-    if not value and prefix and name != "YOUTUBE_REFRESH_TOKEN":
+    if not value and prefix and not name.endswith("REFRESH_TOKEN"):
         value = _env(name)
     return value
 
@@ -156,16 +170,20 @@ def credential_fingerprints(prefix: str = "") -> dict:
     return {prefix + name: fingerprint(_setting(name, prefix)) for name in CREDENTIAL_NAMES}
 
 
-def load_credentials(prefix: str = ""):
-    """Load OAuth credentials from env vars (CI) or youtube_token.json."""
+def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
+    """Load OAuth credentials from env vars (CI) or youtube_token.json.
+    token="YOUTUBE_STATS_REFRESH_TOKEN" loads the read-only stats login."""
 
     import soven.settings  # noqa: F401  loads .env when present
     from google.oauth2.credentials import Credentials
     from google.auth.transport.requests import Request
 
-    refresh_token = _setting("YOUTUBE_REFRESH_TOKEN", prefix)
+    refresh_token = _setting(token, prefix)
     saved = token_file(prefix)
 
+    if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
+        raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
+                           "isn't connected (Connect YouTube, access: stats).")
     if refresh_token:
         creds = Credentials(
             token=None,
@@ -173,10 +191,11 @@ def load_credentials(prefix: str = ""):
             client_id=_setting("YOUTUBE_CLIENT_ID", prefix),
             client_secret=_setting("YOUTUBE_CLIENT_SECRET", prefix),
             token_uri=TOKEN_URI,
-            scopes=SCOPES,
+            # No scopes asked on refresh: Google returns whatever this login
+            # was granted, so an upload-only login keeps working.
         )
     elif saved.exists():
-        creds = Credentials.from_authorized_user_file(str(saved), SCOPES)
+        creds = Credentials.from_authorized_user_file(str(saved))
     else:
         raise RuntimeError(
             "No YouTube login found. Run: "
@@ -222,7 +241,7 @@ REDIRECT_URI = "http://localhost"
 AUTH_URI = "https://accounts.google.com/o/oauth2/auth"
 
 
-def sign_in_link(prefix: str = "") -> str:
+def sign_in_link(prefix: str = "", access: str = "publishing") -> str:
     """The Google sign-in page for this client. After signing in, the
     browser goes to http://localhost/?code=... (the page won't load: that's
     expected); the code is in the address bar."""
@@ -233,7 +252,7 @@ def sign_in_link(prefix: str = "") -> str:
         "client_id": _setting("YOUTUBE_CLIENT_ID", prefix),
         "redirect_uri": REDIRECT_URI,
         "response_type": "code",
-        "scope": " ".join(SCOPES),
+        "scope": " ".join(ACCESS[access][1]),
         "access_type": "offline",
         "prompt": "consent select_account",
     })
@@ -328,6 +347,100 @@ class YouTubeUploader:
             _, response = request.next_chunk()
 
         return response["id"]
+
+    def set_thumbnail(self, video_id: str, image_path) -> None:
+        """Custom thumbnail (50 quota units). The channel must be
+        phone-verified on YouTube for custom thumbnails."""
+
+        from googleapiclient.http import MediaFileUpload
+
+        self.service.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg"),
+        ).execute()
+
+    def playlist_id(self, title: str) -> str:
+        """The channel's playlist with this title, made (public) if missing."""
+
+        cache = self.__dict__.setdefault("_playlists", None)
+        if cache is None:
+            cache, token = {}, None
+            while True:
+                page = self.service.playlists().list(
+                    part="snippet", mine=True, maxResults=50, pageToken=token).execute()
+                for entry in page.get("items", []):
+                    cache[entry["snippet"]["title"].strip().lower()] = entry["id"]
+                token = page.get("nextPageToken")
+                if not token:
+                    break
+            self._playlists = cache
+        key = title.strip().lower()
+        if key not in cache:
+            made = self.service.playlists().insert(part="snippet,status", body={
+                "snippet": {"title": title},
+                "status": {"privacyStatus": "public"},
+            }).execute()
+            cache[key] = made["id"]
+        return cache[key]
+
+    def add_to_playlist(self, video_id: str, title: str) -> str:
+        """Add a video to the named playlist (50 quota units); returns its id."""
+
+        playlist = self.playlist_id(title)
+        self.service.playlistItems().insert(part="snippet", body={"snippet": {
+            "playlistId": playlist,
+            "resourceId": {"kind": "youtube#video", "videoId": video_id},
+        }}).execute()
+        return playlist
+
+
+# ---------- thumbnails and playlists ----------
+
+THUMBNAIL_SIZE = (1280, 720)
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def _wrap(words: list, width: int = 14) -> list:
+    lines, current = [], ""
+    for word in words:
+        if current and len(current) + 1 + len(word) > width:
+            lines.append(current)
+            current = word
+        else:
+            current = f"{current} {word}".strip()
+    return lines + ([current] if current else [])
+
+
+def make_thumbnail(image, text: str, out_path) -> Path:
+    """A 1280x720 thumbnail: the video's opening picture, darkened at the
+    bottom, with 2-4 big words. Needs ffmpeg."""
+
+    import subprocess
+
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    w, h = THUMBNAIL_SIZE
+    words = (text or "").upper().replace("'", "\u2019").split()[:6]
+    lines = _wrap(words)[:2]
+    size = 150 if max((len(l) for l in lines), default=0) <= 10 else 112
+    filters = [f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}",
+               "eq=contrast=1.15:saturation=1.2",
+               # dark band behind the words so they read on any picture
+               f"drawbox=x=0:y={h // 2}:w={w}:h={h // 2}:color=black@0.45:t=fill"]
+    for index, line in enumerate(lines):
+        y = h - 70 - (len(lines) - index) * (size + 10)
+        safe = line.replace("\\", "").replace(":", "\\:").replace("%", "\\%")
+        filters.append(f"drawtext=fontfile={FONT}:text='{safe}':fontsize={size}:"
+                       f"fontcolor=white:borderw=8:bordercolor=black:x=70:y={y}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(image),
+                    "-vf", ",".join(filters), "-frames:v", "1", "-q:v", "3",
+                    str(out_path)], check=True)
+    return out_path
+
+
+def is_scope_error(error) -> bool:
+    text = str(error).lower()
+    return "insufficient" in text and ("scope" in text or "permission" in text)
 
 
 def check(prefix: str = "") -> bool:

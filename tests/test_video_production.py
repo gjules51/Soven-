@@ -3,6 +3,7 @@
 import shutil
 import subprocess
 from datetime import date
+from pathlib import Path
 
 import pytest
 
@@ -17,7 +18,7 @@ from soven.content.youtube_uploader import build_metadata
 
 def test_split_text_respects_limit():
     text = " ".join(["This is one sentence."] * 400)
-    chunks = split_text(text, limit=500)
+    chunks = split_text(text, 500)
 
     assert all(len(c) <= 500 for c in chunks)
     assert " ".join(chunks).split() == text.split()
@@ -105,77 +106,29 @@ def test_real_render_mixes_icon_and_video(tmp_path):
 
 def test_empty_settings_fall_back_to_defaults(monkeypatch):
     from soven.content.daily_run import schedule_for
-    from soven.content.voice import OpenAIVoice
 
-    monkeypatch.setenv("SOVEN_TTS_MODEL", "")
-    monkeypatch.setenv("SOVEN_TTS_VOICE", "")
     monkeypatch.setenv("SOVEN_PUBLISH_HOURS_UTC", "")
     monkeypatch.setenv("SOVEN_LONG_PUBLISH_HOUR_UTC", "")
-
-    voice = OpenAIVoice(client=object())
-    assert voice.model == "gpt-4o-mini-tts"
-    assert voice.voice == "cedar"
 
     assert schedule_for({"date": "2999-01-01", "format": "short"}, 1) == "2999-01-01T18:00:00Z"
     assert schedule_for({"date": "2999-01-01", "format": "long"}, 0) == "2999-01-01T16:00:00Z"
 
 
-def test_fallback_voice_uses_backup_when_primary_fails(tmp_path):
-    from soven.content.voice import FallbackVoice
-
-    class Broken:
-        def synthesize(self, text, out_path):
-            raise RuntimeError("401 missing scopes")
-
-    class Works:
-        def synthesize(self, text, out_path):
-            out_path.write_bytes(b"audio")
-            return out_path
-
-    out = FallbackVoice(Broken(), Works()).synthesize("Hi", tmp_path / "v.mp3")
-
-    assert out.read_bytes() == b"audio"
-
-
-def test_fallback_voice_reports_all_failures(tmp_path):
-    from soven.content.voice import FallbackVoice
-
-    class Broken:
-        def synthesize(self, text, out_path):
-            raise RuntimeError("down")
-
-    with pytest.raises(RuntimeError, match="All voices failed"):
-        FallbackVoice(Broken(), Broken()).synthesize("Hi", tmp_path / "v.mp3")
-
-
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
-def test_kokoro_voice_writes_mp3_from_pipeline(tmp_path):
-    np = pytest.importorskip("numpy")
-    pytest.importorskip("soundfile")
-    from soven.content.voice import KokoroVoice
-
-    class FakeResult:
-        audio = np.zeros(24000, dtype="float32")  # one second of silence
-
-    class FakePipeline:
-        def __call__(self, text, voice, speed):
-            yield FakeResult()
-
-    out = KokoroVoice(pipeline=FakePipeline()).synthesize(
-        "Lord have mercy.", tmp_path / "voice.mp3"
-    )
-
-    assert out.exists() and out.stat().st_size > 0
-    assert not (tmp_path / "voice.wav").exists()
-
-
 class _FakeResponse:
-    def __init__(self, status=200, content=b"ID3audio", body=None):
+    def __init__(self, status=200, content=b"ID3audio", body=None, headers=None):
         self.status_code, self.content, self._body = status, content, body or {}
         self.text = str(self._body)
+        self.headers = headers or {}
 
     def json(self):
         return self._body
+
+
+@pytest.fixture(autouse=True)
+def _audio_length(monkeypatch):
+    """Fake audio bytes have no length: say 15 characters a second."""
+    from soven.content import voice as voice_module
+    monkeypatch.setattr(voice_module, "media_seconds", lambda path: 10.0)
 
 
 class _FakeSession:
@@ -242,7 +195,7 @@ def test_elevenlabs_voice_name_found_in_library(tmp_path, monkeypatch):
     assert other.calls[0][0].endswith("/text-to-speech/eren1")
 
 
-def test_elevenlabs_error_and_long_script_raise(tmp_path):
+def test_elevenlabs_error_and_missing_key_raise(tmp_path, monkeypatch):
     from soven.content.voice import ElevenLabsVoice
 
     refused = ElevenLabsVoice(api_key="k", voice_id="v1", session=_FakeSession(_FakeResponse(
@@ -250,20 +203,112 @@ def test_elevenlabs_error_and_long_script_raise(tmp_path):
     with pytest.raises(RuntimeError, match="quota_exceeded"):
         refused.synthesize("Hi.", tmp_path / "a.mp3")
 
-    session = _FakeSession(_FakeResponse())
-    long_voice = ElevenLabsVoice(api_key="k", session=session, max_chars=10)
-    with pytest.raises(RuntimeError, match="saves credits"):
-        long_voice.synthesize("This script is too long.", tmp_path / "b.mp3")
-    assert session.calls == []
-
-
-def test_narrator_uses_elevenlabs_only_with_key(monkeypatch):
-    from soven.content.voice import ElevenLabsVoice, OpenAIVoice, narrator
-
     monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
-    assert not any(isinstance(v, ElevenLabsVoice) for v in narrator().voices)
+    with pytest.raises(RuntimeError, match="Eren"):
+        ElevenLabsVoice(voice_id="v1", session=_FakeSession(_FakeResponse())).synthesize(
+            "Hi.", tmp_path / "b.mp3")
 
-    monkeypatch.setenv("ELEVENLABS_API_KEY", "k")
-    voices = narrator("averageklips", instructions="calm").voices
-    assert isinstance(voices[0], ElevenLabsVoice)
-    assert isinstance(voices[1], OpenAIVoice) and voices[1].instructions == "calm"
+
+def test_narrator_is_eren_only(monkeypatch):
+    from soven.content.voice import DEFAULT_VOICE_ID, ElevenLabsVoice, narrator
+
+    monkeypatch.delenv("ELEVENLABS_VOICE_ID", raising=False)
+    monkeypatch.delenv("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", raising=False)
+    monkeypatch.delenv("ELEVENLABS_VOICE_NAME", raising=False)
+    for channel in ("lost-sheep", "averageklips"):
+        voice = narrator(channel)
+        assert isinstance(voice, ElevenLabsVoice) and voice.voice_id == DEFAULT_VOICE_ID
+
+
+def test_long_script_is_stitched_in_parts_and_costed(tmp_path, monkeypatch):
+    from soven.content import voice as voice_module
+    from soven.content.voice import ElevenLabsVoice
+
+    joined = []
+    monkeypatch.setattr(voice_module, "join_parts",
+                        lambda parts, out: (joined.append(parts), Path(out).write_bytes(b"x"))[1])
+
+    class Session(_FakeSession):
+        def post(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            n = len(self.calls)
+            return _FakeResponse(headers={"request-id": f"r{n}",
+                                          "character-cost": str(len(kwargs["json"]["text"]))})
+
+    paragraph = " ".join(["Saint Basil built a city for the poor."] * 20)
+    script = "\n\n".join([paragraph] * 12)       # about 9,000 characters
+    session = Session(None)
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", session=session, words={})
+    monkeypatch.setattr(voice_module, "media_seconds", lambda path: len(script) / 15)
+    voice.synthesize(script, tmp_path / "long.mp3")
+
+    sent = [kwargs["json"] for _, kwargs in session.calls]
+    assert len(sent) == 3 and all(len(b["text"]) <= 4500 for b in sent)
+    assert "previous_request_ids" not in sent[0]
+    assert sent[1]["previous_request_ids"] == ["r1"]
+    assert sent[2]["previous_request_ids"] == ["r1", "r2"]
+    assert voice.last_characters == sum(len(b["text"]) for b in sent)
+    assert len(joined[0]) == 3
+
+    # A retry in the same run reuses the parts already paid for.
+    voice.synthesize(script, tmp_path / "long.mp3")
+    assert len(session.calls) == 3 and voice.last_characters == 0
+
+
+def test_cut_off_narration_is_refused(tmp_path, monkeypatch):
+    from soven.content import voice as voice_module
+    from soven.content.voice import ElevenLabsVoice
+
+    monkeypatch.setattr(voice_module, "media_seconds", lambda path: 2.0)
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", session=_FakeSession(_FakeResponse()))
+    with pytest.raises(RuntimeError, match="cut off"):
+        voice.synthesize("A sentence that keeps going. " * 20, tmp_path / "c.mp3")
+
+
+def test_prepare_text_makes_pronunciation_consistent():
+    from soven.content.voice import prepare_text
+
+    text = ("St. Ambrose met Theodosius I in c. 390. \U0001F64F **Read** John 3:16 "
+            "and Mark 9:2-8 [pause].\n\nHenry VIII, Pius XII, World War II, "
+            "Malcolm X. When I said it. https://example.com")
+    assert prepare_text(text, words={"Theodosius": "Theo-DOH-shus"}) == (
+        "Saint Ambrose met Theo-DOH-shus I in around 390. Read John, chapter 3, verse 16 "
+        "and Mark, chapter 9, verses 2 to 8.\n\nHenry the Eighth, Pius the Twelfth, "
+        "World War II, Malcolm X. When I said it.")
+
+
+def test_split_keeps_paragraphs_whole():
+    from soven.content.voice import split_text
+
+    paragraphs = ["A" * 3000, "B" * 1000, "C" * 2000]
+    chunks = split_text("\n\n".join(paragraphs), 4500)
+    assert chunks == ["A" * 3000 + "\n\n" + "B" * 1000, "C" * 2000]
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_parts_join_with_a_pause(tmp_path):
+    from soven.content.voice import PART_PAUSE, join_parts
+
+    parts = []
+    for index in range(3):
+        part = tmp_path / f"p{index}.mp3"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                        "sine=frequency=300:duration=1:sample_rate=44100", str(part)],
+                       check=True)
+        parts.append(part)
+    out = join_parts(parts, tmp_path / "all.mp3")
+    assert abs(media_duration(out) - (3 + 2 * PART_PAUSE)) < 0.2
+
+
+def test_out_of_credits_stops_further_narration(tmp_path):
+    from soven.content.voice import ElevenLabsVoice
+
+    session = _FakeSession(_FakeResponse(status=401, content=b"", body={
+        "detail": {"message": "This request exceeds your quota of 40000."}}))
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", session=session)
+    with pytest.raises(RuntimeError, match="quota"):
+        voice.synthesize("Hi.", tmp_path / "a.mp3")
+    assert voice.out_of_credits
+    with pytest.raises(RuntimeError, match="used up"):
+        voice.synthesize("Again.", tmp_path / "b.mp3")
+    assert len(session.calls) == 1  # no second paid request
