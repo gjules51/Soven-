@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10 06:20",
+ "at": "2026-12-17 05:18",
  "searched": [
   "orthodox christian",
   "orthodox saint story",
@@ -8,126 +8,126 @@
   "bible story explained",
   "christian philosophy"
  ],
- "median_seconds": 59,
+ "median_seconds": 34,
  "seconds_range": [
-  31,
-  162
+  21,
+  75
  ],
  "hashtags": [
   "christianity",
-  "jesus",
   "orthodox",
+  "jesus",
+  "catholic",
   "churchfathers",
-  "orthodoxchristian",
-  "catholicfaith",
-  "apologetics",
-  "churchhistory"
+  "letmelivemylife",
+  "saintasonia",
+  "emotionalrock"
  ],
- "median_views": 45791,
+ "median_views": 45231,
  "patterns": [
-  "They name a famous figure in the first words (St. Thomas Aquinas, St. Nicholas, St. Sabbas, Symeon the New Theologian). Ours hide the name ('Saint Anna' is buried, and Elizabeth, Gregory of Nyssa and Ambrose go unnamed or unrecognizable).",
-  "They take on a controversy or misconception people argue about ('They Say We Worship Mary & 3 Gods…', 'Was Mary Sinless? The Orthodox Answer', 'Jesus is Yahweh'). Ours are quiet devotional setups with no tension.",
-  "They tell a complete low-point-then-reversal arc in two short beats ('He Was Dropped as a Boy. Then the King Sent for Him', 'Reluctant bride to almost a Saint'). Ours give only the setup and never promise the turn.",
-  "They make a bold ranking or claim with a question mark ('The GOAT of Christian Philosophy?'). Ours make no claim worth clicking to check.",
-  "They ask a doctrinal puzzle the viewer can't answer ('If Jesus was God… who ran the universe while He was a baby?') and label the answer as Orthodox ('The Orthodox Answer', 'What Orthodox REALLY believe'). Our questions are generic self-help ('Have you ever picked up your phone…') that any channel could post."
+  "They show a living practice people can watch, like a baptism, a fasting day's meals or a morning prayer routine. Ours mostly retell events from long ago.",
+  "They name a concrete place in the title (Georgian church, Barič Serbia, Moscow, Stockholm, Africa). Ours rarely say where something happened.",
+  "They use stakes words and superlatives ('changed Christianity forever', 'FORGOTTEN', 'most important', 'still standing'). Ours state facts plainly.",
+  "They use an outsider or journey frame ('A Protestant's Journey', 'Future of Orthodoxy in the West', 'Let's pray with'). This lets non-Orthodox viewers feel invited in. Ours assume the viewer already knows the saint.",
+  "Several make the subject obvious in the first seconds and loop in 8–15 seconds. Ours lean on unfamiliar names (Tikhon, Cassian, Menas) that need context before the hook lands."
  ],
  "example_hooks": [
-  "They say Orthodox worship icons. What do we really believe?",
-  "She planned to kill Trotsky. Then she became a saint.",
-  "A bomb killed her husband. She visited the killer.",
-  "Saint Ambrose stopped an Emperor at the church door.",
-  "Bad at business, great at theology: Saint Gregory of Nyssa",
-  "Every friend abandoned Paul. Then the Lord stood with him.",
-  "Too old for children. Then an angel came to Anna.",
-  "Saint Nicholas: the real bishop behind Santa Claus?"
+  "Why Orthodox baptize by plunging three times, not sprinkling.",
+  "Corfu says Saint Spyridon still walks. They change his slippers.",
+  "Butovo, Moscow: thousands shot. Hundreds are now saints.",
+  "Paul's runaway slave became a bishop, says Church tradition.",
+  "Saint Moses the Black: robber chief turned desert father.",
+  "This first-century letter was bound inside an ancient Bible.",
+  "What Orthodox Christians eat on a strict fast day.",
+  "Pray with Saint Ephrem: the prayer Orthodox say all Lent."
  ],
  "subjects": [
-  "St. Thomas Aquinas / 'greatest Christian philosopher' framing",
-  "Mephibosheth and King David (2 Samuel 4 and 9)",
-  "A reluctant bride who almost became a saint (holy women in history)",
-  "Misconceptions about Orthodox beliefs on Mary and the Trinity",
-  "The Fifth Commandment: honor your father and mother",
-  "The Christian family tree: how the churches split",
-  "The divinity of Christ: Jesus is Yahweh",
-  "Apostolic authority and 2,000 years of Church history",
-  "The Church Fathers through a Protestant's eyes",
-  "The Theotokos: was Mary sinless?"
+  "Orthodox baptism by threefold immersion",
+  "The Orthodox morning prayer rule",
+  "Praying along with a saint's own prayer",
+  "A church left standing after destruction (Barič, Serbia)",
+  "Saint Spyridon of Trimythous",
+  "Orthodox fasting in practice",
+  "1 Clement and the Apostolic Fathers",
+  "Orthodoxy coming to the West",
+  "Modern martyrs under Soviet rule in Moscow",
+  "Orthodoxy in Africa"
  ],
  "notes": [
-  "Make numbered series. 'Day 1/2/3 | A Protestant's Journey Through the Church Fathers' pulled 58k, 42k and 35k views. A series like 'Day 1 | The Desert Fathers' or 'Saint #1 of 30' gives viewers a reason to come back.",
-  "Length splits two ways: story and apologetics videos that do well run about 100 to 180 seconds, and quote or reflection clips stay under 45 seconds. Pick one deliberately. Full saint stories can run up to 3 minutes if the hook names the person and promises the twist.",
-  "Lean into 'the Orthodox answer' to questions people already argue about online (Mary, icons, Christ's divinity, the 1054 split), sourced from the Fathers. Debate-adjacent and identity-explaining topics drew 45k to 104k views, while purely devotional scenes did not."
+  "Several top hits are false matches: Saint Asonia is a rock band, Neem Karoli Baba is a Hindu guru, and St Francis is a Catholic saint. Copy their format (8–37s, one clear image or action, a looping ending), not their topics. Your own best performers fit the same idea: a practical question (fasting, signs, the stairs) beats a name or an etymology.",
+  "Numbered series work: 'Day 4… Day 7' of the Church Fathers each pulled 22–43k views. A recurring series could bring viewers back the same way, e.g. 'Saints of Butovo, Part 1' or 'Reading the Apostolic Fathers, Day 1'.",
+  "Avoid soft, self-help framing. 'Maybe you do too' got 5 views and the Zacchaeus etymology got 27. Lead with a vivid, verifiable concrete detail (haircloth, seventeen years under the stairs, three hundred monks) and put it in the first line on screen."
  ],
  "top": [
   {
-   "title": "St. Thomas Aquinas: The GOAT of Christian Philosophy? 🐐",
-   "channel": "40 Days for Life",
-   "views": 394356,
-   "seconds": 121,
-   "id": "6z89Ldap-Dw"
+   "title": "Orthodox Baptism through threefold immersion, performed in a Georgian church 🙏",
+   "channel": "Messiah Daily",
+   "views": 680475,
+   "seconds": 8,
+   "id": "ldqs3BiFStw"
   },
   {
-   "title": "He Was Dropped as a Boy. Then the King Sent for Him",
-   "channel": "Your Daily Verses",
-   "views": 305461,
-   "seconds": 164,
-   "id": "rTtsU1I3Rec"
-  },
-  {
-   "title": "Reluctant bride to almost a Saint #womeninhistory #truehistory #historyforall #historylover",
-   "channel": "Femmelore_AI",
-   "views": 209280,
-   "seconds": 170,
-   "id": "jQm6tgPg1Os"
-  },
-  {
-   "title": "They Say We Worship Mary & 3 Gods… But What Do Ethiopian Orthodox Christians REALLY Believe? 🙏✝️",
-   "channel": "Ezira Tube ",
-   "views": 104066,
-   "seconds": 110,
-   "id": "JKZwdr2KQBU"
-  },
-  {
-   "title": "All about the 5th Commandment.",
-   "channel": "Tewado Haymanot ተዋህዶ ሀይማኖት",
-   "views": 94546,
-   "seconds": 40,
-   "id": "UjKehzGeQ2Q"
-  },
-  {
-   "title": "Christian Family Tree",
-   "channel": "Truth Videos",
-   "views": 78388,
-   "seconds": 180,
-   "id": "4lyJ185wdtA"
-  },
-  {
-   "title": "Let Me Live My Life - Saint Asonia | Emotional Rock Lyrics | Aesthetic | WhatsApp status #Shorts #yt",
-   "channel": "ʀʏᴢᴢ ",
-   "views": 71131,
+   "title": "Let Me Live My Life – Saint Asonia | A Song That Hits Different | Aesthetic lyrics | Slowed #shorts",
+   "channel": "ᴡᴜ ᴢᴜʜ",
+   "views": 637886,
    "seconds": 21,
-   "id": "qBjrv1kfYYY"
+   "id": "CM-tGSxAWzE"
   },
   {
-   "title": "Jesus is Yahweh @bartdehrman",
-   "channel": "InspiringPhilosophy",
-   "views": 66392,
-   "seconds": 102,
-   "id": "yCCwuWxzv_Q"
+   "title": "#god #jesus #orthodox #christianity #greece #greek #love #pray #cross #viral",
+   "channel": "orthodox_christianity_greece",
+   "views": 606820,
+   "seconds": 8,
+   "id": "P18nGMw0mEQ"
   },
   {
-   "title": "Why Catholicism? One Church, Apostolic Authority, and 2,000 Years of Faith #shorts",
-   "channel": "Cool Catholics",
-   "views": 63767,
-   "seconds": 162,
-   "id": "_MX34sCl6iM"
+   "title": "Let Me Live My Life – Saint Asonia | Powerful Rock | Aesthetic Lyrics | 4k Status #shorts #lyrics",
+   "channel": "ᴡᴜ ᴢᴜʜ",
+   "views": 273795,
+   "seconds": 21,
+   "id": "tUsHXUPksCI"
   },
   {
-   "title": "36 महीने गुफा में #shorts #sadhu #saint",
-   "channel": "Tejas K Vlogs",
-   "views": 59994,
-   "seconds": 48,
-   "id": "yFzTsu1gZyQ"
+   "title": "#god #jesus #orthodox #christianity #greece #greek #love #pray #cross #viral",
+   "channel": "orthodox_christianity_greece",
+   "views": 93907,
+   "seconds": 15,
+   "id": "5p3oTleFyJM"
+  },
+  {
+   "title": "Ithentha sambavam #trending #fun #christian #catholic #orthodox #couple",
+   "channel": "SHANI SHAJU",
+   "views": 84949,
+   "seconds": 34,
+   "id": "V1Kh9UvhfbQ"
+  },
+  {
+   "title": "Orthodox Christian Morning Routine",
+   "channel": "Braden Seraphim Wuerch",
+   "views": 78844,
+   "seconds": 36,
+   "id": "B7G8OufSxqY"
+  },
+  {
+   "title": "Neem Karoli Baba: The Divine Saint Who Changed Millions of Lives | Age, Life & Spiritual Journey 🙏🚩",
+   "channel": "BeHiNd ThE sTaRcOdE",
+   "views": 78138,
+   "seconds": 24,
+   "id": "8dwhgV11K1U"
+  },
+  {
+   "title": "Let's pray with St. Francis #stfrancis #stfrancisassisi #jesus #prayer #saints #malayalamchristian",
+   "channel": "Canticlecap",
+   "views": 62737,
+   "seconds": 37,
+   "id": "7YTQcgS7d7A"
+  },
+  {
+   "title": "Barič, Serbia: the blast shattered a village. The church is still standing ☦️ #shorts",
+   "channel": "Orthodoxy Untold",
+   "views": 58959,
+   "seconds": 28,
+   "id": "2uNvuKWm0pc"
   }
  ]
 }

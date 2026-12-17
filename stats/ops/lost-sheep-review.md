@@ -2,6 +2,41 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-16 (reviewed 05:18 UTC)
+
+**Tomorrow (2026-12-17): 5 posts (full volume).** Average over 2026-12-13..2026-12-15: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-16 | 5 | 176 views / 5 posts | 417 views / 5 posts | - |
+| 2026-12-10 | 5 | 1,128 views / 5 posts | 658 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 45,231 views, median length 34s (most between 21-75s).
+
+- They show a living practice people can watch, like a baptism, a fasting day's meals or a morning prayer routine. Ours mostly retell events from long ago.
+- They name a concrete place in the title (Georgian church, Barič Serbia, Moscow, Stockholm, Africa). Ours rarely say where something happened.
+- They use stakes words and superlatives ('changed Christianity forever', 'FORGOTTEN', 'most important', 'still standing'). Ours state facts plainly.
+- They use an outsider or journey frame ('A Protestant's Journey', 'Future of Orthodoxy in the West', 'Let's pray with'). This lets non-Orthodox viewers feel invited in. Ours assume the viewer already knows the saint.
+- Several make the subject obvious in the first seconds and loop in 8–15 seconds. Ours lean on unfamiliar names (Tikhon, Cassian, Menas) that need context before the hook lands.
+- **In the top videos:** Orthodox baptism by threefold immersion, The Orthodox morning prayer rule, Praying along with a saint's own prayer, A church left standing after destruction (Barič, Serbia), Saint Spyridon of Trimythous, Orthodox fasting in practice, 1 Clement and the Apostolic Fathers, Orthodoxy coming to the West
+- **Their hashtags:** #christianity #orthodox #jesus #catholic #churchfathers #letmelivemylife
+
+Biggest:
+- 680,475 views, 8s: Orthodox Baptism through threefold immersion, performed in a Georgian church 🙏 (Messiah Daily)
+- 637,886 views, 21s: Let Me Live My Life – Saint Asonia | A Song That Hits Different | Aesthetic lyrics | Slowed #shorts (ᴡᴜ ᴢᴜʜ)
+- 606,820 views, 8s: #god #jesus #orthodox #christianity #greece #greek #love #pray #cross #viral (orthodox_christianity_greece)
+- 273,795 views, 21s: Let Me Live My Life – Saint Asonia | Powerful Rock | Aesthetic Lyrics | 4k Status #shorts #lyrics (ᴡᴜ ᴢᴜʜ)
+- 93,907 views, 15s: #god #jesus #orthodox #christianity #greece #greek #love #pray #cross #viral (orthodox_christianity_greece)
+
+
 ## 2026-12-10 (reviewed 06:21 UTC)
 
 **Tomorrow (2026-12-11): 5 posts (full volume).** Average over 2026-12-07..2026-12-09: 276 views a post.
