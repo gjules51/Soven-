@@ -298,3 +298,17 @@ def test_parts_join_with_a_pause(tmp_path):
         parts.append(part)
     out = join_parts(parts, tmp_path / "all.mp3")
     assert abs(media_duration(out) - (3 + 2 * PART_PAUSE)) < 0.2
+
+
+def test_out_of_credits_stops_further_narration(tmp_path):
+    from soven.content.voice import ElevenLabsVoice
+
+    session = _FakeSession(_FakeResponse(status=401, content=b"", body={
+        "detail": {"message": "This request exceeds your quota of 40000."}}))
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", session=session)
+    with pytest.raises(RuntimeError, match="quota"):
+        voice.synthesize("Hi.", tmp_path / "a.mp3")
+    assert voice.out_of_credits
+    with pytest.raises(RuntimeError, match="used up"):
+        voice.synthesize("Again.", tmp_path / "b.mp3")
+    assert len(session.calls) == 1  # no second paid request

@@ -63,6 +63,9 @@ VOICE_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75,
 
 PRONUNCIATIONS = Path(__file__).with_name("pronunciations.json")
 
+OUT_OF_CREDITS = ("ElevenLabs credits are used up: no more videos this run "
+                  "(upgrade the plan or wait for the monthly reset).")
+
 _found_voices = {}  # voice name -> voice id, so the search runs once per run
 
 
@@ -330,6 +333,7 @@ class ElevenLabsVoice:
         self._session = session
         self.characters = 0          # billed this run, all videos
         self.last_characters = 0     # billed for the latest video
+        self.out_of_credits = False  # set when ElevenLabs refuses for quota
 
     @property
     def session(self):
@@ -359,6 +363,8 @@ class ElevenLabsVoice:
                 detail = detail.get("message") if isinstance(detail, dict) else detail
             except Exception:
                 detail = response.text[:200]
+            if "quota" in str(detail).lower() or "credit" in str(detail).lower():
+                self.out_of_credits = True
             raise RuntimeError(f"ElevenLabs HTTP {response.status_code}: {detail}")
         if not response.content:
             raise RuntimeError("ElevenLabs returned no audio.")
@@ -374,6 +380,8 @@ class ElevenLabsVoice:
 
         if not self.api_key:
             raise RuntimeError("ELEVENLABS_API_KEY is not set: every video needs Eren's voice.")
+        if self.out_of_credits:
+            raise RuntimeError(OUT_OF_CREDITS)
         if not self.voice_id:
             self.voice_id = find_elevenlabs_voice(self.voice_name, self.api_key, self.session)
             logger.info(f'ElevenLabs voice "{self.voice_name}" is id {self.voice_id}')

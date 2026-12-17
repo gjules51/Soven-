@@ -782,6 +782,11 @@ class MindsetMaker(ProductionAgent):
         return package
 
     def produce(self, item, plan):
+        if getattr(self.voice, "out_of_credits", False):
+            # Don't pay for a script that can't be narrated.
+            from soven.content.voice import OUT_OF_CREDITS
+            plan.journal.attention(OUT_OF_CREDITS)
+            raise RuntimeError(OUT_OF_CREDITS)
         package = self.write(item, plan)
         if package["status"] != "approved":
             return item
