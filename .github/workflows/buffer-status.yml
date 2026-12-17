@@ -18,73 +18,13 @@ on:
 jobs:
   status:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: INNER WORLD EP01 audio (temporary)
-        if: inputs.post_ids == 'iw-audio'
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
-          python - <<'PY'
-          import os, json, requests
-          key = os.environ["ELEVENLABS_API_KEY"]
-          out = "ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio"
-          os.makedirs(out, exist_ok=True)
-          NARR, AREN = "nPczCjzI2devNBz1zQrb", "TX3LPaxmHKxFdv7VOQHJ"
-          lines = [
-            ("n01", NARR, "Aren had been in this cell for three years."),
-            ("n02", NARR, "Every night, the same ritual. Check the bars. Wait for the guard."),
-            ("a01", AREN, "Not yet... I'm not ready yet."),
-            ("n03", NARR, "He had good reasons. He always had good reasons."),
-            ("n04", NARR, "Then he noticed the thread. Red. Tied to the bars, running into the dark."),
-            ("a02", AREN, "Who tied this?"),
-            ("n05", NARR, "He followed it. Hand over hand. Into the corner he never looked at."),
-            ("n06", NARR, "The other end was wrapped around his own fingers."),
-            ("a03", AREN, "...Oh."),
-            ("n07", NARR, "Epictetus wrote, \"Some things are under our control, while others are not under our control.\""),
-            ("n08", NARR, "Aren had spent three years guarding the wrong things."),
-            ("n09", NARR, "It was never locked."),
-            ("n10", NARR, "Outside, there was no grand freedom. Just his room. Three a.m. One step."),
-            ("a04", AREN, "Okay."),
-            ("n11", NARR, "Some prisons don't have guards. Only volunteers."),
-          ]
-          h = {"xi-api-key": key, "Content-Type": "application/json"}
-          for name, voice, text in lines:
-            aren = voice == AREN
-            body = {"text": text, "model_id": "eleven_multilingual_v2",
-                    "voice_settings": {"stability": 0.35 if aren else 0.5, "similarity_boost": 0.75, "style": 0.2 if aren else 0.1}}
-            r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128", headers=h, json=body, timeout=120)
-            print(name, r.status_code, r.text[:200] if r.status_code >= 400 else len(r.content))
-            r.raise_for_status()
-            open(f"{out}/{name}.mp3", "wb").write(r.content)
-          sfx = [
-            ("sfx_rain", "steady soft rain at night heard from inside a stone room, distant, calm, no thunder", 12),
-            ("sfx_drone", "very low dark cinematic ambient drone, quiet, steady, no melody", 12),
-            ("sfx_creak", "long slow rusty iron prison cell door creaking open", 4),
-            ("sfx_piano", "single soft low piano note in a large empty room, long natural decay", 5),
-            ("sfx_high", "single soft high piano note, gentle, long decay", 4),
-            ("sfx_metal", "iron bars rattled lightly by a hand, small metallic creak", 2),
-          ]
-          for name, text, dur in sfx:
-            r = requests.post("https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128", headers=h,
-                              json={"text": text, "duration_seconds": dur, "prompt_influence": 0.5}, timeout=180)
-            print(name, r.status_code, r.text[:200] if r.status_code >= 400 else len(r.content))
-            if r.ok: open(f"{out}/{name}.mp3", "wb").write(r.content)
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add ANIMATED_CHANNELS/INNER_WORLD/EPISODES/EP01_audio
-          git commit -m "INNER WORLD EP01: narration and sound effects"
-          git push
-          exit 0
       - name: Check posts
-        if: inputs.post_ids != 'iw-audio'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CLIPS_API_KEY: ${{ secrets.BUFFER_CLIPS_API_KEY }}
