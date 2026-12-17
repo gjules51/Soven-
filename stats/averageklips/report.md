@@ -1,16 +1,16 @@
 # Averageklips: what's working
 
-Updated 2026-12-17 08:55 UTC from 5 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
+Updated 2026-12-17 11:27 UTC from 6 posts with stats (TikTok + Instagram + YouTube, last 30 days, from Buffer).
 
-**Today:** 1 of 5 posted. Daily volume: asked for 1.
+**Today:** 5 of 5 posted. Daily volume: full volume, 5 a day; views steer what gets made.
 
-**Formats (1.00 = average):** True story 1.28, Rulers and warriors 1.08, Big idea 0.92, Discipline and habits 0.92, Stoic lesson 0.79
+**Formats (1.00 = average):** Rulers and warriors 1.16, True story 1.11, Big idea 0.96, Discipline and habits 0.96, Stoic lesson 0.79
 
 **Lessons the writers follow** (stats/knowledge/averageklips.jsonl):
 
 - none yet (they start once 6 posts have stats)
 
-**Average views, last 5 posts: 3**
+**Average views, last 6 posts: 2**
 
 ## Best posts
 
@@ -24,9 +24,7 @@ Updated 2026-12-17 08:55 UTC from 5 posts with stats (TikTok + Instagram + YouTu
 
 ## What works (1.00 = average)
 
-- **Formats:** story 1.28, ruler 1.08, idea 0.92, discipline 0.92, stoic 0.79
-- **Kinds of opening:** question 1.28, story moment 1.00, bold truth 0.76
-- **Video length:** 60s+ 1.28, 45-60s 0.83
-- **Posting hour (UTC):** 13 1.28, 19 0.92, 22 0.92, 16 0.79
-
-Picks start following this once 6 posts have stats.
+- **Formats:** ruler 1.16, story 1.11, idea 0.96, discipline 0.96, stoic 0.79
+- **Kinds of opening:** question 1.11, story moment 1.09, bold truth 0.79
+- **Video length:** 60s+ 1.11, 45-60s 0.91
+- **Posting hour (UTC):** 13 1.41, 19 0.96, 22 0.96, 16 0.79
