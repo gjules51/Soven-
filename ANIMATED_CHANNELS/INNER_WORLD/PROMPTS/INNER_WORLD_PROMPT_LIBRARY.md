@@ -18,7 +18,7 @@ the blocks below, in this order:
 > eyes, a thin short scar on his right cheek below the eye, warm tan-brown skin. He wears a long open charcoal coat to mid-calf with a deep crimson
 > lining and a high turned-up collar, a plain fitted black crew-neck shirt, slim dark
 > charcoal trousers, worn scuffed black leather ankle boots, and a broken
-> silver ring on a thin silver chain resting on his chest.
+> silver ring on a thin silver chain resting on his chest. All fabric is plain, with no pattern or print.
 
 **STYLE ANCHOR**
 > dark seinen anime style, mature and cinematic, clean confident line art,

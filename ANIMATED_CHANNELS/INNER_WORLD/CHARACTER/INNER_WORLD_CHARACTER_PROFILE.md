@@ -102,7 +102,7 @@ never paraphrase):
 > his eyes, a thin short scar on his right cheek below the eye, warm tan-brown skin. He wears a long open charcoal coat to mid-calf
 > with a deep crimson lining and a high turned-up collar, a plain fitted black crew-neck shirt, slim
 > dark charcoal trousers, worn scuffed black leather ankle boots, and a
-> broken silver ring on a thin silver chain resting on his chest.
+> broken silver ring on a thin silver chain resting on his chest. All fabric is plain, with no pattern or print.
 
 And ends with the **STYLE ANCHOR** (see INNER_WORLD_VISUAL_STYLE.md):
 
