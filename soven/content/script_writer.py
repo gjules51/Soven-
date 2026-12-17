@@ -35,6 +35,27 @@ LONG_BRIEF = (
     "closing. Draw only on the texts provided."
 )
 
+LIFE_BRIEF = (
+    "Write an 8-12 minute long-form video: the full life of ONE saint "
+    "commemorated today whose life is told in the texts below (choose the one "
+    "with the richest, most dramatic life). Open in the middle of the most "
+    "dramatic moment of their life, then tell the life in order in 4-6 "
+    "chapters, show what it cost them and why the Church remembers them, and "
+    "end with what their life asks of us today and a short prayer to them. "
+    "Draw only on the texts provided."
+)
+
+# The long video's kind: the Sunday Gospel, or a saint's life (Wednesdays).
+LONG_BRIEFS = {"gospel": LONG_BRIEF, "life": LIFE_BRIEF}
+
+# Paragraph breaks become natural pauses in the narration.
+LONG_RULES = (
+    "- Write the narration in paragraphs of 3-6 sentences separated by a blank\n"
+    "  line (\\n\\n in the JSON string): each break becomes a natural pause.\n"
+    "- thumbnail_text: 2-4 words for the video's thumbnail: the person's name or\n"
+    "  the conflict (for example \"Bishop vs Emperor\"), no punctuation.\n"
+)
+
 WORD_TARGETS = {
     "short": "110-160 words",
     "long": "1300-1700 words",
@@ -59,6 +80,7 @@ class Script:
     visual_keywords: list = field(default_factory=list)
     icon_subject: str = ""
     scenes: list = field(default_factory=list)
+    thumbnail_text: str = ""
     format: str = "short"
     angle: str = ""
     hook_style: str = ""
@@ -121,7 +143,7 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
     `day` holds that subject's source texts instead of the calendar."""
 
     if fmt == "long":
-        brief = LONG_BRIEF
+        brief = LONG_BRIEFS.get(angle, LONG_BRIEF)
         story_limit = MAX_STORY_CHARS_LONG
         title_rule = "title: under 90 characters, compelling, no clickbait."
     else:
@@ -181,7 +203,7 @@ RULES
 - hook: one short opening line that makes people keep watching.
 {style_note(hook_style) if fmt == "short" else ""}- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
   Plain sentences only: no headings, stage directions, or brackets.
-- The hook is spoken first and the narration carries straight on from it,
+{LONG_RULES if fmt == "long" else ""}- The hook is spoken first and the narration carries straight on from it,
   so the narration must NOT repeat or restate the hook. Never say the same
   sentence, or the same point in other words, twice.
 - Questions (including "imagine..." or "what if..." questions): ask each
@@ -215,7 +237,7 @@ RULES
 {insights if fmt == "short" else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags, icon_subject, visual_keywords, scenes
+description, tags, icon_subject, visual_keywords, scenes{", thumbnail_text" if fmt == "long" else ""}
 """
 
 
@@ -258,6 +280,7 @@ def parse_script(text: str) -> Script:
         visual_keywords=_str_list(data.get("visual_keywords"))[:6],
         icon_subject=str(data.get("icon_subject") or "").strip(),
         scenes=_str_list(data.get("scenes"))[:20],
+        thumbnail_text=str(data.get("thumbnail_text") or "").strip()[:40],
     )
 
 
@@ -283,7 +306,7 @@ class ScriptWriter:
             try:
                 script = parse_script(response)
                 script.format = fmt
-                script.angle = angle  # Lost Sheep's long video passes "gospel"
+                script.angle = angle  # Lost Sheep's long video: "gospel" or "life"
                 script.hook_style = hook_style if fmt == "short" else ""
                 return script
             except ScriptParseError as error:

@@ -293,14 +293,6 @@ VISUAL_STYLE = (
     "anywhere in the image."
 )
 
-VOICE = (
-    "Voice: a deep, calm, masculine narrator for a philosophy channel, like a wise "
-    "mentor speaking to one person late at night. Tone: grounded, steady and "
-    "serious, quietly intense, never shouting, hyped or preachy. Pacing: measured, "
-    "with short pauses after key lines so they land. Pronounce the names of "
-    "thinkers and places carefully (Epictetus, Seneca, Nietzsche, Musashi)."
-)
-
 BASE_TAGS = ["philosophy", "stoicism", "mindset", "history"]
 DISCLOSURE = ("This video was made with the help of AI. Quotes are checked word for word "
               "against Wikiquote; facts come from the sources researched for it.")
@@ -344,9 +336,11 @@ def build_prompt(day: CalendarDay, fmt="short", angle="idea", earlier=None, reje
         :24000 if long_form else 9000] or "(none provided)"
     if long_form:
         task = LONG_BRIEF
+        from soven.content.script_writer import LONG_RULES
         spoken = ("- narration: 1500-1900 words, spoken aloud, plain sentences, no\n"
                   "  headings or stage directions. The hook is spoken first and the\n"
-                  "  narration carries on from it; never say the same point twice.")
+                  "  narration carries on from it; never say the same point twice.\n"
+                  + LONG_RULES.rstrip("\n"))
         title_rule = ("- title: under 90 characters, compelling and honest, with the "
                       "person's name. description: 3-5 sentences.")
         scene_rule = "12-16"
@@ -406,7 +400,7 @@ RULES
 {insights if not long_form else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags, icon_subject, visual_keywords, scenes
+description, tags, icon_subject, visual_keywords, scenes{", thumbnail_text" if long_form else ""}
 """
 
 
@@ -793,8 +787,9 @@ class MindsetMaker(ProductionAgent):
             return item
         if self.voice is None:
             from soven.content.visuals import VisualFinder
-            from soven.content.voice import narrator
-            self.voice = narrator("averageklips", instructions=VOICE)
+            from soven.content.voice import log_credits, narrator
+            self.voice = narrator("averageklips")
+            log_credits(" at the start")
             self.finder = VisualFinder(style=VISUAL_STYLE, icon_query="{subject} bust")
         from soven.content import daily_run
         video = daily_run.produce(package, self.voice, self.finder, Path(self.workroot),
@@ -934,7 +929,10 @@ class MindsetAnalyst(AnalyticsAgent):
             _append(LONG_HISTORY, {"id": package["id"], "date": package["date"],
                                    "person": item.subject.get("title", ""),
                                    "title": package["script"].get("title", ""),
-                                   "youtube_id": package.get("youtube_id", "")})
+                                   "youtube_id": package.get("youtube_id", ""),
+                                   "characters": package.get("narration_characters") or 0,
+                                   "thumbnail": bool(package.get("thumbnail_set")),
+                                   "playlist": package.get("playlist", "")})
             if self.researcher is not None:
                 self.researcher.remember_life(item.subject, plan.day)
             return
@@ -942,7 +940,18 @@ class MindsetAnalyst(AnalyticsAgent):
         if self.researcher is not None:
             self.researcher.remember(item.subject, plan.day)
 
+    def youtube_report(self):
+        youtube = getattr(self, "youtube", None)
+        if youtube is None:
+            return
+        from soven.content import youtube_stats
+        videos = performance.load_history(self.history) + [
+            {**v, "format": "long"} for v in performance.load_history(LONG_HISTORY)]
+        youtube_stats.update("YourDailyMindEater", videos, FOLDER, youtube,
+                             prefix=YOUTUBE_PREFIX)
+
     def report(self, learned, plan):
+        self.youtube_report()
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
         formats = ", ".join(f"{PILLARS[k]['label']} {v:.2f}" for k, v in sorted(
             learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
@@ -1021,12 +1030,28 @@ def build(day=None, privacy="public", connect=True, router=None, web=None,
     operator = Operator(
         CHANNEL, researcher, MindsetMaker(CHANNEL, router, web, knowledge),
         MindsetInspector(CHANNEL),
-        LostSheepPublisher(CHANNEL, uploader, buffer, None, limits, privacy),
+        LostSheepPublisher(CHANNEL, uploader, buffer, None, limits, privacy,
+                           playlists=playlist_for),
         MindsetAnalyst(CHANNEL, buffer, limits, researcher, day, router=router,
                        knowledge=knowledge, long_day=long_day))
+    operator.analytics.youtube = uploader  # for its YouTube stats report
     for note in notes:
         operator.journal.attention(note)
     return operator
+
+
+def playlist_for(package: dict) -> str | None:
+    """Long videos: "In-Depth Lives". Shorts: their format, when
+    YOUTUBE_SHORTS_PLAYLISTS=1 (each costs 50 quota units)."""
+
+    from soven.studio.lost_sheep import shorts_playlists
+
+    if package.get("format") == "long":
+        return "In-Depth Lives"
+    angle = package.get("angle", "")
+    if shorts_playlists() and angle in PILLARS:
+        return f"{PILLARS[angle]['label']} | Shorts"
+    return None
 
 
 def is_long_day(day: date_type) -> bool:

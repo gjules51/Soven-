@@ -27,7 +27,11 @@ try:
 except ImportError:
     sys.exit("Missing dependency. Run: .venv/bin/pip install google-auth-oauthlib")
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]  # same as soven/content/youtube_uploader.py
 TOKEN_KEY = "YOUTUBE_REFRESH_TOKEN"
 DEFAULT_ENV = Path(__file__).resolve().parent / ".env"
 
@@ -105,7 +109,7 @@ def main() -> int:
     _silence_logging()
     flow = _build_flow(args.env_file)
 
-    print("Opening your browser for Google sign-in (scope: youtube.upload)...")
+    print("Opening your browser for Google sign-in (YouTube upload, playlists and stats)...")
     try:
         creds = flow.run_local_server(
             port=args.port,

@@ -50,27 +50,15 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"  # backup voice (Kokoro) needs < 3.13
+          python-version: "3.12"
           cache: pip
-          cache-dependency-path: |
-            requirements.txt
-            requirements-voice.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install FFmpeg and fonts
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core espeak-ng
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Install Python packages
         run: pip install -r requirements.txt
-
-      - name: Install backup voice
-        continue-on-error: true
-        run: pip install -r requirements-voice.txt
-
-      - name: Cache backup voice model
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: kokoro-voice-v1
 
       - name: Make and post today's videos
         env:
@@ -79,7 +67,8 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_NAME: ${{ vars.ELEVENLABS_VOICE_NAME }}
           ELEVENLABS_MODEL: ${{ vars.ELEVENLABS_MODEL }}
-          ELEVENLABS_MAX_CHARS: ${{ vars.ELEVENLABS_MAX_CHARS }}
+          ELEVENLABS_CHUNK_CHARS: ${{ vars.ELEVENLABS_CHUNK_CHARS }}
+          YOUTUBE_SHORTS_PLAYLISTS: ${{ vars.YOUTUBE_SHORTS_PLAYLISTS }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           OPENVERSE_TOKEN: ${{ secrets.OPENVERSE_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
@@ -98,12 +87,9 @@ jobs:
           AVERAGEKLIPS_LONG_DAYS: ${{ vars.AVERAGEKLIPS_LONG_DAYS }}
           AVERAGEKLIPS_NAME: ${{ vars.AVERAGEKLIPS_NAME }}
           SOVEN_LONG_PUBLISH_HOUR_UTC: ${{ vars.AVERAGEKLIPS_LONG_PUBLISH_HOUR_UTC }}
-          SOVEN_TTS_MODEL: ${{ vars.SOVEN_TTS_MODEL }}
           SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
           SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
           SOVEN_IMAGE_QUALITY: ${{ vars.SOVEN_IMAGE_QUALITY }}
-          SOVEN_VOICE_PITCH: ${{ vars.SOVEN_VOICE_PITCH }}
-          SOVEN_VOICE_SMOOTH: ${{ vars.SOVEN_VOICE_SMOOTH }}
           SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME }}
           SOVEN_WEB_SEARCH_USES: ${{ vars.SOVEN_WEB_SEARCH_USES }}
           MODE: ${{ inputs.mode || 'post' }}
@@ -154,6 +140,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: averageklips-videos-${{ github.run_id }}
-          path: data/videos/*.mp4
+          path: |
+            data/videos/*.mp4
+            data/**/thumbnail.jpg
           retention-days: 7
           if-no-files-found: ignore
