@@ -281,6 +281,8 @@ class ElevenLabsVoice:
 
         if not self.voice_id:
             self.voice_id = find_elevenlabs_voice(self.voice_name, self.api_key, self.session)
+            from soven.logger import logger
+            logger.info(f'ElevenLabs voice "{self.voice_name}" is id {self.voice_id}')
 
         out_path = Path(out_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
