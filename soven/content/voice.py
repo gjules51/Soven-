@@ -15,8 +15,8 @@ Settings (environment variables):
     ELEVENLABS_API_KEY        turns ElevenLabs on (GitHub secret)
     ELEVENLABS_VOICE_ID       Lost Sheep's voice id (blank = the "Eren" voice)
     AVERAGEKLIPS_ELEVENLABS_VOICE_ID  Averageklips' voice id (blank = "Eren")
-    ELEVENLABS_VOICE_NAME     voice looked up by name when no id is set,
-                              default "Eren" (the first match is used)
+    ELEVENLABS_VOICE_NAME     another voice, looked up by name (first match);
+                              blank = Eren (id qKapDUHSW4Kg1S1OnxyU)
     ELEVENLABS_MODEL          default "eleven_multilingual_v2"
     ELEVENLABS_MAX_CHARS      longest script sent to ElevenLabs, default 3000
     SOVEN_TTS_MODEL   default "gpt-4o-mini-tts"
@@ -196,6 +196,7 @@ ELEVENLABS_API_ROOT = "https://api.elevenlabs.io/v1"
 # ("Eren": the first match in the account, else in the voice library).
 # A *_VOICE_ID variable set to any voice id overrides it for that channel.
 DEFAULT_VOICE_NAME = "Eren"
+DEFAULT_VOICE_ID = "qKapDUHSW4Kg1S1OnxyU"  # Eren, used unless a name or id is set
 ELEVENLABS_DEFAULTS = {
     "lost-sheep": "ELEVENLABS_VOICE_ID",
     "averageklips": "AVERAGEKLIPS_ELEVENLABS_VOICE_ID",
@@ -257,6 +258,8 @@ class ElevenLabsVoice:
         env = ELEVENLABS_DEFAULTS.get(channel, ELEVENLABS_DEFAULTS["lost-sheep"])
         self.voice_id = voice_id or (os.getenv(env) or "").strip() or None
         self.voice_name = (os.getenv("ELEVENLABS_VOICE_NAME") or "").strip() or DEFAULT_VOICE_NAME
+        if not self.voice_id and self.voice_name.lower() == DEFAULT_VOICE_NAME.lower():
+            self.voice_id = DEFAULT_VOICE_ID  # no search needed for Eren
         self.model = model or os.getenv("ELEVENLABS_MODEL") or "eleven_multilingual_v2"
         self.api_key = api_key or (os.getenv("ELEVENLABS_API_KEY") or "").strip()
         try:

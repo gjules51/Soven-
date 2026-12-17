@@ -206,12 +206,20 @@ def test_elevenlabs_writes_audio_with_channel_voice(tmp_path, monkeypatch):
     assert kwargs["json"]["text"] == "Hello there."
 
 
-def test_elevenlabs_default_voice_is_eren_from_library(tmp_path, monkeypatch):
+def test_elevenlabs_default_voice_is_pinned_eren(monkeypatch):
+    from soven.content.voice import DEFAULT_VOICE_ID, ElevenLabsVoice
+
+    monkeypatch.setenv("ELEVENLABS_VOICE_ID", "")
+    monkeypatch.delenv("ELEVENLABS_VOICE_NAME", raising=False)
+    assert ElevenLabsVoice(api_key="k").voice_id == DEFAULT_VOICE_ID == "qKapDUHSW4Kg1S1OnxyU"
+
+
+def test_elevenlabs_voice_name_found_in_library(tmp_path, monkeypatch):
     from soven.content import voice as voice_module
     from soven.content.voice import ElevenLabsVoice
 
     monkeypatch.setenv("ELEVENLABS_VOICE_ID", "")
-    monkeypatch.delenv("ELEVENLABS_VOICE_NAME", raising=False)
+    monkeypatch.setenv("ELEVENLABS_VOICE_NAME", "Eren - deep")
     monkeypatch.setattr(voice_module, "_found_voices", {})
     session = _FakeSession(_FakeResponse(), gets=[
         _FakeResponse(body={"voices": [{"voice_id": "own1", "name": "George"}]}),
@@ -220,7 +228,7 @@ def test_elevenlabs_default_voice_is_eren_from_library(tmp_path, monkeypatch):
             {"voice_id": "eren2", "name": "Eren 2", "public_owner_id": "o2"}]}),
     ])
     voice = ElevenLabsVoice(api_key="k", session=session)
-    assert voice.voice_id is None and voice.voice_name == "Eren"
+    assert voice.voice_id is None
     voice.synthesize("Hello.", tmp_path / "v.mp3")
 
     urls = [url for url, _ in session.calls]
