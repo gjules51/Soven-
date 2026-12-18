@@ -2,9 +2,11 @@
 SOVEN Voice
 
 Every video on both channels, Shorts and long YouTube videos alike, is
-narrated by one voice: Eren, on ElevenLabs. There is no backup voice. If
-ElevenLabs can't narrate a video (no key, no credits, an outage), that video
-is not made, so nothing ever goes out in a different voice.
+narrated by Eren, on ElevenLabs. Only when ElevenLabs can't narrate a video
+(no key, no credits, an outage) does the backup voice (OpenAI text to
+speech, the channel's own narrator style) read it instead, so the channel
+keeps publishing. Each video records which voice read it ("voice": "eren"
+or "backup"), and the run's journal flags every backup video.
 
 How a script becomes narration:
     1. prepare_text: drops markup and stray symbols (they cost credits and
@@ -29,6 +31,10 @@ Settings (environment variables):
     ELEVENLABS_MODEL          default "eleven_multilingual_v2" (1 credit a character)
     ELEVENLABS_CHUNK_CHARS    longest part sent at once, default 4500
                               (the model's own limit is 10,000)
+    SOVEN_BACKUP_VOICE        "openai" (default) or "off" (no backup: a video
+                              Eren can't read is not made)
+    SOVEN_TTS_MODEL           backup model, default "gpt-4o-mini-tts"
+    SOVEN_TTS_VOICE           backup voice, default "cedar"
 """
 
 import hashlib
@@ -65,6 +71,25 @@ PRONUNCIATIONS = Path(__file__).with_name("pronunciations.json")
 
 OUT_OF_CREDITS = ("ElevenLabs credits are used up: no more videos this run "
                   "(upgrade the plan or wait for the monthly reset).")
+BACKUP_NOTE = ("narrated by the BACKUP voice, not Eren: ElevenLabs failed ({reason}). "
+               "Top up ElevenLabs to bring Eren back.")
+
+# The backup narrator's direction, per channel (OpenAI text to speech).
+BACKUP_INSTRUCTIONS = {
+    "lost-sheep": (
+        "Voice: a gentle, warm, masculine narrator for an Orthodox Christian channel, "
+        "like a kind priest speaking quietly to one person by candlelight. Tone: soft, "
+        "smooth and reassuring, never loud, harsh or dramatic. Pacing: unhurried, with "
+        "gentle pauses between sentences and at paragraph breaks. Pronounce names of "
+        "saints and biblical places carefully."),
+    "averageklips": (
+        "Voice: a deep, calm, masculine narrator for a philosophy channel, like a wise "
+        "mentor speaking to one person late at night. Tone: grounded, steady and "
+        "serious, quietly intense, never shouting, hyped or preachy. Pacing: measured, "
+        "with short pauses after key lines and at paragraph breaks. Pronounce the names "
+        "of thinkers and places carefully (Epictetus, Seneca, Nietzsche, Musashi)."),
+}
+BACKUP_LIMIT = 4000  # characters per request (the API allows 4,096)
 
 _found_voices = {}  # voice name -> voice id, so the search runs once per run
 
@@ -430,7 +455,112 @@ class ElevenLabsVoice:
         return out_path
 
 
-def narrator(channel="lost-sheep"):
-    """The channel's voice: Eren on ElevenLabs, for every video."""
+class OpenAIVoice:
+    """The backup narrator: OpenAI text to speech, directed to match the
+    channel's style. The same text preparation as Eren (pronunciation,
+    paragraph pauses), so names are read the same way."""
 
-    return ElevenLabsVoice(channel=channel)
+    def __init__(self, channel="lost-sheep", client=None, model=None, voice=None):
+        self.channel = channel
+        self.model = model or os.getenv("SOVEN_TTS_MODEL") or "gpt-4o-mini-tts"
+        self.voice = voice or os.getenv("SOVEN_TTS_VOICE") or "cedar"
+        self.instructions = BACKUP_INSTRUCTIONS.get(channel, BACKUP_INSTRUCTIONS["lost-sheep"])
+        self._client = client
+
+    @property
+    def client(self):
+        if self._client is None:
+            from openai import OpenAI
+            from soven.settings import settings
+
+            if not settings.OPENAI_API_KEY:
+                raise RuntimeError("OPENAI_API_KEY is needed for the backup voice.")
+            self._client = OpenAI(api_key=settings.OPENAI_API_KEY, timeout=180.0)
+        return self._client
+
+    def synthesize(self, text: str, out_path) -> Path:
+        spoken = prepare_text(text, self.channel)
+        if not spoken:
+            raise RuntimeError("Nothing to narrate.")
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        parts = []
+        for index, chunk in enumerate(split_text(spoken, BACKUP_LIMIT)):
+            part = out_path.with_name(f"{out_path.stem}.backup{index}.mp3")
+            response = self.client.audio.speech.create(
+                model=self.model, voice=self.voice, input=chunk,
+                instructions=self.instructions, response_format="mp3")
+            part.write_bytes(response.content)
+            parts.append(part)
+        if len(parts) == 1:
+            out_path.write_bytes(parts[0].read_bytes())
+        else:
+            join_parts(parts, out_path)
+        problems = narration_problems(out_path, len(spoken))
+        if problems:
+            raise RuntimeError("; ".join(problems))
+        return out_path
+
+
+class Narrator:
+    """Eren first, always. The backup reads a video only when Eren fails,
+    and once ElevenLabs says the credits are gone, Eren isn't asked again
+    this run (no wasted calls)."""
+
+    def __init__(self, eren, backup=None):
+        self.eren, self.backup = eren, backup
+        self.last_voice = ""          # "eren" or "backup", for the latest video
+        self.last_backup_reason = ""
+        self.backup_videos = 0
+
+    @property
+    def characters(self):
+        return self.eren.characters
+
+    @property
+    def last_characters(self):
+        return self.eren.last_characters if self.last_voice == "eren" else 0
+
+    @property
+    def out_of_credits(self) -> bool:
+        """True only when nothing can narrate: Eren is out and no backup."""
+
+        return self.eren.out_of_credits and self.backup is None
+
+    def synthesize(self, text: str, out_path) -> Path:
+        from soven.logger import logger
+
+        reason = ""
+        if self.eren.out_of_credits:
+            reason = OUT_OF_CREDITS
+        else:
+            try:
+                result = self.eren.synthesize(text, out_path)
+                self.last_voice, self.last_backup_reason = "eren", ""
+                return result
+            except Exception as error:
+                reason = str(error)
+        if self.backup is None:
+            raise RuntimeError(reason)
+        logger.warning(f"Eren could not narrate ({reason[:200]}); using the backup voice.")
+        try:
+            result = self.backup.synthesize(text, out_path)
+        except Exception as error:
+            raise RuntimeError(f"Eren failed ({reason[:200]}) and so did the backup "
+                               f"voice ({error})") from error
+        self.last_voice, self.last_backup_reason = "backup", reason[:200]
+        self.backup_videos += 1
+        return result
+
+
+def backup_enabled() -> bool:
+    return (os.getenv("SOVEN_BACKUP_VOICE") or "openai").strip().lower() not in (
+        "off", "none", "0", "false", "no")
+
+
+def narrator(channel="lost-sheep"):
+    """The channel's voice: Eren on ElevenLabs, with the backup voice for
+    when ElevenLabs can't narrate (unless SOVEN_BACKUP_VOICE is "off")."""
+
+    return Narrator(ElevenLabsVoice(channel=channel),
+                    OpenAIVoice(channel=channel) if backup_enabled() else None)

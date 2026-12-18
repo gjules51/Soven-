@@ -100,6 +100,7 @@ def record_long(path, package: dict) -> None:
             "title": (package.get("script") or {}).get("title", ""),
             "youtube_id": package.get("youtube_id", ""),
             "characters": package.get("narration_characters") or 0,
+            "voice": package.get("voice") or "eren",
             "thumbnail": bool(package.get("thumbnail_set")),
             "playlist": package.get("playlist", ""),
         }, ensure_ascii=False) + "\n")
@@ -187,6 +188,10 @@ class SermonMaker(ProductionAgent):
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
         video = daily_run.produce(package, self.voice, self.finder, workroot)
+        if package.get("voice") == "backup":
+            from soven.content.voice import BACKUP_NOTE
+            plan.journal.attention(f"{package['id']}: " + BACKUP_NOTE.format(
+                reason=package.get("voice_note", "")[:160]))
         package["video_path"] = item.data["video"] = str(video)
         self.pipeline.save(package)
         self.earlier.append(package["script"])

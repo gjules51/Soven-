@@ -78,6 +78,7 @@ def record(packages, path=HISTORY) -> int:
             "hook": script.get("hook", ""),
             "seconds": seconds,
             "characters": package.get("narration_characters") or 0,
+            "voice": package.get("voice") or "eren",
             "youtube_id": package.get("youtube_id", ""),
             "posts": posts,
         }, ensure_ascii=False))

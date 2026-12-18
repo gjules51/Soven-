@@ -209,15 +209,96 @@ def test_elevenlabs_error_and_missing_key_raise(tmp_path, monkeypatch):
             "Hi.", tmp_path / "b.mp3")
 
 
-def test_narrator_is_eren_only(monkeypatch):
-    from soven.content.voice import DEFAULT_VOICE_ID, ElevenLabsVoice, narrator
+def test_narrator_is_eren_first_with_backup(monkeypatch):
+    from soven.content.voice import DEFAULT_VOICE_ID, Narrator, OpenAIVoice, narrator
 
     monkeypatch.delenv("ELEVENLABS_VOICE_ID", raising=False)
     monkeypatch.delenv("AVERAGEKLIPS_ELEVENLABS_VOICE_ID", raising=False)
     monkeypatch.delenv("ELEVENLABS_VOICE_NAME", raising=False)
+    monkeypatch.delenv("SOVEN_BACKUP_VOICE", raising=False)
     for channel in ("lost-sheep", "averageklips"):
         voice = narrator(channel)
-        assert isinstance(voice, ElevenLabsVoice) and voice.voice_id == DEFAULT_VOICE_ID
+        assert isinstance(voice, Narrator) and voice.eren.voice_id == DEFAULT_VOICE_ID
+        assert isinstance(voice.backup, OpenAIVoice) and voice.backup.channel == channel
+    monkeypatch.setenv("SOVEN_BACKUP_VOICE", "off")
+    assert narrator("lost-sheep").backup is None
+
+
+class _Fake:
+    def __init__(self, fail=None, out_of_credits=False):
+        self.fail, self.out_of_credits, self.calls = fail, out_of_credits, 0
+        self.characters, self.last_characters = 0, 0
+
+    def synthesize(self, text, out_path):
+        self.calls += 1
+        if self.fail:
+            if "quota" in self.fail:
+                self.out_of_credits = True
+            raise RuntimeError(self.fail)
+        self.last_characters = len(text)
+        return out_path
+
+
+def test_eren_reads_when_it_can(tmp_path):
+    from soven.content.voice import Narrator
+
+    eren, backup = _Fake(), _Fake()
+    voice = Narrator(eren, backup)
+    voice.synthesize("Hello there.", tmp_path / "a.mp3")
+    assert voice.last_voice == "eren" and backup.calls == 0
+    assert voice.last_characters == len("Hello there.")
+
+
+def test_backup_reads_when_eren_fails_and_eren_is_not_asked_again(tmp_path):
+    from soven.content.voice import Narrator
+
+    eren, backup = _Fake(fail="ElevenLabs HTTP 401: quota exceeded"), _Fake()
+    voice = Narrator(eren, backup)
+    voice.synthesize("One.", tmp_path / "a.mp3")
+    assert voice.last_voice == "backup" and "quota" in voice.last_backup_reason
+    assert voice.last_characters == 0 and not voice.out_of_credits
+    voice.synthesize("Two.", tmp_path / "b.mp3")
+    assert eren.calls == 1 and backup.calls == 2 and voice.backup_videos == 2
+
+
+def test_an_outage_still_tries_eren_on_the_next_video(tmp_path):
+    from soven.content.voice import Narrator
+
+    eren, backup = _Fake(fail="ElevenLabs HTTP 503: busy"), _Fake()
+    voice = Narrator(eren, backup)
+    voice.synthesize("One.", tmp_path / "a.mp3")
+    eren.fail = None
+    voice.synthesize("Two.", tmp_path / "b.mp3")
+    assert voice.last_voice == "eren" and eren.calls == 2
+
+
+def test_no_backup_means_no_video(tmp_path):
+    from soven.content.voice import Narrator
+
+    voice = Narrator(_Fake(fail="ElevenLabs HTTP 401: quota exceeded"), None)
+    with pytest.raises(RuntimeError, match="quota"):
+        voice.synthesize("One.", tmp_path / "a.mp3")
+    assert voice.out_of_credits
+    both = Narrator(_Fake(fail="ElevenLabs down"), _Fake(fail="OpenAI down"))
+    with pytest.raises(RuntimeError, match="so did the backup"):
+        both.synthesize("One.", tmp_path / "b.mp3")
+
+
+def test_backup_voice_uses_the_channel_style_and_pronunciation(tmp_path):
+    from soven.content.voice import OpenAIVoice
+
+    calls = []
+
+    class Speech:
+        def create(self, **kw):
+            calls.append(kw)
+            return type("R", (), {"content": b"ID3fake"})()
+
+    client = type("C", (), {"audio": type("A", (), {"speech": Speech()})()})()
+    voice = OpenAIVoice(channel="averageklips", client=client)
+    voice.synthesize("St. Paul read John 3:16.", tmp_path / "a.mp3")
+    assert "philosophy" in calls[0]["instructions"]
+    assert calls[0]["input"] == "Saint Paul read John, chapter 3, verse 16."
 
 
 def test_long_script_is_stitched_in_parts_and_costed(tmp_path, monkeypatch):

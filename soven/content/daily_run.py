@@ -75,6 +75,9 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
     audio = voice.synthesize(spoken, work / "voice.mp3")
     if getattr(voice, "last_characters", None) is not None:
         package["narration_characters"] = voice.last_characters
+    package["voice"] = getattr(voice, "last_voice", "") or "eren"
+    if package["voice"] == "backup":
+        package["voice_note"] = getattr(voice, "last_backup_reason", "")
 
     visuals = finder.gather(script, work / "visuals",
                             portrait=not long_form, long_form=long_form)

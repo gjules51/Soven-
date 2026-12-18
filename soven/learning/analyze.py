@@ -35,10 +35,11 @@ MIN_GROUP = 5
 MIN_LIFT = 0.15
 P_VALUE = 0.10
 TRAITS = ("angle", "hook_style", "title_pattern", "length", "slot", "thumbnail",
-          "cta", "structure")
+          "cta", "structure", "voice")
 TRAIT_LABELS = {"angle": "Topic / format", "hook_style": "Opening style",
                 "title_pattern": "Title shape", "length": "Length", "slot": "Publish time (UTC)",
-                "thumbnail": "Thumbnail", "cta": "Call to action", "structure": "Script structure"}
+                "thumbnail": "Thumbnail", "cta": "Call to action", "structure": "Script structure",
+                "voice": "Narrator"}
 
 
 # ---------- traits ----------
@@ -82,6 +83,8 @@ def traits_of(video: dict, published_at: str = "", seconds=None) -> dict:
     }
     if video.get("format") == "long" and "thumbnail" in video:
         out["thumbnail"] = "custom" if video.get("thumbnail") else "automatic"
+    if video.get("voice"):
+        out["voice"] = video["voice"]  # Eren or the backup: kept apart in the analysis
     for key in ("cta", "structure"):
         if video.get(key):
             out[key] = video[key]
