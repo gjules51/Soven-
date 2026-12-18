@@ -29,6 +29,7 @@ from soven.local.jobs import Job, Step
 
 PROJECT_ROOT = config_mod.PROJECT_ROOT
 STATE_DIR = PROJECT_ROOT / "data" / "local"
+MAX_LATE_MINUTES = 120  # both channels' first go-live slot is ~2.3 h after their run
 
 
 def log_dir() -> Path:
@@ -99,7 +100,7 @@ class Lock:
 
 class Runner:
     def __init__(self, store=None, config=None, popen=subprocess.Popen,
-                 git=None, notifier=notify, out=None, root: Path = PROJECT_ROOT):
+                 git=None, notifier=notify, out=None, root: Path = PROJECT_ROOT, gh=None):
         self.store = store or Store()
         self.config = config_mod.load() if config is None else config
         self.popen = popen
@@ -107,6 +108,8 @@ class Runner:
         self.notify = notifier
         self.out = out or sys.stdout
         self.root = root
+        self.gh = gh or self._gh
+        self._synced = False
 
     # ---- helpers -------------------------------------------------------
     def _git(self, *args, check=False):
@@ -143,14 +146,68 @@ class Runner:
             return 124
         return code
 
-    def _sync(self, log) -> None:
-        """Pick up the latest code and stats before running (fast-forward only)."""
+    def _sync(self, log) -> bool:
+        """Pick up the latest code and stats before running (fast-forward only).
+        The stats history is what tells a channel how much it already posted
+        today, so a publishing run must not start from a stale copy."""
 
         if not (self.root / ".git").exists():
-            return
+            return False
         result = self.git("pull", "--ff-only", "--quiet")
         if result.returncode != 0:
-            self.say("Note: could not fast-forward from GitHub; running the local copy.", log)
+            self.say("Could not fast-forward from GitHub; the local copy may be stale.", log)
+            return False
+        return True
+
+    def github_paused(self, job: Job) -> bool:
+        """True when GitHub can't publish this job: its workflow is retired, or
+        the workflow's pause variable is set (read with your own `gh` login)."""
+
+        if not job.workflow or not (self.root / ".github" / "workflows" / job.workflow).exists():
+            return True
+        if not job.pause_variable:
+            return False
+        try:
+            result = self.gh("variable", "get", job.pause_variable)
+        except Exception:
+            return False
+        return result.returncode == 0 and result.stdout.strip().lower() in ("1", "true", "yes", "on")
+
+    def _gh(self, *args):
+        return subprocess.run(["gh", *args], cwd=self.root, capture_output=True, text=True,
+                              timeout=30)
+
+    def publishing_guard(self, job: Job, sync: bool, scheduled: bool,
+                         confirm_github_paused: bool, log, now=None) -> int:
+        """0 when it's safe to publish; otherwise an exit code, nothing posted.
+        Guards against duplicate posts and against bursts of off-schedule posts."""
+
+        if not sync:
+            self.say("Refusing to publish with --no-sync: today's stats history from GitHub "
+                     "is what prevents posting the same day twice.", log)
+            return 3
+        if not self._synced:
+            self.say("Refusing to publish: could not update today's stats history from "
+                     "GitHub, so this run could repeat posts already made today.", log)
+            return 3
+        if not (self.github_paused(job) or (confirm_github_paused and not scheduled)):
+            self.say(f"Refusing to publish: GitHub's {job.workflow} still exists and "
+                     f"{job.pause_variable} isn't confirmed as 1 on GitHub, so both could post. "
+                     "Set it on GitHub (or pass --confirm-github-paused for a manual run).", log)
+            return 4
+        if scheduled and job.schedule_utc:
+            now = now or dt.datetime.now(dt.timezone.utc)
+            hour, minute = (int(x) for x in job.schedule_utc.split(":"))
+            due = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            if due > now:
+                due -= dt.timedelta(days=1)
+            late = (now - due).total_seconds() / 60
+            if late > MAX_LATE_MINUTES:
+                self.say(f"Refusing to publish: this scheduled run started {late / 60:.1f} h late "
+                         "(the Mac was asleep or off). Go-live times already past would all post "
+                         "at once. Run it by hand if you still want today's posts.", log)
+                return 5
+        return 0
 
     def _save(self, job: Job, log) -> bool:
         paths = [p for p in job.save_paths if (self.root / p).exists()]
@@ -177,7 +234,8 @@ class Runner:
         return False
 
     # ---- the job -------------------------------------------------------
-    def run(self, job: Job, allow_publish: bool = False, sync: bool = True) -> int:
+    def run(self, job: Job, allow_publish: bool = False, sync: bool = True,
+            scheduled: bool = False, confirm_github_paused: bool = False, now=None) -> int:
         if job.publishes and not (allow_publish or
                                   config_mod.enabled(self.config, "SOVEN_LOCAL_PUBLISHING")):
             self.say(f"{job.name} would publish, but this Mac isn't the publisher yet "
@@ -191,8 +249,12 @@ class Runner:
         with Lock(job.name), open(log_path, "w") as log:
             os.chmod(log_path, 0o600)
             self.say(f"SOVEN {job.name} — log: {log_path}", log)
-            if sync:
-                self._sync(log)
+            self._synced = self._sync(log) if sync else False
+            if job.publishes:
+                code = self.publishing_guard(job, sync, scheduled, confirm_github_paused, log, now)
+                if code:
+                    self.notify(f"SOVEN {job.name}: nothing posted", "See " + str(log_path))
+                    return code
             needed = sorted({s for step in job.steps for s in step.secrets})
             secrets = self.store.load(needed)
             missing = [n for n in needed if not secrets[n]]

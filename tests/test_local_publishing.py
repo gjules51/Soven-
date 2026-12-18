@@ -104,6 +104,7 @@ def make_runner(tmp_path, monkeypatch, values=None, cfg=None, git=None):
     monkeypatch.setattr(runner, "STATE_DIR", tmp_path / "state")
     monkeypatch.setattr(runner, "log_dir", lambda: tmp_path / "logs")
     (tmp_path / "stats").mkdir(exist_ok=True)
+    (tmp_path / ".git").mkdir(exist_ok=True)
     notes, out = [], io.StringIO()
     r = runner.Runner(store=store(values), config={"SOVEN_GIT_PUSH": "1", **(cfg or {})},
                       git=git or FakeGit(), notifier=lambda t, m: notes.append(t), out=out,
@@ -138,10 +139,10 @@ def test_runner_gives_step_its_secret_and_hides_it_in_output(tmp_path, monkeypat
 def test_publishing_job_refused_until_this_mac_is_the_publisher(tmp_path, monkeypatch):
     r, _, out = make_runner(tmp_path, monkeypatch)
     job = Job("pub", [Step("x", py("print('posted')"))], timeout_minutes=1, publishes=True)
-    assert r.run(job, sync=False) == 2 and "posted" not in out.getvalue()
-    assert r.run(job, allow_publish=True, sync=False) == 0 and "posted" in out.getvalue()
+    assert r.run(job) == 2 and "posted" not in out.getvalue()
+    assert r.run(job, allow_publish=True) == 0 and "posted" in out.getvalue()
     r2, _, out2 = make_runner(tmp_path, monkeypatch, cfg={"SOVEN_LOCAL_PUBLISHING": "1"})
-    assert r2.run(job, sync=False) == 0
+    assert r2.run(job) == 0
 
 
 def test_failed_step_skips_the_rest_but_always_steps_and_save_run(tmp_path, monkeypatch):

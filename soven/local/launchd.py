@@ -4,8 +4,9 @@ Schedule the daily jobs with launchd (macOS's own scheduler).
 The workflows ran at fixed UTC times; launchd uses local time, so install
 converts them for this Mac's current UTC offset. Run `install` again after a
 daylight-saving change (`status` tells you when). If the Mac is asleep at
-the time, launchd runs the job when it wakes; publish slots already past
-are skipped by the studio, which never schedules in the past.
+the time, launchd runs the job when it wakes; a publishing run that starts
+more than 2 hours late posts nothing (its past go-live slots would all post
+at once) and shows a notification instead.
 
 Installing is refused until SOVEN_LOCAL_PUBLISHING=1 (after cutover), so
 the Mac and GitHub never both post the same day.

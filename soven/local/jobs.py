@@ -39,6 +39,7 @@ class Job:
     learning_alert: bool = False    # notify when the learning review needs attention
     schedule_utc: str = ""          # "HH:MM", the old cron time; "" = manual only
     workflow: str = ""              # the .github/workflows file it replaces
+    pause_variable: str = ""        # GitHub variable that stops that workflow posting
 
 
 VOICE_AND_LOOK = ("ELEVENLABS_VOICE_NAME", "ELEVENLABS_MODEL", "ELEVENLABS_CHUNK_CHARS",
@@ -83,7 +84,8 @@ def daily_content(date="", count="", long=False, build=False,
     return Job("daily-content", [step], timeout_minutes=150, publishes=not build,
                save_paths=("stats",) if saves else (),
                save_message="Stats history: videos posted {date}",
-               schedule_utc="09:17", workflow="daily-content.yml")
+               schedule_utc="09:17", workflow="daily-content.yml",
+               pause_variable="SOVEN_CONTENT_PAUSED")
 
 
 AVERAGEKLIPS_MODES = ("post", "list", "build", "post-now")
@@ -118,7 +120,8 @@ def averageklips(mode="post", count="", long=False) -> Job:
                save_paths=() if mode == "list" else
                ("stats/averageklips", "stats/knowledge", "stats/ops", "stats/usage"),
                save_message="Averageklips stats {date}",
-               schedule_utc="10:41", workflow="averageklips.yml")
+               schedule_utc="10:41", workflow="averageklips.yml",
+               pause_variable="AVERAGEKLIPS_PAUSED")
 
 
 def daily_review() -> Job:

@@ -41,7 +41,8 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--channel", choices=["lost-sheep", "averageklips"])
     c.add_argument("--access", choices=["publishing", "stats"], default="publishing")
 
-    sub.add_parser("verify", help="sign in to every service; posts nothing")
+    sub.add_parser("preflight", help="every credential each channel needs is in Keychain")
+    sub.add_parser("verify", help="preflight, then sign in to every destination; posts nothing")
     t = sub.add_parser("test-publish", help="private test post, then clean up")
     t.add_argument("service", choices=["youtube", "tiktok"])
     t.add_argument("--channel", choices=["lost-sheep", "averageklips"], default="lost-sheep")
@@ -53,7 +54,10 @@ def parser() -> argparse.ArgumentParser:
     r.add_argument("--allow-publish", action="store_true",
                    help="publish even though SOVEN_LOCAL_PUBLISHING is off (verification day)")
     r.add_argument("--scheduled", action="store_true", help=argparse.SUPPRESS)
-    r.add_argument("--no-sync", action="store_true", help="don't pull from GitHub first")
+    r.add_argument("--no-sync", action="store_true",
+                   help="don't pull from GitHub first (build-only runs; publishing refuses it)")
+    r.add_argument("--confirm-github-paused", action="store_true",
+                   help="manual run: you checked the GitHub workflow is paused (if gh can't read it)")
     r.add_argument("--date", default="")
     r.add_argument("--count", default="")
     r.add_argument("--long", action="store_true")
@@ -113,6 +117,12 @@ def main(argv=None) -> int:
                     return 2
                 connect.connect_youtube(args.channel, args.access)
             return 0
+        if args.command == "preflight":
+            from soven.local.credentials import Store
+            from soven.local.verify import preflight
+            ok, lines = preflight(Store())
+            print("\n".join(lines))
+            return 0 if ok else 1
         if args.command == "verify":
             from soven.local.verify import verify_all
             return 0 if verify_all() else 1
@@ -131,7 +141,8 @@ def main(argv=None) -> int:
                 print("--query is required for find-music")
                 return 2
             return Runner().run(build_job(args), allow_publish=args.allow_publish,
-                                sync=not args.no_sync)
+                                sync=not args.no_sync, scheduled=args.scheduled,
+                                confirm_github_paused=args.confirm_github_paused)
         if args.command == "launchd":
             from soven.local import launchd
             return {"install": launchd.install, "uninstall": launchd.uninstall,

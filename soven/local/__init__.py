@@ -5,7 +5,8 @@ SOVEN local-first publishing (runs on your own Mac).
     python -m soven.local set NAME                     store an API key (hidden prompt)
     python -m soven.local connect youtube --channel lost-sheep --access publishing
     python -m soven.local connect tiktok
-    python -m soven.local verify                       sign in to every service, post nothing
+    python -m soven.local preflight                    every credential each channel needs is in Keychain
+    python -m soven.local verify                       sign in to every destination, post nothing
     python -m soven.local test-publish youtube --channel averageklips
     python -m soven.local test-publish tiktok
     python -m soven.local run daily-content [--build]  the same steps the GitHub workflow ran
