@@ -35,6 +35,7 @@ TRACK_DAYS = {"short": 7 + 3, "long": 28 + 7}
 ANALYTICS_LAG_DAYS = 3        # YouTube Analytics numbers settle about 2-3 days late
 ANALYTICS_GIVE_UP_DAYS = 7    # no row this long after a final window: unavailable
 BUFFER_PENDING_DAYS = 7       # no Buffer stats after this: unavailable
+SCHEDULED_GRACE_DAYS = 1      # a YouTube video the API can't see yet: pending this long
 
 METRICS = ("views", "avg_watch_seconds", "retention_pct", "completion_rate", "likes",
            "comments", "shares", "saves", "subscribers_gained", "followers_gained",
@@ -230,7 +231,12 @@ def youtube_snapshot(video: dict, item: dict | None, now) -> dict:
     published, source = published_time(video, (item or {}).get("published_at", ""))
     age = age_days(published, now)
     metrics = {}
-    if item is None:
+    if item is None and (age is None or age < SCHEDULED_GRACE_DAYS):
+        # A scheduled upload stays private until it goes live, and the public
+        # API can't see private videos: not missing, just not out yet.
+        metrics = {m: value(PENDING, reason="scheduled or just published: not visible "
+                            "to the public API yet") for m in METRICS}
+    elif item is None:
         metrics = {m: value(UNAVAILABLE, reason="YouTube didn't return this video "
                             "(deleted, or private to the API)") for m in METRICS}
     elif item.get("privacy") != "public":
