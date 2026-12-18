@@ -37,7 +37,7 @@ TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
 
 # The publishing login: uploading, plus playlists and thumbnails
 # ("youtube"). A login made before "youtube" was added still uploads;
-# reconnect it (Connect YouTube workflow) to turn playlists on.
+# reconnect it (get_youtube_token.py) to turn playlists on.
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
@@ -183,7 +183,7 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
 
     if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
         raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
-                           "isn't connected (Connect YouTube, access: stats).")
+                           "isn't connected (run get_youtube_token.py --access stats).")
     if refresh_token:
         creds = Credentials(
             token=None,
@@ -235,7 +235,7 @@ def login(prefix: str = ""):
     print(f"  {prefix}YOUTUBE_REFRESH_TOKEN = (refresh_token from {saved.name})")
 
 
-# ---------- sign-in without a terminal (GitHub "Connect YouTube" workflow) ----------
+# ---------- sign-in helpers (used by get_youtube_token.py) ----------
 
 REDIRECT_URI = "http://localhost"
 AUTH_URI = "https://accounts.google.com/o/oauth2/auth"

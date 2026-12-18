@@ -26,25 +26,31 @@ YouTube's default API quota covers at least 6 uploads a day per project, more
 than the channel's 5 (change with the AVERAGEKLIPS_DAILY_CAPS variable,
 e.g. youtube=8, after raising the quota).
 
-## 2. Refresh token (GitHub, no terminal)
+## 2. Refresh token (on your computer)
 
-1. **Actions → Connect YouTube → Run workflow.** Channel: `averageklips`.
-   Leave the code empty and run it.
-2. When it finishes, open the run and download **youtube-sign-in-link**.
-   Open the link inside.
-3. Sign in with the Google account that has the **Averageklips** channel,
-   and pick that channel.
+Tokens are made on your own computer, not in GitHub Actions: this repository
+is public, and anyone signed in to GitHub can download a workflow run's
+files.
+
+1. In your local checkout's `.env`, set `CLIPS_YOUTUBE_CLIENT_ID` and
+   `CLIPS_YOUTUBE_CLIENT_SECRET` (the same values as the GitHub secrets).
+2. Install the GitHub CLI and sign in once: `gh auth login`.
+3. Run:
+
+       python get_youtube_token.py --channel averageklips --access publishing
+
+4. Open the link it shows, sign in with the Google account that has the
+   **Averageklips** channel, and pick that channel.
    - If you see "Google hasn't verified this app", click **Advanced → Go to
      … (unsafe) → Continue**.
-4. The browser ends on a `localhost` page that won't load. That's expected.
-   Copy the **whole address** from the address bar.
-5. Within a few minutes, run **Connect YouTube** again. Channel:
-   `averageklips`. Paste the address in the code box and run it.
-6. Download **youtube-refresh-token**. Put what's inside in the secret
-   `CLIPS_YOUTUBE_REFRESH_TOKEN`.
+5. The browser ends on a `localhost` page that won't load. That's expected.
+   Copy the **whole address** and paste it into the script (the input is
+   hidden).
+6. The script stores the token as the `CLIPS_YOUTUBE_REFRESH_TOKEN` secret
+   and never displays it. For the read-only stats login, run it again with
+   `--access stats` (secret `CLIPS_YOUTUBE_STATS_REFRESH_TOKEN`).
 
-Both downloads are deleted after 1 day, and nothing secret is printed in
-the logs.
+Use `--save env` to write the token to `.env` (mode 600) in place of GitHub.
 
 ## After that
 

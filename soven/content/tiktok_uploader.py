@@ -7,14 +7,14 @@ Posts finished Shorts to TikTok with the official Content Posting API
 
 GitHub repository secrets:
     TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET   from the TikTok developer app
-    TIKTOK_REFRESH_TOKEN                      from the "Connect TikTok" workflow
+    TIKTOK_REFRESH_TOKEN                      from get_tiktok_token.py
 
-One-time connect:
-    1. python -m soven.content.tiktok_uploader login-link   (prints the link)
-    2. open it, approve, copy the code the callback page shows
-    3. run the "Connect TikTok" workflow with that code; it saves nothing
-       itself, it shows the refresh token once so you can store it as the
-       TIKTOK_REFRESH_TOKEN secret.
+One-time connect, on your own computer (client key/secret in .env):
+    python get_tiktok_token.py
+It opens the sign-in link, asks for the code the callback page shows, and
+stores the refresh token as the TIKTOK_REFRESH_TOKEN secret via `gh`
+without displaying it. Tokens are never put in Actions artifacts: on a
+public repository anyone signed in to GitHub can download those.
 
 Test the connection (prints nothing secret):
     python -m soven.content.tiktok_uploader check

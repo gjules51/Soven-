@@ -251,7 +251,7 @@ class LostSheepPublisher(PublishingAgent):
 
         from soven.content.youtube_uploader import is_scope_error
 
-        reconnect = ("YouTube login can only upload: run Connect YouTube again to "
+        reconnect = ("YouTube login can only upload: run get_youtube_token.py again to "
                      "allow playlists, thumbnails and watch-time stats.")
         if package.get("thumbnail") and hasattr(self.uploader, "set_thumbnail"):
             try:

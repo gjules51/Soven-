@@ -1,136 +1,93 @@
 #!/usr/bin/env python3
-"""One-time helper: obtain a YouTube refresh token via Google's Desktop OAuth flow.
+"""Connect a YouTube channel from your own computer and store its refresh token.
 
-- Scope: https://www.googleapis.com/auth/youtube.upload
-- Requests offline access and forces the consent screen so Google returns a
-  refresh token (even if this app was authorized before).
-- Writes the token to .env as YOUTUBE_REFRESH_TOKEN (file mode 0600).
-- Never prints or logs the token. Does not upload anything.
+Run it once per login you need:
 
-Client credentials are read from YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET
-in the local .env file (falling back to the process environment).
+    python get_youtube_token.py --channel averageklips --access publishing
+    python get_youtube_token.py --channel averageklips --access stats
+    python get_youtube_token.py --channel lost-sheep   --access publishing
+    python get_youtube_token.py --channel lost-sheep   --access stats
+
+- publishing: uploads, thumbnails, playlists  -> [CLIPS_]YOUTUBE_REFRESH_TOKEN
+- stats:      read-only YouTube Analytics     -> [CLIPS_]YOUTUBE_STATS_REFRESH_TOKEN
+
+By default the token goes straight into the GitHub repository secret through
+`gh secret set` (sent on stdin, never shown, never written to disk). Use
+--save env to write it to the local .env instead (mode 0600).
+
+Client ID and secret are read from the local .env (or the environment):
+YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET, and CLIPS_... for Averageklips
+(falling back to the main ones). Copy them from Google Cloud Console.
+The token is never printed or logged.
 """
 
 from __future__ import annotations
 
 import argparse
+import getpass
 import logging
-import os
 import sys
-import tempfile
+import webbrowser
 from pathlib import Path
 
-from dotenv import dotenv_values
-
-try:
-    from google_auth_oauthlib.flow import InstalledAppFlow
-except ImportError:
-    sys.exit("Missing dependency. Run: .venv/bin/pip install google-auth-oauthlib")
-
-SCOPES = [
-    "https://www.googleapis.com/auth/youtube.upload",
-    "https://www.googleapis.com/auth/youtube",
-]  # the read-only stats login is made with the Connect YouTube workflow  # same as soven/content/youtube_uploader.py
-TOKEN_KEY = "YOUTUBE_REFRESH_TOKEN"
 DEFAULT_ENV = Path(__file__).resolve().parent / ".env"
+PREFIXES = {"averageklips": "CLIPS_", "lost-sheep": ""}
 
 
 def _silence_logging() -> None:
-    # Keep HTTP/OAuth libraries from logging request or response bodies.
-    for name in ("google_auth_oauthlib", "google.auth", "requests_oauthlib",
-                 "oauthlib", "urllib3", "requests"):
+    # Keep HTTP libraries from logging request or response bodies.
+    for name in ("urllib3", "requests"):
         logging.getLogger(name).setLevel(logging.CRITICAL)
 
 
-def _build_flow(env_path: Path) -> InstalledAppFlow:
-    file_vals = dotenv_values(env_path) if env_path.exists() else {}
-
-    def get(key: str) -> str:
-        return (file_vals.get(key) or os.environ.get(key) or "").strip()
-
-    client_id = get("YOUTUBE_CLIENT_ID")
-    client_secret = get("YOUTUBE_CLIENT_SECRET")
-    missing = [k for k, v in (("YOUTUBE_CLIENT_ID", client_id),
-                              ("YOUTUBE_CLIENT_SECRET", client_secret)) if not v]
-    if missing:
-        sys.exit(f"Missing {', '.join(missing)} in {env_path}. "
-                 "Add them from your Desktop OAuth client in Google Cloud Console.")
-    config = {
-        "installed": {
-            "client_id": client_id,
-            "client_secret": client_secret,
-            "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-            "token_uri": "https://oauth2.googleapis.com/token",
-            "redirect_uris": ["http://localhost"],
-        }
-    }
-    return InstalledAppFlow.from_client_config(config, scopes=SCOPES)
-
-
-def _write_env_value(env_path: Path, key: str, value: str) -> None:
-    """Set key=value in env_path atomically, keeping other lines; file mode 0600."""
-    lines = env_path.read_text().splitlines() if env_path.exists() else []
-    new_line = f'{key}="{value}"'
-    out, replaced = [], False
-    for line in lines:
-        stripped = line.lstrip()
-        if stripped.startswith(f"{key}=") or stripped.startswith(f"export {key}="):
-            if not replaced:
-                out.append(new_line)
-                replaced = True
-            continue  # drop duplicates
-        out.append(line)
-    if not replaced:
-        out.append(new_line)
-
-    fd, tmp = tempfile.mkstemp(dir=env_path.parent, prefix=".env.", suffix=".tmp")
-    try:
-        os.fchmod(fd, 0o600)
-        with os.fdopen(fd, "w") as fh:
-            fh.write("\n".join(out) + "\n")
-        os.replace(tmp, env_path)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
-    os.chmod(env_path, 0o600)
-
-
-def main() -> int:
+def main(argv=None, ask=getpass.getpass, open_link=webbrowser.open, exchange=None, store=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--env-file", type=Path, default=DEFAULT_ENV,
-                        help=f".env to read client credentials from and save the "
-                             f"token to (default: {DEFAULT_ENV})")
-    parser.add_argument("--port", type=int, default=0,
-                        help="Local callback port (default: any free port)")
-    args = parser.parse_args()
+    parser.add_argument("--channel", required=True, choices=sorted(PREFIXES))
+    parser.add_argument("--access", default="publishing", choices=["publishing", "stats"])
+    parser.add_argument("--save", default="github", choices=["github", "env"],
+                        help="where to store the token (default: github secret)")
+    parser.add_argument("--repo", default="",
+                        help="owner/repo for the secret (default: this checkout's GitHub repo)")
+    parser.add_argument("--env-file", type=Path, default=DEFAULT_ENV)
+    args = parser.parse_args(argv)
+
+    import soven.settings  # noqa: F401  loads .env when present
+    from soven.content import token_store
+    from soven.content import youtube_uploader as yu
 
     _silence_logging()
-    flow = _build_flow(args.env_file)
+    prefix = PREFIXES[args.channel]
+    if not yu._setting("YOUTUBE_CLIENT_ID", prefix) or not yu._setting("YOUTUBE_CLIENT_SECRET", prefix):
+        print(f"Missing {prefix}YOUTUBE_CLIENT_ID / {prefix}YOUTUBE_CLIENT_SECRET in "
+              f"{args.env_file}. Copy them from Google Cloud Console > Credentials.",
+              file=sys.stderr)
+        return 1
 
-    print("Opening your browser for Google sign-in (YouTube upload, playlists and stats)...")
+    link = yu.sign_in_link(prefix, args.access)
+    print(f"1. Sign in with the Google account that owns the {args.channel} channel:\n\n{link}\n")
+    open_link(link)
+    print("2. The browser ends on a localhost page that won't load. That's expected.\n"
+          "   Copy the whole address from the address bar and paste it below.")
+    address = ask("Address (hidden while you paste): ")
+    if not address.strip():
+        print("Nothing pasted.", file=sys.stderr)
+        return 1
+
     try:
-        creds = flow.run_local_server(
-            port=args.port,
-            access_type="offline",
-            prompt="consent",
-            open_browser=True,
-            authorization_prompt_message="If the browser did not open, visit:\n{url}\n",
-            success_message="Authorization complete. You can close this tab.",
-        )
-    except Exception as exc:  # report the type only, never the payload
-        print(f"OAuth flow failed: {type(exc).__name__}", file=sys.stderr)
+        token = (exchange or yu.exchange_code)(address, prefix)
+    except Exception as exc:  # Google's message, never the token
+        print(f"Sign-in failed: {exc}", file=sys.stderr)
         return 1
 
-    token = getattr(creds, "refresh_token", None)
-    if not token:
-        print("Google did not return a refresh token. Revoke the app at "
-              "https://myaccount.google.com/permissions and run again.", file=sys.stderr)
+    name = prefix + yu.ACCESS[args.access][0]
+    try:
+        where = (store or token_store.save)(name, token, args.save, args.repo, args.env_file)
+    except Exception as exc:
+        print(f"Could not save the token: {exc}", file=sys.stderr)
         return 1
-
-    _write_env_value(args.env_file, TOKEN_KEY, token)
-    del token
-    print(f"Saved {TOKEN_KEY} to {args.env_file} (permissions 600). Token not displayed.")
+    finally:
+        del token
+    print(f"Saved to {where}. Token not displayed.")
     return 0
 
 
