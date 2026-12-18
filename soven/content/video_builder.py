@@ -4,7 +4,8 @@ SOVEN Video Builder
 Assembles narration audio, visuals, and burned-in captions into an MP4
 with FFmpeg.
 
-    Shorts:    1080x1920 vertical, big centered captions
+    Shorts:    1080x1920 vertical, big captions
+    Captions follow the narration's word timings, in Inter (bundled).
     Long-form: 1920x1080 horizontal, bottom subtitles
 """
 
@@ -64,38 +65,81 @@ def _ass_time(seconds: float) -> str:
     return f"{hours}:{minutes:02d}:{secs:05.2f}"
 
 
-def build_ass(text: str, duration: float, layout: Layout) -> str:
-    """Captions timed in proportion to each chunk's length."""
+FONTS_DIR = Path(__file__).with_name("fonts")   # Inter, bundled (OFL)
+CAPTION_FONT = "Inter SemiBold"
+HOLD = 0.6        # seconds a caption may stay up after its last word
+SENTENCE_END = (".", "!", "?", ";", ":", "\u201d")
 
-    chunks = caption_chunks(text, layout.words_per_caption)
-    weights = [len(chunk) + 4 for chunk in chunks]
-    total = sum(weights) or 1
 
-    header = f"""[Script Info]
+def _ass_header(layout: Layout) -> str:
+    outline = max(2, round(layout.font_size / 30))
+    return f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {layout.width}
 PlayResY: {layout.height}
 WrapStyle: 0
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,DejaVu Sans,{layout.font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,{layout.caption_alignment},80,80,{layout.caption_margin},1
+Style: Default,{CAPTION_FONT},{layout.font_size},&H00FFFFFF,&H00FFFFFF,&H00141414,&H78000000,0,0,0,0,100,100,0.5,0,1,{outline},3,{layout.caption_alignment},90,90,{layout.caption_margin},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-    lines, start = [], 0.0
 
+def _dialogue(start: float, end: float, text: str) -> str:
+    safe = text.replace("{", "(").replace("}", ")").replace("\\", "/")
+    # A slight blur softens the outline's edge.
+    return (f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,"
+            f"{{\\blur1.2}}{safe}")
+
+
+def timed_chunks(words: list, words_per_chunk: int) -> list:
+    """Group timed words ([word, start, end]) into captions: at most
+    words_per_chunk words, a new caption after a sentence ends or where the
+    voice pauses, so a caption never runs across a breath."""
+
+    chunks, current = [], []
+    for index, word in enumerate(words):
+        current.append(word)
+        following = words[index + 1] if index + 1 < len(words) else None
+        pause = following is not None and following[1] - word[2] > 0.45
+        if (len(current) >= words_per_chunk or word[0].endswith(SENTENCE_END)
+                or pause or following is None):
+            chunks.append(current)
+            current = []
+    return chunks
+
+
+def build_ass(text: str, duration: float, layout: Layout, words=None) -> str:
+    """Captions. With word timings (words: [[word, start, end], ...]) each
+    caption shows exactly while its words are said; without them, captions
+    are timed in proportion to each chunk's length."""
+
+    lines = []
+    if words:
+        chunks = timed_chunks(words, layout.words_per_caption)
+        for index, chunk in enumerate(chunks):
+            start, end = chunk[0][1], chunk[-1][2] + HOLD
+            if index + 1 < len(chunks):
+                following = chunks[index + 1][0][1]
+                # Close small gaps (no flicker); never overlap the next one.
+                end = following if following - chunk[-1][2] < HOLD else min(end, following)
+            end = min(max(end, start + 0.3), duration)
+            lines.append(_dialogue(start, end, " ".join(w[0] for w in chunk)))
+        return _ass_header(layout) + "\n".join(lines) + "\n"
+
+    chunks = caption_chunks(text, layout.words_per_caption)
+    weights = [len(chunk) + 4 for chunk in chunks]
+    total = sum(weights) or 1
+    start = 0.0
     for chunk, weight in zip(chunks, weights):
         end = start + duration * weight / total
-        safe = chunk.replace("{", "(").replace("}", ")").replace("\\", "/")
-        lines.append(
-            f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Default,,0,0,0,,{safe}"
-        )
+        lines.append(_dialogue(start, end, chunk))
         start = end
-
-    return header + "\n".join(lines) + "\n"
+    return _ass_header(layout) + "\n".join(lines) + "\n"
 
 
 # ---------- clips ----------
@@ -158,8 +202,9 @@ def plan_segments(duration: float, visual_count: int, layout: Layout) -> list:
 
 
 def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
-                music=None) -> Path:
-    """visuals: list of objects with .path and .kind ('image' or 'video')."""
+                music=None, words=None) -> Path:
+    """visuals: list of objects with .path and .kind ('image' or 'video').
+    words: the narration's word timings, so captions match the voice."""
 
     workdir = Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
@@ -205,18 +250,19 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
          "-i", "clips.txt", "-c", "copy", "silent.mp4"], cwd=workdir)
 
-    (workdir / "captions.ass").write_text(build_ass(narration, duration, layout))
+    (workdir / "captions.ass").write_text(build_ass(narration, duration, layout, words))
+    subtitles = f"subtitles=captions.ass:fontsdir={FONTS_DIR.resolve()}"
 
     if music:
         from soven.content.music import mix_filter, music_volume
 
         inputs = ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
         audio_map = ["-filter_complex",
-                     mix_filter(duration, music_volume()) + ";[0:v]subtitles=captions.ass[v]",
+                     mix_filter(duration, music_volume()) + f";[0:v]{subtitles}[v]",
                      "-map", "[v]", "-map", "[a]"]
     else:
         inputs = []
-        audio_map = ["-vf", "subtitles=captions.ass", "-map", "0:v", "-map", "1:a"]
+        audio_map = ["-vf", subtitles, "-map", "0:v", "-map", "1:a"]
 
     run(["ffmpeg", "-y", "-loglevel", "error",
          "-i", "silent.mp4", "-i", str(Path(audio).resolve()), *inputs,

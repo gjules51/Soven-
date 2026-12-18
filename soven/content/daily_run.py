@@ -109,8 +109,10 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
         if track_credit(music):
             package["credits"].append(track_credit(music))
 
-    return build_video(audio, visuals, spoken, out, layout, work / "build",
-                       music=music)
+    # Captions show the words as read aloud, timed to the voice.
+    return build_video(audio, visuals, getattr(voice, "last_spoken", "") or spoken,
+                       out, layout, work / "build", music=music,
+                       words=getattr(voice, "last_words", None) or None)
 
 
 def main(argv=None):

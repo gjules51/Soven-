@@ -81,6 +81,123 @@ def test_ass_captions_cover_full_duration():
     assert lines[-1].split(",")[2] == "0:00:08.00"
 
 
+def _alignment(text, start=0.0, per_char=0.1):
+    times = [round(start + i * per_char, 3) for i in range(len(text))]
+    return {"characters": list(text), "character_start_times_seconds": times,
+            "character_end_times_seconds": [round(t + per_char, 3) for t in times]}
+
+
+def test_words_from_alignment():
+    from soven.content.voice import words_from_alignment
+
+    words = words_from_alignment(_alignment("Lord, have mercy."), offset=2.0)
+    assert [w[0] for w in words] == ["Lord,", "have", "mercy."]
+    assert words[0][1:] == [2.0, 2.5] and words[1][1] == 2.6
+
+
+def test_elevenlabs_saves_word_timings(tmp_path):
+    import base64
+    import json
+
+    from soven.content.voice import ElevenLabsVoice
+
+    body = {"audio_base64": base64.b64encode(b"ID3audio").decode(),
+            "alignment": _alignment("Hello there.")}
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", words={},
+                            session=_FakeSession(_FakeResponse(content=b"", body=body)))
+    out = voice.synthesize("Hello there.", tmp_path / "v.mp3")
+
+    assert out.read_bytes() == b"ID3audio"
+    assert [w[0] for w in voice.last_words] == ["Hello", "there."]
+    assert json.loads((tmp_path / "v.words.json").read_text()) == voice.last_words
+    assert voice.last_spoken == "Hello there."
+
+
+def test_word_timings_carry_across_parts(tmp_path, monkeypatch):
+    import base64
+
+    from soven.content import voice as voice_module
+    from soven.content.voice import PART_PAUSE, ElevenLabsVoice
+
+    monkeypatch.setattr(voice_module, "join_parts",
+                        lambda parts, out: Path(out).write_bytes(b"x"))
+
+    class Session(_FakeSession):
+        def post(self, url, **kwargs):
+            self.calls.append((url, kwargs))
+            text = kwargs["json"]["text"]
+            return _FakeResponse(body={"audio_base64": base64.b64encode(b"ID3").decode(),
+                                       "alignment": _alignment(text, per_char=0.01)})
+
+    paragraph = " ".join(["Saint Basil built a city for the poor."] * 20)
+    script = f"{paragraph}\n\n{paragraph}"
+    voice = ElevenLabsVoice(api_key="k", voice_id="v1", session=Session(None),
+                            words={}, chunk_chars=800)
+    monkeypatch.setattr(voice_module, "media_seconds", lambda path: len(script) / 15)
+    voice.synthesize(script, tmp_path / "long.mp3")
+
+    words = voice.last_words
+    assert len(words) == len(script.split())
+    second = len(paragraph.split())        # first word of the second part
+    assert words[second][1] == pytest.approx(len(script) / 15 + PART_PAUSE)
+
+
+def test_align_words_keeps_script_words_and_fills_gaps():
+    from soven.content.voice import align_words
+
+    heard = [["Saint", 0.0, 0.4], ["Paul", 0.5, 0.9], ["red", 1.0, 1.3],
+             ["John", 2.0, 2.4]]
+    timed = align_words("Saint Paul read the Gospel of John.", heard)
+    assert [w[0] for w in timed] == ["Saint", "Paul", "read", "the", "Gospel", "of", "John."]
+    assert timed[-1][1:] == [2.0, 2.4]
+    assert 0.9 <= timed[2][1] < timed[3][1] < timed[4][1] < timed[5][1] <= 2.0
+    assert align_words("One two.", []) == []
+
+
+def test_backup_voice_times_words_with_a_transcription(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from soven.content.voice import Narrator, OpenAIVoice
+
+    class Speech:
+        def create(self, **kw):
+            return SimpleNamespace(content=b"ID3fake")
+
+    class Transcriptions:
+        def create(self, **kw):
+            assert kw["timestamp_granularities"] == ["word"]
+            return SimpleNamespace(words=[SimpleNamespace(word="Glory", start=0.1, end=0.5),
+                                          SimpleNamespace(word="to", start=0.5, end=0.6),
+                                          SimpleNamespace(word="God", start=0.6, end=1.0)])
+
+    client = SimpleNamespace(audio=SimpleNamespace(speech=Speech(),
+                                                   transcriptions=Transcriptions()))
+
+    class Failing:
+        out_of_credits, characters, last_characters = False, 0, 0
+
+        def synthesize(self, text, out_path):
+            raise RuntimeError("ElevenLabs down")
+
+    voice = Narrator(Failing(), OpenAIVoice(client=client))
+    voice.synthesize("Glory to God!", tmp_path / "a.mp3")
+    assert voice.last_words == [["Glory", 0.1, 0.5], ["to", 0.5, 0.6], ["God!", 0.6, 1.0]]
+    assert voice.last_spoken == "Glory to God!"
+
+
+def test_captions_follow_word_timings():
+    words = [["Lord", 1.0, 1.3], ["have", 1.35, 1.6], ["mercy.", 1.65, 2.2],
+             ["Christ", 4.0, 4.4], ["is", 4.45, 4.6], ["risen,", 4.65, 5.0],
+             ["truly", 5.05, 5.4], ["risen.", 5.45, 6.0]]
+    ass = build_ass("unused", 7.0, SHORT, words)
+    lines = [l.split(",", 9) for l in ass.splitlines() if l.startswith("Dialogue")]
+
+    assert [l[9].split("}")[-1] for l in lines] == ["Lord have mercy.", "Christ is risen, truly", "risen."]
+    assert lines[0][1] == "0:00:01.00" and lines[0][2] == "0:00:02.80"  # held, then gone
+    assert lines[1][1] == "0:00:04.00" and lines[1][2] == "0:00:05.45"  # runs to the next
+    assert "Inter SemiBold" in ass
+
+
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
 def test_real_render_mixes_icon_and_video(tmp_path):
     tiny = Layout(180, 320, 1.0, 3, 20, 40, 2)
@@ -154,7 +271,7 @@ def test_elevenlabs_writes_audio_with_channel_voice(tmp_path, monkeypatch):
 
     assert out.read_bytes() == b"ID3audio"
     url, kwargs = session.calls[0]
-    assert url.endswith("/voice123")
+    assert url.endswith("/voice123/with-timestamps")
     assert kwargs["headers"]["xi-api-key"] == "k"
     assert kwargs["json"]["text"] == "Hello there."
 
@@ -187,12 +304,12 @@ def test_elevenlabs_voice_name_found_in_library(tmp_path, monkeypatch):
     urls = [url for url, _ in session.calls]
     assert urls[1].endswith("/shared-voices")
     assert urls[2].endswith("/voices/add/o1/eren1")
-    assert urls[3].endswith("/text-to-speech/eren1")
+    assert urls[3].endswith("/text-to-speech/eren1/with-timestamps")
     # Both channels share it, and the search is not repeated.
     other = _FakeSession(_FakeResponse())
     ElevenLabsVoice(channel="averageklips", api_key="k", session=other).synthesize(
         "Hi.", tmp_path / "w.mp3")
-    assert other.calls[0][0].endswith("/text-to-speech/eren1")
+    assert other.calls[0][0].endswith("/text-to-speech/eren1/with-timestamps")
 
 
 def test_elevenlabs_error_and_missing_key_raise(tmp_path, monkeypatch):
