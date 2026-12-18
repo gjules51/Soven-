@@ -19,7 +19,10 @@ How a script becomes narration:
        before it (ElevenLabs "request stitching"), so tone and pacing carry
        across the whole video; a short pause joins the parts.
     3. A part already made in this run is reused, so a retry never pays twice.
-    4. The finished narration is checked: audio that is far too short for
+    4. Word timings come back with the audio (ElevenLabs "with-timestamps";
+       for the backup voice, OpenAI transcription matched to the script),
+       so the captions appear exactly when each word is said.
+    5. The finished narration is checked: audio that is far too short for
        its text (cut off) stops the video.
 
 Settings (environment variables):
@@ -37,6 +40,8 @@ Settings (environment variables):
     SOVEN_TTS_VOICE           backup voice, default "cedar"
 """
 
+import base64
+import difflib
 import hashlib
 import json
 import os
@@ -248,6 +253,99 @@ def narration_problems(path, characters: int) -> list:
     return []
 
 
+# ---------- word timings (for captions) ----------
+
+def words_from_alignment(alignment: dict | None, offset: float = 0.0) -> list:
+    """[[word, start, end], ...] from ElevenLabs' character timings."""
+
+    if not alignment:
+        return []
+    chars = alignment.get("characters") or []
+    starts = alignment.get("character_start_times_seconds") or []
+    ends = alignment.get("character_end_times_seconds") or []
+    words, current, start, end = [], "", 0.0, 0.0
+    for char, char_start, char_end in zip(chars, starts, ends):
+        if char.isspace():
+            if current:
+                words.append([current, round(start + offset, 3), round(end + offset, 3)])
+            current = ""
+            continue
+        if not current:
+            start = char_start
+        current += char
+        end = char_end
+    if current:
+        words.append([current, round(start + offset, 3), round(end + offset, 3)])
+    return words
+
+
+def _plain(word: str) -> str:
+    return re.sub(r"[^0-9a-z]", "", unicodedata.normalize("NFKD", word).lower())
+
+
+def align_words(script: str, heard: list) -> list:
+    """The script's own words, timed by the words a transcription heard
+    ([word, start, end]). Words the transcription missed or misspelled get
+    times in between their neighbours, so every script word is shown."""
+
+    words = script.split()
+    if not words or not heard:
+        return []
+    timed = [None] * len(words)
+    matcher = difflib.SequenceMatcher(a=[_plain(w) for w in words],
+                                      b=[_plain(h[0]) for h in heard], autojunk=False)
+    for block in matcher.get_matching_blocks():
+        for k in range(block.size):
+            _, start, end = heard[block.b + k]
+            timed[block.a + k] = [words[block.a + k], start, end]
+    if not any(timed):
+        return []
+    index = 0
+    while index < len(words):
+        if timed[index]:
+            index += 1
+            continue
+        gap_end = index
+        while gap_end < len(words) and not timed[gap_end]:
+            gap_end += 1
+        left = timed[index - 1][2] if index else heard[0][1]
+        right = timed[gap_end][1] if gap_end < len(words) else heard[-1][2]
+        right = max(right, left)
+        sizes = [len(w) + 1 for w in words[index:gap_end]]
+        total, at = sum(sizes), left
+        for k, size in enumerate(sizes):
+            step = (right - left) * size / total
+            timed[index + k] = [words[index + k], round(at, 3), round(at + step, 3)]
+            at += step
+        index = gap_end
+    return timed
+
+
+def save_words(words: list, out_path) -> Path:
+    path = Path(out_path).with_suffix(".words.json")
+    path.write_text(json.dumps(words))
+    return path
+
+
+def _alignment_timer(alignment):
+    if not alignment:
+        return None
+    return lambda offset: words_from_alignment(alignment, offset)
+
+
+def timed_parts(parts: list, timers: list) -> list:
+    """Word timings across joined parts: each part's words, moved later by
+    the parts (and pauses) before it. A part without timings gives none."""
+
+    words, offset = [], 0.0
+    for part, timer in zip(parts, timers):
+        if timer is None:
+            return []
+        words += timer(offset)
+        offset += media_seconds(part) + (PART_PAUSE if len(parts) > 1 else 0)
+    return words
+
+
 # ---------- ElevenLabs ----------
 
 def elevenlabs_enabled() -> bool:
@@ -358,6 +456,8 @@ class ElevenLabsVoice:
         self._session = session
         self.characters = 0          # billed this run, all videos
         self.last_characters = 0     # billed for the latest video
+        self.last_spoken = ""        # the text as read aloud, latest video
+        self.last_words = []         # [[word, start, end], ...], latest video
         self.out_of_credits = False  # set when ElevenLabs refuses for quota
 
     @property
@@ -373,10 +473,10 @@ class ElevenLabsVoice:
             body["previous_request_ids"] = previous_ids[-STITCH_DEPTH:]
         for attempt in range(self.RETRIES):
             response = self.session.post(
-                f"{ELEVENLABS_API}/{self.voice_id}",
+                f"{ELEVENLABS_API}/{self.voice_id}/with-timestamps",
                 params={"output_format": "mp3_44100_128"},
                 headers={"xi-api-key": self.api_key, "Content-Type": "application/json",
-                         "Accept": "audio/mpeg"},
+                         "Accept": "application/json"},
                 json=body, timeout=300)
             if response.status_code in (429, 500, 502, 503, 504) and attempt < self.RETRIES - 1:
                 time.sleep(5 * (attempt + 1))
@@ -391,14 +491,24 @@ class ElevenLabsVoice:
             if "quota" in str(detail).lower() or "credit" in str(detail).lower():
                 self.out_of_credits = True
             raise RuntimeError(f"ElevenLabs HTTP {response.status_code}: {detail}")
-        if not response.content:
+        # The audio comes with each character's timing, for the captions.
+        try:
+            body = response.json()
+        except Exception:
+            body = None
+        if isinstance(body, dict) and body.get("audio_base64"):
+            audio = base64.b64decode(body["audio_base64"])
+            alignment = body.get("alignment") or body.get("normalized_alignment")
+        else:
+            audio, alignment = response.content, None
+        if not audio:
             raise RuntimeError("ElevenLabs returned no audio.")
         headers = getattr(response, "headers", None) or {}
         try:
             cost = int(headers.get("character-cost") or len(text))
         except ValueError:
             cost = len(text)
-        return response.content, headers.get("request-id"), cost
+        return audio, headers.get("request-id"), cost, alignment
 
     def synthesize(self, text: str, out_path) -> Path:
         from soven.logger import logger
@@ -418,20 +528,26 @@ class ElevenLabsVoice:
 
         out_path = Path(out_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        parts, request_ids, billed = [], [], 0
+        parts, request_ids, billed, alignments = [], [], 0, []
         for index, chunk in enumerate(chunks):
             key = hashlib.sha256(f"{self.voice_id}|{self.model}|{VOICE_SETTINGS}|"
                                  f"{index}|{chunk}".encode()).hexdigest()[:16]
             part = out_path.with_name(f"{out_path.stem}.{key}.mp3")
             ids_file = part.with_suffix(".id")
+            timing_file = part.with_suffix(".timing.json")
             if part.exists() and part.stat().st_size:  # made earlier in this run
                 parts.append(part)
+                alignments.append(json.loads(timing_file.read_text())
+                                  if timing_file.exists() else None)
                 saved = ids_file.read_text().strip() if ids_file.exists() else ""
                 if saved:
                     request_ids.append(saved)
                 continue
-            audio, request_id, cost = self._speak(chunk, request_ids)
+            audio, request_id, cost, alignment = self._speak(chunk, request_ids)
             part.write_bytes(audio)
+            if alignment:
+                timing_file.write_text(json.dumps(alignment))
+            alignments.append(alignment)
             if request_id:
                 request_ids.append(request_id)
                 ids_file.write_text(request_id)
@@ -447,6 +563,10 @@ class ElevenLabsVoice:
         if problems:
             raise RuntimeError("; ".join(problems))
 
+        self.last_spoken = spoken
+        self.last_words = timed_parts(parts, [_alignment_timer(a) for a in alignments])
+        if self.last_words:
+            save_words(self.last_words, out_path)
         self.last_characters = billed
         self.characters += billed
         logger.info(f"Eren narration: {len(spoken):,} characters in {len(chunks)} "
@@ -466,6 +586,8 @@ class OpenAIVoice:
         self.voice = voice or os.getenv("SOVEN_TTS_VOICE") or "cedar"
         self.instructions = BACKUP_INSTRUCTIONS.get(channel, BACKUP_INSTRUCTIONS["lost-sheep"])
         self._client = client
+        self.last_spoken = ""
+        self.last_words = []
 
     @property
     def client(self):
@@ -484,8 +606,8 @@ class OpenAIVoice:
             raise RuntimeError("Nothing to narrate.")
         out_path = Path(out_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        parts = []
-        for index, chunk in enumerate(split_text(spoken, BACKUP_LIMIT)):
+        parts, chunks = [], split_text(spoken, BACKUP_LIMIT)
+        for index, chunk in enumerate(chunks):
             part = out_path.with_name(f"{out_path.stem}.backup{index}.mp3")
             response = self.client.audio.speech.create(
                 model=self.model, voice=self.voice, input=chunk,
@@ -499,7 +621,34 @@ class OpenAIVoice:
         problems = narration_problems(out_path, len(spoken))
         if problems:
             raise RuntimeError("; ".join(problems))
+        self.last_spoken = spoken
+        self.last_words = timed_parts(parts, [self._timer(p, c) for p, c in zip(parts, chunks)])
+        if self.last_words:
+            save_words(self.last_words, out_path)
         return out_path
+
+    def _timer(self, part, chunk):
+        """This part's script words, timed by an OpenAI transcription. None
+        if the transcription fails (the captions are then spread evenly)."""
+
+        from soven.logger import logger
+
+        try:
+            with open(part, "rb") as audio:
+                result = self.client.audio.transcriptions.create(
+                    model="whisper-1", file=audio, response_format="verbose_json",
+                    timestamp_granularities=["word"])
+            heard = [[getattr(w, "word", ""), float(w.start), float(w.end)]
+                     for w in (getattr(result, "words", None) or [])]
+            timed = align_words(chunk, heard)
+        except Exception as error:
+            logger.warning(f"Backup voice word timings failed ({error}); "
+                           "captions will be spread evenly.")
+            return None
+        if not timed:
+            return None
+        return lambda offset: [[w, round(a + offset, 3), round(b + offset, 3)]
+                               for w, a, b in timed]
 
 
 class Narrator:
@@ -516,6 +665,18 @@ class Narrator:
     @property
     def characters(self):
         return self.eren.characters
+
+    @property
+    def _last(self):
+        return self.backup if self.last_voice == "backup" else self.eren
+
+    @property
+    def last_spoken(self) -> str:
+        return getattr(self._last, "last_spoken", "")
+
+    @property
+    def last_words(self) -> list:
+        return getattr(self._last, "last_words", []) or []
 
     @property
     def last_characters(self):
