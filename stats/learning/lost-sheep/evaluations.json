@@ -3661,15 +3661,88 @@
   "video": "2026-12-10-short-2"
  },
  {
+  "age_days": 7.497,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "Why did Saint Alexius hide seventeen years under his parents' stairs?",
+  "lift": {
+   "baseline_n": 11,
+   "baseline_views": 131,
+   "log": 0.0348,
+   "retention_points": -8.0,
+   "state": "ready",
+   "value": 0.083
+  },
+  "measured_at": "2026-12-18T02:58:56+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 6.98
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 3
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 12.5
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 1
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 142
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-10T15:03:24+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Saint Alexius: The Stranger Under His Parents' Stairs",
   "traits": {
    "angle": "saints",
@@ -3852,15 +3925,88 @@
   "video": "2026-12-10-short-3"
  },
  {
+  "age_days": 7.372,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "Justin the Philosopher met an old man by the sea.",
+  "lift": {
+   "baseline_n": 12,
+   "baseline_views": 131,
+   "log": -0.0467,
+   "retention_points": -12.4,
+   "state": "ready",
+   "value": -0.102
+  },
+  "measured_at": "2026-12-18T02:58:56+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 4.57
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 12
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 7.5
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 118
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-10T18:03:18+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Justin Martyr: Four Philosophy Schools, Then One Old Man",
   "traits": {
    "angle": "church fathers",
@@ -4043,15 +4189,88 @@
   "video": "2026-12-10-short-4"
  },
  {
+  "age_days": 7.247,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "Jesus said frightening signs are a reason to lift your head.",
+  "lift": {
+   "baseline_n": 13,
+   "baseline_views": 131,
+   "log": 0.0584,
+   "retention_points": -1.2,
+   "state": "ready",
+   "value": 0.144
+  },
+  "measured_at": "2026-12-18T02:58:56+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.4
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 21
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 18.2
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 1
+   },
+   "shares": {
+    "state": "ready",
+    "value": 1
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 150
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-10T21:03:14+00:00",
-  "reason": "7-day checkpoint not reached (age 7.0 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Why Jesus Said: When the World Shakes, Look Up",
   "traits": {
    "angle": "scripture",
@@ -4089,7 +4308,7 @@
   "hook": "Jesus said frightening signs are a reason to lift your head.",
   "platform": "tiktok",
   "published_at": "2026-12-10T21:02:15+00:00",
-  "reason": "7-day checkpoint not reached (age 7.0 days)",
+  "reason": "waiting for a measurement between 7 and 10 days",
   "source": "buffer",
   "state": "pending",
   "title": "Why Jesus Said: When the World Shakes, Look Up",
@@ -4123,15 +4342,86 @@
   "video": "2026-12-10-short-4"
  },
  {
+  "age_days": 7.345,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "Jesus said frightening signs are a reason to lift your head.",
+  "lift": {
+   "baseline_n": 13,
+   "baseline_views": 51,
+   "log": -1.716,
+   "state": "ready",
+   "value": -0.981
+  },
+  "measured_at": "2026-12-18T05:17:29+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 0
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
   "platform": "youtube",
   "published_at": "2026-12-10T21:00:10+00:00",
-  "reason": "7-day checkpoint not reached (age 7.0 days)",
+  "reason": "",
   "source": "youtube_data",
-  "state": "pending",
+  "state": "ready",
   "title": "Why Jesus Said: When the World Shakes, Look Up",
   "traits": {
    "angle": "scripture",
@@ -4163,15 +4453,88 @@
   "video": "2026-12-10-short-5"
  },
  {
+  "age_days": 7.163,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "\"Unto the pure all things are pure.\" So why do Orthodox fast?",
+  "lift": {
+   "baseline_n": 14,
+   "baseline_views": 131,
+   "log": 0.0016,
+   "retention_points": -1.1,
+   "state": "ready",
+   "value": 0.004
+  },
+  "measured_at": "2026-12-18T02:58:56+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.78
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 13
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 17.7
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 5
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 132
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-10T23:03:46+00:00",
-  "reason": "7-day checkpoint not reached (age 6.9 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "\"Unto the Pure All Things Are Pure.\" So Why Do Orthodox Fast?",
   "traits": {
    "angle": "practice",
@@ -4209,7 +4572,7 @@
   "hook": "\"Unto the pure all things are pure.\" So why do Orthodox fast?",
   "platform": "tiktok",
   "published_at": "2026-12-10T23:03:07+00:00",
-  "reason": "7-day checkpoint not reached (age 6.9 days)",
+  "reason": "waiting for a measurement between 7 and 10 days",
   "source": "buffer",
   "state": "pending",
   "title": "\"Unto the Pure All Things Are Pure.\" So Why Do Orthodox Fast?",
@@ -4243,15 +4606,86 @@
   "video": "2026-12-10-short-5"
  },
  {
+  "age_days": 7.262,
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
   "hook": "\"Unto the pure all things are pure.\" So why do Orthodox fast?",
+  "lift": {
+   "baseline_n": 14,
+   "baseline_views": 46,
+   "log": 1.3678,
+   "state": "ready",
+   "value": 22.324
+  },
+  "measured_at": "2026-12-18T05:17:29+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 27
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 1089
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
   "platform": "youtube",
   "published_at": "2026-12-10T23:00:24+00:00",
-  "reason": "7-day checkpoint not reached (age 6.9 days)",
+  "reason": "",
   "source": "youtube_data",
-  "state": "pending",
+  "state": "ready",
   "title": "\"Unto the Pure All Things Are Pure.\" So Why Do Orthodox Fast?",
   "traits": {
    "angle": "practice",
@@ -4269,7 +4703,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "instagram",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "2-day checkpoint not reached (age 1.4 days)",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -4289,7 +4723,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "instagram",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "7-day checkpoint not reached (age 1.4 days)",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -4309,7 +4743,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "tiktok",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "2-day checkpoint not reached (age 1.4 days)",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -4329,7 +4763,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "tiktok",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "7-day checkpoint not reached (age 1.4 days)",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -4349,7 +4783,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "instagram",
   "published_at": "2026-12-16T15:03:43+00:00",
-  "reason": "2-day checkpoint not reached (age 1.2 days)",
+  "reason": "2-day checkpoint not reached (age 1.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -4369,7 +4803,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "instagram",
   "published_at": "2026-12-16T15:03:43+00:00",
-  "reason": "7-day checkpoint not reached (age 1.2 days)",
+  "reason": "7-day checkpoint not reached (age 1.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -4389,7 +4823,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "tiktok",
   "published_at": "2026-12-16T15:03:18+00:00",
-  "reason": "2-day checkpoint not reached (age 1.2 days)",
+  "reason": "2-day checkpoint not reached (age 1.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -4409,7 +4843,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "tiktok",
   "published_at": "2026-12-16T15:03:18+00:00",
-  "reason": "7-day checkpoint not reached (age 1.2 days)",
+  "reason": "7-day checkpoint not reached (age 1.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -4429,7 +4863,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "instagram",
   "published_at": "2026-12-16T18:04:12+00:00",
-  "reason": "2-day checkpoint not reached (age 1.1 days)",
+  "reason": "2-day checkpoint not reached (age 1.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -4449,7 +4883,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "instagram",
   "published_at": "2026-12-16T18:04:12+00:00",
-  "reason": "7-day checkpoint not reached (age 1.1 days)",
+  "reason": "7-day checkpoint not reached (age 1.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -4469,7 +4903,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "tiktok",
   "published_at": "2026-12-16T18:03:45+00:00",
-  "reason": "2-day checkpoint not reached (age 1.1 days)",
+  "reason": "2-day checkpoint not reached (age 1.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -4489,7 +4923,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "tiktok",
   "published_at": "2026-12-16T18:03:45+00:00",
-  "reason": "7-day checkpoint not reached (age 1.1 days)",
+  "reason": "7-day checkpoint not reached (age 1.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -4509,7 +4943,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "instagram",
   "published_at": "2026-12-16T21:02:58+00:00",
-  "reason": "2-day checkpoint not reached (age 1.0 days)",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -4529,7 +4963,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "instagram",
   "published_at": "2026-12-16T21:02:58+00:00",
-  "reason": "7-day checkpoint not reached (age 1.0 days)",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -4549,7 +4983,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "tiktok",
   "published_at": "2026-12-16T21:02:35+00:00",
-  "reason": "2-day checkpoint not reached (age 1.0 days)",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -4569,7 +5003,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "tiktok",
   "published_at": "2026-12-16T21:02:35+00:00",
-  "reason": "7-day checkpoint not reached (age 1.0 days)",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -4589,7 +5023,7 @@
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
   "platform": "instagram",
   "published_at": "2026-12-16T23:03:46+00:00",
-  "reason": "2-day checkpoint not reached (age 0.9 days)",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Martha, Martha: Too Busy for the One Thing Needed",
@@ -4609,7 +5043,7 @@
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
   "platform": "instagram",
   "published_at": "2026-12-16T23:03:46+00:00",
-  "reason": "7-day checkpoint not reached (age 0.9 days)",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Martha, Martha: Too Busy for the One Thing Needed",
@@ -4629,7 +5063,7 @@
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
   "platform": "tiktok",
   "published_at": "2026-12-16T23:02:13+00:00",
-  "reason": "2-day checkpoint not reached (age 0.9 days)",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Martha, Martha: Too Busy for the One Thing Needed",
@@ -4649,7 +5083,7 @@
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
   "platform": "tiktok",
   "published_at": "2026-12-16T23:02:13+00:00",
-  "reason": "7-day checkpoint not reached (age 0.9 days)",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Martha, Martha: Too Busy for the One Thing Needed",
@@ -4669,7 +5103,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "instagram",
   "published_at": "2026-12-17T12:02:34+00:00",
-  "reason": "2-day checkpoint not reached (age 0.4 days)",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4689,7 +5123,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "instagram",
   "published_at": "2026-12-17T12:02:34+00:00",
-  "reason": "7-day checkpoint not reached (age 0.4 days)",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4709,7 +5143,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "tiktok",
   "published_at": "2026-12-17T12:03:07+00:00",
-  "reason": "2-day checkpoint not reached (age 0.4 days)",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4729,7 +5163,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "tiktok",
   "published_at": "2026-12-17T12:03:07+00:00",
-  "reason": "7-day checkpoint not reached (age 0.4 days)",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4749,7 +5183,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "youtube",
   "published_at": "2026-12-17T12:00:04+00:00",
-  "reason": "2-day checkpoint not reached (age 0.4 days)",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4769,7 +5203,7 @@
   "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
   "platform": "youtube",
   "published_at": "2026-12-17T12:00:04+00:00",
-  "reason": "7-day checkpoint not reached (age 0.4 days)",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Jesus Walks Into an Argument: Mark 9 Today",
@@ -4789,7 +5223,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "instagram",
   "published_at": "2026-12-17T15:03:11+00:00",
-  "reason": "2-day checkpoint not reached (age 0.2 days)",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4809,7 +5243,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "instagram",
   "published_at": "2026-12-17T15:03:11+00:00",
-  "reason": "7-day checkpoint not reached (age 0.2 days)",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4829,7 +5263,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "tiktok",
   "published_at": "2026-12-17T15:03:12+00:00",
-  "reason": "2-day checkpoint not reached (age 0.2 days)",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4849,7 +5283,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "tiktok",
   "published_at": "2026-12-17T15:03:12+00:00",
-  "reason": "7-day checkpoint not reached (age 0.2 days)",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4869,7 +5303,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "youtube",
   "published_at": "2026-12-17T15:00:19+00:00",
-  "reason": "2-day checkpoint not reached (age 0.2 days)",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4889,7 +5323,7 @@
   "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "youtube",
   "published_at": "2026-12-17T15:00:19+00:00",
-  "reason": "7-day checkpoint not reached (age 0.2 days)",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
@@ -4909,7 +5343,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "instagram",
   "published_at": "2026-12-17T18:04:51+00:00",
-  "reason": "2-day checkpoint not reached (age 0.1 days)",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -4929,7 +5363,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "instagram",
   "published_at": "2026-12-17T18:04:51+00:00",
-  "reason": "7-day checkpoint not reached (age 0.1 days)",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -4949,7 +5383,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "tiktok",
   "published_at": "2026-12-17T18:04:49+00:00",
-  "reason": "2-day checkpoint not reached (age 0.1 days)",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -4969,7 +5403,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "tiktok",
   "published_at": "2026-12-17T18:04:49+00:00",
-  "reason": "7-day checkpoint not reached (age 0.1 days)",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -4989,7 +5423,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "youtube",
   "published_at": "2026-12-17T18:00:06+00:00",
-  "reason": "2-day checkpoint not reached (age 0.1 days)",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -5009,7 +5443,7 @@
   "hook": "Three young captives stood in the furnace fire, unburned.",
   "platform": "youtube",
   "published_at": "2026-12-17T18:00:06+00:00",
-  "reason": "7-day checkpoint not reached (age 0.1 days)",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
@@ -5028,8 +5462,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "instagram",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:03:30+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5048,8 +5482,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "instagram",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:03:30+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5068,8 +5502,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:02:30+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5088,8 +5522,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:02:30+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5108,8 +5542,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "youtube",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:00:21+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5128,8 +5562,8 @@
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "youtube",
-  "published_at": "2026-12-17T21:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.0 days)",
+  "published_at": "2026-12-17T21:00:21+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -5148,8 +5582,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "instagram",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:05:58+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -5168,8 +5602,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "instagram",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:05:58+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -5188,8 +5622,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:03:19+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -5208,8 +5642,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:03:19+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -5228,8 +5662,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "youtube",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "2-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:00:31+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -5248,8 +5682,8 @@
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "youtube",
-  "published_at": "2026-12-17T23:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age -0.1 days)",
+  "published_at": "2026-12-17T23:00:31+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
