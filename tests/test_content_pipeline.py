@@ -1,3 +1,4 @@
+import pytest
 """
 Tests for SOVEN Content Operations (System 001).
 No network or API keys needed: the calendar and AI are faked.
@@ -173,7 +174,8 @@ def test_long_script_too_short_is_blocked(tmp_path):
     assert packages[-1]["status"] == "blocked"
 
 
-def test_pipeline_retries_then_fails_on_bad_ai_output(tmp_path):
+def test_pipeline_retries_then_fails_on_bad_ai_output(tmp_path, monkeypatch):
+    monkeypatch.setenv("SOVEN_SCRIPT_RETRY_WAIT", "0")
     router = FakeRouter(["No available provider", "still not json"] * 3)
     pipeline = ContentPipeline(router, calendar=fake_calendar(), output_dir=tmp_path)
 
@@ -267,3 +269,23 @@ def test_different_sentences_are_not_flagged():
               "There, alone with God, he found peace. What did he learn? "
               "That silence can be full of God.")
     assert repeated_sentences(spoken) == []
+
+
+def test_no_provider_waits_then_retries_and_names_the_reason(monkeypatch):
+    from soven.content import script_writer as sw
+
+    waits = []
+    monkeypatch.setattr(sw.time, "sleep", lambda s: waits.append(s))
+    router = FakeRouter(["No available provider could handle this request.", make_script_json()])
+    router.last_error = "anthropic: overloaded"
+    writer = sw.ScriptWriter(router, retry_wait=65)
+
+    script = writer.write(fake_calendar().get_day(DAY))
+
+    assert router.calls == 2 and waits == [65]
+    assert script.title
+
+    router = FakeRouter(["No available provider could handle this request."] * 2)
+    router.last_error = "anthropic: overloaded"
+    with pytest.raises(sw.ScriptParseError, match="No AI model answered .anthropic: overloaded"):
+        sw.ScriptWriter(router, retry_wait=0).write(fake_calendar().get_day(DAY))
