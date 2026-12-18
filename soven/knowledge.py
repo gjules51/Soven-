@@ -14,9 +14,10 @@ Three kinds of entries:
                 run tries the working route first
 
 Every agent prompt can include note(): the strongest recent lessons and
-findings. Old, weak or duplicate entries are dropped (MAX_ENTRIES), and a
-new lesson that says the same as an old one strengthens it instead of
-being added twice, so the file stays small and sharp.
+findings. Old, weak entries beyond MAX_ENTRIES leave the working file but
+are never lost: they move to stats/knowledge/<channel>-archive.jsonl. A new
+lesson that says the same as an old one strengthens it instead of being
+added twice, so the working file stays small and sharp.
 
     python -m soven.knowledge averageklips      # print what a channel knows
 """
@@ -71,10 +72,21 @@ class Knowledge:
                 continue
         return rows
 
+    @property
+    def archive_path(self) -> Path:
+        return self.path.with_name(f"{self.channel}-archive.jsonl")
+
     def _save(self, rows: list[dict]) -> None:
-        # Keep the strongest, then the newest.
-        rows = sorted(rows, key=lambda r: (r.get("strength", 1), r.get("date", "")),
-                      reverse=True)[:MAX_ENTRIES]
+        # Keep the strongest, then the newest; the rest go to the archive.
+        ranked = sorted(rows, key=lambda r: (r.get("strength", 1), r.get("date", "")),
+                        reverse=True)
+        rows, retired = ranked[:MAX_ENTRIES], ranked[MAX_ENTRIES:]
+        if retired:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.archive_path, "a", encoding="utf-8") as handle:
+                for row in retired:
+                    handle.write(json.dumps({**row, "archived": self._today()},
+                                            ensure_ascii=False) + "\n")
         rows.sort(key=lambda r: r.get("date", ""))
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows),

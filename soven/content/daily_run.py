@@ -3,7 +3,7 @@ SOVEN Daily Run
 
 The whole daily job, start to finish:
 
-    calendar -> scripts (Claude) -> safety -> voice (OpenAI, Kokoro backup) -> visuals
+    calendar -> scripts (Claude) -> safety -> voice (Eren, ElevenLabs) -> visuals
     -> video (FFmpeg) -> YouTube upload, scheduled through the day
     -> TikTok, Instagram and Facebook through Buffer (when BUFFER_API_KEY is set)
     -> TikTok post with TikTok's own API (when its secrets are set and Buffer
@@ -69,8 +69,15 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
     layout = LONG if long_form else SHORT
     work = workroot / package["id"]
 
-    spoken = f"{script['hook']} {script['narration']}".strip()
+    # A long video pauses after its opening line; a Short runs straight on.
+    joiner = "\n\n" if long_form else " "
+    spoken = f"{script['hook']}{joiner}{script['narration']}".strip()
     audio = voice.synthesize(spoken, work / "voice.mp3")
+    if getattr(voice, "last_characters", None) is not None:
+        package["narration_characters"] = voice.last_characters
+    package["voice"] = getattr(voice, "last_voice", "") or "eren"
+    if package["voice"] == "backup":
+        package["voice_note"] = getattr(voice, "last_backup_reason", "")
 
     visuals = finder.gather(script, work / "visuals",
                             portrait=not long_form, long_form=long_form)
@@ -78,6 +85,18 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
         # Never post a black-screen video: fail this one instead.
         raise RuntimeError("No pictures could be made, so this video was not posted.")
     package["credits"] = [v.credit for v in visuals if v.credit]
+
+    if long_form:
+        # Custom thumbnail: the opening picture plus 2-4 big words.
+        from soven.content.youtube_uploader import make_thumbnail
+        words = (script.get("thumbnail_text") or script.get("icon_subject")
+                 or script.get("title") or "")
+        try:
+            package["thumbnail"] = str(make_thumbnail(
+                visuals[0].path, words, work / "thumbnail.jpg"))
+        except Exception as error:
+            logger.error(f"{package['id']}: thumbnail failed ({error}); "
+                         "YouTube will pick a frame instead")
 
     out = VIDEO_DIR / f"{package['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -90,8 +109,10 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
         if track_credit(music):
             package["credits"].append(track_credit(music))
 
-    return build_video(audio, visuals, spoken, out, layout, work / "build",
-                       music=music)
+    # Captions show the words as read aloud, timed to the voice.
+    return build_video(audio, visuals, getattr(voice, "last_spoken", "") or spoken,
+                       out, layout, work / "build", music=music,
+                       words=getattr(voice, "last_words", None) or None)
 
 
 def main(argv=None):

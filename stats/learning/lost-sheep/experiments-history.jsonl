@@ -1,0 +1,2 @@
+{"arms": ["story moment", "surprising fact", "question", "scripture line"], "at": "2026-12-17T20:57:34+00:00", "channel": "lost-sheep", "design": "observational", "event": "created", "experiment": "x-20261217-baa339", "variable": "hook_style"}
+{"at": "2026-12-17T20:57:34+00:00", "channel": "lost-sheep", "event": "result", "experiment": "x-20261217-baa339", "results": {"instagram/buffer/2": {"state": "provisional", "winner": null}, "tiktok/buffer/2": {"state": "provisional", "winner": null}, "youtube/youtube_data/2": {"state": "provisional", "winner": null}}}

@@ -42,9 +42,12 @@ class AnthropicProvider(BaseProvider):
         self.effort = effort
 
         # The SDK retries transient errors (rate limits, overload) itself.
+        # A long video's script (about 2,000 words plus scenes) takes several
+        # minutes to write; 120 seconds cut it off and the run fell back to
+        # another model.
         self.client = Anthropic(
             api_key=settings.ANTHROPIC_API_KEY,
-            timeout=120.0,
+            timeout=600.0,
             max_retries=2,
         )
 
@@ -67,6 +70,9 @@ class AnthropicProvider(BaseProvider):
                 }
             ],
         )
+
+        from soven import usage
+        usage.record_claude(response, purpose="router")
 
         if response.stop_reason == "refusal":
             raise RuntimeError("Claude declined this request.")

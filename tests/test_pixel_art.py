@@ -157,56 +157,6 @@ def test_retired_model_falls_through_to_next(tmp_path, monkeypatch):
     assert used == ["gpt-image-2.5-flare", "gpt-image-2", "gpt-image-2"]
 
 
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
-def test_voice_pitch_goes_deeper_without_changing_length(tmp_path, monkeypatch):
-    from soven.content.video_builder import media_duration
-    from soven.content.voice import shift_pitch, voice_pitch
-
-    audio = tmp_path / "voice.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
-                    "-i", "sine=frequency=440:duration=3:sample_rate=24000",
-                    str(audio)], check=True)
-    before = media_duration(audio)
-
-    shift_pitch(audio, -2)
-
-    assert abs(media_duration(audio) - before) < 0.15  # same speed
-    # Dominant frequency drops from 440 Hz to about 392 Hz (2 semitones).
-    import array
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(audio),
-                          "-f", "s16le", "-ac", "1", "-ar", "24000", "-"],
-                         check=True, capture_output=True).stdout
-    samples = array.array("h", raw)[24000:48000]
-    crossings = sum(1 for a, b in zip(samples, samples[1:]) if a < 0 <= b)
-    assert 380 <= crossings <= 405
-
-    monkeypatch.setenv("SOVEN_VOICE_PITCH", "")
-    assert voice_pitch() == -2.0
-    monkeypatch.setenv("SOVEN_VOICE_PITCH", "-3.5")
-    assert voice_pitch() == -3.5
-
-
-@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
-def test_smoothing_keeps_length_and_can_be_turned_off(tmp_path, monkeypatch):
-    from soven.content.video_builder import media_duration
-    from soven.content.voice import shift_pitch, voice_smooth
-
-    audio = tmp_path / "voice.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi",
-                    "-i", "anoisesrc=d=3:c=pink:r=24000:a=0.3",
-                    str(audio)], check=True)
-    before = media_duration(audio)
-
-    shift_pitch(audio, -2, smooth=True)
-
-    assert abs(media_duration(audio) - before) < 0.15
-
-    monkeypatch.setenv("SOVEN_VOICE_SMOOTH", "")
-    assert voice_smooth() is True
-    monkeypatch.setenv("SOVEN_VOICE_SMOOTH", "0")
-    assert voice_smooth() is False
-
-
 def test_video_without_pictures_is_not_built(tmp_path):
     from soven.content import daily_run
 

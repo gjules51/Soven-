@@ -8,8 +8,13 @@ name: Connect YouTube
 #      that's expected. Copy the whole address from the address bar.
 #   2. Run this again within a few minutes, pasting that address in the
 #      code box. Download "youtube-refresh-token" and put what's inside in
-#      the CLIPS_YOUTUBE_REFRESH_TOKEN secret (or YOUTUBE_REFRESH_TOKEN for
-#      Lost Sheep). Downloads are kept 1 day; nothing secret is printed.
+#      the secret the run names. Downloads are kept 1 day; nothing secret is
+#      printed.
+# Access "publishing" (uploads, thumbnails, playlists) goes in
+# YOUTUBE_REFRESH_TOKEN (Lost Sheep) / CLIPS_YOUTUBE_REFRESH_TOKEN.
+# Access "stats" is a separate READ-ONLY login for the nightly learning
+# review (YouTube Analytics only; it can't upload or change anything):
+# YOUTUBE_STATS_REFRESH_TOKEN / CLIPS_YOUTUBE_STATS_REFRESH_TOKEN.
 on:
   workflow_dispatch:
     inputs:
@@ -18,6 +23,11 @@ on:
         type: choice
         options: [averageklips, lost-sheep]
         default: averageklips
+      access:
+        description: "publishing (uploads) or stats (read-only analytics)"
+        type: choice
+        options: [publishing, stats]
+        default: publishing
       code:
         description: "Step 2: the localhost address after signing in (leave empty for step 1)"
         required: false
@@ -39,6 +49,7 @@ jobs:
           CLIPS_YOUTUBE_CLIENT_ID: ${{ secrets.CLIPS_YOUTUBE_CLIENT_ID }}
           CLIPS_YOUTUBE_CLIENT_SECRET: ${{ secrets.CLIPS_YOUTUBE_CLIENT_SECRET }}
           CODE: ${{ inputs.code }}
+          ACCESS: ${{ inputs.access || 'publishing' }}
         run: |
           python - <<'PY'
           import os, sys
@@ -48,12 +59,14 @@ jobs:
               sys.exit(f"Missing the {prefix}YOUTUBE_CLIENT_ID secret.")
           code = os.environ.get("CODE", "").strip()
           if not code:
-              open("sign-in-link.txt", "w").write(yu.sign_in_link(prefix) + "\n")
+              access = os.environ.get("ACCESS") or "publishing"
+              open("sign-in-link.txt", "w").write(yu.sign_in_link(prefix, access) + "\n")
               print("Step 1 done: download youtube-sign-in-link below and open it.")
           else:
               token = yu.exchange_code(code, prefix)
               open("refresh-token.txt", "w").write(token + "\n")
-              print(f"Connected. Put the download in the {prefix}YOUTUBE_REFRESH_TOKEN secret.")
+              secret = yu.ACCESS[os.environ.get("ACCESS") or "publishing"][0]
+              print(f"Connected. Put the download in the {prefix}{secret} secret.")
           PY
       - uses: actions/upload-artifact@v4
         if: ${{ inputs.code == '' }}

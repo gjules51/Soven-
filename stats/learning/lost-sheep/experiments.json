@@ -1,0 +1,179 @@
+[
+ {
+  "arms": [
+   "story moment",
+   "surprising fact",
+   "question",
+   "scripture line"
+  ],
+  "assignments": [],
+  "channel": "lost-sheep",
+  "control": "story moment",
+  "created": "2026-12-08T12:00:37+00:00",
+  "design": "observational",
+  "format": "short",
+  "id": "x-20261217-baa339",
+  "max_per_arm": 24,
+  "min_per_arm": 8,
+  "results": {
+   "instagram/buffer/2": {
+    "arms": {
+     "question": {
+      "assigned": 5,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "scripture line": {
+      "assigned": 4,
+      "due": 2,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 7,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "surprising fact": {
+      "assigned": 6,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "question": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "scripture line": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "surprising fact": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": false,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   },
+   "tiktok/buffer/2": {
+    "arms": {
+     "question": {
+      "assigned": 5,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "scripture line": {
+      "assigned": 4,
+      "due": 2,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 7,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "surprising fact": {
+      "assigned": 6,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "question": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "scripture line": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "surprising fact": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": false,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   },
+   "youtube/youtube_data/2": {
+    "arms": {
+     "question": {
+      "assigned": 4,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "scripture line": {
+      "assigned": 4,
+      "due": 2,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 6,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     },
+     "surprising fact": {
+      "assigned": 4,
+      "due": 4,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "question": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "scripture line": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "surprising fact": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": false,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   }
+  },
+  "status": "running",
+  "variable": "hook_style"
+ }
+]

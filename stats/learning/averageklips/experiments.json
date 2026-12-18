@@ -1,0 +1,231 @@
+[
+ {
+  "arms": [
+   "question",
+   "story moment",
+   "quote first",
+   "bold truth"
+  ],
+  "assignments": [],
+  "channel": "averageklips",
+  "control": "question",
+  "created": "2026-12-16T11:29:30+00:00",
+  "design": "observational",
+  "format": "short",
+  "id": "x-20261217-7b5d9b",
+  "max_per_arm": 24,
+  "min_per_arm": 8,
+  "results": {
+   "instagram/buffer/2": {
+    "arms": {
+     "bold truth": {
+      "assigned": 2,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "question": {
+      "assigned": 4,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "quote first": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 3,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "bold truth": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "quote first": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "story moment": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": true,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   },
+   "tiktok/buffer/2": {
+    "arms": {
+     "bold truth": {
+      "assigned": 0,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "question": {
+      "assigned": 3,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "quote first": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "bold truth": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "quote first": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "story moment": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": true,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   },
+   "youtube/buffer/2": {
+    "arms": {
+     "bold truth": {
+      "assigned": 0,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "question": {
+      "assigned": 0,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "quote first": {
+      "assigned": 0,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "bold truth": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "quote first": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "story moment": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": true,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   },
+   "youtube/youtube_data/2": {
+    "arms": {
+     "bold truth": {
+      "assigned": 0,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "question": {
+      "assigned": 3,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "quote first": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     },
+     "story moment": {
+      "assigned": 1,
+      "due": 0,
+      "median_views": null,
+      "ready": 0
+     }
+    },
+    "comparisons": {
+     "bold truth": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "quote first": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     },
+     "story moment": {
+      "n": 0,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 0,
+      "state": "insufficient_data"
+     }
+    },
+    "complete": true,
+    "reason": "needs 8 judged videos per arm",
+    "state": "provisional",
+    "winner": null
+   }
+  },
+  "status": "running",
+  "variable": "hook_style"
+ }
+]
