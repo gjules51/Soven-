@@ -228,3 +228,12 @@ def test_state_helpers_refuse_fake_values():
         store.value("ready")
     assert store.number(store.value("pending", reason="x")) is None
     assert "value" not in store.value("unavailable", 5)
+
+
+def test_scheduled_youtube_video_is_pending_not_missing():
+    video = {"id": "v9", "channel": "lost-sheep", "format": "short", "date": "2026-12-20",
+             "hour": "21", "youtube_id": "yt9"}
+    snap = collect.youtube_snapshot(video, None, NOW)  # private until 21:00
+    assert snap["metrics"]["views"]["state"] == "pending"
+    old = {**video, "date": "2026-12-10"}
+    assert collect.youtube_snapshot(old, None, NOW)["metrics"]["views"]["state"] == "unavailable"
