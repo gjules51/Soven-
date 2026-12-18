@@ -148,7 +148,18 @@ Tests run in their own *Tests* workflow on every push, so a failing test is
 flagged there and never stops a day's videos.
 
 More Averageklips Shorts on YouTube: Buffer takes only 3 YouTube posts a day.
-Add `CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
-`CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
-[docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and every video
+Store `CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
+`CLIPS_YOUTUBE_REFRESH_TOKEN` in the Mac's Keychain
+([docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and every video
 goes straight to YouTube.
+
+### Publishing from the Mac (local-first)
+
+Publishing is moving off GitHub Actions to your MacBook: launchd runs the
+same jobs, credentials live only in the macOS Keychain, and GitHub keeps the
+code and a backup of `stats/`. Setup, verification and cutover:
+[docs/local-publishing.md](docs/local-publishing.md).
+
+    python -m soven.local status      # which credentials are in Keychain
+    python -m soven.local verify      # sign in everywhere, post nothing
+    python -m soven.local run daily-content --build

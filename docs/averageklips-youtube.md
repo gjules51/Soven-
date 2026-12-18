@@ -1,6 +1,7 @@
 # More Averageklips Shorts: direct YouTube uploads
 
-Buffer posts only 3 YouTube Shorts a day. With these three GitHub secrets,
+Buffer posts only 3 YouTube Shorts a day. With these three credentials (in the
+Mac's Keychain, see docs/local-publishing.md),
 every Averageklips video is uploaded straight to its YouTube channel
 (scheduled to go live through the day) and Buffer posts only to TikTok and
 Instagram:
@@ -19,37 +20,30 @@ Instagram:
    - **Desktop app** is simplest.
    - For **Web application**, add `http://localhost` under **Authorized
      redirect URIs**.
-4. Put the Client ID and Client secret in the GitHub secrets
-   `CLIPS_YOUTUBE_CLIENT_ID` and `CLIPS_YOUTUBE_CLIENT_SECRET`.
+4. Store the Client ID and Client secret on the Mac:
+   `python -m soven.local set CLIPS_YOUTUBE_CLIENT_ID`, then the same for
+   `CLIPS_YOUTUBE_CLIENT_SECRET`.
 
 YouTube's default API quota covers at least 6 uploads a day per project, more
 than the channel's 5 (change with the AVERAGEKLIPS_DAILY_CAPS variable,
 e.g. youtube=8, after raising the quota).
 
-## 2. Refresh token (GitHub, no terminal)
+## 2. Refresh token (on the Mac)
 
-1. **Actions → Connect YouTube → Run workflow.** Channel: `averageklips`.
-   Leave the code empty and run it.
-2. When it finishes, open the run and download **youtube-sign-in-link**.
-   Open the link inside.
-3. Sign in with the Google account that has the **Averageklips** channel,
-   and pick that channel.
-   - If you see "Google hasn't verified this app", click **Advanced → Go to
-     … (unsafe) → Continue**.
-4. The browser ends on a `localhost` page that won't load. That's expected.
-   Copy the **whole address** from the address bar.
-5. Within a few minutes, run **Connect YouTube** again. Channel:
-   `averageklips`. Paste the address in the code box and run it.
-6. Download **youtube-refresh-token**. Put what's inside in the secret
-   `CLIPS_YOUTUBE_REFRESH_TOKEN`.
+    python -m soven.local connect youtube --channel averageklips --access publishing
 
-Both downloads are deleted after 1 day, and nothing secret is printed in
-the logs.
+Open the link it shows, sign in with the Google account that has the
+**Averageklips** channel and pick that channel (if Google says the app isn't
+verified: **Advanced → Go to … (unsafe) → Continue**). The browser ends on a
+`localhost` page that won't load; copy the whole address and paste it (the
+input is hidden). The token goes to the Keychain as
+`CLIPS_YOUTUBE_REFRESH_TOKEN` and is never shown. For the read-only stats
+login, run it again with `--access stats`.
 
 ## After that
 
 - The next Averageklips run checks the login.
 - Uploads show up as "youtube" results in `stats/ops/averageklips.md`
-  and in the Actions log.
+  and in the run log (~/Library/Logs/SOVEN).
 - When the day's quota runs out, direct uploads stop until the next day.
   TikTok and Instagram keep posting.
