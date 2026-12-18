@@ -76,6 +76,7 @@ class ModelRouter:
         }
 
         self.routing_history = []
+        self.last_error = ""
 
     def _record(self, entry):
         self.routing_history.append(entry)
@@ -180,6 +181,7 @@ class ModelRouter:
 
         required_capability = self.capability_rules[task_type]
         provider_chain = self._get_provider_chain(task_type)
+        self.last_error = ""
 
         for provider_name in provider_chain:
             generation_started = None
@@ -243,7 +245,17 @@ class ModelRouter:
                 return response
 
             except Exception as error:
-                self.provider_health.mark_unavailable(provider_name)
+                # Keep the error of a model that actually ran; a later
+                # "not registered" fallback must not hide it.
+                if generation_started is not None or not self.last_error:
+                    self.last_error = f"{provider_name}: {error}"
+
+                # A refusal or an empty answer is about this one prompt, not
+                # the provider: keep using it for every other request. (One
+                # declined Lost Sheep script on 2026-12-18 took Claude out for
+                # 60 s and the five scripts written alongside it all failed.)
+                if not getattr(error, "request_specific", False):
+                    self.provider_health.mark_unavailable(provider_name)
 
                 if generation_started is not None:
                     latency = perf_counter() - generation_started
