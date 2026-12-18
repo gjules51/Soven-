@@ -6,7 +6,7 @@ Posts each finished Short to the social channels connected in Buffer
 Orthodox Shorts are not posted to YouTube through Buffer: SOVEN uploads them
 itself. The streamer-clips account can post YouTube Shorts (allow_youtube).
 
-GitHub repository secret:
+Credential (macOS Keychain: python -m soven.local set BUFFER_API_KEY):
     BUFFER_API_KEY     from Buffer: Settings > API. It needs the scopes for
                        posts and for assets (read and write), so it can
                        upload the video.

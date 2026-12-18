@@ -11,3 +11,6 @@ data/
 logs/
 client_secret*.json
 youtube_token*.json
+
+# Local-first publishing: machine-only switches (credentials live in Keychain)
+config/soven.local.env

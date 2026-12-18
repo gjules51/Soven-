@@ -229,7 +229,7 @@ def update(name: str, videos: list, folder: Path, uploader=None, prefix: str = "
         text = str(error).lower()
         if "insufficient" in text or "scope" in text or "forbidden" in text or "403" in text:
             notes.append("Watch time needs the YouTube login reconnected with the stats "
-                         "permission: run the Connect YouTube workflow again.")
+                         "permission: run python -m soven.local connect youtube --access stats.")
         else:
             notes.append(f"Watch time could not be read: {str(error)[:200]}")
     try:

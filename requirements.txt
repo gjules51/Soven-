@@ -5,4 +5,5 @@ python-dotenv
 pytest
 google-api-python-client
 google-auth-oauthlib
+keyring==25.7.0  # macOS Keychain access for local publishing
 requests
