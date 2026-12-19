@@ -1,9 +1,124 @@
 {
- "updated": "2026-12-18T10:03:59.096398+00:00",
- "subscribers": 158,
+ "updated": "2026-12-19T10:03:06.926179+00:00",
+ "subscribers": 161,
  "watch_hours_365": null,
  "shorts_views_90": null,
  "videos": [
+  {
+   "id": "2026-12-19-short-1",
+   "date": "2026-12-19",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Martyr Boniface and Righteous Aglaida",
+   "hook_style": "surprising fact",
+   "title": "Saint Boniface: A Heart Turned Toward Christ",
+   "hook": "Boniface joked that he might return as a relic.",
+   "seconds": 54.2,
+   "characters": 339,
+   "voice": "eren",
+   "youtube_id": "dU-60ISVkRY",
+   "posts": {
+    "instagram": "6b26546a4d1fecd24a9f857a",
+    "tiktok": "6b26546aa35e6e409db5fcea"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-19-short-2",
+   "date": "2026-12-19",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Philaret the Merciful gives away everything",
+   "hook_style": "question",
+   "title": "Saint Philaret the Merciful: The Gift of Everything",
+   "hook": "What did Saint Philaret the Merciful give away?",
+   "seconds": 53.6,
+   "characters": 316,
+   "voice": "eren",
+   "youtube_id": "HNyeeGwgzAQ",
+   "posts": {
+    "instagram": "6b2654e926775268ff4174ef",
+    "tiktok": "6b2654ea87352906be156e6b"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-19-short-3",
+   "date": "2026-12-19",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Symeon the New Theologian: Exiled by Church Officials, Later Named One of Only Three 'Theologians'",
+   "hook_style": "story moment",
+   "title": "Saint Symeon: Knowing God Through a Life of Love",
+   "hook": "Church officials sent Saint Symeon into exile.",
+   "seconds": 57.4,
+   "characters": 334,
+   "voice": "eren",
+   "youtube_id": "db3R3rFMa-k",
+   "posts": {
+    "instagram": "6b265564d0c4ec9f2a507cb1",
+    "tiktok": "6b26556487352906be1592ff"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-19-short-4",
+   "date": "2026-12-19",
+   "hour": "21",
+   "angle": "scripture study",
+   "subject": "Jacob wrestles with God",
+   "hook_style": "surprising fact",
+   "title": "Jacob Wrestles with God: A Blessing at Dawn",
+   "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+   "seconds": 50.1,
+   "characters": 315,
+   "voice": "eren",
+   "youtube_id": "nooot08mTzA",
+   "posts": {
+    "instagram": "6b2655ddd0c4ec9f2a50c50b",
+    "tiktok": "6b2655dda35e6e409db695d9"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-19-short-5",
+   "date": "2026-12-19",
+   "hour": "23",
+   "angle": "scripture",
+   "subject": "Saturday before Nativity",
+   "hook_style": "direct address",
+   "title": "The Seat Christ Teaches Us to Choose",
+   "hook": "When you enter a room, which place do you choose?",
+   "seconds": 54.8,
+   "characters": 316,
+   "voice": "eren",
+   "youtube_id": "jaFTmp9dBFc",
+   "posts": {
+    "instagram": "6b2656594d1fecd24aa06250",
+    "tiktok": "6b26565aa35e6e409db6ce4d"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-18-short-1",
    "date": "2026-12-18",
@@ -21,9 +136,9 @@
     "instagram": "6b2504efd38ef6b539309533",
     "tiktok": "6b2504f0528dc8e768446465"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 6,
+   "likes": 0,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -42,8 +157,8 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 976,
-   "likes": 53,
+   "views": 1011,
+   "likes": 56,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -63,8 +178,8 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1040,
-   "likes": 44,
+   "views": 1072,
+   "likes": 49,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -84,8 +199,8 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 514,
-   "likes": 24,
+   "views": 735,
+   "likes": 48,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -105,8 +220,8 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 579,
-   "likes": 22,
+   "views": 588,
+   "likes": 23,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -126,7 +241,7 @@
     "instagram": "6b23b5e4950f1e1630947baf",
     "tiktok": "6b23b5e4e686150189d52d85"
    },
-   "views": 0,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -231,7 +346,7 @@
     "instagram": "6b1a89fee56097bf2e2a6d94",
     "tiktok": "6b1a89ff188e09a40a217fa8"
    },
-   "views": 1089,
+   "views": 1091,
    "likes": 27,
    "comments": 0,
    "watch_hours": null,
@@ -420,7 +535,7 @@
     "instagram": "6b17decaf8ddceb224c25dc3",
     "tiktok": "6b17deca1c781cfeae6d6935"
    },
-   "views": 235,
+   "views": 238,
    "likes": 20,
    "comments": 0,
    "watch_hours": null,
