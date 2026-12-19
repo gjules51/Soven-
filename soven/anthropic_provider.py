@@ -13,6 +13,15 @@ from soven.settings import settings
 DEFAULT_CLAUDE_MODEL = "claude-opus-5-5"
 
 
+class RequestSpecificError(RuntimeError):
+    """Claude answered, but not usably, for this one prompt.
+
+    The router keeps Claude available for other requests.
+    """
+
+    request_specific = True
+
+
 class AnthropicProvider(BaseProvider):
 
     def __init__(
@@ -75,7 +84,7 @@ class AnthropicProvider(BaseProvider):
         usage.record_claude(response, purpose="router")
 
         if response.stop_reason == "refusal":
-            raise RuntimeError("Claude declined this request.")
+            raise RequestSpecificError("Claude declined this request.")
 
         text_blocks = [
             block.text
@@ -84,7 +93,7 @@ class AnthropicProvider(BaseProvider):
         ]
 
         if not text_blocks:
-            raise RuntimeError(
+            raise RequestSpecificError(
                 "Anthropic returned no text content."
             )
 

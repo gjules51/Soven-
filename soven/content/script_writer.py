@@ -6,6 +6,8 @@ model router's "content" task.
 """
 
 import json
+import time
+import os
 import re
 from dataclasses import dataclass, field, asdict
 
@@ -288,10 +290,18 @@ def parse_script(text: str) -> Script:
 
 class ScriptWriter:
 
-    def __init__(self, router, task_type="content", attempts=2, prompt_builder=None):
+    NO_PROVIDER = "No available provider"
+
+    def __init__(self, router, task_type="content", attempts=2, prompt_builder=None,
+                 retry_wait=None):
         self.router = router
         self.task_type = task_type
         self.attempts = attempts
+        # When no AI model answered, wait out the router's 60 s recovery
+        # window before trying again, instead of failing straight away.
+        if retry_wait is None:
+            retry_wait = float(os.getenv("SOVEN_SCRIPT_RETRY_WAIT") or 65)
+        self.retry_wait = retry_wait
         self.prompt_builder = prompt_builder or build_prompt  # a channel's own voice
 
     def write(self, day: CalendarDay, fmt="short", angle="saint",
@@ -302,8 +312,15 @@ class ScriptWriter:
                               hook_style=hook_style, brief=brief)
         last_error = None
 
-        for _ in range(self.attempts):
+        for attempt in range(self.attempts):
             response = self.router.route(self.task_type, prompt)
+
+            if isinstance(response, str) and response.startswith(self.NO_PROVIDER):
+                reason = getattr(self.router, "last_error", "") or "no details"
+                last_error = ScriptParseError(f"No AI model answered ({reason}).")
+                if attempt + 1 < self.attempts and self.retry_wait > 0:
+                    time.sleep(self.retry_wait)
+                continue
 
             try:
                 script = parse_script(response)
