@@ -4,8 +4,13 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 11:04 | post | 5 / 0 | 5 | 5 | 1 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-18 11:15 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-17 18:29 | build | 5 / 5 | 1 | 1 | 0 | 0 | asked for 1 |
 | 2026-12-17 11:17 | post | 5 / 1 | 4 | 4 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-17 08:51 | post | 5 / 0 | 1 | 1 | 0 | 0 | asked for 1 |
 | 2026-12-16 11:25 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
+
+## Recent problems
+
+- 2026-12-19 rejected life-seneca-2026-12-19: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
