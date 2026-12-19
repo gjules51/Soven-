@@ -1,14 +1,83 @@
 [
  {
+  "age_days": 2.476,
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
+  "lift": {
+   "reason": "only 0 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-18T22:56:08+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.09
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 3.7
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 3
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T11:30:37+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
   "traits": {
    "angle": "ruler",
@@ -26,7 +95,7 @@
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
   "platform": "instagram",
   "published_at": "2026-12-16T11:30:37+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
@@ -46,7 +115,7 @@
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
   "platform": "youtube",
   "published_at": "2026-12-16T11:29:30+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "reason": "waiting for a measurement between 2 and 3.5 days",
   "source": "buffer",
   "state": "pending",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
@@ -66,7 +135,7 @@
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
   "platform": "youtube",
   "published_at": "2026-12-16T11:29:30+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
@@ -80,15 +149,84 @@
   "video": "2026-12-16-ak-short-1"
  },
  {
+  "age_days": 2.412,
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
   "hook": "Why did Socrates refuse the prize he had earned in battle?",
+  "lift": {
+   "reason": "only 1 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-18T22:56:08+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.43
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 1
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 17.4
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 20
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T13:02:19+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Socrates Saved a Life in Battle, Then Gave Away the Prize",
   "traits": {
    "angle": "story",
@@ -106,7 +244,7 @@
   "hook": "Why did Socrates refuse the prize he had earned in battle?",
   "platform": "instagram",
   "published_at": "2026-12-16T13:02:19+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Socrates Saved a Life in Battle, Then Gave Away the Prize",
@@ -120,15 +258,84 @@
   "video": "2026-12-16-ak-short-2"
  },
  {
+  "age_days": 2.287,
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
   "hook": "You fear losing comforts you've never once tried living without.",
+  "lift": {
+   "reason": "only 2 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-18T22:56:08+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.94
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 5.2
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 1
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T16:02:45+00:00",
-  "reason": "2-day checkpoint not reached (age 1.6 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Seneca's Cure for Fear: Eat Stale Bread on Purpose",
   "traits": {
    "angle": "stoic",
@@ -146,7 +353,7 @@
   "hook": "You fear losing comforts you've never once tried living without.",
   "platform": "instagram",
   "published_at": "2026-12-16T16:02:45+00:00",
-  "reason": "7-day checkpoint not reached (age 1.6 days)",
+  "reason": "7-day checkpoint not reached (age 2.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Seneca's Cure for Fear: Eat Stale Bread on Purpose",
@@ -160,683 +367,1451 @@
   "video": "2026-12-16-ak-short-3"
  },
  {
+  "age_days": 2.162,
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
   "hook": "His student had to choose: his mother, or the war.",
+  "lift": {
+   "reason": "only 3 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-18T22:56:08+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 4.95
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 8.8
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 3
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T19:03:25+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Sartre's Hardest Idea: You Are Condemned to Be Free",
+  "traits": {
+   "angle": "idea",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-16-ak-short-4"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "His student had to choose: his mother, or the war.",
+  "platform": "instagram",
+  "published_at": "2026-12-16T19:03:25+00:00",
+  "reason": "7-day checkpoint not reached (age 2.4 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Sartre's Hardest Idea: You Are Condemned to Be Free",
+  "traits": {
+   "angle": "idea",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-16-ak-short-4"
+ },
+ {
+  "age_days": 2.037,
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Most of your day disappears without you ever looking at it.",
+  "lift": {
+   "reason": "only 4 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-18T22:56:08+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.41
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 4.2
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 4
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "instagram",
+  "published_at": "2026-12-16T22:02:47+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Pythagoras' Three Questions to Ask Before You Sleep",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "bold truth",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-16-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Most of your day disappears without you ever looking at it.",
+  "platform": "instagram",
+  "published_at": "2026-12-16T22:02:47+00:00",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Pythagoras' Three Questions to Ask Before You Sleep",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "bold truth",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-16-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "instagram",
+  "published_at": "2026-12-17T08:56:17+00:00",
+  "reason": "2-day checkpoint not reached (age 1.8 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "instagram",
+  "published_at": "2026-12-17T08:56:17+00:00",
+  "reason": "7-day checkpoint not reached (age 1.8 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T08:55:51+00:00",
+  "reason": "2-day checkpoint not reached (age 1.8 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T08:55:51+00:00",
+  "reason": "7-day checkpoint not reached (age 1.8 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T08:55:24+00:00",
+  "reason": "2-day checkpoint not reached (age 1.8 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Would you swear to something you don't believe to stay alive?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T08:55:24+00:00",
+  "reason": "7-day checkpoint not reached (age 1.8 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "instagram",
+  "published_at": "2026-12-17T13:02:06+00:00",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "instagram",
+  "published_at": "2026-12-17T13:02:06+00:00",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T13:03:21+00:00",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T13:03:21+00:00",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T13:00:36+00:00",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T13:00:36+00:00",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
+  "traits": {
+   "angle": "ruler",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T16:03:14+00:00",
+  "reason": "2-day checkpoint not reached (age 1.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T16:03:14+00:00",
+  "reason": "7-day checkpoint not reached (age 1.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T16:04:02+00:00",
+  "reason": "2-day checkpoint not reached (age 1.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T16:04:02+00:00",
+  "reason": "7-day checkpoint not reached (age 1.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T16:00:25+00:00",
+  "reason": "2-day checkpoint not reached (age 1.5 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Seneca's student, now emperor, sent him an order: die.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T16:00:25+00:00",
+  "reason": "7-day checkpoint not reached (age 1.5 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
+  "traits": {
+   "angle": "story",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-ak-short-3"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "platform": "instagram",
+  "published_at": "2026-12-17T19:03:58+00:00",
   "reason": "2-day checkpoint not reached (age 1.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Sartre's Hardest Idea: You Are Condemned to Be Free",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
   "traits": {
-   "angle": "idea",
-   "hook_style": "story moment",
-   "length": "45-60s",
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
    "slot": "14-20",
    "title_pattern": "name: claim"
   },
-  "video": "2026-12-16-ak-short-4"
+  "video": "2026-12-17-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "His student had to choose: his mother, or the war.",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
   "platform": "instagram",
-  "published_at": "2026-12-16T19:03:25+00:00",
+  "published_at": "2026-12-17T19:03:58+00:00",
   "reason": "7-day checkpoint not reached (age 1.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Sartre's Hardest Idea: You Are Condemned to Be Free",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
   "traits": {
-   "angle": "idea",
-   "hook_style": "story moment",
-   "length": "45-60s",
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
    "slot": "14-20",
    "title_pattern": "name: claim"
   },
-  "video": "2026-12-16-ak-short-4"
+  "video": "2026-12-17-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Most of your day disappears without you ever looking at it.",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T19:02:47+00:00",
+  "reason": "2-day checkpoint not reached (age 1.4 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-4"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T19:02:47+00:00",
+  "reason": "7-day checkpoint not reached (age 1.4 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-4"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T19:00:05+00:00",
+  "reason": "2-day checkpoint not reached (age 1.4 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-4"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "platform": "youtube",
+  "published_at": "2026-12-17T19:00:05+00:00",
+  "reason": "7-day checkpoint not reached (age 1.4 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-4"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
   "platform": "instagram",
-  "published_at": "2026-12-16T22:02:47+00:00",
+  "published_at": "2026-12-17T22:03:53+00:00",
   "reason": "2-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Pythagoras' Three Questions to Ask Before You Sleep",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
   "traits": {
    "angle": "discipline",
-   "hook_style": "bold truth",
-   "length": "45-60s",
+   "hook_style": "quote first",
+   "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "statement"
+   "title_pattern": "name: claim"
   },
-  "video": "2026-12-16-ak-short-5"
+  "video": "2026-12-17-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Most of your day disappears without you ever looking at it.",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
   "platform": "instagram",
-  "published_at": "2026-12-16T22:02:47+00:00",
+  "published_at": "2026-12-17T22:03:53+00:00",
   "reason": "7-day checkpoint not reached (age 1.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Pythagoras' Three Questions to Ask Before You Sleep",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
   "traits": {
    "angle": "discipline",
-   "hook_style": "bold truth",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T22:02:10+00:00",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T22:02:10+00:00",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T22:00:33+00:00",
+  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T22:00:33+00:00",
+  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-ak-short-5"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "instagram",
+  "published_at": "2026-12-18T11:19:40+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "instagram",
+  "published_at": "2026-12-18T11:19:40+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "tiktok",
+  "published_at": "2026-12-18T11:19:11+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "tiktok",
+  "published_at": "2026-12-18T11:19:11+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "youtube",
+  "published_at": "2026-12-18T11:18:57+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Why did Montaigne retreat to his tower?",
+  "platform": "youtube",
+  "published_at": "2026-12-18T11:18:57+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Montaigne’s Tower: Study Your Changing Mind",
+  "traits": {
+   "angle": "thinker",
+   "hook_style": "question",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-1"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "instagram",
+  "published_at": "2026-12-18T13:02:06+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "instagram",
+  "published_at": "2026-12-18T13:02:06+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "tiktok",
+  "published_at": "2026-12-18T13:02:17+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "tiktok",
+  "published_at": "2026-12-18T13:02:17+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "youtube",
+  "published_at": "2026-12-18T13:00:05+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "An honored Roman was exiled among the people he supposedly robbed.",
+  "platform": "youtube",
+  "published_at": "2026-12-18T13:00:05+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Rutilius Rufus: Exiled Among Those He Governed",
+  "traits": {
+   "angle": "story",
+   "hook_style": "quote first",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-18-ak-short-2"
+ },
+ {
+  "channel": "averageklips",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "How did Cleanthes study while earning his bread?",
+  "platform": "instagram",
+  "published_at": "2026-12-18T16:02:42+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Cleanthes’ Night Work, Day Study",
+  "traits": {
+   "angle": "discipline",
+   "hook_style": "question",
    "length": "45-60s",
-   "slot": "20-24",
-   "title_pattern": "statement"
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-16-ak-short-5"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
-  "platform": "instagram",
-  "published_at": "2026-12-17T08:56:17+00:00",
-  "reason": "2-day checkpoint not reached (age 0.8 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
+  "hook": "How did Cleanthes study while earning his bread?",
   "platform": "instagram",
-  "published_at": "2026-12-17T08:56:17+00:00",
-  "reason": "7-day checkpoint not reached (age 0.8 days)",
+  "published_at": "2026-12-18T16:02:42+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "title": "Cleanthes’ Night Work, Day Study",
   "traits": {
-   "angle": "story",
+   "angle": "discipline",
    "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
+  "hook": "How did Cleanthes study while earning his bread?",
   "platform": "tiktok",
-  "published_at": "2026-12-17T08:55:51+00:00",
-  "reason": "2-day checkpoint not reached (age 0.8 days)",
+  "published_at": "2026-12-18T16:03:20+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "title": "Cleanthes’ Night Work, Day Study",
   "traits": {
-   "angle": "story",
+   "angle": "discipline",
    "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
+  "hook": "How did Cleanthes study while earning his bread?",
   "platform": "tiktok",
-  "published_at": "2026-12-17T08:55:51+00:00",
-  "reason": "7-day checkpoint not reached (age 0.8 days)",
+  "published_at": "2026-12-18T16:03:20+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "title": "Cleanthes’ Night Work, Day Study",
   "traits": {
-   "angle": "story",
+   "angle": "discipline",
    "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
+  "hook": "How did Cleanthes study while earning his bread?",
   "platform": "youtube",
-  "published_at": "2026-12-17T08:55:24+00:00",
-  "reason": "2-day checkpoint not reached (age 0.8 days)",
+  "published_at": "2026-12-18T16:00:02+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "title": "Cleanthes’ Night Work, Day Study",
   "traits": {
-   "angle": "story",
+   "angle": "discipline",
    "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Would you swear to something you don't believe to stay alive?",
+  "hook": "How did Cleanthes study while earning his bread?",
   "platform": "youtube",
-  "published_at": "2026-12-17T08:55:24+00:00",
-  "reason": "7-day checkpoint not reached (age 0.8 days)",
+  "published_at": "2026-12-18T16:00:02+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Thomas More Refused One Oath. It Cost Him His Head.",
+  "title": "Cleanthes’ Night Work, Day Study",
   "traits": {
-   "angle": "story",
+   "angle": "discipline",
    "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "statement"
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-1"
+  "video": "2026-12-18-ak-short-3"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
+  "hook": "We are all made for mutual assistance",
   "platform": "instagram",
-  "published_at": "2026-12-17T13:02:06+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
-  "platform": "instagram",
-  "published_at": "2026-12-17T13:02:06+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T13:03:21+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T13:03:21+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
-  "platform": "youtube",
-  "published_at": "2026-12-17T13:00:36+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Why would an emperor fight the Senate for a dead man?",
-  "platform": "youtube",
-  "published_at": "2026-12-17T13:00:36+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
-  "traits": {
-   "angle": "ruler",
-   "hook_style": "question",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-ak-short-2"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T16:03:14+00:00",
-  "reason": "2-day checkpoint not reached (age 0.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T16:03:14+00:00",
-  "reason": "7-day checkpoint not reached (age 0.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T16:04:02+00:00",
-  "reason": "2-day checkpoint not reached (age 0.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T16:04:02+00:00",
-  "reason": "7-day checkpoint not reached (age 0.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T16:00:25+00:00",
-  "reason": "2-day checkpoint not reached (age 0.6 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Seneca's student, now emperor, sent him an order: die.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T16:00:25+00:00",
-  "reason": "7-day checkpoint not reached (age 0.6 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
-  "traits": {
-   "angle": "story",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-ak-short-3"
- },
- {
-  "channel": "averageklips",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
-  "platform": "instagram",
-  "published_at": "2026-12-17T19:03:58+00:00",
+  "published_at": "2026-12-18T19:02:56+00:00",
   "reason": "2-day checkpoint not reached (age 0.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "hook": "We are all made for mutual assistance",
   "platform": "instagram",
-  "published_at": "2026-12-17T19:03:58+00:00",
+  "published_at": "2026-12-18T19:02:56+00:00",
   "reason": "7-day checkpoint not reached (age 0.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "hook": "We are all made for mutual assistance",
   "platform": "tiktok",
-  "published_at": "2026-12-17T19:02:47+00:00",
+  "published_at": "2026-12-18T19:02:19+00:00",
   "reason": "2-day checkpoint not reached (age 0.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "hook": "We are all made for mutual assistance",
   "platform": "tiktok",
-  "published_at": "2026-12-17T19:02:47+00:00",
+  "published_at": "2026-12-18T19:02:19+00:00",
   "reason": "7-day checkpoint not reached (age 0.4 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "hook": "We are all made for mutual assistance",
   "platform": "youtube",
-  "published_at": "2026-12-17T19:00:05+00:00",
+  "published_at": "2026-12-18T19:00:24+00:00",
   "reason": "2-day checkpoint not reached (age 0.4 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Why did a mob kill Alexandria's most beloved teacher?",
+  "hook": "We are all made for mutual assistance",
   "platform": "youtube",
-  "published_at": "2026-12-17T19:00:05+00:00",
+  "published_at": "2026-12-18T19:00:24+00:00",
   "reason": "7-day checkpoint not reached (age 0.4 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
+  "title": "Marcus Aurelius and the Unverified Letters",
   "traits": {
-   "angle": "thinker",
-   "hook_style": "question",
-   "length": "60s+",
+   "angle": "ruler",
+   "hook_style": "quote first",
+   "length": "45-60s",
    "slot": "14-20",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-4"
+  "video": "2026-12-18-ak-short-4"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "instagram",
-  "published_at": "2026-12-17T22:03:53+00:00",
+  "published_at": "2026-12-18T22:03:28+00:00",
   "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "instagram",
-  "published_at": "2026-12-17T22:03:53+00:00",
+  "published_at": "2026-12-18T22:03:28+00:00",
   "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T22:02:10+00:00",
+  "published_at": "2026-12-18T22:03:16+00:00",
   "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "tiktok",
-  "published_at": "2026-12-17T22:02:10+00:00",
+  "published_at": "2026-12-18T22:03:16+00:00",
   "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 2,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "youtube",
-  "published_at": "2026-12-17T22:00:33+00:00",
+  "published_at": "2026-12-18T22:00:01+00:00",
   "reason": "2-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  },
  {
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
-  "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
+  "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "youtube",
-  "published_at": "2026-12-17T22:00:33+00:00",
+  "published_at": "2026-12-18T22:00:01+00:00",
   "reason": "7-day checkpoint not reached (age 0.3 days)",
   "source": "youtube_data",
   "state": "pending",
-  "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
+  "title": "Marcus Aurelius’ View from Above",
   "traits": {
-   "angle": "discipline",
-   "hook_style": "quote first",
+   "angle": "stoic",
+   "hook_style": "surprising fact",
    "length": "60s+",
    "slot": "20-24",
-   "title_pattern": "name: claim"
+   "title_pattern": "statement",
+   "voice": "eren"
   },
-  "video": "2026-12-17-ak-short-5"
+  "video": "2026-12-18-ak-short-5"
  }
 ]

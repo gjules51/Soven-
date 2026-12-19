@@ -20,46 +20,46 @@
     "arms": {
      "bold truth": {
       "assigned": 2,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "due": 2,
+      "median_views": 2.5,
+      "ready": 2
      },
      "question": {
-      "assigned": 4,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "assigned": 6,
+      "due": 1,
+      "median_views": 20,
+      "ready": 1
      },
      "quote first": {
-      "assigned": 1,
+      "assigned": 3,
       "due": 0,
       "median_views": null,
       "ready": 0
      },
      "story moment": {
       "assigned": 3,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "due": 2,
+      "median_views": 3.0,
+      "ready": 2
      }
     },
     "comparisons": {
      "bold truth": {
-      "n": 0,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      },
      "quote first": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      },
      "story moment": {
-      "n": 0,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      }
     },
@@ -77,13 +77,13 @@
       "ready": 0
      },
      "question": {
-      "assigned": 3,
+      "assigned": 5,
       "due": 0,
       "median_views": null,
       "ready": 0
      },
      "quote first": {
-      "assigned": 1,
+      "assigned": 3,
       "due": 0,
       "median_views": null,
       "ready": 0
@@ -142,7 +142,7 @@
      },
      "story moment": {
       "assigned": 1,
-      "due": 0,
+      "due": 1,
       "median_views": null,
       "ready": 0
      }
@@ -167,7 +167,7 @@
       "state": "insufficient_data"
      }
     },
-    "complete": true,
+    "complete": false,
     "reason": "needs 8 judged videos per arm",
     "state": "provisional",
     "winner": null
@@ -181,13 +181,13 @@
       "ready": 0
      },
      "question": {
-      "assigned": 3,
+      "assigned": 5,
       "due": 0,
       "median_views": null,
       "ready": 0
      },
      "quote first": {
-      "assigned": 1,
+      "assigned": 3,
       "due": 0,
       "median_views": null,
       "ready": 0

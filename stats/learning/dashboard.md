@@ -1,17 +1,19 @@
 # SOVEN learning dashboard
 
-Updated 2026-12-18 05:17 UTC, shadow mode. Last run: partial. Each brand is shown on its own; numbers are never added up across brands or platforms.
+Updated 2026-12-19 05:09 UTC, shadow mode. Last run: partial. Each brand is shown on its own; numbers are never added up across brands or platforms.
 
 ## Lost Sheep Vision
 
 | Platform (source) | Judged at | Median views, last 14 days | % watched | Subs gained | Shares |
 |---|---|---|---|---|---|
-| instagram shorts (buffer) | 2 days | - | - | - | - |
+| instagram shorts (buffer) | 2 days | 127 (too few to compare) | 25 (too few to compare) | - | 0 (too few to compare) |
 | instagram shorts (buffer) | 7 days | 132 (too few to compare) | 18 (too few to compare) | - | 0 (too few to compare) |
-| tiktok shorts (buffer) | 2 days | - | - | - | - |
-| tiktok shorts (buffer) | 7 days | 185 (too few to compare) | 12 (too few to compare) | - | 0 (too few to compare) |
+| tiktok shorts (buffer) | 2 days | 177 (too few to compare) | 7 (too few to compare) | - | 0 (too few to compare) |
+| tiktok shorts (buffer) | 7 days | 187 (too few to compare) | 11 (too few to compare) | - | 0 (too few to compare) |
 | youtube shorts (youtube data) | 2 days | - | - | - | - |
 | youtube shorts (youtube data) | 7 days | 51 (too few to compare) | - | - | - |
+
+YouTube: 158 subscribers, ? watch hours in 365 days (Partner Program progress: stats/lost-sheep/youtube.md).
 
 Experiments running: 1; open proposals: 0; data: buffer ok, youtube analytics not_configured, youtube data ok
 
@@ -19,7 +21,7 @@ Experiments running: 1; open proposals: 0; data: buffer ok, youtube analytics no
 
 | Platform (source) | Judged at | Median views, last 14 days | % watched | Subs gained | Shares |
 |---|---|---|---|---|---|
-| instagram shorts (buffer) | 2 days | - | - | - | - |
+| instagram shorts (buffer) | 2 days | 3 (too few to compare) | 5 (too few to compare) | - | 0 (too few to compare) |
 | instagram shorts (buffer) | 7 days | - | - | - | - |
 | tiktok shorts (buffer) | 2 days | - | - | - | - |
 | tiktok shorts (buffer) | 7 days | - | - | - | - |
@@ -27,6 +29,8 @@ Experiments running: 1; open proposals: 0; data: buffer ok, youtube analytics no
 | youtube shorts (buffer) | 7 days | - | - | - | - |
 | youtube shorts (youtube data) | 2 days | - | - | - | - |
 | youtube shorts (youtube data) | 7 days | - | - | - | - |
+
+YouTube: ? subscribers, ? watch hours in 365 days (Partner Program progress: stats/averageklips/youtube.md).
 
 Experiments running: 1; open proposals: 0; data: buffer ok, youtube data ok
 

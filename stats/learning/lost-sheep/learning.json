@@ -2,22 +2,120 @@
  "channel": "lost-sheep",
  "groups": [
   {
-   "best": [],
+   "best": [
+    {
+     "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
+     "lift": null,
+     "published_at": "2026-12-16T18:04:12+00:00",
+     "retention_pct": 100.0,
+     "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
+     "traits": {
+      "angle": "church fathers",
+      "hook_style": "story moment",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-3",
+     "views": 143
+    },
+    {
+     "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
+     "lift": null,
+     "published_at": "2026-12-16T23:03:46+00:00",
+     "retention_pct": 30.4,
+     "title": "Martha, Martha: Too Busy for the One Thing Needed",
+     "traits": {
+      "angle": "reflection",
+      "hook_style": "direct address",
+      "length": "under 45s",
+      "slot": "20-24",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-5",
+     "views": 143
+    },
+    {
+     "hook": "Why did Saint Tikhon bow to the man who struck him?",
+     "lift": null,
+     "published_at": "2026-12-16T15:03:43+00:00",
+     "retention_pct": 25.3,
+     "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
+     "traits": {
+      "angle": "saints",
+      "hook_style": "question",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-2",
+     "views": 127
+    }
+   ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
-    "pending": 10,
-    "ready": 0,
+    "pending": 6,
+    "ready": 5,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": null,
-   "median_views": null,
+   "median_retention_pct": 25.3,
+   "median_views": 127,
    "platform": "instagram",
    "ranked_by": "views (no baseline yet)",
    "source": "buffer",
    "traits": {},
-   "worst": []
+   "worst": [
+    {
+     "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
+     "lift": null,
+     "published_at": "2026-12-16T21:02:58+00:00",
+     "retention_pct": 16.7,
+     "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
+     "traits": {
+      "angle": "scripture study",
+      "hook_style": "surprising fact",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-4",
+     "views": 114
+    },
+    {
+     "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
+     "lift": null,
+     "published_at": "2026-12-16T12:01:45+00:00",
+     "retention_pct": 16.2,
+     "title": "Saint Theophano: The Empress Who Slept on the Floor",
+     "traits": {
+      "angle": "saint",
+      "hook_style": "surprising fact",
+      "length": "60s+",
+      "slot": "08-14",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-1",
+     "views": 124
+    },
+    {
+     "hook": "Why did Saint Tikhon bow to the man who struck him?",
+     "lift": null,
+     "published_at": "2026-12-16T15:03:43+00:00",
+     "retention_pct": 25.3,
+     "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
+     "traits": {
+      "angle": "saints",
+      "hook_style": "question",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-2",
+     "views": 127
+    }
+   ]
   },
   {
    "best": [
@@ -73,7 +171,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 10,
+    "pending": 11,
     "ready": 15,
     "unavailable": 0
    },
@@ -329,17 +427,34 @@
    ]
   },
   {
-   "best": [],
+   "best": [
+    {
+     "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
+     "lift": null,
+     "published_at": "2026-12-16T12:01:45+00:00",
+     "retention_pct": 6.8,
+     "title": "Saint Theophano: The Empress Who Slept on the Floor",
+     "traits": {
+      "angle": "saint",
+      "hook_style": "surprising fact",
+      "length": "60s+",
+      "slot": "08-14",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-1",
+     "views": 177
+    }
+   ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
     "pending": 10,
-    "ready": 0,
+    "ready": 1,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": null,
-   "median_views": null,
+   "median_retention_pct": 6.8,
+   "median_views": 177,
    "platform": "tiktok",
    "ranked_by": "views (no baseline yet)",
    "source": "buffer",
@@ -349,166 +464,187 @@
   {
    "best": [
     {
-     "hook": "She once planned to kill Trotsky. Today she is a saint.",
-     "lift": 0.019,
-     "published_at": "2026-12-09T15:02:27+00:00",
-     "retention_pct": 12.5,
-     "title": "She Plotted Against Trotsky. Then Christ Found Her.",
-     "traits": {
-      "angle": "saints",
-      "hook_style": "surprising fact",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-09-short-2",
-     "views": 191
-    },
-    {
-     "hook": "Paul stood to make his defense. Every friend had fled.",
-     "lift": -0.013,
-     "published_at": "2026-12-09T21:02:07+00:00",
-     "retention_pct": 13.9,
-     "title": "Every Friend Left St. Paul. Then the Lord Stood With Him.",
+     "hook": "Jesus said frightening signs are a reason to lift your head.",
+     "lift": 0.823,
+     "published_at": "2026-12-10T21:02:15+00:00",
+     "retention_pct": 8.7,
+     "title": "Why Jesus Said: When the World Shakes, Look Up",
      "traits": {
       "angle": "scripture",
-      "hook_style": "story moment",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-09-short-4",
-     "views": 185
-    },
-    {
-     "hook": "Why celebrate a conception in the middle of a fast?",
-     "lift": -0.064,
-     "published_at": "2026-12-09T23:01:46+00:00",
-     "retention_pct": 7.9,
-     "title": "Why Celebrate a Feast in the Middle of the Nativity Fast?",
-     "traits": {
-      "angle": "practice",
-      "hook_style": "question",
+      "hook_style": "surprising fact",
       "length": "45-60s",
       "slot": "20-24",
       "title_pattern": "question"
      },
-     "video": "2026-12-09-short-5",
-     "views": 175
+     "video": "2026-12-10-short-4",
+     "views": 338
+    },
+    {
+     "hook": "\"Unto the pure all things are pure.\" So why do Orthodox fast?",
+     "lift": 0.642,
+     "published_at": "2026-12-10T23:03:07+00:00",
+     "retention_pct": 8.3,
+     "title": "\"Unto the Pure All Things Are Pure.\" So Why Do Orthodox Fast?",
+     "traits": {
+      "angle": "practice",
+      "hook_style": "scripture line",
+      "length": "60s+",
+      "slot": "20-24",
+      "title_pattern": "question"
+     },
+     "video": "2026-12-10-short-5",
+     "views": 306
+    },
+    {
+     "hook": "Why did Saint Alexius hide seventeen years under his parents' stairs?",
+     "lift": 0.065,
+     "published_at": "2026-12-10T15:02:45+00:00",
+     "retention_pct": 7.7,
+     "title": "Saint Alexius: The Stranger Under His Parents' Stairs",
+     "traits": {
+      "angle": "saints",
+      "hook_style": "question",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-10-short-2",
+     "views": 197
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 14,
-    "ready": 11,
+    "pending": 11,
+    "ready": 15,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 12.5,
-   "median_views": 185,
+   "median_retention_pct": 10.9,
+   "median_views": 187,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-3"
+       "2026-12-09-short-3",
+       "2026-12-10-short-3"
       ]
      },
      "practice": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-5"
+       "2026-12-09-short-5",
+       "2026-12-10-short-5"
       ]
      },
      "saint": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1"
       ]
      },
      "saints": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-2"
+       "2026-12-09-short-2",
+       "2026-12-10-short-2"
       ]
      },
      "scripture": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-4"
+       "2026-12-09-short-4",
+       "2026-12-10-short-4"
       ]
      }
     },
     "hook_style": {
      "question": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
-       "2026-12-09-short-5"
+       "2026-12-09-short-5",
+       "2026-12-10-short-2"
+      ]
+     },
+     "scripture line": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 8,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-10-short-5"
       ]
      },
      "story moment": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-4"
+       "2026-12-09-short-4",
+       "2026-12-10-short-3"
       ]
      },
      "surprising fact": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
-       "2026-12-10-short-1"
+       "2026-12-10-short-1",
+       "2026-12-10-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 4,
+      "n": 6,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 3,
+      "retention_points": -3.6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-3",
        "2026-12-09-short-4",
-       "2026-12-09-short-5"
+       "2026-12-09-short-5",
+       "2026-12-10-short-2",
+       "2026-12-10-short-4"
       ]
      },
      "60s+": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-10-short-1"
+       "2026-12-10-short-1",
+       "2026-12-10-short-3",
+       "2026-12-10-short-5"
       ]
      }
     },
@@ -516,56 +652,64 @@
      "08-14": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1"
       ]
      },
      "14-20": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
-       "2026-12-09-short-3"
+       "2026-12-09-short-3",
+       "2026-12-10-short-2",
+       "2026-12-10-short-3"
       ]
      },
      "20-24": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
-       "2026-12-09-short-5"
+       "2026-12-09-short-5",
+       "2026-12-10-short-4",
+       "2026-12-10-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-3"
+       "2026-12-09-short-3",
+       "2026-12-10-short-2",
+       "2026-12-10-short-3"
       ]
      },
      "question": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-09-short-5"
+       "2026-12-09-short-5",
+       "2026-12-10-short-4",
+       "2026-12-10-short-5"
       ]
      },
      "statement": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
@@ -576,6 +720,22 @@
     }
    },
    "worst": [
+    {
+     "hook": "Justin the Philosopher met an old man by the sea.",
+     "lift": -0.23,
+     "published_at": "2026-12-10T18:02:59+00:00",
+     "retention_pct": 7.8,
+     "title": "Justin Martyr: Four Philosophy Schools, Then One Old Man",
+     "traits": {
+      "angle": "church fathers",
+      "hook_style": "story moment",
+      "length": "60s+",
+      "slot": "14-20",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-10-short-3",
+     "views": 143
+    },
     {
      "hook": "Can you draw near to God but not your neighbor? Abba Dorotheos answered.",
      "lift": -0.175,
@@ -607,22 +767,6 @@
      },
      "video": "2026-12-10-short-1",
      "views": 163
-    },
-    {
-     "hook": "Why celebrate a conception in the middle of a fast?",
-     "lift": -0.064,
-     "published_at": "2026-12-09T23:01:46+00:00",
-     "retention_pct": 7.9,
-     "title": "Why Celebrate a Feast in the Middle of the Nativity Fast?",
-     "traits": {
-      "angle": "practice",
-      "hook_style": "question",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "question"
-     },
-     "video": "2026-12-09-short-5",
-     "views": 175
     }
    ]
   },
@@ -631,7 +775,7 @@
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
-    "pending": 5,
+    "pending": 6,
     "ready": 0,
     "unavailable": 0
    },
@@ -698,7 +842,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 5,
+    "pending": 6,
     "ready": 15,
     "unavailable": 0
    },
@@ -955,6 +1099,6 @@
  ],
  "mode": "shadow",
  "name": "Lost Sheep Vision",
- "updated": "2026-12-18T05:17:29+00:00",
- "version": "2026-12-18-27e5e0170f"
+ "updated": "2026-12-19T05:09:18+00:00",
+ "version": "2026-12-19-8d89bc6617"
 }

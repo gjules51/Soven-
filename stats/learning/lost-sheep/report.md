@@ -2,6 +2,116 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2026-12-19 (shadow mode, 05:09 UTC)
+
+**Data problems today - no conclusions are drawn from these:**
+
+- youtube analytics: not configured (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).)
+
+### 1. Videos published (2026-12-18)
+
+- Saint Sebastian: Courage That Strengthened Others (instagram, tiktok, youtube)
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Saint Sebastian: Courage That Strengthened Others | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Saint Sebastian: Courage That Strengthened Others | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Saint Sebastian: Courage That Strengthened Others | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| When God Feels Silent: Psalm 13 for Your Hardest D | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| When God Feels Silent: Psalm 13 for Your Hardest D | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| When God Feels Silent: Psalm 13 for Your Hardest D | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| The Nous: The Eye of the Soul in Orthodox Christia | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| The Nous: The Eye of the Soul in Orthodox Christia | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| The Nous: The Eye of the Soul in Orthodox Christia | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Their Furnace Song Is Still Sung in Orthodox Churc | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Their Furnace Song Is Still Sung in Orthodox Churc | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Their Furnace Song Is Still Sung in Orthodox Churc | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Russian Saint Theophan: Pray From the Heart, Not J | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Russian Saint Theophan: Pray From the Heart, Not J | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Russian Saint Theophan: Pray From the Heart, Not J | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Jesus Walks Into an Argument: Mark 9 Today | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Jesus Walks Into an Argument: Mark 9 Today | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Jesus Walks Into an Argument: Mark 9 Today | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Martha, Martha: Too Busy for the One Thing Needed | instagram (buffer) | 2d | ready | 143 | 30.4% | 23 | 0 | 4 | n/a | too few |
+| Martha, Martha: Too Busy for the One Thing Needed | tiktok (buffer) | 2d | pending: waiting for a measurement between 2 and 3.5 days | - | - | - | - | - | - | - |
+| Zacchaeus: Jericho's Most Hated Man Climbs a Tree | instagram (buffer) | 2d | ready | 114 | 16.7% | 8 | 2 | 3 | n/a | too few |
+| Zacchaeus: Jericho's Most Hated Man Climbs a Tree | tiktok (buffer) | 2d | pending: waiting for a measurement between 2 and 3.5 days | - | - | - | - | - | - | - |
+| St. John Cassian: The Eight Bad Thoughts and the H | instagram (buffer) | 2d | ready | 143 | 100.0% | 15 | 0 | 1 | n/a | too few |
+| St. John Cassian: The Eight Bad Thoughts and the H | tiktok (buffer) | 2d | pending: waiting for a measurement between 2 and 3.5 days | - | - | - | - | - | - | - |
+| Saint Tikhon of Zadonsk: The Bishop Who Bowed to H | instagram (buffer) | 2d | ready | 127 | 25.3% | 5 | 0 | 0 | n/a | too few |
+| Saint Tikhon of Zadonsk: The Bishop Who Bowed to H | tiktok (buffer) | 2d | pending: waiting for a measurement between 2 and 3.5 days | - | - | - | - | - | - | - |
+| Saint Theophano: The Empress Who Slept on the Floo | tiktok (buffer) | 2d | ready | 177 | 6.8% | 16 | 0 | n/a | n/a | too few |
+| Saint Theophano: The Empress Who Slept on the Floo | instagram (buffer) | 2d | ready | 124 | 16.2% | 6 | 1 | 1 | n/a | too few |
+| "Unto the Pure All Things Are Pure." So Why Do Ort | instagram (buffer) | 7d | ready | 132 | 17.7% | 13 | 0 | 5 | n/a | +0% |
+| "Unto the Pure All Things Are Pure." So Why Do Ort | tiktok (buffer) | 7d | ready | 306 | 8.3% | 30 | 0 | n/a | n/a | +64% |
+| "Unto the Pure All Things Are Pure." So Why Do Ort | youtube (youtube data) | 7d | ready | 1,089 | pending | 27 | pending | n/a | pending | +2232% |
+| Why Jesus Said: When the World Shakes, Look Up | instagram (buffer) | 7d | ready | 150 | 18.2% | 21 | 1 | 1 | n/a | +14% |
+| Why Jesus Said: When the World Shakes, Look Up | tiktok (buffer) | 7d | ready | 338 | 8.7% | 59 | 0 | n/a | n/a | +82% |
+| Why Jesus Said: When the World Shakes, Look Up | youtube (youtube data) | 7d | ready | 0 | pending | 0 | pending | n/a | pending | -98% |
+| Justin Martyr: Four Philosophy Schools, Then One O | instagram (buffer) | 7d | ready | 118 | 7.5% | 12 | 0 | 0 | n/a | -10% |
+| Justin Martyr: Four Philosophy Schools, Then One O | tiktok (buffer) | 7d | ready | 143 | 7.8% | 5 | 0 | n/a | n/a | -23% |
+| Justin Martyr: Four Philosophy Schools, Then One O | youtube (youtube data) | 7d | ready | 306 | pending | 15 | pending | n/a | pending | +557% |
+| Saint Alexius: The Stranger Under His Parents' Sta | instagram (buffer) | 7d | ready | 142 | 12.5% | 3 | 0 | 1 | n/a | +8% |
+| Saint Alexius: The Stranger Under His Parents' Sta | tiktok (buffer) | 7d | ready | 197 | 7.7% | 7 | 0 | n/a | n/a | +6% |
+| Saint Alexius: The Stranger Under His Parents' Sta | youtube (youtube data) | 7d | ready | 270 | pending | 11 | pending | n/a | pending | +545% |
+| He Came to Execute Saint Menas, and Left a Bishop | tiktok (buffer) | 7d | ready | 163 | 5.7% | 7 | 0 | n/a | n/a | -12% |
+| He Came to Execute Saint Menas, and Left a Bishop | instagram (buffer) | 7d | ready | 116 | 10.9% | 7 | 0 | 1 | n/a | -12% |
+| He Came to Execute Saint Menas, and Left a Bishop | youtube (youtube data) | 7d | ready | 94 | pending | 5 | pending | n/a | pending | +172% |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "St. John Cassian: The Eight Bad Thoughts and the Heart" - 143 views (ranked by views (no baseline yet))
+- **instagram shorts, 7 days (buffer):** "Why Jesus Said: When the World Shakes, Look Up" - 150 views, +14% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "Saint Theophano: The Empress Who Slept on the Floor" - 177 views (ranked by views (no baseline yet))
+- **tiktok shorts, 7 days (buffer):** "Why Jesus Said: When the World Shakes, Look Up" - 338 views, +82% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2232% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Zacchaeus: Jericho's Most Hated Man Climbs a Tree" - 114 views (ranked by views (no baseline yet))
+- **instagram shorts, 7 days (buffer):** "He Came to Execute Saint Menas, and Left a Bishop" - 116 views, -12% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Justin Martyr: Four Philosophy Schools, Then One Old Man" - 143 views, -23% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- No finding has enough evidence yet (needs 5+ judged videos per side, p < 0.10, and to survive removing the most extreme video).
+
+Brief version brief-2026-12-17-bc7eed5b62 (shadow: not used by production).
+
+### 6. What should change
+
+- No new change proposed today.
+
+### 7. What should remain unchanged
+
+- Keep the current approach: nothing has shown a supported reason to change yet.
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-baa339` (observational) on hook_style: story moment, surprising fact, question, scripture line.
+    - instagram/buffer/2: provisional (needs 8 judged videos per arm); story moment 1 judged, surprising fact 2 judged, question 1 judged, scripture line 0 judged
+    - tiktok/buffer/2: provisional (needs 8 judged videos per arm); story moment 0 judged, surprising fact 1 judged, question 0 judged, scripture line 0 judged
+    - youtube/youtube_data/2: provisional (needs 8 judged videos per arm); story moment 0 judged, surprising fact 0 judged, question 0 judged, scripture line 0 judged
+- Fix: Lost Sheep Vision: YouTube watch time and retention can't be collected (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect You)
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 5 | 6 | 0 | 15 |
+| instagram shorts at 7d (buffer) | 15 | 11 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 1 | 10 | 0 | 15 |
+| tiktok shorts at 7d (buffer) | 15 | 11 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 0 | 6 | 0 | 15 |
+| youtube shorts at 7d (youtube data) | 15 | 6 | 0 | 0 |
+
+Collection: buffer ok (42 posts measured); youtube analytics not_configured (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).); youtube data ok (16 videos measured)
+
 ## 2026-12-18 (shadow mode, 05:17 UTC)
 
 **Data problems today - no conclusions are drawn from these:**

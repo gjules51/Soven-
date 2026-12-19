@@ -2,6 +2,50 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-18 (reviewed 05:09 UTC)
+
+**Tomorrow (2026-12-19): 5 posts (full volume).** Average over 2026-12-15..2026-12-17: 205 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** saints (304 views a post, 1 post), saint (301 views a post, 1 post)
+- **Opening kinds:** question (304 views a post, 1 post), surprising fact (260 views a post, 2 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-18 | 1 | 179 views / 1 posts | 123 views / 1 posts | - |
+| 2026-12-17 | 5 | 62 views / 5 posts | 534 views / 5 posts | - |
+| 2026-12-16 | 5 | 803 views / 5 posts | 651 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 70,937 views, median length 36s (most between 21-85s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #orthodox #christianity #jesus #saintasonia #alternativerock #letmelivemylife
+
+Biggest:
+- 883,196 views, 21s: Let Me Live My Life – Saint Asonia | A Song That Hits Different | Aesthetic lyrics | Slowed #shorts (ᴡᴜ ᴢᴜʜ)
+- 715,566 views, 21s: Saint Asonia - Let Me Live My Life | Aesthetic Lyrics | WhatsApp 4k Status | Trending songs #shorts (ᴡᴜ ᴢᴜʜ)
+- 691,689 views, 8s: 🙏 Baby Baptism In Orthodox Church | Full Immersion (Messiah Daily)
+- 607,725 views, 8s: #god #jesus #orthodox #christianity #greece #greek #love #pray #cross #viral (orthodox_christianity_greece)
+- 378,861 views, 92s: Bengal's KANTARA 🎬 Is Here - Bamakhyapa 🔱🔥 (Ranveer Allahbadia)
+
+
+Best:
+- 328 views: church fathers - "Saint John Cassian fled the Egyptian desert with about three hundred monks."
+- 304 views: saints - "Why did Saint Tikhon bow to the man who struck him?"
+- 302 views: reflection - "Martha felt abandoned in her own kitchen. Maybe you do too."
+
+Worst:
+- 118 views: practice - "Three young captives stood in the furnace fire, unburned."
+- 105 views: scripture - "The scribes were questioning his disciples, and a crowd had gathered."
+- 102 views: reflection - "You keep praying, and God seems to hide His face."
+
 ## 2026-12-17 (reviewed 05:17 UTC)
 
 **Tomorrow (2026-12-18): 5 posts (full volume).** Average over 2026-12-14..2026-12-16: 285 views a post.

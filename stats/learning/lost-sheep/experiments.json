@@ -20,9 +20,9 @@
     "arms": {
      "question": {
       "assigned": 5,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "due": 5,
+      "median_views": 127,
+      "ready": 1
      },
      "scripture line": {
       "assigned": 4,
@@ -31,35 +31,35 @@
       "ready": 0
      },
      "story moment": {
-      "assigned": 7,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "assigned": 8,
+      "due": 5,
+      "median_views": 143,
+      "ready": 1
      },
      "surprising fact": {
       "assigned": 6,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "due": 6,
+      "median_views": 119.0,
+      "ready": 2
      }
     },
     "comparisons": {
      "question": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      },
      "scripture line": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      },
      "surprising fact": {
-      "n": 0,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 1,
       "state": "insufficient_data"
      }
     },
@@ -72,7 +72,7 @@
     "arms": {
      "question": {
       "assigned": 5,
-      "due": 4,
+      "due": 5,
       "median_views": null,
       "ready": 0
      },
@@ -83,16 +83,16 @@
       "ready": 0
      },
      "story moment": {
-      "assigned": 7,
-      "due": 4,
+      "assigned": 8,
+      "due": 5,
       "median_views": null,
       "ready": 0
      },
      "surprising fact": {
       "assigned": 6,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "due": 6,
+      "median_views": 177,
+      "ready": 1
      }
     },
     "comparisons": {
@@ -109,7 +109,7 @@
       "state": "insufficient_data"
      },
      "surprising fact": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
       "rest_n": 0,
       "state": "insufficient_data"
@@ -135,7 +135,7 @@
       "ready": 0
      },
      "story moment": {
-      "assigned": 6,
+      "assigned": 7,
       "due": 4,
       "median_views": null,
       "ready": 0
