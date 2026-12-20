@@ -25,41 +25,41 @@
       "ready": 2
      },
      "question": {
-      "assigned": 6,
-      "due": 1,
-      "median_views": 20,
-      "ready": 1
+      "assigned": 8,
+      "due": 4,
+      "median_views": 15.0,
+      "ready": 4
      },
      "quote first": {
-      "assigned": 3,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "assigned": 5,
+      "due": 1,
+      "median_views": 24,
+      "ready": 1
      },
      "story moment": {
       "assigned": 3,
-      "due": 2,
-      "median_views": 3.0,
-      "ready": 2
+      "due": 3,
+      "median_views": 3,
+      "ready": 3
      }
     },
     "comparisons": {
      "bold truth": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "quote first": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "story moment": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 4,
       "state": "insufficient_data"
      }
     },
@@ -77,20 +77,20 @@
       "ready": 0
      },
      "question": {
-      "assigned": 5,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "assigned": 7,
+      "due": 3,
+      "median_views": 62.5,
+      "ready": 2
      },
      "quote first": {
-      "assigned": 3,
-      "due": 0,
+      "assigned": 5,
+      "due": 1,
       "median_views": null,
       "ready": 0
      },
      "story moment": {
       "assigned": 1,
-      "due": 0,
+      "due": 1,
       "median_views": null,
       "ready": 0
      }
@@ -99,23 +99,23 @@
      "bold truth": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 2,
       "state": "insufficient_data"
      },
      "quote first": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 2,
       "state": "insufficient_data"
      },
      "story moment": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 2,
       "state": "insufficient_data"
      }
     },
-    "complete": true,
+    "complete": false,
     "reason": "needs 8 judged videos per arm",
     "state": "provisional",
     "winner": null
@@ -143,8 +143,8 @@
      "story moment": {
       "assigned": 1,
       "due": 1,
-      "median_views": null,
-      "ready": 0
+      "median_views": 3,
+      "ready": 1
      }
     },
     "comparisons": {
@@ -161,13 +161,13 @@
       "state": "insufficient_data"
      },
      "story moment": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
       "rest_n": 0,
       "state": "insufficient_data"
      }
     },
-    "complete": false,
+    "complete": true,
     "reason": "needs 8 judged videos per arm",
     "state": "provisional",
     "winner": null
@@ -181,41 +181,41 @@
       "ready": 0
      },
      "question": {
-      "assigned": 5,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "assigned": 7,
+      "due": 3,
+      "median_views": 1,
+      "ready": 3
      },
      "quote first": {
-      "assigned": 3,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "assigned": 5,
+      "due": 1,
+      "median_views": 4,
+      "ready": 1
      },
      "story moment": {
       "assigned": 1,
-      "due": 0,
-      "median_views": null,
-      "ready": 0
+      "due": 1,
+      "median_views": 3,
+      "ready": 1
      }
     },
     "comparisons": {
      "bold truth": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 3,
       "state": "insufficient_data"
      },
      "quote first": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 3,
       "state": "insufficient_data"
      },
      "story moment": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 0,
+      "rest_n": 3,
       "state": "insufficient_data"
      }
     },

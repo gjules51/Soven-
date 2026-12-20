@@ -2,6 +2,51 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-19 (reviewed 05:10 UTC)
+
+**Tomorrow (2026-12-20): 5 posts (full volume).** Average over 2026-12-16..2026-12-18: 59 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** thinker (108 views a post, 2 posts)
+- **Opening kinds:** quote first (88 views a post, 3 posts), surprising fact (83 views a post, 1 post), question (74 views a post, 6 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 151 views / 5 posts | 20 views / 4 posts | - |
+| 2026-12-18 | 5 | 323 views / 5 posts | 27 views / 5 posts | - |
+| 2026-12-17 | 5 | 390 views / 5 posts | 108 views / 5 posts | - |
+| 2026-12-16 | 5 | - | 31 views / 5 posts | 3 views / 1 posts |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 2,440,149 views, median length 42s (most between 34-60s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #mindset #discipline #motivation #consistency #inspiration #foryou
+
+Biggest:
+- 43,521,668 views, 22s: Talent vs Motivation vs Discipline #shorts #discipline #motivation (Mind Frame)
+- 12,814,534 views, 37s: How close are you? (Motive Clips)
+- 11,759,872 views, 27s: When ego loses by one point (Stick Guy)
+- 10,989,185 views, 39s: Who Escapes the Grave? Motivation vs Ego vs Obsession vs Discipline (Mostly Animated)
+- 10,894,820 views, 42s: I Need To Win (Simply Animated)
+
+
+Best:
+- 162 views: thinker - "Why did a mob kill Alexandria's most beloved teacher?"
+- 121 views: discipline - ""The body is a temple," Kant told his Königsberg students."
+- 83 views: stoic - "Marcus Aurelius wrote his private notes in Greek."
+
+Worst:
+- 4 views: discipline - "Most of your day disappears without you ever looking at it."
+- 3 views: idea - "His student had to choose: his mother, or the war."
+- 1 views: stoic - "You fear losing comforts you've never once tried living without."
+
 ## 2026-12-18 (reviewed 05:09 UTC)
 
 **Tomorrow (2026-12-19): 5 posts (full volume).** Average over 2026-12-15..2026-12-17: 52 views a post.

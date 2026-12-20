@@ -2,6 +2,50 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-19 (reviewed 05:10 UTC)
+
+**Tomorrow (2026-12-20): 5 posts (full volume).** Average over 2026-12-16..2026-12-18: 245 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** saint (468 views a post, 2 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 76 views / 5 posts | 626 views / 5 posts | - |
+| 2026-12-18 | 1 | 512 views / 1 posts | 123 views / 1 posts | - |
+| 2026-12-17 | 5 | 65 views / 5 posts | 539 views / 5 posts | - |
+| 2026-12-16 | 5 | 807 views / 5 posts | 652 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 75,900 views, median length 40s (most between 21-85s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #orthodox #emotionalrock #aestheticlyrics #letmelivemylife #saintasonia #alternativerock
+
+Biggest:
+- 1,051,472 views, 21s: Let Me Live My Life – Saint Asonia | A Song That Hits Different | Aesthetic lyrics | Slowed #shorts (ᴡᴜ ᴢᴜʜ)
+- 905,436 views, 21s: Saint Asonia - Let Me Live My Life | Aesthetic Lyrics | WhatsApp 4k Status | Trending songs #shorts (ᴡᴜ ᴢᴜʜ)
+- 396,666 views, 92s: Bengal's KANTARA 🎬 Is Here - Bamakhyapa 🔱🔥 (Ranveer Allahbadia)
+- 306,925 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Aesthetic Lyrics | WhatsApp status | 4k Status #Shorts (ᴡᴜ ᴢᴜʜ)
+- 263,941 views, 36s: Orthodox Christian Morning Routine (Braden Seraphim Wuerch)
+
+
+Best:
+- 635 views: saint - "Sebastian’s body bristled with arrows; he was left for dead."
+- 331 views: church fathers - "Saint John Cassian fled the Egyptian desert with about three hundred monks."
+- 306 views: saints - "Why did Saint Tikhon bow to the man who struck him?"
+
+Worst:
+- 122 views: practice - "Three young captives stood in the furnace fire, unburned."
+- 105 views: scripture - "The scribes were questioning his disciples, and a crowd had gathered."
+- 104 views: reflection - "You keep praying, and God seems to hide His face."
+
 ## 2026-12-18 (reviewed 05:09 UTC)
 
 **Tomorrow (2026-12-19): 5 posts (full volume).** Average over 2026-12-15..2026-12-17: 205 views a post.

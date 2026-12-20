@@ -5084,7 +5084,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "instagram",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "7-day checkpoint not reached (age 2.7 days)",
+  "reason": "7-day checkpoint not reached (age 3.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -5193,7 +5193,7 @@
   "hook": "Empress Theophano wore coarse haircloth beneath her imperial robes.",
   "platform": "tiktok",
   "published_at": "2026-12-16T12:01:45+00:00",
-  "reason": "7-day checkpoint not reached (age 2.7 days)",
+  "reason": "7-day checkpoint not reached (age 3.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Theophano: The Empress Who Slept on the Floor",
@@ -5302,7 +5302,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "instagram",
   "published_at": "2026-12-16T15:03:43+00:00",
-  "reason": "7-day checkpoint not reached (age 2.6 days)",
+  "reason": "7-day checkpoint not reached (age 3.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -5316,15 +5316,84 @@
   "video": "2026-12-16-short-2"
  },
  {
+  "age_days": 2.915,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
+  "lift": {
+   "reason": "only 1 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-19T13:00:42+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 6.18
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 6
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 12.3
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 179
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-16T15:03:18+00:00",
-  "reason": "waiting for a measurement between 2 and 3.5 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
   "traits": {
    "angle": "saints",
@@ -5342,7 +5411,7 @@
   "hook": "Why did Saint Tikhon bow to the man who struck him?",
   "platform": "tiktok",
   "published_at": "2026-12-16T15:03:18+00:00",
-  "reason": "7-day checkpoint not reached (age 2.6 days)",
+  "reason": "7-day checkpoint not reached (age 3.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Tikhon of Zadonsk: The Bishop Who Bowed to His Attacker",
@@ -5451,7 +5520,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "instagram",
   "published_at": "2026-12-16T18:04:12+00:00",
-  "reason": "7-day checkpoint not reached (age 2.5 days)",
+  "reason": "7-day checkpoint not reached (age 3.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -5465,15 +5534,84 @@
   "video": "2026-12-16-short-3"
  },
  {
+  "age_days": 2.79,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
+  "lift": {
+   "reason": "only 2 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-19T13:00:42+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 6.62
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 18
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 11.5
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 187
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-16T18:03:45+00:00",
-  "reason": "waiting for a measurement between 2 and 3.5 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
   "traits": {
    "angle": "church fathers",
@@ -5491,7 +5629,7 @@
   "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
   "platform": "tiktok",
   "published_at": "2026-12-16T18:03:45+00:00",
-  "reason": "7-day checkpoint not reached (age 2.5 days)",
+  "reason": "7-day checkpoint not reached (age 3.5 days)",
   "source": "buffer",
   "state": "pending",
   "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
@@ -5600,7 +5738,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "instagram",
   "published_at": "2026-12-16T21:02:58+00:00",
-  "reason": "7-day checkpoint not reached (age 2.3 days)",
+  "reason": "7-day checkpoint not reached (age 3.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -5614,15 +5752,84 @@
   "video": "2026-12-16-short-4"
  },
  {
+  "age_days": 2.665,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
+  "lift": {
+   "reason": "only 3 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-19T13:00:42+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 5.22
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 2
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 9.7
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 105
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-16T21:02:35+00:00",
-  "reason": "waiting for a measurement between 2 and 3.5 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
   "traits": {
    "angle": "scripture study",
@@ -5640,7 +5847,7 @@
   "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
   "platform": "tiktok",
   "published_at": "2026-12-16T21:02:35+00:00",
-  "reason": "7-day checkpoint not reached (age 2.3 days)",
+  "reason": "7-day checkpoint not reached (age 3.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
@@ -5749,7 +5956,7 @@
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
   "platform": "instagram",
   "published_at": "2026-12-16T23:03:46+00:00",
-  "reason": "7-day checkpoint not reached (age 2.3 days)",
+  "reason": "7-day checkpoint not reached (age 3.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Martha, Martha: Too Busy for the One Thing Needed",
@@ -5763,435 +5970,1065 @@
   "video": "2026-12-16-short-5"
  },
  {
+  "age_days": 2.582,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
+  "lift": {
+   "reason": "only 4 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-19T13:00:42+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 4.33
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 10
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 13.2
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 159
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-16T23:02:13+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Martha, Martha: Too Busy for the One Thing Needed",
+  "traits": {
+   "angle": "reflection",
+   "hook_style": "direct address",
+   "length": "under 45s",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-16-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
+  "platform": "tiktok",
+  "published_at": "2026-12-16T23:02:13+00:00",
+  "reason": "7-day checkpoint not reached (age 3.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Martha, Martha: Too Busy for the One Thing Needed",
+  "traits": {
+   "angle": "reflection",
+   "hook_style": "direct address",
+   "length": "under 45s",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-16-short-5"
+ },
+ {
+  "age_days": 2.623,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "lift": {
+   "reason": "only 5 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T02:59:16+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 8.08
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 16
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 13.4
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 1
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 102
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "instagram",
+  "published_at": "2026-12-17T12:02:34+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T12:02:34+00:00",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "age_days": 2.04,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "lift": {
+   "reason": "only 5 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-19T13:00:42+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 0.66
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 1.1
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 3
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "tiktok",
+  "published_at": "2026-12-17T12:03:07+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T12:03:07+00:00",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "age_days": 2.716,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "lift": {
+   "reason": "only 0 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T05:10:54+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 1
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 58
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 1013
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
+  "platform": "youtube",
+  "published_at": "2026-12-17T12:00:04+00:00",
+  "reason": "",
+  "source": "youtube_data",
+  "state": "ready",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T12:00:04+00:00",
+  "reason": "7-day checkpoint not reached (age 2.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Jesus Walks Into an Argument: Mark 9 Today",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "08-14",
+   "title_pattern": "number"
+  },
+  "video": "2026-12-17-short-1"
+ },
+ {
+  "age_days": 2.497,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
+  "lift": {
+   "baseline_n": 6,
+   "baseline_views": 125,
+   "log": -0.0193,
+   "retention_points": -4.2,
+   "state": "ready",
+   "value": -0.043
+  },
+  "measured_at": "2026-12-20T02:59:16+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.04
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 13
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 16.8
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 120
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "instagram",
+  "published_at": "2026-12-17T15:03:11+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T15:03:11+00:00",
+  "reason": "7-day checkpoint not reached (age 2.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T15:03:12+00:00",
   "reason": "waiting for a measurement between 2 and 3.5 days",
   "source": "buffer",
   "state": "pending",
-  "title": "Martha, Martha: Too Busy for the One Thing Needed",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
   "traits": {
-   "angle": "reflection",
-   "hook_style": "direct address",
-   "length": "under 45s",
-   "slot": "20-24",
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
    "title_pattern": "name: claim"
   },
-  "video": "2026-12-16-short-5"
+  "video": "2026-12-17-short-2"
  },
  {
   "channel": "lost-sheep",
   "checkpoint": 7,
   "format": "short",
-  "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
   "platform": "tiktok",
-  "published_at": "2026-12-16T23:02:13+00:00",
+  "published_at": "2026-12-17T15:03:12+00:00",
+  "reason": "7-day checkpoint not reached (age 2.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-2"
+ },
+ {
+  "age_days": 2.591,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
+  "lift": {
+   "reason": "only 1 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T05:10:54+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 52
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 1080
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
+  "platform": "youtube",
+  "published_at": "2026-12-17T15:00:19+00:00",
+  "reason": "",
+  "source": "youtube_data",
+  "state": "ready",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Enter into thy closet, and when thou hast shut thy door.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T15:00:19+00:00",
+  "reason": "7-day checkpoint not reached (age 2.6 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-2"
+ },
+ {
+  "age_days": 2.371,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "lift": {
+   "baseline_n": 7,
+   "baseline_views": 124,
+   "log": -0.0214,
+   "retention_points": -6.2,
+   "state": "ready",
+   "value": -0.048
+  },
+  "measured_at": "2026-12-20T02:59:16+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 6.78
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 11
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 10.6
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 1
+   },
+   "shares": {
+    "state": "ready",
+    "value": 1
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 118
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "instagram",
+  "published_at": "2026-12-17T18:04:51+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T18:04:51+00:00",
+  "reason": "7-day checkpoint not reached (age 2.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T18:04:49+00:00",
+  "reason": "waiting for a measurement between 2 and 3.5 days",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "platform": "tiktok",
+  "published_at": "2026-12-17T18:04:49+00:00",
+  "reason": "7-day checkpoint not reached (age 2.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "age_days": 2.466,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "lift": {
+   "reason": "only 2 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T05:10:54+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 49
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 745
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
+  "platform": "youtube",
+  "published_at": "2026-12-17T18:00:06+00:00",
+  "reason": "",
+  "source": "youtube_data",
+  "state": "ready",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Three young captives stood in the furnace fire, unburned.",
+  "platform": "youtube",
+  "published_at": "2026-12-17T18:00:06+00:00",
+  "reason": "7-day checkpoint not reached (age 2.5 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
+  "traits": {
+   "angle": "practice",
+   "hook_style": "story moment",
+   "length": "60s+",
+   "slot": "14-20",
+   "title_pattern": "statement"
+  },
+  "video": "2026-12-17-short-3"
+ },
+ {
+  "age_days": 2.247,
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Jesus warned that the light inside you can become darkness.",
+  "lift": {
+   "baseline_n": 8,
+   "baseline_views": 122,
+   "log": 0.0775,
+   "retention_points": 16.0,
+   "state": "ready",
+   "value": 0.195
+  },
+  "measured_at": "2026-12-20T02:59:16+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 18.86
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 6
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 32.7
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 1
+   },
+   "shares": {
+    "state": "ready",
+    "value": 1
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 146
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
+  "platform": "instagram",
+  "published_at": "2026-12-17T21:03:30+00:00",
+  "reason": "",
+  "source": "buffer",
+  "state": "ready",
+  "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
+  "traits": {
+   "angle": "philosophy",
+   "hook_style": "scripture line",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim"
+  },
+  "video": "2026-12-17-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Jesus warned that the light inside you can become darkness.",
+  "platform": "instagram",
+  "published_at": "2026-12-17T21:03:30+00:00",
   "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "buffer",
   "state": "pending",
-  "title": "Martha, Martha: Too Busy for the One Thing Needed",
-  "traits": {
-   "angle": "reflection",
-   "hook_style": "direct address",
-   "length": "under 45s",
-   "slot": "20-24",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-16-short-5"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T12:02:34+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T12:02:34+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T12:03:07+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T12:03:07+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T12:00:04+00:00",
-  "reason": "2-day checkpoint not reached (age 1.7 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T12:00:04+00:00",
-  "reason": "7-day checkpoint not reached (age 1.7 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Jesus Walks Into an Argument: Mark 9 Today",
-  "traits": {
-   "angle": "scripture",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "08-14",
-   "title_pattern": "number"
-  },
-  "video": "2026-12-17-short-1"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T15:03:11+00:00",
-  "reason": "2-day checkpoint not reached (age 1.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T15:03:11+00:00",
-  "reason": "7-day checkpoint not reached (age 1.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T15:03:12+00:00",
-  "reason": "2-day checkpoint not reached (age 1.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T15:03:12+00:00",
-  "reason": "7-day checkpoint not reached (age 1.6 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T15:00:19+00:00",
-  "reason": "2-day checkpoint not reached (age 1.6 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Enter into thy closet, and when thou hast shut thy door.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T15:00:19+00:00",
-  "reason": "7-day checkpoint not reached (age 1.6 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-  "traits": {
-   "angle": "church fathers",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "14-20",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-2"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T18:04:51+00:00",
-  "reason": "2-day checkpoint not reached (age 1.5 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T18:04:51+00:00",
-  "reason": "7-day checkpoint not reached (age 1.5 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T18:04:49+00:00",
-  "reason": "2-day checkpoint not reached (age 1.5 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "tiktok",
-  "published_at": "2026-12-17T18:04:49+00:00",
-  "reason": "7-day checkpoint not reached (age 1.5 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T18:00:06+00:00",
-  "reason": "2-day checkpoint not reached (age 1.5 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Three young captives stood in the furnace fire, unburned.",
-  "platform": "youtube",
-  "published_at": "2026-12-17T18:00:06+00:00",
-  "reason": "7-day checkpoint not reached (age 1.5 days)",
-  "source": "youtube_data",
-  "state": "pending",
-  "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-  "traits": {
-   "angle": "practice",
-   "hook_style": "story moment",
-   "length": "60s+",
-   "slot": "14-20",
-   "title_pattern": "statement"
-  },
-  "video": "2026-12-17-short-3"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 2,
-  "format": "short",
-  "hook": "Jesus warned that the light inside you can become darkness.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T21:03:30+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
-  "source": "buffer",
-  "state": "pending",
-  "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
-  "traits": {
-   "angle": "philosophy",
-   "hook_style": "scripture line",
-   "length": "45-60s",
-   "slot": "20-24",
-   "title_pattern": "name: claim"
-  },
-  "video": "2026-12-17-short-4"
- },
- {
-  "channel": "lost-sheep",
-  "checkpoint": 7,
-  "format": "short",
-  "hook": "Jesus warned that the light inside you can become darkness.",
-  "platform": "instagram",
-  "published_at": "2026-12-17T21:03:30+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
-  "source": "buffer",
-  "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
   "traits": {
    "angle": "philosophy",
@@ -6209,7 +7046,7 @@
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "tiktok",
   "published_at": "2026-12-17T21:02:30+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "reason": "waiting for a measurement between 2 and 3.5 days",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -6229,7 +7066,7 @@
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "tiktok",
   "published_at": "2026-12-17T21:02:30+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -6243,15 +7080,83 @@
   "video": "2026-12-17-short-4"
  },
  {
+  "age_days": 2.341,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "Jesus warned that the light inside you can become darkness.",
+  "lift": {
+   "reason": "only 3 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T05:10:54+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 1
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 24
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 597
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
   "platform": "youtube",
   "published_at": "2026-12-17T21:00:21+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "reason": "",
   "source": "youtube_data",
-  "state": "pending",
+  "state": "ready",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
   "traits": {
    "angle": "philosophy",
@@ -6269,7 +7174,7 @@
   "hook": "Jesus warned that the light inside you can become darkness.",
   "platform": "youtube",
   "published_at": "2026-12-17T21:00:21+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
@@ -6283,15 +7188,88 @@
   "video": "2026-12-17-short-4"
  },
  {
+  "age_days": 2.162,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
+  "lift": {
+   "baseline_n": 9,
+   "baseline_views": 124,
+   "log": -0.3645,
+   "retention_points": 1.1,
+   "state": "ready",
+   "value": -0.568
+  },
+  "measured_at": "2026-12-20T02:59:16+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.36
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 18
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 17.9
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 53
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-17T23:05:58+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
   "traits": {
    "angle": "reflection",
@@ -6309,7 +7287,7 @@
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "instagram",
   "published_at": "2026-12-17T23:05:58+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -6329,7 +7307,7 @@
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "tiktok",
   "published_at": "2026-12-17T23:03:19+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "reason": "waiting for a measurement between 2 and 3.5 days",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -6349,7 +7327,7 @@
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "tiktok",
   "published_at": "2026-12-17T23:03:19+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -6363,15 +7341,83 @@
   "video": "2026-12-17-short-5"
  },
  {
+  "age_days": 2.257,
   "channel": "lost-sheep",
   "checkpoint": 2,
   "format": "short",
   "hook": "You keep praying, and God seems to hide His face.",
+  "lift": {
+   "reason": "only 4 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-20T05:10:54+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "YouTube's API gives % watched, not a completion rate",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "followers_gained": {
+    "reason": "YouTube counts subscribers (subscribers_gained)",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "YouTube doesn't report channel-page visits per video",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "returning_viewers": {
+    "reason": "YouTube doesn't give returning viewers per video through the API",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "YouTube doesn't report saves",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "subscribers_gained": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   },
+   "views": {
+    "state": "ready",
+    "value": 4
+   },
+   "watch_hours": {
+    "reason": "comes from YouTube Analytics at the age checkpoints",
+    "state": "pending"
+   }
+  },
   "platform": "youtube",
   "published_at": "2026-12-17T23:00:31+00:00",
-  "reason": "2-day checkpoint not reached (age 1.3 days)",
+  "reason": "",
   "source": "youtube_data",
-  "state": "pending",
+  "state": "ready",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
   "traits": {
    "angle": "reflection",
@@ -6389,7 +7435,7 @@
   "hook": "You keep praying, and God seems to hide His face.",
   "platform": "youtube",
   "published_at": "2026-12-17T23:00:31+00:00",
-  "reason": "7-day checkpoint not reached (age 1.3 days)",
+  "reason": "7-day checkpoint not reached (age 2.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
@@ -6409,7 +7455,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "instagram",
   "published_at": "2026-12-18T12:01:33+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6430,7 +7476,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "instagram",
   "published_at": "2026-12-18T12:01:33+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6451,7 +7497,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "tiktok",
   "published_at": "2026-12-18T12:02:02+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6472,7 +7518,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "tiktok",
   "published_at": "2026-12-18T12:02:02+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6493,7 +7539,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "youtube",
   "published_at": "2026-12-18T12:00:29+00:00",
-  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "reason": "2-day checkpoint not reached (age 1.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6514,7 +7560,7 @@
   "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
   "platform": "youtube",
   "published_at": "2026-12-18T12:00:29+00:00",
-  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "reason": "7-day checkpoint not reached (age 1.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Saint Sebastian: Courage That Strengthened Others",
@@ -6527,5 +7573,635 @@
    "voice": "eren"
   },
   "video": "2026-12-18-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T12:02:25+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T12:02:25+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T12:02:07+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T12:02:07+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T12:00:06+00:00",
+  "reason": "2-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Boniface joked that he might return as a relic.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T12:00:06+00:00",
+  "reason": "7-day checkpoint not reached (age 0.7 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Boniface: A Heart Turned Toward Christ",
+  "traits": {
+   "angle": "saint",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "08-14",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-1"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "instagram",
+  "published_at": "2026-12-19T15:05:01+00:00",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "instagram",
+  "published_at": "2026-12-19T15:05:01+00:00",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T15:02:54+00:00",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T15:02:54+00:00",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "youtube",
+  "published_at": "2026-12-19T15:00:16+00:00",
+  "reason": "2-day checkpoint not reached (age 0.6 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "What did Saint Philaret the Merciful give away?",
+  "platform": "youtube",
+  "published_at": "2026-12-19T15:00:16+00:00",
+  "reason": "7-day checkpoint not reached (age 0.6 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Philaret the Merciful: The Gift of Everything",
+  "traits": {
+   "angle": "saints",
+   "hook_style": "question",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-2"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T18:05:33+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T18:05:33+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T18:02:41+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T18:02:41+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T18:00:22+00:00",
+  "reason": "2-day checkpoint not reached (age 0.5 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "Church officials sent Saint Symeon into exile.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T18:00:22+00:00",
+  "reason": "7-day checkpoint not reached (age 0.5 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Saint Symeon: Knowing God Through a Life of Love",
+  "traits": {
+   "angle": "church fathers",
+   "hook_style": "story moment",
+   "length": "45-60s",
+   "slot": "14-20",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-3"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T21:02:56+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "instagram",
+  "published_at": "2026-12-19T21:02:56+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T21:02:27+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T21:02:27+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T21:00:37+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+  "platform": "youtube",
+  "published_at": "2026-12-19T21:00:37+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "Jacob Wrestles with God: A Blessing at Dawn",
+  "traits": {
+   "angle": "scripture study",
+   "hook_style": "surprising fact",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "name: claim",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-4"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "instagram",
+  "published_at": "2026-12-19T23:02:59+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "instagram",
+  "published_at": "2026-12-19T23:02:59+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T23:02:27+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "tiktok",
+  "published_at": "2026-12-19T23:02:27+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "buffer",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 2,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "youtube",
+  "published_at": "2026-12-19T23:00:13+00:00",
+  "reason": "2-day checkpoint not reached (age 0.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
+ },
+ {
+  "channel": "lost-sheep",
+  "checkpoint": 7,
+  "format": "short",
+  "hook": "When you enter a room, which place do you choose?",
+  "platform": "youtube",
+  "published_at": "2026-12-19T23:00:13+00:00",
+  "reason": "7-day checkpoint not reached (age 0.3 days)",
+  "source": "youtube_data",
+  "state": "pending",
+  "title": "The Seat Christ Teaches Us to Choose",
+  "traits": {
+   "angle": "scripture",
+   "hook_style": "direct address",
+   "length": "45-60s",
+   "slot": "20-24",
+   "title_pattern": "statement",
+   "voice": "eren"
+  },
+  "video": "2026-12-19-short-5"
  }
 ]

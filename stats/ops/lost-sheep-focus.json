@@ -1,19 +1,15 @@
 {
- "for": "2026-12-19",
+ "for": "2026-12-20",
  "judged": [
+  "2026-12-18",
   "2026-12-17",
-  "2026-12-16",
-  "2026-12-15"
+  "2026-12-16"
  ],
- "average": 205,
+ "average": 245,
  "streamers": [],
  "angle": [
-  "saints",
   "saint"
  ],
- "hook_style": [
-  "question",
-  "surprising fact"
- ],
+ "hook_style": [],
  "length": []
 }
