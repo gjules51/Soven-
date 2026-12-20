@@ -2,8 +2,13 @@
 
 Each run of this channel's agents, newest first. Written by the operator (soven/studio).
 
+## Needs attention (latest run)
+
+- YouTube login can only upload: run Connect YouTube again to allow playlists, thumbnails and watch-time stats.
+
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-20 09:51 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-19 09:52 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-18 10:00 | post | 5 / 0 | 5 | 1 | 6 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-17 10:03 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |

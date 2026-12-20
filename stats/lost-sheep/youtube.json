@@ -1,9 +1,141 @@
 {
- "updated": "2026-12-19T10:03:06.926179+00:00",
- "subscribers": 161,
+ "updated": "2026-12-20T10:13:26.160721+00:00",
+ "subscribers": 187,
  "watch_hours_365": null,
  "shorts_views_90": null,
  "videos": [
+  {
+   "id": "2026-12-20-short-1",
+   "date": "2026-12-20",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Forefeast of Nativity",
+   "hook_style": "question",
+   "title": "Ignatius: Carrying Christ Through Hardship",
+   "hook": "Why did Ignatius call himself the Godbearer?",
+   "seconds": 54.8,
+   "characters": 324,
+   "voice": "eren",
+   "youtube_id": "sbmNcKkTN0Q",
+   "posts": {
+    "instagram": "6b27a59eba690c34a1369502",
+    "tiktok": "6b27a59ec7a6e541bd26d5a0"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-20-short-2",
+   "date": "2026-12-20",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Spyridon, the shepherd-bishop and the brick",
+   "hook_style": "story moment",
+   "title": "Saint Spyridon and the Humble Brick",
+   "hook": "A humble brick became part of Bishop Spyridon’s story.",
+   "seconds": 52.5,
+   "characters": 292,
+   "voice": "eren",
+   "youtube_id": "5ZNI-JjzSLU",
+   "posts": {
+    "instagram": "6b27a604544619e160fab9fb",
+    "tiktok": "6b27a604c7a6e541bd26f219"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-20-short-3",
+   "date": "2026-12-20",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Mark of Ephesus: The Only Bishop Who Refused to Sign",
+   "hook_style": "surprising fact",
+   "title": "Mark of Ephesus: Faithfulness at Florence",
+   "hook": "Mark of Ephesus first favored union at Florence.",
+   "seconds": 56.2,
+   "characters": 344,
+   "voice": "eren",
+   "youtube_id": "kFmQcJyZdbE",
+   "posts": {
+    "instagram": "6b27a670c7a6e541bd270bcb",
+    "tiktok": "6b27a671cdca2b4c2a75bfdc"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-20-short-4",
+   "date": "2026-12-20",
+   "hour": "21",
+   "angle": "practice",
+   "subject": "29th Sunday after Pentecost",
+   "hook_style": "question",
+   "title": "The Sunday Before Nativity: Following the Promise",
+   "hook": "Why does Matthew trace Christ’s family line before the Nativity?",
+   "seconds": 54.1,
+   "characters": 316,
+   "voice": "eren",
+   "youtube_id": "od1jdqfLd5I",
+   "posts": {
+    "instagram": "6b27a6e1cdca2b4c2a75f9db",
+    "tiktok": "6b27a6e2ba690c34a136f9c9"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-20-short-5",
+   "date": "2026-12-20",
+   "hour": "23",
+   "angle": "scripture study",
+   "subject": "Through the roof: the friends who carried the paralytic",
+   "hook_style": "scripture line",
+   "title": "Four Friends Opened the Roof",
+   "hook": "When Jesus saw their faith",
+   "seconds": 53.3,
+   "characters": 312,
+   "voice": "eren",
+   "youtube_id": "Z0CD-ViFmRA",
+   "posts": {
+    "instagram": "6b27a755544619e160fb55af",
+    "tiktok": "6b27a755544619e160fb55b0"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-20-long",
+   "date": "2026-12-20",
+   "kind": "gospel",
+   "title": "From Abraham to Emmanuel: The Genealogy of Christ",
+   "youtube_id": "DW2NQztXYw8",
+   "characters": 3460,
+   "voice": "eren",
+   "thumbnail": true,
+   "playlist": "",
+   "format": "long",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-19-short-1",
    "date": "2026-12-19",
@@ -21,9 +153,9 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 548,
+   "likes": 120,
+   "comments": 2,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -44,9 +176,9 @@
     "instagram": "6b2654e926775268ff4174ef",
     "tiktok": "6b2654ea87352906be156e6b"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 101,
+   "likes": 33,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -67,9 +199,9 @@
     "instagram": "6b265564d0c4ec9f2a507cb1",
     "tiktok": "6b26556487352906be1592ff"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 75,
+   "likes": 30,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -90,9 +222,9 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 836,
+   "likes": 80,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -113,9 +245,9 @@
     "instagram": "6b2656594d1fecd24aa06250",
     "tiktok": "6b26565aa35e6e409db6ce4d"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 200,
+   "likes": 31,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -136,7 +268,7 @@
     "instagram": "6b2504efd38ef6b539309533",
     "tiktok": "6b2504f0528dc8e768446465"
    },
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -157,8 +289,8 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1011,
-   "likes": 56,
+   "views": 1016,
+   "likes": 58,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -178,8 +310,8 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1072,
-   "likes": 49,
+   "views": 1083,
+   "likes": 53,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -199,8 +331,8 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 735,
-   "likes": 48,
+   "views": 751,
+   "likes": 51,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -220,8 +352,8 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 588,
-   "likes": 23,
+   "views": 598,
+   "likes": 24,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -241,7 +373,7 @@
     "instagram": "6b23b5e4950f1e1630947baf",
     "tiktok": "6b23b5e4e686150189d52d85"
    },
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -262,7 +394,7 @@
     "instagram": "6b1a873d30ad9d1a7dd82e7a",
     "tiktok": "6b1a873d10efe9353f1aad9c"
    },
-   "views": 94,
+   "views": 95,
    "likes": 5,
    "comments": 0,
    "watch_hours": null,
@@ -346,7 +478,7 @@
     "instagram": "6b1a89fee56097bf2e2a6d94",
     "tiktok": "6b1a89ff188e09a40a217fa8"
    },
-   "views": 1091,
+   "views": 1092,
    "likes": 27,
    "comments": 0,
    "watch_hours": null,
@@ -388,7 +520,7 @@
     "instagram": "6b193723d814485e6b456181",
     "tiktok": "6b19372393670c79de175778"
    },
-   "views": 8,
+   "views": 10,
    "likes": 1,
    "comments": 0,
    "watch_hours": null,
@@ -514,7 +646,7 @@
     "instagram": "6b17de201c781cfeae6d102b",
     "tiktok": "6b17de20f8ddceb224c209d4"
    },
-   "views": 16,
+   "views": 17,
    "likes": 2,
    "comments": 0,
    "watch_hours": null,
@@ -556,7 +688,7 @@
     "instagram": "6b17df868962363c25ffc568",
     "tiktok": "6b17df861c781cfeae6dbbff"
    },
-   "views": 29,
+   "views": 31,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
