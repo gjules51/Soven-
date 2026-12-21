@@ -2,6 +2,49 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-20 (reviewed 05:32 UTC)
+
+**Tomorrow (2026-12-21): 5 posts (full volume).** Average over 2026-12-17..2026-12-19: 95 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 482 views / 5 posts | 83 views / 4 posts | - |
+| 2026-12-18 | 5 | 331 views / 5 posts | 27 views / 5 posts | - |
+| 2026-12-17 | 5 | 390 views / 5 posts | 109 views / 5 posts | - |
+| 2026-12-16 | 5 | - | 31 views / 5 posts | 4 views / 1 posts |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 4,014,033 views, median length 40s (most between 36-51s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #mindset #motivation #discipline #inspiration #consistency #foryou
+
+Biggest:
+- 50,349,195 views, 43s: Don't Follow the Crowd (Simply Animated)
+- 20,434,930 views, 109s: Humanity 🥺 #motivation #explore #ytshorts #humanity #mindset #cow #relatable #motive #fyp #success (ASPIRANT SITTU)
+- 17,229,762 views, 19s: Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit (RKBX- EDITZ)
+- 13,601,547 views, 37s: How close are you? (Motive Clips)
+- 10,602,538 views, 37s: Discipline VS Motivation VS Obsession: Who Digs Out Of The Polar Bear Cave First 🐻‍❄️ #discipline (ThoughtTheory)
+
+
+Best:
+- 162 views: thinker - "Why did a mob kill Alexandria's most beloved teacher?"
+- 156 views: story - "I am not terrified by death."
+- 122 views: discipline - ""The body is a temple," Kant told his Königsberg students."
+
+Worst:
+- 66 views: ruler - "We are all made for mutual assistance"
+- 55 views: story - "Would you swear to something you don't believe to stay alive?"
+- 53 views: thinker - "Why did Montaigne retreat to his tower?"
+
 ## 2026-12-19 (reviewed 05:10 UTC)
 
 **Tomorrow (2026-12-20): 5 posts (full volume).** Average over 2026-12-16..2026-12-18: 59 views a post.

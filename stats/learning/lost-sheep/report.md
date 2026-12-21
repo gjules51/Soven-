@@ -2,6 +2,142 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2026-12-21 (shadow mode, 05:32 UTC)
+
+**Data problems today - no conclusions are drawn from these:**
+
+- youtube analytics: not configured (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).)
+
+### 1. Videos published (2026-12-20)
+
+- Ignatius: Carrying Christ Through Hardship (instagram, tiktok, youtube)
+- Saint Spyridon and the Humble Brick (instagram, tiktok, youtube)
+- From Abraham to Emmanuel: The Genealogy of Christ (youtube)
+- Mark of Ephesus: Faithfulness at Florence (instagram, tiktok, youtube)
+- The Sunday Before Nativity: Following the Promise (instagram, tiktok, youtube)
+- Four Friends Opened the Roof (instagram, tiktok, youtube)
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Four Friends Opened the Roof | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Four Friends Opened the Roof | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Four Friends Opened the Roof | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| The Sunday Before Nativity: Following the Promise | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| The Sunday Before Nativity: Following the Promise | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| The Sunday Before Nativity: Following the Promise | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Mark of Ephesus: Faithfulness at Florence | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| Mark of Ephesus: Faithfulness at Florence | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| Mark of Ephesus: Faithfulness at Florence | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| From Abraham to Emmanuel: The Genealogy of Christ | youtube (youtube data) | 7d | pending: 7-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Saint Spyridon and the Humble Brick | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Saint Spyridon and the Humble Brick | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Saint Spyridon and the Humble Brick | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Ignatius: Carrying Christ Through Hardship | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Ignatius: Carrying Christ Through Hardship | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Ignatius: Carrying Christ Through Hardship | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| The Seat Christ Teaches Us to Choose | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| The Seat Christ Teaches Us to Choose | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| The Seat Christ Teaches Us to Choose | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Jacob Wrestles with God: A Blessing at Dawn | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Jacob Wrestles with God: A Blessing at Dawn | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Jacob Wrestles with God: A Blessing at Dawn | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Saint Symeon: Knowing God Through a Life of Love | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Saint Symeon: Knowing God Through a Life of Love | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Saint Symeon: Knowing God Through a Life of Love | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Saint Philaret the Merciful: The Gift of Everythin | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Saint Philaret the Merciful: The Gift of Everythin | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Saint Philaret the Merciful: The Gift of Everythin | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Saint Boniface: A Heart Turned Toward Christ | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Saint Boniface: A Heart Turned Toward Christ | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Saint Boniface: A Heart Turned Toward Christ | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Saint Sebastian: Courage That Strengthened Others | tiktok (buffer) | 2d | pending: waiting for a measurement between 2 and 3.5 days | - | - | - | - | - | - | - |
+| Saint Sebastian: Courage That Strengthened Others | instagram (buffer) | 2d | ready | 123 | 21.2% | 9 | 0 | 3 | n/a | +1% |
+| Saint Sebastian: Courage That Strengthened Others | youtube (youtube data) | 2d | ready | 8 | pending | 0 | pending | n/a | pending | too few |
+| When God Feels Silent: Psalm 13 for Your Hardest D | instagram (buffer) | 2d | ready | 53 | 17.9% | 18 | 0 | 0 | n/a | -57% |
+| When God Feels Silent: Psalm 13 for Your Hardest D | tiktok (buffer) | 2d | ready | 51 | 6.5% | 0 | 0 | n/a | n/a | -51% |
+| When God Feels Silent: Psalm 13 for Your Hardest D | youtube (youtube data) | 2d | ready | 4 | pending | 0 | pending | n/a | pending | too few |
+| The Nous: The Eye of the Soul in Orthodox Christia | instagram (buffer) | 2d | ready | 146 | 32.7% | 6 | 1 | 1 | n/a | +20% |
+| The Nous: The Eye of the Soul in Orthodox Christia | tiktok (buffer) | 2d | ready | 1 | 1.4% | 0 | 0 | n/a | n/a | -98% |
+| The Nous: The Eye of the Soul in Orthodox Christia | youtube (youtube data) | 2d | ready | 597 | pending | 24 | pending | n/a | pending | too few |
+| Their Furnace Song Is Still Sung in Orthodox Churc | instagram (buffer) | 2d | ready | 118 | 10.6% | 11 | 1 | 1 | n/a | -5% |
+| Their Furnace Song Is Still Sung in Orthodox Churc | tiktok (buffer) | 2d | ready | 4 | 2.2% | 0 | 0 | n/a | n/a | -97% |
+| Their Furnace Song Is Still Sung in Orthodox Churc | youtube (youtube data) | 2d | ready | 745 | pending | 49 | pending | n/a | pending | too few |
+| Russian Saint Theophan: Pray From the Heart, Not J | tiktok (buffer) | 2d | ready | 9 | 1.7% | 0 | 0 | n/a | n/a | -94% |
+| Russian Saint Theophan: Pray From the Heart, Not J | instagram (buffer) | 2d | ready | 120 | 16.8% | 13 | 0 | 0 | n/a | -4% |
+| Russian Saint Theophan: Pray From the Heart, Not J | youtube (youtube data) | 2d | ready | 1,080 | pending | 52 | pending | n/a | pending | too few |
+| Jesus Walks Into an Argument: Mark 9 Today | tiktok (buffer) | 2d | ready | 3 | 1.1% | 0 | 0 | n/a | n/a | too few |
+| Jesus Walks Into an Argument: Mark 9 Today | instagram (buffer) | 2d | ready | 102 | 13.4% | 16 | 0 | 1 | n/a | too few |
+| Jesus Walks Into an Argument: Mark 9 Today | youtube (youtube data) | 2d | ready | 1,013 | pending | 58 | pending | n/a | pending | too few |
+| Martha, Martha: Too Busy for the One Thing Needed | instagram (buffer) | 2d | ready | 143 | 30.4% | 23 | 0 | 4 | n/a | too few |
+| Martha, Martha: Too Busy for the One Thing Needed | tiktok (buffer) | 2d | ready | 159 | 13.2% | 10 | 0 | n/a | n/a | too few |
+| Zacchaeus: Jericho's Most Hated Man Climbs a Tree | instagram (buffer) | 2d | ready | 114 | 16.7% | 8 | 2 | 3 | n/a | too few |
+| Zacchaeus: Jericho's Most Hated Man Climbs a Tree | tiktok (buffer) | 2d | ready | 105 | 9.7% | 2 | 0 | n/a | n/a | too few |
+| St. John Cassian: The Eight Bad Thoughts and the H | instagram (buffer) | 2d | ready | 143 | 100.0% | 15 | 0 | 1 | n/a | too few |
+| St. John Cassian: The Eight Bad Thoughts and the H | tiktok (buffer) | 2d | ready | 187 | 11.5% | 18 | 0 | n/a | n/a | too few |
+| Saint Tikhon of Zadonsk: The Bishop Who Bowed to H | instagram (buffer) | 2d | ready | 127 | 25.3% | 5 | 0 | 0 | n/a | too few |
+| Saint Tikhon of Zadonsk: The Bishop Who Bowed to H | tiktok (buffer) | 2d | ready | 179 | 12.3% | 6 | 0 | n/a | n/a | too few |
+| Saint Theophano: The Empress Who Slept on the Floo | tiktok (buffer) | 2d | ready | 177 | 6.8% | 16 | 0 | n/a | n/a | too few |
+| Saint Theophano: The Empress Who Slept on the Floo | instagram (buffer) | 2d | ready | 124 | 16.2% | 6 | 1 | 1 | n/a | too few |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "The Nous: The Eye of the Soul in Orthodox Christianity" - 146 views, +20% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Why Jesus Said: When the World Shakes, Look Up" - 150 views, +14% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 51 views, -51% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Why Jesus Said: When the World Shakes, Look Up" - 338 views, +82% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "Russian Saint Theophan: Pray From the Heart, Not Just the Head" - 1,080 views (ranked by views (no baseline yet))
+- **youtube shorts, 7 days (youtube data):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2232% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 53 views, -57% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "He Came to Execute Saint Menas, and Left a Bishop" - 116 views, -12% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "The Nous: The Eye of the Soul in Orthodox Christianity" - 1 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Justin Martyr: Four Philosophy Schools, Then One Old Man" - 143 views, -23% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 4 views (ranked by views (no baseline yet))
+- **youtube shorts, 7 days (youtube data):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- No finding has enough evidence yet (needs 5+ judged videos per side, p < 0.10, and to survive removing the most extreme video).
+
+Brief version brief-2026-12-17-bc7eed5b62 (shadow: not used by production).
+
+### 6. What should change
+
+- No new change proposed today.
+
+### 7. What should remain unchanged
+
+- Keep the current approach: nothing has shown a supported reason to change yet.
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-baa339` (observational) on hook_style: story moment, surprising fact, question, scripture line.
+    - instagram/buffer/2: provisional (needs 8 judged videos per arm); story moment 4 judged, surprising fact 2 judged, question 1 judged, scripture line 2 judged
+    - tiktok/buffer/2: provisional (needs 8 judged videos per arm); story moment 3 judged, surprising fact 2 judged, question 1 judged, scripture line 2 judged
+    - youtube/youtube_data/2: provisional (needs 8 judged videos per arm); story moment 3 judged, surprising fact 0 judged, question 0 judged, scripture line 2 judged
+- Fix: Lost Sheep Vision: YouTube watch time and retention can't be collected (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect You)
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 11 | 10 | 0 | 15 |
+| instagram shorts at 7d (buffer) | 15 | 21 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 10 | 11 | 0 | 15 |
+| tiktok shorts at 7d (buffer) | 15 | 21 | 0 | 0 |
+| youtube longs at 7d (youtube data) | 0 | 1 | 0 | 0 |
+| youtube longs at 28d (youtube data) | 0 | 1 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 6 | 10 | 0 | 15 |
+| youtube shorts at 7d (youtube data) | 15 | 16 | 0 | 0 |
+
+Collection: buffer ok (42 posts measured); youtube analytics not_configured (read-only stats login not connected (YOUTUBE_STATS_REFRESH_TOKEN): No YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).); youtube data ok (17 videos measured)
+
 ## 2026-12-20 (shadow mode, 05:10 UTC)
 
 **Data problems today - no conclusions are drawn from these:**

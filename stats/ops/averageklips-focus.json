@@ -1,19 +1,13 @@
 {
- "for": "2026-12-20",
+ "for": "2026-12-21",
  "judged": [
+  "2026-12-19",
   "2026-12-18",
-  "2026-12-17",
-  "2026-12-16"
+  "2026-12-17"
  ],
- "average": 59,
+ "average": 95,
  "streamers": [],
- "angle": [
-  "thinker"
- ],
- "hook_style": [
-  "quote first",
-  "surprising fact",
-  "question"
- ],
+ "angle": [],
+ "hook_style": [],
  "length": []
 }
