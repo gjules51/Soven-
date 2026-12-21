@@ -1,9 +1,124 @@
 {
- "updated": "2026-12-20T10:13:26.160721+00:00",
- "subscribers": 187,
+ "updated": "2026-12-21T10:28:16.057580+00:00",
+ "subscribers": 190,
  "watch_hours_365": null,
  "shorts_views_90": null,
  "videos": [
+  {
+   "id": "2026-12-21-short-1",
+   "date": "2026-12-21",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Virgin Martyr Juliana and Companions",
+   "hook_style": "story moment",
+   "title": "Saint Juliana Before the Prefect",
+   "hook": "Juliana stood before the prefect who had once sought her hand.",
+   "seconds": 56.0,
+   "characters": 347,
+   "voice": "eren",
+   "youtube_id": "pstRRLTSiAs",
+   "posts": {
+    "instagram": "6b28fd722e8f3e01e01576f0",
+    "tiktok": "6b28fd72e7cca698b2133efe"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-21-short-2",
+   "date": "2026-12-21",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Boniface of Tarsus: the drunkard sent to fetch relics",
+   "hook_style": "surprising fact",
+   "title": "Boniface of Tarsus: The Relics He Brought Home",
+   "hook": "Aglaida sent Boniface to Tarsus to bring back martyrs’ relics.",
+   "seconds": 58.2,
+   "characters": 373,
+   "voice": "eren",
+   "youtube_id": "YxvV5ihu0gE",
+   "posts": {
+    "instagram": "6b28fde985f7f806491d696a",
+    "tiktok": "6b28fde9e7cca698b2137482"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-21-short-3",
+   "date": "2026-12-21",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Clement of Rome: Did the Apostles Really Appoint Successors? A Letter From AD 96 Answers",
+   "hook_style": "question",
+   "title": "Did the Apostles Appoint Successors? Clement’s Letter",
+   "hook": "Why did Rome write to a troubled Corinth?",
+   "seconds": 53.3,
+   "characters": 314,
+   "voice": "eren",
+   "youtube_id": "bgg0Z5T-UqA",
+   "posts": {
+    "instagram": "6b28fe5785f7f806491d9831",
+    "tiktok": "6b28fe58d1bdf9ff23b753cd"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-21-short-4",
+   "date": "2026-12-21",
+   "hour": "21",
+   "angle": "philosophy",
+   "subject": "Out of nothing: why creation is a gift",
+   "hook_style": "story moment",
+   "title": "Why Creation Is a Gift",
+   "hook": "A mother pleaded with her son to consider heaven and earth.",
+   "seconds": 55.1,
+   "characters": 326,
+   "voice": "eren",
+   "youtube_id": "UQW_0obj_08",
+   "posts": {
+    "instagram": "6b28fec6d1bdf9ff23b76e44",
+    "tiktok": "6b28fec7dc1c6b86f05ceda7"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-21-short-5",
+   "date": "2026-12-21",
+   "hour": "23",
+   "angle": "reflection",
+   "subject": "Forgiving someone who hurt you",
+   "hook_style": "direct address",
+   "title": "The Mercy You Can Choose to Give",
+   "hook": "When you see their name, the hurt can return.",
+   "seconds": 57.9,
+   "characters": 330,
+   "voice": "eren",
+   "youtube_id": "VNE30RRy8yI",
+   "posts": {
+    "instagram": "6b28ff3e85f7f806491dce8a",
+    "tiktok": "6b28ff3fadb0cbcf98e9a1c4"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-20-short-1",
    "date": "2026-12-20",
@@ -21,9 +136,9 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 97,
+   "likes": 17,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -44,9 +159,9 @@
     "instagram": "6b27a604544619e160fab9fb",
     "tiktok": "6b27a604c7a6e541bd26f219"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 101,
+   "likes": 18,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -67,9 +182,9 @@
     "instagram": "6b27a670c7a6e541bd270bcb",
     "tiktok": "6b27a671cdca2b4c2a75bfdc"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 117,
+   "likes": 11,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -90,9 +205,9 @@
     "instagram": "6b27a6e1cdca2b4c2a75f9db",
     "tiktok": "6b27a6e2ba690c34a136f9c9"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 80,
+   "likes": 12,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -113,9 +228,9 @@
     "instagram": "6b27a755544619e160fb55af",
     "tiktok": "6b27a755544619e160fb55b0"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 216,
+   "likes": 10,
+   "comments": 1,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -130,9 +245,9 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -153,8 +268,8 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": 548,
-   "likes": 120,
+   "views": 602,
+   "likes": 125,
    "comments": 2,
    "watch_hours": null,
    "avg_percent": null
@@ -176,8 +291,8 @@
     "instagram": "6b2654e926775268ff4174ef",
     "tiktok": "6b2654ea87352906be156e6b"
    },
-   "views": 101,
-   "likes": 33,
+   "views": 137,
+   "likes": 39,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -199,8 +314,8 @@
     "instagram": "6b265564d0c4ec9f2a507cb1",
     "tiktok": "6b26556487352906be1592ff"
    },
-   "views": 75,
-   "likes": 30,
+   "views": 126,
+   "likes": 34,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -222,8 +337,8 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 836,
-   "likes": 80,
+   "views": 892,
+   "likes": 86,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -245,8 +360,8 @@
     "instagram": "6b2656594d1fecd24aa06250",
     "tiktok": "6b26565aa35e6e409db6ce4d"
    },
-   "views": 200,
-   "likes": 31,
+   "views": 314,
+   "likes": 44,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -268,7 +383,7 @@
     "instagram": "6b2504efd38ef6b539309533",
     "tiktok": "6b2504f0528dc8e768446465"
    },
-   "views": 7,
+   "views": 9,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -289,8 +404,8 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1016,
-   "likes": 58,
+   "views": 1021,
+   "likes": 59,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -310,8 +425,8 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1083,
-   "likes": 53,
+   "views": 1101,
+   "likes": 56,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -331,8 +446,8 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 751,
-   "likes": 51,
+   "views": 757,
+   "likes": 52,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -352,7 +467,7 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 598,
+   "views": 602,
    "likes": 24,
    "comments": 1,
    "watch_hours": null,
@@ -520,7 +635,7 @@
     "instagram": "6b193723d814485e6b456181",
     "tiktok": "6b19372393670c79de175778"
    },
-   "views": 10,
+   "views": 9,
    "likes": 1,
    "comments": 0,
    "watch_hours": null,
@@ -604,7 +719,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 71,
+   "views": 73,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
@@ -751,7 +866,7 @@
     "instagram": "6b168f56c2a31e4259a28d29",
     "tiktok": "6b168f564d9287d7b74cec40"
    },
-   "views": 23,
+   "views": 24,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
