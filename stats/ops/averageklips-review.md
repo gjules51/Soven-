@@ -2,6 +2,50 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-21 (reviewed 05:24 UTC)
+
+**Tomorrow (2026-12-22): 5 posts (full volume).** Average over 2026-12-18..2026-12-20: 93 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** story (118 views a post, 2 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 490 views / 5 posts | 83 views / 4 posts | - |
+| 2026-12-18 | 5 | 331 views / 5 posts | 27 views / 5 posts | - |
+| 2026-12-17 | 5 | 390 views / 5 posts | 109 views / 5 posts | - |
+| 2026-12-16 | 5 | - | 31 views / 5 posts | 4 views / 1 posts |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 3,429,814 views, median length 39s (most between 34-45s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #mindset #motivation #discipline #consistency #foryou #inspiration
+
+Biggest:
+- 60,647,668 views, 43s: Don't Follow the Crowd (Simply Animated)
+- 17,754,398 views, 19s: Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit (RKBX- EDITZ)
+- 14,028,184 views, 37s: Discipline VS Motivation VS Obsession: Who Digs Out Of The Polar Bear Cave First 🐻‍❄️ #discipline (ThoughtTheory)
+- 7,989,953 views, 40s: When Discipline Becomes Obsession (Simply Animated)
+- 7,933,300 views, 45s: Intensity Beats Consistency (Stepward Stories)
+
+
+Best:
+- 161 views: story - "I am not terrified by death."
+- 119 views: discipline - "Why did Demosthenes shave half his head?"
+- 114 views: stoic - "Helvidius refused to recognize Vespasian as emperor in his edicts."
+
+Worst:
+- 72 views: discipline - "How did Cleanthes study while earning his bread?"
+- 66 views: ruler - "We are all made for mutual assistance"
+- 53 views: thinker - "Why did Montaigne retreat to his tower?"
+
 ## 2026-12-20 (reviewed 05:32 UTC)
 
 **Tomorrow (2026-12-21): 5 posts (full volume).** Average over 2026-12-17..2026-12-19: 95 views a post.

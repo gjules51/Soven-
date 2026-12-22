@@ -4,6 +4,23 @@
   {
    "best": [
     {
+     "hook": "When you enter a room, which place do you choose?",
+     "lift": 0.512,
+     "published_at": "2026-12-19T23:02:59+00:00",
+     "retention_pct": 35.3,
+     "title": "The Seat Christ Teaches Us to Choose",
+     "traits": {
+      "angle": "scripture",
+      "hook_style": "direct address",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "statement",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-short-5",
+     "views": 188
+    },
+    {
      "hook": "Jesus warned that the light inside you can become darkness.",
      "lift": 0.195,
      "published_at": "2026-12-17T21:03:30+00:00",
@@ -20,67 +37,52 @@
      "views": 146
     },
     {
-     "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
-     "lift": 0.008,
-     "published_at": "2026-12-18T12:01:33+00:00",
-     "retention_pct": 21.2,
-     "title": "Saint Sebastian: Courage That Strengthened Others",
+     "hook": "Church officials sent Saint Symeon into exile.",
+     "lift": 0.064,
+     "published_at": "2026-12-19T18:05:33+00:00",
+     "retention_pct": 21.8,
+     "title": "Saint Symeon: Knowing God Through a Life of Love",
      "traits": {
-      "angle": "saint",
+      "angle": "church fathers",
       "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "08-14",
+      "length": "45-60s",
+      "slot": "14-20",
       "title_pattern": "name: claim",
       "voice": "eren"
      },
-     "video": "2026-12-18-short-1",
-     "views": 123
-    },
-    {
-     "hook": "Enter into thy closet, and when thou hast shut thy door.",
-     "lift": -0.043,
-     "published_at": "2026-12-17T15:03:11+00:00",
-     "retention_pct": 16.8,
-     "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-     "traits": {
-      "angle": "church fathers",
-      "hook_style": "scripture line",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
-     },
-     "video": "2026-12-17-short-2",
-     "views": 120
+     "video": "2026-12-19-short-3",
+     "views": 132
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
     "pending": 10,
-    "ready": 11,
+    "ready": 16,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 17.9,
-   "median_views": 123,
+   "median_retention_pct": 19.0,
+   "median_views": 125,
    "platform": "instagram",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-2"
+       "2026-12-17-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
@@ -89,7 +91,7 @@
      "practice": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3"
@@ -98,36 +100,74 @@
      "reflection": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
       ]
      },
      "saint": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
+      ]
+     },
+     "saints": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 9,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-2"
+      ]
+     },
+     "scripture": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 9,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-5"
+      ]
+     },
+     "scripture study": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 9,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-4"
       ]
      }
     },
     "hook_style": {
      "direct address": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-5"
+      ]
+     },
+     "question": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 9,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-2"
       ]
      },
      "scripture line": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -135,32 +175,49 @@
       ]
      },
      "story moment": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-3"
+      ]
+     },
+     "surprising fact": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 8,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-1",
+       "2026-12-19-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 3,
+      "n": 8,
       "reason": "needs 5+ videos on each side",
       "rest_n": 2,
+      "retention_points": 1.1,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      },
      "60s+": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -170,63 +227,74 @@
     },
     "slot": {
      "08-14": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "14-20": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "20-24": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 3,
+      "n": 7,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 3,
+      "retention_points": 1.1,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4"
       ]
      },
      "question": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
       ]
      },
      "statement": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-5"
       ]
      }
     }
@@ -249,6 +317,23 @@
      "views": 53
     },
     {
+     "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+     "lift": -0.076,
+     "published_at": "2026-12-19T21:02:56+00:00",
+     "retention_pct": 13.3,
+     "title": "Jacob Wrestles with God: A Blessing at Dawn",
+     "traits": {
+      "angle": "scripture study",
+      "hook_style": "surprising fact",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-short-4",
+     "views": 115
+    },
+    {
      "hook": "Three young captives stood in the furnace fire, unburned.",
      "lift": -0.048,
      "published_at": "2026-12-17T18:04:51+00:00",
@@ -263,22 +348,6 @@
      },
      "video": "2026-12-17-short-3",
      "views": 118
-    },
-    {
-     "hook": "Enter into thy closet, and when thou hast shut thy door.",
-     "lift": -0.043,
-     "published_at": "2026-12-17T15:03:11+00:00",
-     "retention_pct": 16.8,
-     "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
-     "traits": {
-      "angle": "church fathers",
-      "hook_style": "scripture line",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
-     },
-     "video": "2026-12-17-short-2",
-     "views": 120
     }
    ]
   },
@@ -336,7 +405,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 21,
+    "pending": 26,
     "ready": 15,
     "unavailable": 0
    },
@@ -594,6 +663,23 @@
   {
    "best": [
     {
+     "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
+     "lift": 5.937,
+     "published_at": "2026-12-18T12:02:02+00:00",
+     "retention_pct": 13.7,
+     "title": "Saint Sebastian: Courage That Strengthened Others",
+     "traits": {
+      "angle": "saint",
+      "hook_style": "story moment",
+      "length": "60s+",
+      "slot": "08-14",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-18-short-1",
+     "views": 514
+    },
+    {
      "hook": "You keep praying, and God seems to hide His face.",
      "lift": -0.509,
      "published_at": "2026-12-17T23:03:19+00:00",
@@ -624,29 +710,13 @@
      },
      "video": "2026-12-17-short-2",
      "views": 9
-    },
-    {
-     "hook": "Three young captives stood in the furnace fire, unburned.",
-     "lift": -0.969,
-     "published_at": "2026-12-17T18:04:49+00:00",
-     "retention_pct": 2.2,
-     "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-     "traits": {
-      "angle": "practice",
-      "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "14-20",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-17-short-3",
-     "views": 4
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
-    "pending": 11,
-    "ready": 10,
+    "pending": 15,
+    "ready": 11,
     "unavailable": 0
    },
    "format": "short",
@@ -660,7 +730,7 @@
      "church fathers": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2"
@@ -669,7 +739,7 @@
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
@@ -678,7 +748,7 @@
      "practice": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3"
@@ -687,10 +757,19 @@
      "reflection": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
+      ]
+     },
+     "saint": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-18-short-1"
       ]
      }
     },
@@ -698,7 +777,7 @@
      "direct address": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
@@ -707,7 +786,7 @@
      "scripture line": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 3,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -715,12 +794,13 @@
       ]
      },
      "story moment": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
       "rest_n": 3,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-18-short-1"
       ]
      }
     },
@@ -728,7 +808,7 @@
      "45-60s": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 2,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -737,20 +817,30 @@
       ]
      },
      "60s+": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
       "rest_n": 3,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-18-short-1"
       ]
      }
     },
     "slot": {
+     "08-14": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-18-short-1"
+      ]
+     },
      "14-20": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 3,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -760,7 +850,7 @@
      "20-24": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 3,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4",
@@ -770,19 +860,20 @@
     },
     "title_pattern": {
      "name: claim": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
       "rest_n": 2,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
-       "2026-12-17-short-4"
+       "2026-12-17-short-4",
+       "2026-12-18-short-1"
       ]
      },
      "question": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
@@ -791,7 +882,7 @@
      "statement": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3"
@@ -904,7 +995,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 21,
+    "pending": 26,
     "ready": 15,
     "unavailable": 0
    },
@@ -1198,117 +1289,263 @@
   {
    "best": [
     {
-     "hook": "Enter into thy closet, and when thou hast shut thy door.",
-     "lift": null,
-     "published_at": "2026-12-17T15:00:19+00:00",
+     "hook": "The stranger who wrestled Jacob refused to tell him his name.",
+     "lift": 0.498,
+     "published_at": "2026-12-19T21:00:37+00:00",
      "retention_pct": null,
-     "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
+     "title": "Jacob Wrestles with God: A Blessing at Dawn",
      "traits": {
-      "angle": "church fathers",
-      "hook_style": "scripture line",
+      "angle": "scripture study",
+      "hook_style": "surprising fact",
       "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
+      "slot": "20-24",
+      "title_pattern": "name: claim",
+      "voice": "eren"
      },
-     "video": "2026-12-17-short-2",
-     "views": 1080
+     "video": "2026-12-19-short-4",
+     "views": 895
     },
     {
-     "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
-     "lift": null,
-     "published_at": "2026-12-17T12:00:04+00:00",
+     "hook": "Boniface joked that he might return as a relic.",
+     "lift": -0.091,
+     "published_at": "2026-12-19T12:00:06+00:00",
      "retention_pct": null,
-     "title": "Jesus Walks Into an Argument: Mark 9 Today",
+     "title": "Saint Boniface: A Heart Turned Toward Christ",
+     "traits": {
+      "angle": "saint",
+      "hook_style": "surprising fact",
+      "length": "45-60s",
+      "slot": "08-14",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-short-1",
+     "views": 606
+    },
+    {
+     "hook": "When you enter a room, which place do you choose?",
+     "lift": -0.471,
+     "published_at": "2026-12-19T23:00:13+00:00",
+     "retention_pct": null,
+     "title": "The Seat Christ Teaches Us to Choose",
      "traits": {
       "angle": "scripture",
-      "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "08-14",
-      "title_pattern": "number"
+      "hook_style": "direct address",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "statement",
+      "voice": "eren"
      },
-     "video": "2026-12-17-short-1",
-     "views": 1013
-    },
-    {
-     "hook": "Three young captives stood in the furnace fire, unburned.",
-     "lift": null,
-     "published_at": "2026-12-17T18:00:06+00:00",
-     "retention_pct": null,
-     "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-     "traits": {
-      "angle": "practice",
-      "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "14-20",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-17-short-3",
-     "views": 745
+     "video": "2026-12-19-short-5",
+     "views": 318
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
     "pending": 10,
-    "ready": 6,
+    "ready": 11,
     "unavailable": 0
    },
    "format": "short",
    "median_retention_pct": null,
-   "median_views": 745,
+   "median_views": 597,
    "platform": "youtube",
-   "ranked_by": "views (no baseline yet)",
+   "ranked_by": "lift vs the channel's earlier videos",
    "source": "youtube_data",
-   "traits": {},
+   "traits": {
+    "angle": {
+     "church fathers": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-3"
+      ]
+     },
+     "saint": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-1"
+      ]
+     },
+     "saints": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-2"
+      ]
+     },
+     "scripture": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-5"
+      ]
+     },
+     "scripture study": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-4"
+      ]
+     }
+    },
+    "hook_style": {
+     "direct address": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-5"
+      ]
+     },
+     "question": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-2"
+      ]
+     },
+     "story moment": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-3"
+      ]
+     },
+     "surprising fact": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 3,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-1",
+       "2026-12-19-short-4"
+      ]
+     }
+    },
+    "slot": {
+     "08-14": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-1"
+      ]
+     },
+     "14-20": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 3,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-2",
+       "2026-12-19-short-3"
+      ]
+     },
+     "20-24": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 3,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
+      ]
+     }
+    },
+    "title_pattern": {
+     "name: claim": {
+      "n": 4,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 1,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4"
+      ]
+     },
+     "statement": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 4,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-5"
+      ]
+     }
+    }
+   },
    "worst": [
     {
-     "hook": "You keep praying, and God seems to hide His face.",
-     "lift": null,
-     "published_at": "2026-12-17T23:00:31+00:00",
+     "hook": "Church officials sent Saint Symeon into exile.",
+     "lift": -0.789,
+     "published_at": "2026-12-19T18:00:22+00:00",
      "retention_pct": null,
-     "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
+     "title": "Saint Symeon: Knowing God Through a Life of Love",
      "traits": {
-      "angle": "reflection",
-      "hook_style": "direct address",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "question"
-     },
-     "video": "2026-12-17-short-5",
-     "views": 4
-    },
-    {
-     "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
-     "lift": null,
-     "published_at": "2026-12-18T12:00:29+00:00",
-     "retention_pct": null,
-     "title": "Saint Sebastian: Courage That Strengthened Others",
-     "traits": {
-      "angle": "saint",
+      "angle": "church fathers",
       "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "08-14",
+      "length": "45-60s",
+      "slot": "14-20",
       "title_pattern": "name: claim",
       "voice": "eren"
      },
-     "video": "2026-12-18-short-1",
-     "views": 8
+     "video": "2026-12-19-short-3",
+     "views": 126
     },
     {
-     "hook": "Jesus warned that the light inside you can become darkness.",
-     "lift": null,
-     "published_at": "2026-12-17T21:00:21+00:00",
+     "hook": "What did Saint Philaret the Merciful give away?",
+     "lift": -0.773,
+     "published_at": "2026-12-19T15:00:16+00:00",
      "retention_pct": null,
-     "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
+     "title": "Saint Philaret the Merciful: The Gift of Everything",
      "traits": {
-      "angle": "philosophy",
-      "hook_style": "scripture line",
+      "angle": "saints",
+      "hook_style": "question",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-short-2",
+     "views": 137
+    },
+    {
+     "hook": "When you enter a room, which place do you choose?",
+     "lift": -0.471,
+     "published_at": "2026-12-19T23:00:13+00:00",
+     "retention_pct": null,
+     "title": "The Seat Christ Teaches Us to Choose",
+     "traits": {
+      "angle": "scripture",
+      "hook_style": "direct address",
       "length": "45-60s",
       "slot": "20-24",
-      "title_pattern": "name: claim"
+      "title_pattern": "statement",
+      "voice": "eren"
      },
-     "video": "2026-12-17-short-4",
-     "views": 597
+     "video": "2026-12-19-short-5",
+     "views": 318
     }
    ]
   },
@@ -1366,7 +1603,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 16,
+    "pending": 21,
     "ready": 15,
     "unavailable": 0
    },
@@ -1623,6 +1860,6 @@
  ],
  "mode": "shadow",
  "name": "Lost Sheep Vision",
- "updated": "2026-12-21T05:32:26+00:00",
- "version": "2026-12-21-e756c6c391"
+ "updated": "2026-12-22T05:24:48+00:00",
+ "version": "2026-12-22-ae5af07907"
 }

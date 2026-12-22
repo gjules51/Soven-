@@ -2,6 +2,53 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-21 (reviewed 05:24 UTC)
+
+**Tomorrow (2026-12-22): 5 posts (full volume).** Average over 2026-12-18..2026-12-20: 327 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** saint (434 views a post, 3 posts)
+- **Opening kinds:** story moment (430 views a post, 3 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-21 | 5 | 0 views / 5 posts | 618 views / 5 posts | - |
+| 2026-12-20 | 5 | 950 views / 5 posts | 525 views / 4 posts | - |
+| 2026-12-19 | 5 | 794 views / 5 posts | 686 views / 5 posts | - |
+| 2026-12-18 | 1 | 514 views / 1 posts | 123 views / 1 posts | - |
+| 2026-12-17 | 5 | 73 views / 5 posts | 542 views / 5 posts | - |
+| 2026-12-16 | 5 | 815 views / 5 posts | 652 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 115,651 views, median length 58s (most between 21-75s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #orthodox #alternativerock #wuzuh #letmelivemylife #saintasonia #aestheticlyrics
+
+Biggest:
+- 1,118,301 views, 21s: Saint Asonia - Let Me Live My Life | Aesthetic Lyrics | WhatsApp 4k Status | Trending songs #shorts (ᴡᴜ ᴢᴜʜ)
+- 487,273 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Aesthetic Lyrics | WhatsApp status | 4k Status #Shorts (ᴡᴜ ᴢᴜʜ)
+- 486,559 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Rock Song | Aesthetic | Trending Song | Lyrics #Shorts (ᴡᴜ ᴢᴜʜ)
+- 441,342 views, 36s: Orthodox Christian Morning Routine (Braden Seraphim Wuerch)
+- 333,411 views, 11s: Matei-Mina-Daian was baptized and born again for the Kingdom of Heaven. Glory to God! (Your humble brother in Christ, Father Christopher)
+
+
+Best:
+- 637 views: saint - "Sebastian’s body bristled with arrows; he was left for dead."
+- 350 views: church fathers - "Church officials sent Saint Symeon into exile."
+- 348 views: saint - "Why did Ignatius call himself the Godbearer?"
+
+Worst:
+- 304 views: saints - "A humble brick became part of Bishop Spyridon’s story."
+- 194 views: scripture - "When you enter a room, which place do you choose?"
+- 192 views: church fathers - "Mark of Ephesus first favored union at Florence."
+
 ## 2026-12-20 (reviewed 05:32 UTC)
 
 **Tomorrow (2026-12-21): 5 posts (full volume).** Average over 2026-12-17..2026-12-19: 241 views a post.

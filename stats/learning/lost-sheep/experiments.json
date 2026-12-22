@@ -19,10 +19,10 @@
    "instagram/buffer/2": {
     "arms": {
      "question": {
-      "assigned": 8,
-      "due": 5,
-      "median_views": 127,
-      "ready": 1
+      "assigned": 9,
+      "due": 6,
+      "median_views": 126.0,
+      "ready": 2
      },
      "scripture line": {
       "assigned": 5,
@@ -31,35 +31,35 @@
       "ready": 2
      },
      "story moment": {
-      "assigned": 10,
-      "due": 8,
-      "median_views": 120.5,
-      "ready": 4
+      "assigned": 12,
+      "due": 9,
+      "median_views": 123,
+      "ready": 5
      },
      "surprising fact": {
-      "assigned": 9,
-      "due": 6,
-      "median_views": 119.0,
-      "ready": 2
+      "assigned": 10,
+      "due": 8,
+      "median_views": 119.5,
+      "ready": 4
      }
     },
     "comparisons": {
      "question": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 5,
       "state": "insufficient_data"
      },
      "scripture line": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 5,
       "state": "insufficient_data"
      },
      "surprising fact": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 5,
       "state": "insufficient_data"
      }
     },
@@ -71,8 +71,8 @@
    "tiktok/buffer/2": {
     "arms": {
      "question": {
-      "assigned": 8,
-      "due": 5,
+      "assigned": 9,
+      "due": 6,
       "median_views": 179,
       "ready": 1
      },
@@ -83,14 +83,14 @@
       "ready": 2
      },
      "story moment": {
-      "assigned": 10,
-      "due": 8,
-      "median_views": 4,
-      "ready": 3
+      "assigned": 12,
+      "due": 9,
+      "median_views": 95.5,
+      "ready": 4
      },
      "surprising fact": {
-      "assigned": 9,
-      "due": 6,
+      "assigned": 10,
+      "due": 8,
       "median_views": 141.0,
       "ready": 2
      }
@@ -99,19 +99,19 @@
      "question": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "scripture line": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "surprising fact": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      }
     },
@@ -123,10 +123,10 @@
    "youtube/youtube_data/2": {
     "arms": {
      "question": {
-      "assigned": 7,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "assigned": 8,
+      "due": 5,
+      "median_views": 137,
+      "ready": 1
      },
      "scripture line": {
       "assigned": 5,
@@ -135,35 +135,35 @@
       "ready": 2
      },
      "story moment": {
-      "assigned": 9,
-      "due": 7,
-      "median_views": 745,
-      "ready": 3
+      "assigned": 11,
+      "due": 8,
+      "median_views": 435.5,
+      "ready": 4
      },
      "surprising fact": {
-      "assigned": 7,
-      "due": 4,
-      "median_views": null,
-      "ready": 0
+      "assigned": 8,
+      "due": 6,
+      "median_views": 750.5,
+      "ready": 2
      }
     },
     "comparisons": {
      "question": {
-      "n": 0,
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "scripture line": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      },
      "surprising fact": {
-      "n": 0,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
       "state": "insufficient_data"
      }
     },
