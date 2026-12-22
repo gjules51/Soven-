@@ -1,9 +1,124 @@
 {
- "updated": "2026-12-21T10:28:16.057580+00:00",
- "subscribers": 190,
+ "updated": "2026-12-22T10:14:55.385015+00:00",
+ "subscribers": 206,
  "watch_hours_365": null,
  "shorts_views_90": null,
  "videos": [
+  {
+   "id": "2026-12-22-short-1",
+   "date": "2026-12-22",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Greatmartyr Anastasia and Companions",
+   "hook_style": "surprising fact",
+   "title": "Locked Away, Anastasia Still Found a Way to Help",
+   "hook": "Anastasia dressed as a poor woman to visit prisoners at night.",
+   "seconds": 47.9,
+   "characters": 323,
+   "voice": "eren",
+   "youtube_id": "jpQjWezcknM",
+   "posts": {
+    "instagram": "6b2a4bf8b846f8e2d7881cbb",
+    "tiktok": "6b2a4bf83b9bf9dc7086113b"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-22-short-2",
+   "date": "2026-12-22",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Raphael of Brooklyn: a shepherd for scattered immigrants",
+   "hook_style": "question",
+   "title": "A Bishop Traveled Far to Serve Immigrant Christians",
+   "hook": "Who crossed America to serve scattered Orthodox Christians?",
+   "seconds": 63.7,
+   "characters": 379,
+   "voice": "eren",
+   "youtube_id": "bXX6OCdtfX4",
+   "posts": {
+    "instagram": "6b2a4c633b9bf9dc7086405a",
+    "tiktok": "6b2a4c643b9bf9dc70864077"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-22-short-3",
+   "date": "2026-12-22",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. John Chrysostom on the poor",
+   "hook_style": "story moment",
+   "title": "When You Feed the Hungry, You Serve Christ",
+   "hook": "The King pointed to the hungry, and the righteous were astonished.",
+   "seconds": 57.5,
+   "characters": 354,
+   "voice": "eren",
+   "youtube_id": "OG3wsKMVVhc",
+   "posts": {
+    "instagram": "6b2a4cc74bb42e32915a1218",
+    "tiktok": "6b2a4cc8b846f8e2d7888f23"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-22-short-4",
+   "date": "2026-12-22",
+   "hour": "21",
+   "angle": "scripture",
+   "subject": "Greatmartyr Anastasia and Companions",
+   "hook_style": "surprising fact",
+   "title": "When Guilt Weighs on You, Come to Christ",
+   "hook": "The old offerings could not perfect the worshipper’s conscience.",
+   "seconds": 47.9,
+   "characters": 319,
+   "voice": "eren",
+   "youtube_id": "PPDjJPWKOZk",
+   "posts": {
+    "instagram": "6b2a4d2a3e9c41d7d177d7af",
+    "tiktok": "6b2a4d2acb80b04a388291c4"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-22-short-5",
+   "date": "2026-12-22",
+   "hour": "23",
+   "angle": "scripture study",
+   "subject": "The workers hired at the eleventh hour",
+   "hook_style": "direct address",
+   "title": "The Last Workers Got the Same Pay—Here’s Why",
+   "hook": "Before you call it unfair, notice who was still waiting.",
+   "seconds": 53.6,
+   "characters": 322,
+   "voice": "eren",
+   "youtube_id": "GMuk7lls00A",
+   "posts": {
+    "instagram": "6b2a4d9ec56f2ecd8fcf2746",
+    "tiktok": "6b2a4d9ecb80b04a3882ad2c"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-21-short-1",
    "date": "2026-12-21",
@@ -21,9 +136,9 @@
     "instagram": "6b28fd722e8f3e01e01576f0",
     "tiktok": "6b28fd72e7cca698b2133efe"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 128,
+   "likes": 26,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -44,9 +159,9 @@
     "instagram": "6b28fde985f7f806491d696a",
     "tiktok": "6b28fde9e7cca698b2137482"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 79,
+   "likes": 16,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -67,9 +182,9 @@
     "instagram": "6b28fe5785f7f806491d9831",
     "tiktok": "6b28fe58d1bdf9ff23b753cd"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 61,
+   "likes": 17,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -90,9 +205,9 @@
     "instagram": "6b28fec6d1bdf9ff23b76e44",
     "tiktok": "6b28fec7dc1c6b86f05ceda7"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 328,
+   "likes": 70,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -113,9 +228,9 @@
     "instagram": "6b28ff3e85f7f806491dce8a",
     "tiktok": "6b28ff3fadb0cbcf98e9a1c4"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 590,
+   "likes": 34,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -136,8 +251,8 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 97,
-   "likes": 17,
+   "views": 116,
+   "likes": 18,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -159,8 +274,8 @@
     "instagram": "6b27a604544619e160fab9fb",
     "tiktok": "6b27a604c7a6e541bd26f219"
    },
-   "views": 101,
-   "likes": 18,
+   "views": 136,
+   "likes": 22,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -182,8 +297,8 @@
     "instagram": "6b27a670c7a6e541bd270bcb",
     "tiktok": "6b27a671cdca2b4c2a75bfdc"
    },
-   "views": 117,
-   "likes": 11,
+   "views": 145,
+   "likes": 15,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -205,8 +320,8 @@
     "instagram": "6b27a6e1cdca2b4c2a75f9db",
     "tiktok": "6b27a6e2ba690c34a136f9c9"
    },
-   "views": 80,
-   "likes": 12,
+   "views": 147,
+   "likes": 20,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -228,8 +343,8 @@
     "instagram": "6b27a755544619e160fb55af",
     "tiktok": "6b27a755544619e160fb55b0"
    },
-   "views": 216,
-   "likes": 10,
+   "views": 249,
+   "likes": 14,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -245,7 +360,7 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": 1,
+   "views": 2,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -268,7 +383,7 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": 602,
+   "views": 606,
    "likes": 125,
    "comments": 2,
    "watch_hours": null,
@@ -337,8 +452,8 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 892,
-   "likes": 86,
+   "views": 895,
+   "likes": 87,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -360,7 +475,7 @@
     "instagram": "6b2656594d1fecd24aa06250",
     "tiktok": "6b26565aa35e6e409db6ce4d"
    },
-   "views": 314,
+   "views": 318,
    "likes": 44,
    "comments": 0,
    "watch_hours": null,
@@ -426,7 +541,7 @@
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
    "views": 1101,
-   "likes": 56,
+   "likes": 58,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -446,7 +561,7 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 757,
+   "views": 761,
    "likes": 52,
    "comments": 0,
    "watch_hours": null,
@@ -467,8 +582,8 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 602,
-   "likes": 24,
+   "views": 607,
+   "likes": 26,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -509,7 +624,7 @@
     "instagram": "6b1a873d30ad9d1a7dd82e7a",
     "tiktok": "6b1a873d10efe9353f1aad9c"
    },
-   "views": 95,
+   "views": 97,
    "likes": 5,
    "comments": 0,
    "watch_hours": null,
@@ -551,7 +666,7 @@
     "instagram": "6b1a889ee894d1ceb36e7e2c",
     "tiktok": "6b1a889e82ad3202d45a56c7"
    },
-   "views": 306,
+   "views": 307,
    "likes": 15,
    "comments": 0,
    "watch_hours": null,
@@ -719,7 +834,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 73,
+   "views": 78,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
@@ -803,7 +918,7 @@
     "instagram": "6b17df868962363c25ffc568",
     "tiktok": "6b17df861c781cfeae6dbbff"
    },
-   "views": 31,
+   "views": 32,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
@@ -866,7 +981,7 @@
     "instagram": "6b168f56c2a31e4259a28d29",
     "tiktok": "6b168f564d9287d7b74cec40"
    },
-   "views": 24,
+   "views": 27,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
