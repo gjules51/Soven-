@@ -1,9 +1,141 @@
 {
- "updated": "2026-12-22T10:14:55.385015+00:00",
- "subscribers": 206,
+ "updated": "2026-12-23T10:31:54.901963+00:00",
+ "subscribers": 227,
  "watch_hours_365": null,
  "shorts_views_90": null,
  "videos": [
+  {
+   "id": "2026-12-23-short-1",
+   "date": "2026-12-23",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Holy Ten Martyrs of Crete",
+   "hook_style": "question",
+   "title": "The Bishop Whose Wounded Hands Bore Witness",
+   "hook": "Why did an emperor kneel before a scarred bishop?",
+   "seconds": 61.1,
+   "characters": 370,
+   "voice": "eren",
+   "youtube_id": "L6AqS5leXoY",
+   "posts": {
+    "instagram": "6b2b9dd117fd51e0afced95a",
+    "tiktok": "6b2b9dd2b205fc5c2e360171"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-23-short-2",
+   "date": "2026-12-23",
+   "hour": "15",
+   "angle": "church fathers",
+   "subject": "St. Basil the Great and the first hospital",
+   "hook_style": "story moment",
+   "title": "When the Poor Needed Care, Basil Founded the Basileias",
+   "hook": "Basil was founding a place of care for the poor.",
+   "seconds": 49.0,
+   "characters": 296,
+   "voice": "eren",
+   "youtube_id": "mu8aICwioas",
+   "posts": {
+    "instagram": "6b2b9ea2f246ed45ed0f2a08",
+    "tiktok": "6b2b9ea217fd51e0afcf2dc6"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-23-short-3",
+   "date": "2026-12-23",
+   "hour": "18",
+   "angle": "practice",
+   "subject": "Holy Ten Martyrs of Crete; Our Venerable Father Paul, Archbishop of Neocaesarea (4th c.); Our Holy Father Nahum of Ochrid, Wonderworker and Enlightener of the Slavs (ca. 900)",
+   "hook_style": "surprising fact",
+   "title": "Thirty Days on Crete: Remembering the Ten Martyrs",
+   "hook": "Ten Christians endured thirty days of torment on Crete.",
+   "seconds": 51.6,
+   "characters": 308,
+   "voice": "eren",
+   "youtube_id": "yVc5td6z-0Y",
+   "posts": {
+    "instagram": "6b2b9f19b205fc5c2e366c9f",
+    "tiktok": "6b2b9f1997ccd0c07ee9416e"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-23-short-4",
+   "date": "2026-12-23",
+   "hour": "21",
+   "angle": "church fathers",
+   "subject": "St. Athanasius: why God became man",
+   "hook_style": "question",
+   "title": "Why the Creator Came Near to Us",
+   "hook": "Why would the Creator take on our human life?",
+   "seconds": 51.9,
+   "characters": 300,
+   "voice": "eren",
+   "youtube_id": "V3Tu0I8bkPc",
+   "posts": {
+    "instagram": "6b2b9feef246ed45ed0f8983",
+    "tiktok": "6b2b9feff246ed45ed0f8992"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-23-short-5",
+   "date": "2026-12-23",
+   "hour": "23",
+   "angle": "saints",
+   "subject": "St. Melania the Younger: A Reluctant Bride at 14, Then the Richest Woman in Rome Gave It All Away",
+   "hook_style": "scripture line",
+   "title": "Married at 14, Melania Gave Rome’s Wealth Away",
+   "hook": "Who then can be saved?",
+   "seconds": 58.6,
+   "characters": 348,
+   "voice": "eren",
+   "youtube_id": "Pnrkns0x07A",
+   "posts": {
+    "instagram": "6b2ba071f246ed45ed0fca64",
+    "tiktok": "6b2ba07197ccd0c07eea10d5"
+   },
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-23-long",
+   "date": "2026-12-23",
+   "kind": "life",
+   "title": "Saint Paul of Neocaesarea: The Bishop Who Bore His Wounds",
+   "youtube_id": "0kf9On-cLWY",
+   "characters": 2808,
+   "voice": "eren",
+   "thumbnail": true,
+   "playlist": "",
+   "format": "long",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-22-short-1",
    "date": "2026-12-22",
@@ -21,9 +153,9 @@
     "instagram": "6b2a4bf8b846f8e2d7881cbb",
     "tiktok": "6b2a4bf83b9bf9dc7086113b"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 647,
+   "likes": 97,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -44,9 +176,9 @@
     "instagram": "6b2a4c633b9bf9dc7086405a",
     "tiktok": "6b2a4c643b9bf9dc70864077"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 277,
+   "likes": 44,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -67,9 +199,9 @@
     "instagram": "6b2a4cc74bb42e32915a1218",
     "tiktok": "6b2a4cc8b846f8e2d7888f23"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 398,
+   "likes": 47,
+   "comments": 1,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -90,9 +222,9 @@
     "instagram": "6b2a4d2a3e9c41d7d177d7af",
     "tiktok": "6b2a4d2acb80b04a388291c4"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 227,
+   "likes": 25,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -113,9 +245,9 @@
     "instagram": "6b2a4d9ec56f2ecd8fcf2746",
     "tiktok": "6b2a4d9ecb80b04a3882ad2c"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 364,
+   "likes": 58,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -136,7 +268,7 @@
     "instagram": "6b28fd722e8f3e01e01576f0",
     "tiktok": "6b28fd72e7cca698b2133efe"
    },
-   "views": 128,
+   "views": 136,
    "likes": 26,
    "comments": 0,
    "watch_hours": null,
@@ -159,8 +291,8 @@
     "instagram": "6b28fde985f7f806491d696a",
     "tiktok": "6b28fde9e7cca698b2137482"
    },
-   "views": 79,
-   "likes": 16,
+   "views": 91,
+   "likes": 18,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -182,8 +314,8 @@
     "instagram": "6b28fe5785f7f806491d9831",
     "tiktok": "6b28fe58d1bdf9ff23b753cd"
    },
-   "views": 61,
-   "likes": 17,
+   "views": 105,
+   "likes": 22,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -205,8 +337,8 @@
     "instagram": "6b28fec6d1bdf9ff23b76e44",
     "tiktok": "6b28fec7dc1c6b86f05ceda7"
    },
-   "views": 328,
-   "likes": 70,
+   "views": 524,
+   "likes": 120,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -228,8 +360,8 @@
     "instagram": "6b28ff3e85f7f806491dce8a",
     "tiktok": "6b28ff3fadb0cbcf98e9a1c4"
    },
-   "views": 590,
-   "likes": 34,
+   "views": 630,
+   "likes": 48,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -251,7 +383,7 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 116,
+   "views": 119,
    "likes": 18,
    "comments": 0,
    "watch_hours": null,
@@ -274,7 +406,7 @@
     "instagram": "6b27a604544619e160fab9fb",
     "tiktok": "6b27a604c7a6e541bd26f219"
    },
-   "views": 136,
+   "views": 141,
    "likes": 22,
    "comments": 0,
    "watch_hours": null,
@@ -297,7 +429,7 @@
     "instagram": "6b27a670c7a6e541bd270bcb",
     "tiktok": "6b27a671cdca2b4c2a75bfdc"
    },
-   "views": 145,
+   "views": 152,
    "likes": 15,
    "comments": 0,
    "watch_hours": null,
@@ -320,8 +452,8 @@
     "instagram": "6b27a6e1cdca2b4c2a75f9db",
     "tiktok": "6b27a6e2ba690c34a136f9c9"
    },
-   "views": 147,
-   "likes": 20,
+   "views": 162,
+   "likes": 21,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -343,7 +475,7 @@
     "instagram": "6b27a755544619e160fb55af",
     "tiktok": "6b27a755544619e160fb55b0"
    },
-   "views": 249,
+   "views": 251,
    "likes": 14,
    "comments": 1,
    "watch_hours": null,
@@ -383,8 +515,8 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": 606,
-   "likes": 125,
+   "views": 608,
+   "likes": 128,
    "comments": 2,
    "watch_hours": null,
    "avg_percent": null
@@ -452,8 +584,8 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 895,
-   "likes": 87,
+   "views": 905,
+   "likes": 91,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -475,7 +607,7 @@
     "instagram": "6b2656594d1fecd24aa06250",
     "tiktok": "6b26565aa35e6e409db6ce4d"
    },
-   "views": 318,
+   "views": 316,
    "likes": 44,
    "comments": 0,
    "watch_hours": null,
@@ -498,7 +630,7 @@
     "instagram": "6b2504efd38ef6b539309533",
     "tiktok": "6b2504f0528dc8e768446465"
    },
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -519,7 +651,7 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1021,
+   "views": 1023,
    "likes": 59,
    "comments": 1,
    "watch_hours": null,
@@ -540,7 +672,7 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1101,
+   "views": 1107,
    "likes": 58,
    "comments": 0,
    "watch_hours": null,
@@ -708,7 +840,7 @@
     "instagram": "6b1a89fee56097bf2e2a6d94",
     "tiktok": "6b1a89ff188e09a40a217fa8"
    },
-   "views": 1092,
+   "views": 1094,
    "likes": 27,
    "comments": 0,
    "watch_hours": null,
@@ -834,7 +966,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 78,
+   "views": 79,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,
@@ -981,7 +1113,7 @@
     "instagram": "6b168f56c2a31e4259a28d29",
     "tiktok": "6b168f564d9287d7b74cec40"
    },
-   "views": 27,
+   "views": 29,
    "likes": 4,
    "comments": 0,
    "watch_hours": null,

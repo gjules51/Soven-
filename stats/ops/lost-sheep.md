@@ -2,8 +2,13 @@
 
 Each run of this channel's agents, newest first. Written by the operator (soven/studio).
 
+## Needs attention (latest run)
+
+- YouTube login can only upload: run Connect YouTube again to allow playlists, thumbnails and watch-time stats.
+
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-23 10:05 | post | 5 / 0 | 5 | 5 | 2 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-22 10:04 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-21 10:16 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-20 09:51 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
@@ -18,9 +23,5 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Recent problems
 
-- 2026-12-18 rejected st-philaret-the-merciful-gives-away-ever-2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
-- 2026-12-18 rejected st-symeon-the-new-theologian-exiled-by-c-2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
-- 2026-12-18 rejected jacob-wrestles-with-god-2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
-- 2026-12-18 rejected scripture-2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
-- 2026-12-18 rejected st-mark-of-ephesus-the-only-bishop-who-r-2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
-- 2026-12-18 rejected st-spyridon-the-shepherd-bishop-and-the--2026-12-18: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
+- 2026-12-23 rejected st-vladimir-of-kyiv-a-pagan-prince-with--2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
+- 2026-12-23 rejected st-john-of-damascus-if-god-knows-your-fu-2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
