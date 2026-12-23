@@ -382,6 +382,23 @@
      "views": 161
     },
     {
+     "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
+     "lift": 0.429,
+     "published_at": "2026-12-19T22:02:36+00:00",
+     "retention_pct": 5.7,
+     "title": "Helvidius Priscus: Refusing to Recognize Vespasian",
+     "traits": {
+      "angle": "stoic",
+      "hook_style": "surprising fact",
+      "length": "60s+",
+      "slot": "20-24",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-ak-short-5",
+     "views": 104
+    },
+    {
      "hook": "Marcus Aurelius wrote his private notes in Greek.",
      "lift": 0.243,
      "published_at": "2026-12-18T22:03:16+00:00",
@@ -397,71 +414,65 @@
      },
      "video": "2026-12-18-ak-short-5",
      "views": 86
-    },
-    {
-     "hook": "What did Spinoza do after his community cast him out?",
-     "lift": -0.028,
-     "published_at": "2026-12-19T11:08:36+00:00",
-     "retention_pct": 7.1,
-     "title": "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity",
-     "traits": {
-      "angle": "thinker",
-      "hook_style": "question",
-      "length": "60s+",
-      "slot": "08-14",
-      "title_pattern": "name: claim",
-      "voice": "eren"
-     },
-     "video": "2026-12-19-ak-short-1",
-     "views": 68
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 0,
-    "pending": 3,
-    "ready": 12,
+    "pending": 0,
+    "ready": 15,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 10.9,
-   "median_views": 71,
+   "median_retention_pct": 10.1,
+   "median_views": 74,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "discipline": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-3"
+       "2026-12-18-ak-short-3",
+       "2026-12-19-ak-short-3"
+      ]
+     },
+     "idea": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 8,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-ak-short-4"
       ]
      },
      "ruler": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-4"
       ]
      },
      "stoic": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      },
      "story": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
@@ -471,7 +482,7 @@
      "thinker": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-ak-short-1"
@@ -480,57 +491,64 @@
     },
     "hook_style": {
      "question": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
-       "2026-12-19-ak-short-1"
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-3"
       ]
      },
      "quote first": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
-      "state": "insufficient_data",
-      "videos": [
-       "2026-12-18-ak-short-2",
-       "2026-12-18-ak-short-4",
-       "2026-12-19-ak-short-2"
-      ]
-     },
-     "surprising fact": {
-      "n": 1,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
       "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-2",
+       "2026-12-18-ak-short-4",
+       "2026-12-19-ak-short-2",
+       "2026-12-19-ak-short-4"
+      ]
+     },
+     "surprising fact": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 7,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 3,
+      "n": 5,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
+      "retention_points": -0.9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
        "2026-12-18-ak-short-4",
-       "2026-12-19-ak-short-2"
+       "2026-12-19-ak-short-2",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4"
       ]
      },
      "60s+": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
        "2026-12-18-ak-short-5",
-       "2026-12-19-ak-short-1"
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
@@ -538,7 +556,7 @@
      "08-14": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
@@ -547,40 +565,47 @@
       ]
      },
      "14-20": {
-      "n": 2,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
-      "state": "insufficient_data",
-      "videos": [
-       "2026-12-18-ak-short-3",
-       "2026-12-18-ak-short-4"
-      ]
-     },
-     "20-24": {
-      "n": 1,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
       "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-3",
+       "2026-12-18-ak-short-4",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4"
+      ]
+     },
+     "20-24": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 7,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 2,
+      "n": 5,
       "reason": "needs 5+ videos on each side",
       "rest_n": 4,
+      "retention_points": -0.9,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
-       "2026-12-19-ak-short-1"
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4",
+       "2026-12-19-ak-short-5"
       ]
      },
      "statement": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
@@ -1043,6 +1068,6 @@
  ],
  "mode": "shadow",
  "name": "YourDailyMindEater",
- "updated": "2026-12-22T05:24:48+00:00",
- "version": "2026-12-22-96beddcf8e"
+ "updated": "2026-12-23T05:24:35+00:00",
+ "version": "2026-12-23-fe1beb34b9"
 }

@@ -2,6 +2,50 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-22 (reviewed 05:24 UTC)
+
+**Tomorrow (2026-12-23): 5 posts (full volume).** Average over 2026-12-19..2026-12-21: 115 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** story (164 views a post, 1 post)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 494 views / 5 posts | 83 views / 4 posts | - |
+| 2026-12-18 | 5 | 331 views / 5 posts | 27 views / 5 posts | - |
+| 2026-12-17 | 5 | 390 views / 5 posts | 109 views / 5 posts | - |
+| 2026-12-16 | 5 | - | 31 views / 5 posts | 4 views / 1 posts |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 3,926,368 views, median length 39s (most between 36-46s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #mindset #motivation #discipline #consistency #inspiration #foryou
+
+Biggest:
+- 62,652,346 views, 43s: Don't Follow the Crowd (Simply Animated)
+- 18,218,106 views, 19s: Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit (RKBX- EDITZ)
+- 15,731,935 views, 37s: Discipline VS Motivation VS Obsession: Who Digs Out Of The Polar Bear Cave First 🐻‍❄️ #discipline (ThoughtTheory)
+- 11,062,684 views, 36s: Motivation vs Discipline vs Obsession: Who Digs Out Of The Bear Cave First 🐻 #motivation #discipline (The Mind Race)
+- 9,330,600 views, 40s: When Discipline Becomes Obsession (Simply Animated)
+
+
+Best:
+- 164 views: story - "I am not terrified by death."
+- 119 views: discipline - "Why did Demosthenes shave half his head?"
+- 114 views: stoic - "Helvidius refused to recognize Vespasian as emperor in his edicts."
+
+Worst:
+- 114 views: stoic - "Helvidius refused to recognize Vespasian as emperor in his edicts."
+- 95 views: thinker - "What did Spinoza do after his community cast him out?"
+- 85 views: idea - "Here the ways of men part:"
+
 ## 2026-12-21 (reviewed 05:24 UTC)
 
 **Tomorrow (2026-12-22): 5 posts (full volume).** Average over 2026-12-18..2026-12-20: 93 views a post.

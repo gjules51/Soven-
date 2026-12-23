@@ -79,14 +79,14 @@
      "question": {
       "assigned": 7,
       "due": 7,
-      "median_views": 66.0,
-      "ready": 6
+      "median_views": 68,
+      "ready": 7
      },
      "quote first": {
       "assigned": 5,
       "due": 5,
-      "median_views": 83.0,
-      "ready": 4
+      "median_views": 83,
+      "ready": 5
      },
      "story moment": {
       "assigned": 1,
@@ -99,19 +99,23 @@
      "bold truth": {
       "n": 0,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 7,
       "state": "insufficient_data"
      },
      "quote first": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data"
+      "lift": 0.217,
+      "lift_without_extreme": 0.111,
+      "n": 5,
+      "p": 0.1939,
+      "rest_n": 7,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference"
      },
      "story moment": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 7,
       "state": "insufficient_data"
      }
     },

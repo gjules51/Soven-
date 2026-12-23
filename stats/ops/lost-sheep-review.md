@@ -2,6 +2,52 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-22 (reviewed 05:24 UTC)
+
+**Tomorrow (2026-12-23): 5 posts (full volume).** Average over 2026-12-19..2026-12-21: 292 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-22 | 5 | 0 views / 5 posts | 659 views / 5 posts | - |
+| 2026-12-21 | 5 | 758 views / 5 posts | 648 views / 5 posts | - |
+| 2026-12-20 | 5 | 961 views / 5 posts | 525 views / 4 posts | - |
+| 2026-12-19 | 5 | 795 views / 5 posts | 686 views / 5 posts | - |
+| 2026-12-18 | 1 | 516 views / 1 posts | 123 views / 1 posts | - |
+| 2026-12-17 | 5 | 76 views / 5 posts | 542 views / 5 posts | - |
+| 2026-12-16 | 5 | 820 views / 5 posts | 652 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 138,457 views, median length 44s (most between 21-64s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #emotionalrock #aestheticlyrics #rockmusic #saintasonia #powerfullyrics #wuzuh
+
+Biggest:
+- 1,201,298 views, 21s: Saint Asonia - Let Me Live My Life | Aesthetic Lyrics | WhatsApp 4k Status | Trending songs #shorts (ᴡᴜ ᴢᴜʜ)
+- 840,834 views, 21s: "Let Me Live My Life”(Translated)(Lyrics)Najwa Farouk . (Asthetic_Lyrics)
+- 539,665 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Aesthetic Lyrics | WhatsApp status | 4k Status #Shorts (ᴡᴜ ᴢᴜʜ)
+- 508,734 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Rock Song | Aesthetic | Trending Song | Lyrics #Shorts (ᴡᴜ ᴢᴜʜ)
+- 337,904 views, 11s: Matei-Mina-Daian was baptized and born again for the Kingdom of Heaven. Glory to God! (Your humble brother in Christ, Father Christopher)
+
+
+Best:
+- 350 views: church fathers - "Church officials sent Saint Symeon into exile."
+- 349 views: saint - "Why did Ignatius call himself the Godbearer?"
+- 323 views: practice - "Why does Matthew trace Christ’s family line before the Nativity?"
+
+Worst:
+- 249 views: reflection - "When you see their name, the hurt can return."
+- 194 views: scripture - "When you enter a room, which place do you choose?"
+- 193 views: church fathers - "Mark of Ephesus first favored union at Florence."
+
 ## 2026-12-21 (reviewed 05:24 UTC)
 
 **Tomorrow (2026-12-22): 5 posts (full volume).** Average over 2026-12-18..2026-12-20: 327 views a post.
