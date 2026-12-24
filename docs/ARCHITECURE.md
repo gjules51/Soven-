@@ -61,6 +61,10 @@ Content Operations is the first department running on its own:
 the AgentRegistry as `<channel>.<role>`, and an operator that runs them,
 recovers from failures and keeps an operations journal (`stats/ops/`).
 
+Business Operations has its first module: `soven/commerce/` (GREY EVERSTEAD).
+Phase 1, the foundation, is built; nothing external is connected. See
+`docs/commerce/ARCHITECTURE.md`.
+
 ### Layer 6 — Memory and Data
 Stores approved information, project history, configurations, and operational records.
 

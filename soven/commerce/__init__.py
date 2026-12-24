@@ -1,0 +1,22 @@
+"""
+SOVEN Commerce: the operating system for GREY EVERSTEAD.
+
+Phase 1 is the foundation every later part stands on:
+
+    config.py      settings from environment variables, checked at startup
+    redaction.py   keeps credentials and customer details out of logs and records
+    logs.py        SOVEN's logger, with redaction
+    database.py    SQLite, migrations, transactions (schema.py holds the tables)
+    audit.py       append-only, hash-chained record of every important action
+    approvals.py   the human approval gate: single use, bound to one exact action
+    jobs.py        background jobs: retries, duplicate protection, schedules
+    states.py      which order and job states may follow which
+    store.py       products, suppliers, offers, orders, fulfillments, stock, money
+    manager.py     the Commerce Manager, which ties them together
+
+    python -m soven.commerce status
+
+Nothing here contacts Shopify, a supplier or any other service yet. It is
+separate from the video system (soven/studio, content, learning): neither
+imports the other. Design and decisions: docs/commerce/ARCHITECTURE.md.
+"""

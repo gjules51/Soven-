@@ -152,3 +152,19 @@ Add `CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
 `CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
 [docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and every video
 goes straight to YouTube.
+
+## Commerce — GREY EVERSTEAD
+
+`soven/commerce/` is the foundation of a Shopify-first commerce operation:
+a database, background jobs, an audit trail and an approval gate that only the
+owner can pass. It is separate from the video system. **Nothing is connected
+yet**: no Shopify, no supplier, no spending.
+
+    python -m soven.commerce status
+    python -m soven.commerce approvals        # what is waiting for you
+    python -m soven.commerce approve <id>     # asks you to confirm
+    python -m soven.commerce run-due          # scheduled and queued jobs
+    python -m soven.commerce audit
+
+Kill switch: `COMMERCE_PAUSED=1`. Design, decisions and phases:
+[docs/commerce/ARCHITECTURE.md](docs/commerce/ARCHITECTURE.md).
