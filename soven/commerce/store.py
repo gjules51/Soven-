@@ -245,7 +245,9 @@ class CommerceStore:
             new = c.execute(
                 "INSERT INTO fulfillments (order_id, supplier_id, approval_id, idempotency_key, "
                 "cost_cents, currency, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)",
-                (order_id, supplier_id, approval_id, f"order-{order_id}-supplier-{supplier_id}",
+                (order_id, supplier_id, approval_id,
+                 # The shop's own order id: local ids can repeat after a restore.
+                 f"{order['channel']}-{order['external_id']}-{supplier_id}",
                  cost_cents, self.config.currency, now, now)).lastrowid
             self.audit.record(actor, "fulfillment.create", "order", order_id, fulfillment_id=new,
                               supplier_id=supplier_id, cost_cents=cost_cents)
@@ -259,7 +261,9 @@ class CommerceStore:
     def _fulfillment_action(order, supplier, cost_cents) -> dict:
         return {"action": gate.PLACE_SUPPLIER_ORDER, "entity_type": "order",
                 "entity_id": order["id"], "amount_cents": check_cents(cost_cents, "cost"),
-                "payload": {"supplier_id": supplier["id"],
+                "payload": {"order": f"{order['channel']}:{order['external_id']}",
+                            "supplier_id": supplier["id"], "supplier": supplier["name"],
+                            "adapter": supplier["adapter"],
                             "items": [[i["sku"], i["quantity"]] for i in order["items"]]}}
 
     # ---------- money ----------

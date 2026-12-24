@@ -27,7 +27,7 @@ def test_every_action_the_owner_listed_is_gated():
 
 def test_approve_then_use_once(manager):
     request = ask(manager)
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     used = manager.approvals.consume(request["id"], used_by="agent:store", **PRICE)
     assert used["status"] == "used"
     with pytest.raises(ApprovalError):
@@ -39,7 +39,7 @@ def test_approve_then_use_once(manager):
 def test_unapproved_is_refused(manager, decision):
     request = ask(manager)
     if decision:
-        manager.approvals.reject(request["id"], "owner")
+        manager.approvals.reject(request["id"], manager.owner)
     with pytest.raises(PermissionError):
         manager.approvals.consume(request["id"], used_by="agent:store", **PRICE)
 
@@ -49,13 +49,13 @@ def test_unapproved_is_refused(manager, decision):
     {"action": gate.PUBLISH_PRODUCT}, {"amount_cents": 5}])
 def test_approval_covers_only_that_exact_action(manager, changes):
     request = ask(manager)
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     with pytest.raises(ApprovalError):
         manager.approvals.consume(request["id"], used_by="agent:store", **{**PRICE, **changes})
     assert manager.approvals.get(request["id"])["status"] == "approved"
 
 
-@pytest.mark.parametrize("actor", ["agent:store", "system", "", "Owner"])
+@pytest.mark.parametrize("actor", ["agent:store", "system", "", "Owner", "owner"])
 def test_only_the_owner_decides(manager, actor):
     request = ask(manager)
     with pytest.raises(ApprovalError):
@@ -67,7 +67,7 @@ def test_only_the_owner_decides(manager, actor):
 def test_requests_and_approvals_expire(manager, clock, approve_first):
     request = ask(manager)
     if approve_first:
-        manager.approvals.approve(request["id"], "owner")
+        manager.approvals.approve(request["id"], manager.owner)
     clock.forward(hours=73)
     with pytest.raises(ApprovalError):
         manager.approvals.consume(request["id"], used_by="agent:store", **PRICE)
@@ -83,9 +83,9 @@ def test_asking_twice_makes_one_request(manager):
 
 def test_a_decision_is_final(manager):
     request = ask(manager)
-    manager.approvals.reject(request["id"], "owner")
+    manager.approvals.reject(request["id"], manager.owner)
     with pytest.raises(ApprovalError):
-        manager.approvals.approve(request["id"], "owner")
+        manager.approvals.approve(request["id"], manager.owner)
 
 
 def test_money_needs_an_amount_within_the_limit(manager):
@@ -104,7 +104,7 @@ def test_requests_cannot_hold_customer_details(manager):
 
 def test_pause_blocks_approved_actions(manager, make_manager):
     request = ask(manager)
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     paused = make_manager(paused=True)
     with pytest.raises(ApprovalError):
         paused.approvals.consume(request["id"], used_by="agent:store", **PRICE)
@@ -128,7 +128,7 @@ def test_supplier_order_needs_approval(manager, ready_order):
 def test_supplier_order_is_created_once(manager, ready_order):
     order, supplier = ready_order
     request = manager.store.request_fulfillment(order, supplier, 1500, "agent:orders")
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     args = (order, supplier, 1500, request["id"], "agent:orders")
     first, created = manager.store.create_fulfillment(*args)
     again, repeated = manager.store.create_fulfillment(*args)
@@ -142,7 +142,7 @@ def test_supplier_order_is_created_once(manager, ready_order):
 def test_a_higher_cost_needs_a_new_approval(manager, ready_order):
     order, supplier = ready_order
     request = manager.store.request_fulfillment(order, supplier, 1500, "agent:orders")
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     with pytest.raises(ApprovalError):
         manager.store.create_fulfillment(order, supplier, 1600, request["id"], "agent:orders")
 
@@ -150,7 +150,7 @@ def test_a_higher_cost_needs_a_new_approval(manager, ready_order):
 def test_a_crash_gives_the_approval_back(manager, ready_order, monkeypatch):
     order, supplier = ready_order
     request = manager.store.request_fulfillment(order, supplier, 1500, "agent:orders")
-    manager.approvals.approve(request["id"], "owner")
+    manager.approvals.approve(request["id"], manager.owner)
     record = manager.audit.record
 
     def crash(actor, action, *args, **details):

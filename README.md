@@ -160,11 +160,14 @@ a database, background jobs, an audit trail and an approval gate that only the
 owner can pass. It is separate from the video system. **Nothing is connected
 yet**: no Shopify, no supplier, no spending.
 
+    pip install -r requirements.txt -r requirements-commerce.txt
+    python -m soven.commerce setup-owner      # once: your approval passphrase
     python -m soven.commerce status
     python -m soven.commerce approvals        # what is waiting for you
-    python -m soven.commerce approve <id>     # asks you to confirm
+    python -m soven.commerce approve <id>     # asks for your passphrase
     python -m soven.commerce run-due          # scheduled and queued jobs
     python -m soven.commerce audit
 
-Kill switch: `COMMERCE_PAUSED=1`. Design, decisions and phases:
+Kill switch: `python -m soven.commerce pause`. Security and encrypted backups:
+[docs/commerce/SECURITY.md](docs/commerce/SECURITY.md). Design, decisions and phases:
 [docs/commerce/ARCHITECTURE.md](docs/commerce/ARCHITECTURE.md).

@@ -9,6 +9,7 @@ import pytest
 from soven.agent_orchestrator import AgentOrchestrator
 from soven.commerce import __main__ as cli
 from soven.commerce.errors import SensitiveData
+from soven.commerce.keys import create_owner_key
 from soven.commerce.jobs import PermanentError
 from soven.tool_audit_log import ToolAuditLog
 from soven.tool_registry import ToolRegistry
@@ -181,11 +182,21 @@ def test_attaches_to_soven_without_approval_powers(manager, tmp_path):
 
 # ---------- command line ----------
 
+@pytest.fixture(scope="module")
+def owner_key(tmp_path_factory):
+    path = tmp_path_factory.mktemp("keys") / "owner.age"
+    return path, create_owner_key(path, "correct horse battery")
+
+
 @pytest.fixture
-def run_cli(monkeypatch, tmp_path):
+def run_cli(monkeypatch, tmp_path, owner_key):
     monkeypatch.setenv("COMMERCE_MODE", "mock")
     monkeypatch.setenv("COMMERCE_PAUSED", "0")
     monkeypatch.setenv("COMMERCE_DB_PATH", str(tmp_path / "cli.db"))
+    monkeypatch.setenv("COMMERCE_OWNER_KEY_FILE", str(owner_key[0]))
+    monkeypatch.setenv("COMMERCE_OWNER_PUBLIC_KEY", owner_key[1])
+    monkeypatch.delenv("COMMERCE_BACKUP_DIR", raising=False)
+    monkeypatch.delenv("COMMERCE_BACKUP_PUBLIC_KEY", raising=False)
     return lambda *args: cli.main(list(args))
 
 
@@ -214,6 +225,10 @@ def test_cli_approval_needs_the_id_typed(run_cli, monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "yes")
     assert run_cli("approve", request) == 1
     monkeypatch.setattr("builtins.input", lambda _: request)
+    typed = ["wrong passphrase", "correct horse battery"]
+    monkeypatch.setattr("getpass.getpass", lambda _: typed.pop(0))
+    assert run_cli("approve", request) == 2
+    assert manager.approvals.get(request)["status"] == "pending"
     assert run_cli("approve", request) == 0
     assert manager.approvals.get(request)["status"] == "approved"
 

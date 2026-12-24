@@ -11,3 +11,20 @@ data/
 logs/
 client_secret*.json
 youtube_token*.json
+
+# Secrets and private data (this repository is public)
+*.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.age
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*refresh*token*.txt
+sign-in-link.txt

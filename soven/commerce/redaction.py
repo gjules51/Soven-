@@ -21,7 +21,11 @@ _KEYS = re.compile(
     r"|e-?mail|phone|address|first_?name|last_?name|customer_?name|card_?number",
     re.IGNORECASE)
 
+# Any other setting that looks like a credential: SOVEN's other keys share the process.
+_SECRET_NAME = re.compile(r"(?<!PUBLIC_)(?:KEY|TOKEN|SECRET|PASSWORD)$")
+
 _TEXT = [
+    re.compile(r"AGE-SECRET-KEY-1[A-Z0-9]+"),                      # backup key
     re.compile(r"\bshp[a-z]{2,3}_[A-Za-z0-9]{8,}"),               # Shopify tokens
     re.compile(r"(?i)\b(?:x-shopify-access-token|authorization)\b\W{1,4}(?:(?:basic|bearer)\s+)?\S+"),
     re.compile(r"(?i)\b(?:client_secret|access_token|refresh_token)\b\W{1,4}[^\s&\"',}]+"),
@@ -32,9 +36,9 @@ _TEXT = [
 
 
 def redact_text(text: str) -> str:
-    for name in SECRET_NAMES:
-        value = os.environ.get(name)
-        if value and len(value) >= 6:
+    for name, value in os.environ.items():
+        if len(value) >= (6 if name in SECRET_NAMES else 16) and (
+                name in SECRET_NAMES or _SECRET_NAME.search(name)):
             text = text.replace(value, MASK)
     for pattern in _TEXT:
         text = pattern.sub(MASK, text)

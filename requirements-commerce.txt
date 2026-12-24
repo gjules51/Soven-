@@ -1,0 +1,5 @@
+# Extra packages for soven/commerce, kept apart from requirements.txt so the
+# video workflows' installs don't change:
+#   pip install -r requirements.txt -r requirements-commerce.txt
+cryptography>=45,<52
+pyrage>=1.2,<2

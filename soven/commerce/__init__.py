@@ -9,6 +9,9 @@ Phase 1 is the foundation every later part stands on:
     database.py    SQLite, migrations, transactions (schema.py holds the tables)
     audit.py       append-only, hash-chained record of every important action
     approvals.py   the human approval gate: single use, bound to one exact action
+    keys.py        the owner's signing key and the backup key
+    control.py     the kill switch
+    backups.py     encrypted backups and safe restores
     jobs.py        background jobs: retries, duplicate protection, schedules
     states.py      which order and job states may follow which
     store.py       products, suppliers, offers, orders, fulfillments, stock, money
@@ -18,5 +21,6 @@ Phase 1 is the foundation every later part stands on:
 
 Nothing here contacts Shopify, a supplier or any other service yet. It is
 separate from the video system (soven/studio, content, learning): neither
-imports the other. Design and decisions: docs/commerce/ARCHITECTURE.md.
+imports the other. Design and decisions: docs/commerce/ARCHITECTURE.md;
+security: docs/commerce/SECURITY.md. Needs requirements-commerce.txt.
 """

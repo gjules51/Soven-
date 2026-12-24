@@ -11,14 +11,17 @@ A handler takes (manager, job). It may ask for an approval but can't grant
 one: only the owner can, through the command line.
 """
 
+import os
 from datetime import timedelta
 from pathlib import Path
 
 from soven.base_agent import BaseAgent
 from soven.commerce.approvals import ApprovalService
 from soven.commerce.audit import AuditTrail
-from soven.commerce.clock import utc_now
+from soven.commerce.backups import encrypt_copy, encrypted_copies
+from soven.commerce.clock import parse, stamp, utc_now
 from soven.commerce.config import CommerceConfig, load_config
+from soven.commerce.control import ControlSwitch
 from soven.commerce.database import CommerceDatabase
 from soven.commerce.jobs import JobQueue, PermanentError, Schedule
 from soven.commerce.logs import commerce_logger
@@ -27,6 +30,7 @@ from soven.data_backup import MemoryBackup
 from soven.data_integrity import DataIntegrity
 
 BACKUPS_KEPT = 14
+BACKUP_LATE = timedelta(days=2)
 
 
 class CommerceManager:
@@ -37,7 +41,8 @@ class CommerceManager:
         self.log = commerce_logger()
         self.db = CommerceDatabase(self.config.database_path, self.config.mode)
         self.audit = AuditTrail(self.db, clock)
-        self.approvals = ApprovalService(self.db, self.audit, self.config, clock)
+        self.control = ControlSwitch(self.db, self.audit, self.config, clock)
+        self.approvals = ApprovalService(self.db, self.audit, self.config, self.control, clock)
         self.jobs = JobQueue(self.db, self.audit, self.config.job_max_attempts, clock)
         self.store = CommerceStore(self.db, self.audit, self.approvals, self.config, clock)
         self.services, self.handlers, self.schedules = {}, {}, []
@@ -69,14 +74,17 @@ class CommerceManager:
     def run_due(self, limit: int = 50) -> dict:
         """Queue what the schedules call for, then work through due jobs."""
 
-        result = {"paused": self.config.paused, "succeeded": 0, "failed": 0}
-        if self.config.paused:
+        result = {"paused": bool(self.control.paused()), "succeeded": 0, "failed": 0}
+        if result["paused"]:
             self.log.info("commerce is paused; no jobs were run")
             return result
         now = self.clock()
         for schedule in self.schedules:
             self.jobs.enqueue(schedule.kind, schedule.key(now))
         for _ in range(limit):
+            if self.control.paused():     # someone hit the switch while we worked
+                result["paused"] = True
+                break
             job = self.jobs.claim()
             if job is None:
                 break
@@ -94,11 +102,24 @@ class CommerceManager:
         return result
 
     def backup(self) -> str:
+        """A local copy for quick recovery and, when set up, an encrypted one
+        in COMMERCE_BACKUP_DIR."""
+
         folder = Path(self.config.database_path).parent / "backups" / self.config.mode
+        folder.mkdir(parents=True, exist_ok=True)
+        os.chmod(folder, 0o700)
         tool = MemoryBackup(self.config.database_path, folder)
         path = tool.create_backup()["backup_path"]
         for old in tool.list_backups()[BACKUPS_KEPT:]:
             Path(old["path"]).unlink()
+        os.chmod(path, 0o600)
+        if self.config.backup_dir:
+            now = self.clock()
+            encrypt_copy(path, self.config.backup_dir, self.config.mode,
+                         self.config.backup_public_key, now)
+            for old in encrypted_copies(self.config.backup_dir, self.config.mode)[BACKUPS_KEPT:]:
+                old.unlink()
+            self.db.set_meta("last_encrypted_backup", stamp(now))
         return path
 
     # ---------- reporting ----------
@@ -107,7 +128,10 @@ class CommerceManager:
         report = {
             "brand": self.config.brand,
             "mode": self.config.mode,
-            "paused": self.config.paused,
+            "paused": self.control.paused(),
+            "owner_key": bool(self.config.owner_public_key),
+            "encrypted_backup": (self.db.meta("last_encrypted_backup") or "never")
+            if self.config.backup_dir else "not set up",
             "database": {"path": str(self.config.database_path), "schema": self.db.version,
                          "healthy": DataIntegrity(self.config.database_path).run_check()["healthy"]},
             "audit_intact": not self.audit.verify(),
@@ -143,11 +167,18 @@ class CommerceManager:
     def _attention(self, report: dict) -> list[str]:
         items = []
         if report["paused"]:
-            items.append("Commerce is paused (COMMERCE_PAUSED).")
+            items.append(f"Commerce is paused: {report['paused']}.")
         if not report["database"]["healthy"]:
             items.append("The database failed its health check.")
         if not report["audit_intact"]:
             items.append("The audit trail has been altered.")
+        if not report["owner_key"]:
+            items.append("No owner key yet, so nothing can be approved (run setup-owner).")
+        last = report["encrypted_backup"]
+        if last == "not set up":
+            items.append("Backups are only on this disk (see docs/commerce/SECURITY.md).")
+        elif last == "never" or self.clock() - parse(last) > BACKUP_LATE:
+            items.append(f"The last encrypted backup is late ({last[:16]}).")
         if report["approvals_waiting"]:
             items.append(f"{report['approvals_waiting']} request(s) waiting for your approval.")
         items += [f"Order {o['number'] or o['external_id']}: {o['attention_reason']}"

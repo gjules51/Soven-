@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from soven.commerce.errors import ConfigError
+from soven.commerce.keys import check_backup_public_key, check_owner_public_key
 from soven.commerce.money import to_cents
 from soven.settings import PROJECT_ROOT  # importing it also loads .env
 
@@ -22,7 +23,7 @@ MODES = ("mock", "sandbox")
 
 SHOPIFY_CREDENTIALS = ("SHOPIFY_CLIENT_ID", "SHOPIFY_CLIENT_SECRET")
 # Every credential commerce may hold; redaction.py removes their values from text.
-SECRET_NAMES = SHOPIFY_CREDENTIALS + ("SHOPIFY_ACCESS_TOKEN", "SHOPIFY_WEBHOOK_SECRET")
+SECRET_NAMES = SHOPIFY_CREDENTIALS + ("SHOPIFY_ACCESS_TOKEN",)
 
 
 @dataclass(frozen=True)
@@ -35,6 +36,10 @@ class CommerceConfig:
     job_max_attempts: int = 5
     shopify_store: str = ""
     shopify_credentials_present: bool = False
+    owner_public_key: str = ""       # checks the owner's signature; "" = nothing can be approved
+    owner_key_path: Path = Path("~/.config/soven/commerce-owner.key.age")
+    backup_public_key: str = ""      # "" = no encrypted backups
+    backup_dir: Path | None = None   # where encrypted backups go, such as a USB drive
     brand: str = "GREY EVERSTEAD"
     currency: str = "USD"
 
@@ -57,15 +62,15 @@ def _whole(env, name: str, default: int, low: int, high: int) -> int:
     return int(text)
 
 
-def _database(env, mode: str) -> Path:
-    text = (env.get("COMMERCE_DB_PATH") or "").strip()
+def _place(env, name: str) -> Path | None:
+    text = (env.get(name) or "").strip()
     if not text:
-        return DATA_DIR / "commerce" / f"{mode}.db"
+        return None
     path = Path(text).expanduser()
     path = (path if path.is_absolute() else PROJECT_ROOT / path).resolve()
     # The repository is public and only data/ is ignored by git.
     if path.is_relative_to(PROJECT_ROOT) and not path.is_relative_to(DATA_DIR):
-        raise ConfigError("COMMERCE_DB_PATH inside the repository must be under data/, "
+        raise ConfigError(f"{name} inside the repository must be under data/, "
                           "so business records are never committed.")
     return path
 
@@ -90,13 +95,24 @@ def load_config(env=None) -> CommerceConfig:
     if cap < 0:
         raise ConfigError("COMMERCE_MAX_ACTION_USD can't be negative.")
 
+    owner_key = (env.get("COMMERCE_OWNER_PUBLIC_KEY") or "").strip()
+    backup_key = (env.get("COMMERCE_BACKUP_PUBLIC_KEY") or "").strip()
+    backup_dir = _place(env, "COMMERCE_BACKUP_DIR")
+    if bool(backup_key) != bool(backup_dir):
+        raise ConfigError("Set COMMERCE_BACKUP_PUBLIC_KEY and COMMERCE_BACKUP_DIR together.")
+
     return CommerceConfig(
         mode=mode,
         paused=_flag(env, "COMMERCE_PAUSED"),
-        database_path=_database(env, mode),
+        database_path=_place(env, "COMMERCE_DB_PATH") or DATA_DIR / "commerce" / f"{mode}.db",
         max_action_cents=cap,
         approval_ttl_hours=_whole(env, "COMMERCE_APPROVAL_TTL_HOURS", 72, 1, 720),
         job_max_attempts=_whole(env, "COMMERCE_JOB_MAX_ATTEMPTS", 5, 1, 20),
         shopify_store=store,
+        owner_public_key=check_owner_public_key(owner_key) if owner_key else "",
+        owner_key_path=Path(env.get("COMMERCE_OWNER_KEY_FILE")
+                            or CommerceConfig.owner_key_path).expanduser(),
+        backup_public_key=check_backup_public_key(backup_key) if backup_key else "",
+        backup_dir=backup_dir,
         shopify_credentials_present=all(env.get(n) for n in SHOPIFY_CREDENTIALS),
     )

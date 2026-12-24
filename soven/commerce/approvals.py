@@ -4,10 +4,15 @@ The human approval gate.
 SOVEN's agent permissions take approved=True from whoever calls, which is
 fine for drafting but not for money. Here an approval is a stored request that
 
-    - only the owner can approve (an agent or background job is refused),
+    - only the owner can approve: the decision is signed with a key locked by
+      their passphrase, and SOVEN holds only the half that checks signatures,
     - covers one exact action: change the price, quantity or supplier
       afterwards and it no longer matches,
     - works once, and stops working after COMMERCE_APPROVAL_TTL_HOURS.
+
+This does not protect against someone who controls the machine: they could
+change this code, the public key in the settings, or read the passphrase as
+it is typed. See "Limits" in docs/commerce/SECURITY.md.
 
 The list of gated actions is code, not a setting, so nothing can switch the
 gate off at run time.
@@ -20,6 +25,7 @@ from datetime import timedelta
 
 from soven.commerce.clock import stamp, utc_now
 from soven.commerce.errors import ApprovalError, NotFound
+from soven.commerce.keys import signed_by
 from soven.commerce.money import check_cents, show
 from soven.commerce.redaction import assert_clean
 
@@ -40,7 +46,8 @@ GATED_ACTIONS = MONEY_ACTIONS | {PUBLISH_PRODUCT, CHANGE_PRICE, CHANGE_SUPPLIER,
 
 class ApprovalService:
 
-    def __init__(self, db, audit, config, clock=utc_now):
+    def __init__(self, db, audit, config, control, clock=utc_now):
+        self.control = control
         self.db, self.audit, self.config, self.clock = db, audit, config, clock
 
     # ---------- asking ----------
@@ -52,6 +59,10 @@ class ApprovalService:
         self._check_action(action, amount_cents)
         if not summary.strip() or not requested_by.strip():
             raise ValueError("An approval request needs a summary and who is asking.")
+        for text in (summary, requested_by, entity_type, str(entity_id)):
+            # Control characters could hide or fake text on the owner's screen.
+            if not text.isprintable():
+                raise ValueError("An approval request can't contain control characters.")
         assert_clean({"payload": payload, "summary": summary}, "The approval request")
         mark = self._fingerprint(action, entity_type, entity_id, payload, amount_cents)
         self.expire_old()
@@ -77,24 +88,37 @@ class ApprovalService:
 
     # ---------- deciding (the owner) ----------
 
-    def approve(self, approval_id: str, decided_by: str, note: str = "") -> dict:
-        return self._decide(approval_id, "approved", decided_by, note)
+    def approve(self, approval_id: str, signer, note: str = "") -> dict:
+        """signer is the unlocked owner key (keys.OwnerSigner)."""
 
-    def reject(self, approval_id: str, decided_by: str, note: str = "") -> dict:
-        return self._decide(approval_id, "rejected", decided_by, note)
+        return self._decide(approval_id, "approved", signer, note)
 
-    def _decide(self, approval_id, status, decided_by, note) -> dict:
-        if decided_by != OWNER:
-            self._deny(decided_by, approval_id, "only the owner can decide approvals")
+    def reject(self, approval_id: str, signer, note: str = "") -> dict:
+        return self._decide(approval_id, "rejected", signer, note)
+
+    def _decide(self, approval_id, status, signer, note) -> dict:
         self.expire_old()
+        request, decided_at = self.get(approval_id), stamp(self.clock())
+        if not self.config.owner_public_key:
+            self._deny("unknown", approval_id, "no owner key is set up (run setup-owner)")
+        # What the owner was shown must be what gets signed.
+        if request["fingerprint"] != self._fingerprint(
+                request["action"], request["entity_type"], request["entity_id"],
+                request["payload"], request["amount_cents"]):
+            self._deny("unknown", approval_id, "the stored request was altered")
+        message = self._statement(approval_id, status, request["fingerprint"],
+                                  request["expires_at"], decided_at)
+        signature = signer.sign(message) if hasattr(signer, "sign") else ""
+        if not signed_by(self.config.owner_public_key, message, signature):
+            self._deny("unknown", approval_id, "only the owner's key can decide approvals")
         with self.db.transaction() as c:
             request = self.get(approval_id)
             if request["status"] != "pending":
                 raise ApprovalError(f"Request {approval_id} is already {request['status']}.")
             c.execute("UPDATE approval_requests SET status = ?, decided_by = ?, decided_at = ?, "
-                      "note = ? WHERE id = ?",
-                      (status, decided_by, stamp(self.clock()), note, approval_id))
-            self.audit.record(decided_by, f"approval.{status}", "approval", approval_id,
+                      "note = ?, signature = ? WHERE id = ?",
+                      (status, OWNER, decided_at, note, signature, approval_id))
+            self.audit.record(OWNER, f"approval.{status}", "approval", approval_id,
                               gated_action=request["action"], note=note)
             return self.get(approval_id)
 
@@ -111,8 +135,9 @@ class ApprovalService:
         mark = self._fingerprint(action, entity_type, entity_id, payload, amount_cents)
         request = self.db.one("SELECT * FROM approval_requests WHERE id = ?", (approval_id,))
         now = stamp(self.clock())
-        if self.config.paused:
-            reason = "commerce is paused (COMMERCE_PAUSED)"
+        paused = self.control.paused()
+        if paused:
+            reason = f"commerce is paused ({paused})"
         elif request is None:
             reason = "no such approval"
         elif request["status"] != "approved":
@@ -121,6 +146,10 @@ class ApprovalService:
             reason = "the approval has expired"
         elif request["fingerprint"] != mark:
             reason = "the approval is for something different"
+        elif not signed_by(self.config.owner_public_key,
+                           self._statement(approval_id, "approved", mark, request["expires_at"],
+                                           request["decided_at"]), request["signature"]):
+            reason = "the approval doesn't carry the owner's signature"
         else:
             with self.db.transaction() as c:
                 # Checked again in the update: two workers can't both spend it.
@@ -181,6 +210,13 @@ class ApprovalService:
         body = json.dumps([action, entity_type, str(entity_id), payload, amount_cents,
                            self.config.currency], sort_keys=True, allow_nan=False)
         return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+    def _statement(self, approval_id, status, fingerprint, expires_at, decided_at) -> bytes:
+        """What the owner signs. It names the mode, so an approval from a
+        test database is worthless in another."""
+
+        return json.dumps(["soven-commerce-approval-v1", self.config.mode, approval_id, status,
+                           fingerprint, expires_at, decided_at]).encode("utf-8")
 
     def _deny(self, actor, approval_id, reason, **details):
         # Inside a caller's transaction this record is rolled back with

@@ -200,4 +200,43 @@ MIGRATIONS = [
     CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_log
         BEGIN SELECT RAISE(ABORT, 'the audit log is append-only'); END;
     """,
+    # 2: signed approvals, and database rules that back them up
+    """
+    ALTER TABLE approval_requests ADD COLUMN signature TEXT NOT NULL DEFAULT '';
+    -- Approved before signatures existed: ask again.
+    UPDATE approval_requests SET status = 'expired' WHERE status = 'approved';
+
+    CREATE TRIGGER approval_starts_pending BEFORE INSERT ON approval_requests
+        WHEN NEW.status <> 'pending'
+        BEGIN SELECT RAISE(ABORT, 'an approval request starts as pending'); END;
+    CREATE TRIGGER approval_request_fixed BEFORE UPDATE OF id, action, entity_type, entity_id,
+        summary, payload, fingerprint, amount_cents, currency, requested_by, requested_at,
+        expires_at ON approval_requests
+        BEGIN SELECT RAISE(ABORT, 'an approval request cannot be edited'); END;
+    CREATE TRIGGER approval_decision_fixed BEFORE UPDATE OF decided_by, decided_at, note, signature
+        ON approval_requests WHEN OLD.status <> 'pending'
+        BEGIN SELECT RAISE(ABORT, 'a decision cannot be edited'); END;
+    CREATE TRIGGER approval_moves BEFORE UPDATE OF status ON approval_requests
+        WHEN NOT ((OLD.status = 'pending' AND NEW.status IN ('approved','rejected','expired'))
+               OR (OLD.status = 'approved' AND NEW.status IN ('used','expired')))
+        BEGIN SELECT RAISE(ABORT, 'an approval cannot be reopened'); END;
+    CREATE TRIGGER approval_no_delete BEFORE DELETE ON approval_requests
+        BEGIN SELECT RAISE(ABORT, 'approval requests are kept'); END;
+
+    CREATE TRIGGER supplier_starts_candidate BEFORE INSERT ON suppliers
+        WHEN NEW.status <> 'candidate'
+        BEGIN SELECT RAISE(ABORT, 'a supplier starts as a candidate'); END;
+
+    CREATE TRIGGER fulfillment_needs_spent_approval BEFORE INSERT ON fulfillments
+        WHEN NOT EXISTS (
+            SELECT 1 FROM approval_requests WHERE id = NEW.approval_id AND status = 'used'
+            AND action = 'place_supplier_order' AND entity_type = 'order'
+            AND entity_id = CAST(NEW.order_id AS TEXT) AND amount_cents = NEW.cost_cents)
+        BEGIN SELECT RAISE(ABORT, 'a fulfillment needs its own spent approval'); END;
+    CREATE TRIGGER fulfillment_fixed BEFORE UPDATE OF order_id, supplier_id, approval_id,
+        idempotency_key, cost_cents, currency ON fulfillments
+        BEGIN SELECT RAISE(ABORT, 'an approved fulfillment cannot be edited'); END;
+    CREATE TRIGGER fulfillment_no_delete BEFORE DELETE ON fulfillments
+        BEGIN SELECT RAISE(ABORT, 'fulfillments are kept'); END;
+    """,
 ]

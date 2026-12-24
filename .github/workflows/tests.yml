@@ -6,7 +6,7 @@ name: Tests
 
 on:
   push:
-    paths: ["soven/**", "tests/**", "tools/**", "requirements.txt", ".github/workflows/tests.yml"]
+    paths: ["soven/**", "tests/**", "tools/**", "requirements.txt", "requirements-commerce.txt", ".github/workflows/tests.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -30,7 +30,7 @@ jobs:
           cache: pip
 
       - name: Install Python packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-commerce.txt
 
       - name: Run tests
         env:

@@ -37,6 +37,9 @@ def test_safe_defaults():
     {"SHOPIFY_STORE_DOMAIN": "greyeverstead.com"},
     {"COMMERCE_DB_PATH": "stats/commerce.db"},          # would be committed to git
     {"COMMERCE_DB_PATH": "data/../stats/commerce.db"},
+    {"COMMERCE_OWNER_PUBLIC_KEY": "not-a-key"},
+    {"COMMERCE_BACKUP_PUBLIC_KEY": "not-a-key", "COMMERCE_BACKUP_DIR": "/tmp"},
+    {"COMMERCE_BACKUP_DIR": "/tmp"},                     # a folder but no key
 ])
 def test_bad_settings_stop_startup(env):
     with pytest.raises(ConfigError):

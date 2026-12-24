@@ -7,6 +7,7 @@ Every change happens inside `with db.transaction() as c:`. Transactions nest
 together or not at all.
 """
 
+import os
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -22,7 +23,10 @@ class CommerceDatabase:
         self.path = Path(path)
         self.mode = mode
         self._local = threading.local()
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        # Business records: readable by this user only.
+        self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        os.close(os.open(self.path, os.O_RDWR | os.O_CREAT, 0o600))
+        os.chmod(self.path, 0o600)
         self._migrate()
 
     def _open(self) -> sqlite3.Connection:
@@ -70,6 +74,15 @@ class CommerceDatabase:
     def one(self, sql: str, args=()) -> dict | None:
         rows = self.query(sql, args)
         return rows[0] if rows else None
+
+    def meta(self, key: str) -> str:
+        row = self.one("SELECT value FROM commerce_meta WHERE key = ?", (key,))
+        return row["value"] if row else ""
+
+    def set_meta(self, key: str, value: str) -> None:
+        with self.transaction() as c:
+            c.execute("INSERT INTO commerce_meta VALUES (?, ?) "
+                      "ON CONFLICT (key) DO UPDATE SET value = excluded.value", (key, value))
 
     @property
     def version(self) -> int:

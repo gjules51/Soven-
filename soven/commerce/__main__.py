@@ -1,11 +1,15 @@
 """python -m soven.commerce <command>  (see soven/commerce/__init__.py)"""
 
 import argparse
+import getpass
 import json
 import sys
 
-from soven.commerce.approvals import OWNER
+from soven.commerce.backups import restore
+from soven.commerce.config import load_config
 from soven.commerce.errors import CommerceError
+from soven.commerce.keys import (SHORTEST_PASSPHRASE, create_backup_key, create_owner_key,
+                                 unlock_backup_key, unlock_owner_key)
 from soven.commerce.manager import CommerceManager
 from soven.commerce.money import show
 
@@ -16,6 +20,8 @@ def show_status(manager) -> int:
     db = s["database"]
     print(f"database   {'ok' if db['healthy'] else 'PROBLEM'} (schema {db['schema']}) {db['path']}")
     print(f"audit      {'intact' if s['audit_intact'] else 'ALTERED'}")
+    print(f"owner key  {'set' if s['owner_key'] else 'NOT SET UP'}")
+    print(f"encrypted backup  {s['encrypted_backup']}")
     print("records    " + ", ".join(f"{n} {t.replace('_', ' ')}" for t, n in s["records"].items()))
     print("jobs       " + ", ".join(f"{n} {t}" for t, n in s["jobs"].items()))
     for name, info in s["integrations"].items():
@@ -28,23 +34,73 @@ def show_status(manager) -> int:
 
 
 def describe(request) -> str:
+    """Facts first; the summary is only what the requester says about them."""
+
     amount = ("" if request["amount_cents"] is None
               else f"\n  amount   {show(request['amount_cents'], request['currency'])}")
     return (f"{request['id']}  {request['action']}  {request['entity_type']}:{request['entity_id']}"
-            f"\n  {request['summary']}{amount}\n  details  {json.dumps(request['payload'])}"
-            f"\n  asked by {request['requested_by']}, expires {request['expires_at'][:16]}Z")
+            f"{amount}\n  details  {json.dumps(request['payload'])}"
+            f"\n  expires  {request['expires_at'][:16]}Z"
+            f"\n  {request['requested_by']} says: {request['summary']}")
+
+
+def need_terminal() -> None:
+    if not sys.stdin.isatty():
+        raise CommerceError("This needs you at a terminal; a script can't do it.")
+
+
+def new_passphrase(what: str) -> str:
+    print(f"Choose a passphrase for {what} (at least {SHORTEST_PASSPHRASE} characters). Keep it in "
+          "your password manager: it can't be recovered.")
+    first = getpass.getpass("Passphrase: ")
+    if getpass.getpass("Again: ") != first:
+        raise CommerceError("The passphrases don't match.")
+    return first
+
+
+def owner(config):
+    return unlock_owner_key(config.owner_key_path, getpass.getpass("Owner passphrase: "))
+
+
+def setup_owner(config) -> int:
+    need_terminal()
+    public = create_owner_key(config.owner_key_path, new_passphrase("the owner key"))
+    print(f"\nLocked key saved to {config.owner_key_path}\nAdd this line to .env:\n"
+          f"COMMERCE_OWNER_PUBLIC_KEY={public}")
+    return 0
+
+
+def backup_key(args) -> int:
+    need_terminal()
+    public = create_backup_key(args.to, new_passphrase("the backup key"))
+    print(f"\nLocked key saved to {args.to}\nKeep it, and a second copy, away from this computer "
+          "and from the backups:\nwithout it and its passphrase the backups can't be opened.\n"
+          "Add these lines to .env (the folder must exist, ideally on another drive):\n"
+          f"COMMERCE_BACKUP_PUBLIC_KEY={public}\nCOMMERCE_BACKUP_DIR=")
+    return 0
+
+
+def restore_backup(config, args) -> int:
+    identity = None
+    if args.file.endswith(".age"):
+        need_terminal()
+        if not args.key:
+            raise CommerceError("This backup is encrypted: add --key with your backup key file.")
+        identity = unlock_backup_key(args.key, getpass.getpass("Backup passphrase: "))
+    result = restore(args.file, args.to or config.database_path, config.mode, identity)
+    print(f"Restored to {result['path']}. Its last record is from {result['last_record']}.\n"
+          f"{result['approvals_expired']} open approval(s) were expired and commerce is paused.\n"
+          "Compare orders with Shopify and the supplier since then, then run: resume")
+    return 0
 
 
 def decide(manager, args) -> int:
-    request = manager.approvals.get(args.id)
-    print(describe(request))
-    if not sys.stdin.isatty():
-        print("Decisions need you at a terminal; a script can't make them.", file=sys.stderr)
-        return 2
+    print(describe(manager.approvals.get(args.id)))
+    need_terminal()
     if input(f"Type {args.id} to {args.command}: ").strip() != args.id:
         print("Nothing changed.")
         return 1
-    result = getattr(manager.approvals, args.command)(args.id, OWNER, args.note)
+    result = getattr(manager.approvals, args.command)(args.id, owner(manager.config), args.note)
     print(f"{args.id} {result['status']}.")
     return 0
 
@@ -59,6 +115,16 @@ def main(argv=None) -> int:
         sub = commands.add_parser(name, help=f"{name} a request")
         sub.add_argument("id")
         sub.add_argument("--note", default="")
+    commands.add_parser("setup-owner", help="make the key that signs your decisions (once)")
+    sub = commands.add_parser("pause", help="stop all jobs and approved actions now")
+    sub.add_argument("reason", nargs="?", default="paused by the owner")
+    commands.add_parser("resume", help="start again (needs your passphrase)")
+    sub = commands.add_parser("backup-key", help="make the key that opens encrypted backups (once)")
+    sub.add_argument("--to", required=True, help="new key file, such as on a USB drive")
+    sub = commands.add_parser("restore", help="check a backup and restore it to a new file")
+    sub.add_argument("file")
+    sub.add_argument("--key", help="backup key file, for an encrypted backup")
+    sub.add_argument("--to", help="new database file (default: the configured one)")
     commands.add_parser("run-due", help="run scheduled and queued jobs once")
     commands.add_parser("backup", help="save a verified copy of the database")
     sub = commands.add_parser("audit", help="recent actions, newest first")
@@ -66,7 +132,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        manager = CommerceManager()
+        config = load_config()
+        if args.command == "setup-owner":
+            return setup_owner(config)
+        if args.command == "backup-key":
+            return backup_key(args)
+        if args.command == "restore":
+            return restore_backup(config, args)
+        manager = CommerceManager(config)
         if args.command == "status":
             return show_status(manager)
         if args.command == "approvals":
@@ -75,6 +148,15 @@ def main(argv=None) -> int:
             return 0
         if args.command in ("approve", "reject"):
             return decide(manager, args)
+        if args.command == "pause":
+            manager.control.pause("cli", args.reason)
+            print("Paused.")
+            return 0
+        if args.command == "resume":
+            need_terminal()
+            manager.control.resume(owner(config))
+            print("Running.")
+            return 0
         if args.command == "run-due":
             result = manager.run_due()
             print("Paused; nothing was run." if result["paused"]
