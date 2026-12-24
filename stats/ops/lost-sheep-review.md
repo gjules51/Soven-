@@ -2,6 +2,52 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-23 (reviewed 05:25 UTC)
+
+**Tomorrow (2026-12-24): 5 posts (full volume).** Average over 2026-12-20..2026-12-22: 287 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-23 | 5 | 0 views / 5 posts | 868 views / 5 posts | - |
+| 2026-12-22 | 5 | 677 views / 5 posts | 669 views / 5 posts | - |
+| 2026-12-21 | 5 | 810 views / 5 posts | 652 views / 5 posts | - |
+| 2026-12-20 | 5 | 968 views / 5 posts | 525 views / 4 posts | - |
+| 2026-12-19 | 5 | 798 views / 5 posts | 687 views / 5 posts | - |
+| 2026-12-18 | 1 | 517 views / 1 posts | 123 views / 1 posts | - |
+| 2026-12-17 | 5 | 78 views / 5 posts | 543 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 119,026 views, median length 45s (most between 21-64s).
+
+- 5 short, concrete things the top videos' titles/hooks do that ours don't
+- **In the top videos:** up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first
+- **Their hashtags:** #orthodox #rockmusic #aestheticlyrics #letmelivemylife #englishsongs #wuzuh
+
+Biggest:
+- 652,855 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Aesthetic Lyrics | WhatsApp status | 4k Status #Shorts (ᴡᴜ ᴢᴜʜ)
+- 530,484 views, 21s: Saint Asonia – Let Me Live My Life | Powerful Rock Song | Aesthetic | Trending Song | Lyrics #Shorts (ᴡᴜ ᴢᴜʜ)
+- 354,977 views, 64s: Avengers Doomsday Ending Explained #marvel #avengersdoomsday (Devski)
+- 343,633 views, 11s: Matei-Mina-Daian was baptized and born again for the Kingdom of Heaven. Glory to God! (Your humble brother in Christ, Father Christopher)
+- 324,795 views, 58s: WHO BENEFITS FROM YOUR BELIEF? | OSHOISM | English | #shorts (OSHOISM)
+
+
+Best:
+- 374 views: saint - "Anastasia dressed as a poor woman to visit prisoners at night."
+- 351 views: saint - "Why did Ignatius call himself the Godbearer?"
+- 323 views: practice - "Why does Matthew trace Christ’s family line before the Nativity?"
+
+Worst:
+- 212 views: church fathers - "The King pointed to the hungry, and the righteous were astonished."
+- 196 views: church fathers - "Mark of Ephesus first favored union at Florence."
+- 194 views: scripture - "The old offerings could not perfect the worshipper’s conscience."
+
 ## 2026-12-22 (reviewed 05:24 UTC)
 
 **Tomorrow (2026-12-23): 5 posts (full volume).** Average over 2026-12-19..2026-12-21: 292 views a post.

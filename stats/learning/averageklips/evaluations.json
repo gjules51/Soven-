@@ -89,15 +89,84 @@
   "video": "2026-12-16-ak-short-1"
  },
  {
+  "age_days": 7.727,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
+  "lift": {
+   "reason": "only 0 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-24T04:57:05+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.09
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 3.7
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 3
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T11:30:37+00:00",
-  "reason": "7-day checkpoint not reached (age 6.7 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
   "traits": {
    "angle": "ruler",
@@ -197,15 +266,83 @@
   "video": "2026-12-16-ak-short-1"
  },
  {
+  "age_days": 7.403,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Fresh from killing his brother, he summoned his rival's adviser.",
+  "lift": {
+   "reason": "only 0 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-23T21:09:07+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "youtube doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "returning_viewers": {
+    "reason": "youtube doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "shares": {
+    "reason": "Buffer doesn't report this for youtube",
+    "state": "unavailable"
+   },
+   "subscribers_gained": {
+    "reason": "youtube doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 5
+   },
+   "watch_hours": {
+    "reason": "youtube doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "youtube",
   "published_at": "2026-12-16T11:29:30+00:00",
-  "reason": "7-day checkpoint not reached (age 6.7 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Emperor Taizong Kept the Man Who Told Him He Was Wrong",
   "traits": {
    "angle": "ruler",
@@ -306,15 +443,84 @@
   "video": "2026-12-16-ak-short-2"
  },
  {
+  "age_days": 7.663,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Why did Socrates refuse the prize he had earned in battle?",
+  "lift": {
+   "reason": "only 1 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-24T04:57:05+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.43
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 1
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 17.4
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 20
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T13:02:19+00:00",
-  "reason": "7-day checkpoint not reached (age 6.7 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Socrates Saved a Life in Battle, Then Gave Away the Prize",
   "traits": {
    "angle": "story",
@@ -415,15 +621,84 @@
   "video": "2026-12-16-ak-short-3"
  },
  {
+  "age_days": 7.538,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "You fear losing comforts you've never once tried living without.",
+  "lift": {
+   "reason": "only 2 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-24T04:57:05+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.94
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 5.2
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 1
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T16:02:45+00:00",
-  "reason": "7-day checkpoint not reached (age 6.6 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Seneca's Cure for Fear: Eat Stale Bread on Purpose",
   "traits": {
    "angle": "stoic",
@@ -524,15 +799,84 @@
   "video": "2026-12-16-ak-short-4"
  },
  {
+  "age_days": 7.412,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "His student had to choose: his mother, or the war.",
+  "lift": {
+   "reason": "only 3 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-24T04:57:05+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 4.95
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 8.8
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 3
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T19:03:25+00:00",
-  "reason": "7-day checkpoint not reached (age 6.4 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Sartre's Hardest Idea: You Are Condemned to Be Free",
   "traits": {
    "angle": "idea",
@@ -633,15 +977,84 @@
   "video": "2026-12-16-ak-short-5"
  },
  {
+  "age_days": 7.288,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Most of your day disappears without you ever looking at it.",
+  "lift": {
+   "reason": "only 4 earlier videos to compare with",
+   "state": "insufficient_data"
+  },
+  "measured_at": "2026-12-24T04:57:05+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 2.41
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 0
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for instagram",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 4.2
+   },
+   "returning_viewers": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "state": "ready",
+    "value": 0
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 4
+   },
+   "watch_hours": {
+    "reason": "instagram doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "instagram",
   "published_at": "2026-12-16T22:02:47+00:00",
-  "reason": "7-day checkpoint not reached (age 6.3 days)",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Pythagoras' Three Questions to Ask Before You Sleep",
   "traits": {
    "angle": "discipline",
@@ -748,7 +1161,7 @@
   "hook": "Would you swear to something you don't believe to stay alive?",
   "platform": "instagram",
   "published_at": "2026-12-17T08:56:17+00:00",
-  "reason": "7-day checkpoint not reached (age 5.9 days)",
+  "reason": "7-day checkpoint not reached (age 6.9 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Thomas More Refused One Oath. It Cost Him His Head.",
@@ -857,7 +1270,7 @@
   "hook": "Would you swear to something you don't believe to stay alive?",
   "platform": "tiktok",
   "published_at": "2026-12-17T08:55:51+00:00",
-  "reason": "7-day checkpoint not reached (age 5.9 days)",
+  "reason": "7-day checkpoint not reached (age 6.9 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Thomas More Refused One Oath. It Cost Him His Head.",
@@ -965,7 +1378,7 @@
   "hook": "Would you swear to something you don't believe to stay alive?",
   "platform": "youtube",
   "published_at": "2026-12-17T08:55:24+00:00",
-  "reason": "7-day checkpoint not reached (age 5.9 days)",
+  "reason": "7-day checkpoint not reached (age 6.9 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Thomas More Refused One Oath. It Cost Him His Head.",
@@ -1078,7 +1491,7 @@
   "hook": "Why would an emperor fight the Senate for a dead man?",
   "platform": "instagram",
   "published_at": "2026-12-17T13:02:06+00:00",
-  "reason": "7-day checkpoint not reached (age 5.7 days)",
+  "reason": "7-day checkpoint not reached (age 6.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
@@ -1187,7 +1600,7 @@
   "hook": "Why would an emperor fight the Senate for a dead man?",
   "platform": "tiktok",
   "published_at": "2026-12-17T13:03:21+00:00",
-  "reason": "7-day checkpoint not reached (age 5.7 days)",
+  "reason": "7-day checkpoint not reached (age 6.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
@@ -1295,7 +1708,7 @@
   "hook": "Why would an emperor fight the Senate for a dead man?",
   "platform": "youtube",
   "published_at": "2026-12-17T13:00:36+00:00",
-  "reason": "7-day checkpoint not reached (age 5.7 days)",
+  "reason": "7-day checkpoint not reached (age 6.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Antoninus Pius: Loyalty, Mercy and a Final Word of Equanimity",
@@ -1408,7 +1821,7 @@
   "hook": "Seneca's student, now emperor, sent him an order: die.",
   "platform": "instagram",
   "published_at": "2026-12-17T16:03:14+00:00",
-  "reason": "7-day checkpoint not reached (age 5.6 days)",
+  "reason": "7-day checkpoint not reached (age 6.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
@@ -1517,7 +1930,7 @@
   "hook": "Seneca's student, now emperor, sent him an order: die.",
   "platform": "tiktok",
   "published_at": "2026-12-17T16:04:02+00:00",
-  "reason": "7-day checkpoint not reached (age 5.6 days)",
+  "reason": "7-day checkpoint not reached (age 6.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
@@ -1625,7 +2038,7 @@
   "hook": "Seneca's student, now emperor, sent him an order: die.",
   "platform": "youtube",
   "published_at": "2026-12-17T16:00:25+00:00",
-  "reason": "7-day checkpoint not reached (age 5.6 days)",
+  "reason": "7-day checkpoint not reached (age 6.6 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Seneca Taught Nero. Then Nero Ordered Him to Die.",
@@ -1738,7 +2151,7 @@
   "hook": "Why did a mob kill Alexandria's most beloved teacher?",
   "platform": "instagram",
   "published_at": "2026-12-17T19:03:58+00:00",
-  "reason": "7-day checkpoint not reached (age 5.4 days)",
+  "reason": "7-day checkpoint not reached (age 6.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
@@ -1847,7 +2260,7 @@
   "hook": "Why did a mob kill Alexandria's most beloved teacher?",
   "platform": "tiktok",
   "published_at": "2026-12-17T19:02:47+00:00",
-  "reason": "7-day checkpoint not reached (age 5.4 days)",
+  "reason": "7-day checkpoint not reached (age 6.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
@@ -1955,7 +2368,7 @@
   "hook": "Why did a mob kill Alexandria's most beloved teacher?",
   "platform": "youtube",
   "published_at": "2026-12-17T19:00:05+00:00",
-  "reason": "7-day checkpoint not reached (age 5.4 days)",
+  "reason": "7-day checkpoint not reached (age 6.4 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Hypatia: Reason Belongs to Everyone, Not One Team",
@@ -2068,7 +2481,7 @@
   "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
   "platform": "instagram",
   "published_at": "2026-12-17T22:03:53+00:00",
-  "reason": "7-day checkpoint not reached (age 5.3 days)",
+  "reason": "7-day checkpoint not reached (age 6.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
@@ -2177,7 +2590,7 @@
   "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
   "platform": "tiktok",
   "published_at": "2026-12-17T22:02:10+00:00",
-  "reason": "7-day checkpoint not reached (age 5.3 days)",
+  "reason": "7-day checkpoint not reached (age 6.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
@@ -2285,7 +2698,7 @@
   "hook": "\"The body is a temple,\" Kant told his Königsberg students.",
   "platform": "youtube",
   "published_at": "2026-12-17T22:00:33+00:00",
-  "reason": "7-day checkpoint not reached (age 5.3 days)",
+  "reason": "7-day checkpoint not reached (age 6.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Kant's Clockwork Walk: How a Fixed Hour Builds Discipline",
@@ -2399,7 +2812,7 @@
   "hook": "Why did Montaigne retreat to his tower?",
   "platform": "instagram",
   "published_at": "2026-12-18T11:19:40+00:00",
-  "reason": "7-day checkpoint not reached (age 4.8 days)",
+  "reason": "7-day checkpoint not reached (age 5.8 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Montaigne’s Tower: Study Your Changing Mind",
@@ -2510,7 +2923,7 @@
   "hook": "Why did Montaigne retreat to his tower?",
   "platform": "tiktok",
   "published_at": "2026-12-18T11:19:11+00:00",
-  "reason": "7-day checkpoint not reached (age 4.8 days)",
+  "reason": "7-day checkpoint not reached (age 5.8 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Montaigne’s Tower: Study Your Changing Mind",
@@ -2620,7 +3033,7 @@
   "hook": "Why did Montaigne retreat to his tower?",
   "platform": "youtube",
   "published_at": "2026-12-18T11:18:57+00:00",
-  "reason": "7-day checkpoint not reached (age 4.8 days)",
+  "reason": "7-day checkpoint not reached (age 5.8 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Montaigne’s Tower: Study Your Changing Mind",
@@ -2735,7 +3148,7 @@
   "hook": "An honored Roman was exiled among the people he supposedly robbed.",
   "platform": "instagram",
   "published_at": "2026-12-18T13:02:06+00:00",
-  "reason": "7-day checkpoint not reached (age 4.7 days)",
+  "reason": "7-day checkpoint not reached (age 5.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Rutilius Rufus: Exiled Among Those He Governed",
@@ -2850,7 +3263,7 @@
   "hook": "An honored Roman was exiled among the people he supposedly robbed.",
   "platform": "tiktok",
   "published_at": "2026-12-18T13:02:17+00:00",
-  "reason": "7-day checkpoint not reached (age 4.7 days)",
+  "reason": "7-day checkpoint not reached (age 5.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Rutilius Rufus: Exiled Among Those He Governed",
@@ -2963,7 +3376,7 @@
   "hook": "An honored Roman was exiled among the people he supposedly robbed.",
   "platform": "youtube",
   "published_at": "2026-12-18T13:00:05+00:00",
-  "reason": "7-day checkpoint not reached (age 4.7 days)",
+  "reason": "7-day checkpoint not reached (age 5.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Rutilius Rufus: Exiled Among Those He Governed",
@@ -3078,7 +3491,7 @@
   "hook": "How did Cleanthes study while earning his bread?",
   "platform": "instagram",
   "published_at": "2026-12-18T16:02:42+00:00",
-  "reason": "7-day checkpoint not reached (age 4.6 days)",
+  "reason": "7-day checkpoint not reached (age 5.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Cleanthes’ Night Work, Day Study",
@@ -3193,7 +3606,7 @@
   "hook": "How did Cleanthes study while earning his bread?",
   "platform": "tiktok",
   "published_at": "2026-12-18T16:03:20+00:00",
-  "reason": "7-day checkpoint not reached (age 4.6 days)",
+  "reason": "7-day checkpoint not reached (age 5.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Cleanthes’ Night Work, Day Study",
@@ -3306,7 +3719,7 @@
   "hook": "How did Cleanthes study while earning his bread?",
   "platform": "youtube",
   "published_at": "2026-12-18T16:00:02+00:00",
-  "reason": "7-day checkpoint not reached (age 4.6 days)",
+  "reason": "7-day checkpoint not reached (age 5.6 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Cleanthes’ Night Work, Day Study",
@@ -3421,7 +3834,7 @@
   "hook": "We are all made for mutual assistance",
   "platform": "instagram",
   "published_at": "2026-12-18T19:02:56+00:00",
-  "reason": "7-day checkpoint not reached (age 4.4 days)",
+  "reason": "7-day checkpoint not reached (age 5.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Marcus Aurelius and the Unverified Letters",
@@ -3536,7 +3949,7 @@
   "hook": "We are all made for mutual assistance",
   "platform": "tiktok",
   "published_at": "2026-12-18T19:02:19+00:00",
-  "reason": "7-day checkpoint not reached (age 4.4 days)",
+  "reason": "7-day checkpoint not reached (age 5.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Marcus Aurelius and the Unverified Letters",
@@ -3649,7 +4062,7 @@
   "hook": "We are all made for mutual assistance",
   "platform": "youtube",
   "published_at": "2026-12-18T19:00:24+00:00",
-  "reason": "7-day checkpoint not reached (age 4.4 days)",
+  "reason": "7-day checkpoint not reached (age 5.4 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Marcus Aurelius and the Unverified Letters",
@@ -3764,7 +4177,7 @@
   "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "instagram",
   "published_at": "2026-12-18T22:03:28+00:00",
-  "reason": "7-day checkpoint not reached (age 4.3 days)",
+  "reason": "7-day checkpoint not reached (age 5.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Marcus Aurelius’ View from Above",
@@ -3879,7 +4292,7 @@
   "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "tiktok",
   "published_at": "2026-12-18T22:03:16+00:00",
-  "reason": "7-day checkpoint not reached (age 4.3 days)",
+  "reason": "7-day checkpoint not reached (age 5.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Marcus Aurelius’ View from Above",
@@ -3992,7 +4405,7 @@
   "hook": "Marcus Aurelius wrote his private notes in Greek.",
   "platform": "youtube",
   "published_at": "2026-12-18T22:00:01+00:00",
-  "reason": "7-day checkpoint not reached (age 4.3 days)",
+  "reason": "7-day checkpoint not reached (age 5.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Marcus Aurelius’ View from Above",
@@ -4107,7 +4520,7 @@
   "hook": "What did Spinoza do after his community cast him out?",
   "platform": "instagram",
   "published_at": "2026-12-19T11:10:24+00:00",
-  "reason": "7-day checkpoint not reached (age 3.8 days)",
+  "reason": "7-day checkpoint not reached (age 4.8 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity",
@@ -4222,7 +4635,7 @@
   "hook": "What did Spinoza do after his community cast him out?",
   "platform": "tiktok",
   "published_at": "2026-12-19T11:08:36+00:00",
-  "reason": "7-day checkpoint not reached (age 3.8 days)",
+  "reason": "7-day checkpoint not reached (age 4.8 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity",
@@ -4335,7 +4748,7 @@
   "hook": "What did Spinoza do after his community cast him out?",
   "platform": "youtube",
   "published_at": "2026-12-19T11:08:21+00:00",
-  "reason": "7-day checkpoint not reached (age 3.8 days)",
+  "reason": "7-day checkpoint not reached (age 4.8 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity",
@@ -4441,7 +4854,7 @@
   "hook": "I am not terrified by death.",
   "platform": "instagram",
   "published_at": "2026-12-19T13:00:00+00:00",
-  "reason": "7-day checkpoint not reached (age 3.7 days)",
+  "reason": "7-day checkpoint not reached (age 4.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Machiavelli’s Night in the Court of the Ancients",
@@ -4556,7 +4969,7 @@
   "hook": "I am not terrified by death.",
   "platform": "tiktok",
   "published_at": "2026-12-19T13:01:41+00:00",
-  "reason": "7-day checkpoint not reached (age 3.7 days)",
+  "reason": "7-day checkpoint not reached (age 4.7 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Machiavelli’s Night in the Court of the Ancients",
@@ -4669,7 +5082,7 @@
   "hook": "I am not terrified by death.",
   "platform": "youtube",
   "published_at": "2026-12-19T13:00:18+00:00",
-  "reason": "7-day checkpoint not reached (age 3.7 days)",
+  "reason": "7-day checkpoint not reached (age 4.7 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Machiavelli’s Night in the Court of the Ancients",
@@ -4784,7 +5197,7 @@
   "hook": "Why did Demosthenes shave half his head?",
   "platform": "instagram",
   "published_at": "2026-12-19T16:02:12+00:00",
-  "reason": "7-day checkpoint not reached (age 3.6 days)",
+  "reason": "7-day checkpoint not reached (age 4.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Demosthenes’ Half-Shaved Head: Discipline by Design",
@@ -4899,7 +5312,7 @@
   "hook": "Why did Demosthenes shave half his head?",
   "platform": "tiktok",
   "published_at": "2026-12-19T16:02:29+00:00",
-  "reason": "7-day checkpoint not reached (age 3.6 days)",
+  "reason": "7-day checkpoint not reached (age 4.6 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Demosthenes’ Half-Shaved Head: Discipline by Design",
@@ -5012,7 +5425,7 @@
   "hook": "Why did Demosthenes shave half his head?",
   "platform": "youtube",
   "published_at": "2026-12-19T16:00:31+00:00",
-  "reason": "7-day checkpoint not reached (age 3.6 days)",
+  "reason": "7-day checkpoint not reached (age 4.6 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Demosthenes’ Half-Shaved Head: Discipline by Design",
@@ -5127,7 +5540,7 @@
   "hook": "Here the ways of men part:",
   "platform": "instagram",
   "published_at": "2026-12-19T19:03:15+00:00",
-  "reason": "7-day checkpoint not reached (age 3.4 days)",
+  "reason": "7-day checkpoint not reached (age 4.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Nietzsche’s Last Man: When Comfort Becomes the Goal",
@@ -5242,7 +5655,7 @@
   "hook": "Here the ways of men part:",
   "platform": "tiktok",
   "published_at": "2026-12-19T19:02:08+00:00",
-  "reason": "7-day checkpoint not reached (age 3.4 days)",
+  "reason": "7-day checkpoint not reached (age 4.4 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Nietzsche’s Last Man: When Comfort Becomes the Goal",
@@ -5355,7 +5768,7 @@
   "hook": "Here the ways of men part:",
   "platform": "youtube",
   "published_at": "2026-12-19T19:00:03+00:00",
-  "reason": "7-day checkpoint not reached (age 3.4 days)",
+  "reason": "7-day checkpoint not reached (age 4.4 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Nietzsche’s Last Man: When Comfort Becomes the Goal",
@@ -5470,7 +5883,7 @@
   "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
   "platform": "instagram",
   "published_at": "2026-12-19T22:01:40+00:00",
-  "reason": "7-day checkpoint not reached (age 3.3 days)",
+  "reason": "7-day checkpoint not reached (age 4.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Helvidius Priscus: Refusing to Recognize Vespasian",
@@ -5585,7 +5998,7 @@
   "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
   "platform": "tiktok",
   "published_at": "2026-12-19T22:02:36+00:00",
-  "reason": "7-day checkpoint not reached (age 3.3 days)",
+  "reason": "7-day checkpoint not reached (age 4.3 days)",
   "source": "buffer",
   "state": "pending",
   "title": "Helvidius Priscus: Refusing to Recognize Vespasian",
@@ -5698,7 +6111,7 @@
   "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
   "platform": "youtube",
   "published_at": "2026-12-19T22:00:37+00:00",
-  "reason": "7-day checkpoint not reached (age 3.3 days)",
+  "reason": "7-day checkpoint not reached (age 4.3 days)",
   "source": "youtube_data",
   "state": "pending",
   "title": "Helvidius Priscus: Refusing to Recognize Vespasian",

@@ -2,6 +2,129 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2026-12-24 (shadow mode, 05:25 UTC)
+
+**Data problems today - no conclusions are drawn from these:**
+
+- youtube analytics: not configured (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).)
+
+### 1. Videos published (2026-12-23)
+
+- None recorded for this day.
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Helvidius Priscus: Refusing to Recognize Vespasian | tiktok (buffer) | 2d | ready | 104 | 5.7% | 1 | 0 | n/a | n/a | +43% |
+| Helvidius Priscus: Refusing to Recognize Vespasian | instagram (buffer) | 2d | ready | 10 | 3.0% | 0 | 0 | 0 | n/a | +101% |
+| Helvidius Priscus: Refusing to Recognize Vespasian | youtube (youtube data) | 2d | ready | 7 | pending | 0 | pending | n/a | pending | +167% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | instagram (buffer) | 2d | ready | 2 | 4.7% | 1 | 0 | 0 | n/a | -50% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | tiktok (buffer) | 2d | ready | 83 | 10.0% | 1 | 0 | n/a | n/a | +17% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | youtube (youtube data) | 2d | ready | 2 | pending | 0 | pending | n/a | pending | +0% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | tiktok (buffer) | 2d | ready | 74 | 21.8% | 4 | 0 | n/a | n/a | +6% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | instagram (buffer) | 2d | ready | 45 | 16.6% | 0 | 0 | 0 | n/a | +740% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | youtube (youtube data) | 2d | ready | 0 | pending | 0 | pending | n/a | pending | -67% |
+| Machiavelli’s Night in the Court of the Ancients | tiktok (buffer) | 2d | ready | 161 | 16.8% | 8 | 0 | n/a | n/a | +131% |
+| Machiavelli’s Night in the Court of the Ancients | youtube (youtube data) | 2d | ready | 11 | pending | 1 | pending | n/a | pending | +300% |
+| Machiavelli’s Night in the Court of the Ancients | instagram (buffer) | 2d | pending: Buffer hasn't returned this post yet | pending | pending | pending | pending | pending | pending | - |
+| Spinoza After Excommunication: Grinding Lenses, Se | instagram (buffer) | 2d | ready | 26 | 11.3% | 1 | 0 | 0 | n/a | +440% |
+| Spinoza After Excommunication: Grinding Lenses, Se | tiktok (buffer) | 2d | ready | 68 | 7.1% | 4 | 0 | n/a | n/a | -3% |
+| Spinoza After Excommunication: Grinding Lenses, Se | youtube (youtube data) | 2d | ready | 9 | pending | 0 | pending | n/a | pending | +308% |
+| Marcus Aurelius’ View from Above | instagram (buffer) | 2d | ready | 5 | 26.6% | 0 | 0 | 0 | n/a | +20% |
+| Marcus Aurelius’ View from Above | tiktok (buffer) | 2d | ready | 86 | 12.1% | 3 | 0 | n/a | n/a | +24% |
+| Marcus Aurelius’ View from Above | youtube (youtube data) | 2d | ready | 2 | pending | 0 | pending | n/a | pending | +50% |
+| Marcus Aurelius and the Unverified Letters | instagram (buffer) | 2d | ready | 3 | 3.1% | 0 | 0 | 0 | n/a | -20% |
+| Marcus Aurelius and the Unverified Letters | tiktok (buffer) | 2d | ready | 63 | 5.1% | 1 | 0 | n/a | n/a | -10% |
+| Marcus Aurelius and the Unverified Letters | youtube (youtube data) | 2d | ready | 2 | pending | 0 | pending | n/a | pending | +50% |
+| Cleanthes’ Night Work, Day Study | tiktok (buffer) | 2d | ready | 64 | 8.3% | 0 | 0 | n/a | n/a | -10% |
+| Cleanthes’ Night Work, Day Study | instagram (buffer) | 2d | ready | 8 | 9.7% | 0 | 0 | 0 | n/a | +80% |
+| Cleanthes’ Night Work, Day Study | youtube (youtube data) | 2d | ready | 0 | pending | 0 | pending | n/a | pending | -50% |
+| Rutilius Rufus: Exiled Among Those He Governed | tiktok (buffer) | 2d | ready | 69 | 11.2% | 0 | 0 | n/a | n/a | -6% |
+| Rutilius Rufus: Exiled Among Those He Governed | instagram (buffer) | 2d | ready | 7 | 6.3% | 0 | 0 | 0 | n/a | +60% |
+| Rutilius Rufus: Exiled Among Those He Governed | youtube (youtube data) | 2d | ready | 0 | pending | 0 | pending | n/a | pending | -65% |
+| Montaigne’s Tower: Study Your Changing Mind | instagram (buffer) | 2d | ready | 4 | 28.3% | 0 | 0 | 0 | n/a | +12% |
+| Montaigne’s Tower: Study Your Changing Mind | tiktok (buffer) | 2d | ready | 49 | 21.1% | 0 | 0 | n/a | n/a | too few |
+| Montaigne’s Tower: Study Your Changing Mind | youtube (youtube data) | 2d | ready | 3 | pending | 0 | pending | n/a | pending | too few |
+| Kant's Clockwork Walk: How a Fixed Hour Builds Dis | instagram (buffer) | 2d | ready | 24 | 38.6% | 1 | 0 | 1 | n/a | +525% |
+| Kant's Clockwork Walk: How a Fixed Hour Builds Dis | tiktok (buffer) | 2d | ready | 97 | 15.6% | 2 | 0 | n/a | n/a | too few |
+| Kant's Clockwork Walk: How a Fixed Hour Builds Dis | youtube (youtube data) | 2d | ready | 4 | pending | 0 | pending | n/a | pending | too few |
+| Hypatia: Reason Belongs to Everyone, Not One Team | instagram (buffer) | 2d | ready | 70 | 17.4% | 2 | 0 | 1 | n/a | +1675% |
+| Hypatia: Reason Belongs to Everyone, Not One Team | tiktok (buffer) | 2d | ready | 92 | 10.9% | 3 | 0 | n/a | n/a | too few |
+| Hypatia: Reason Belongs to Everyone, Not One Team | youtube (youtube data) | 2d | ready | 1 | pending | 0 | pending | n/a | pending | too few |
+| Seneca Taught Nero. Then Nero Ordered Him to Die. | tiktok (buffer) | 2d | ready | 76 | 10.1% | 3 | 0 | n/a | n/a | too few |
+| Seneca Taught Nero. Then Nero Ordered Him to Die. | instagram (buffer) | 2d | ready | 3 | 10.2% | 0 | 0 | 0 | n/a | +0% |
+| Seneca Taught Nero. Then Nero Ordered Him to Die. | youtube (youtube data) | 2d | ready | 3 | pending | 0 | pending | n/a | pending | too few |
+| Antoninus Pius: Loyalty, Mercy and a Final Word of | tiktok (buffer) | 2d | ready | 71 | 9.7% | 2 | 0 | n/a | n/a | too few |
+| Antoninus Pius: Loyalty, Mercy and a Final Word of | instagram (buffer) | 2d | ready | 10 | 9.9% | 0 | 0 | 0 | n/a | +175% |
+| Antoninus Pius: Loyalty, Mercy and a Final Word of | youtube (youtube data) | 2d | ready | 0 | pending | 0 | pending | n/a | pending | too few |
+| Thomas More Refused One Oath. It Cost Him His Head | instagram (buffer) | 2d | ready | 1 | 2.1% | 0 | 0 | 0 | n/a | too few |
+| Thomas More Refused One Oath. It Cost Him His Head | tiktok (buffer) | 2d | ready | 54 | 8.5% | 1 | 0 | n/a | n/a | too few |
+| Thomas More Refused One Oath. It Cost Him His Head | youtube (youtube data) | 2d | ready | 1 | pending | 0 | pending | n/a | pending | too few |
+| Pythagoras' Three Questions to Ask Before You Slee | instagram (buffer) | 7d | ready | 4 | 4.2% | 0 | 0 | 0 | n/a | too few |
+| Sartre's Hardest Idea: You Are Condemned to Be Fre | instagram (buffer) | 7d | ready | 3 | 8.8% | 0 | 0 | 0 | n/a | too few |
+| Seneca's Cure for Fear: Eat Stale Bread on Purpose | instagram (buffer) | 7d | ready | 1 | 5.2% | 0 | 0 | 0 | n/a | too few |
+| Socrates Saved a Life in Battle, Then Gave Away th | instagram (buffer) | 7d | ready | 20 | 17.4% | 1 | 0 | 0 | n/a | too few |
+| Emperor Taizong Kept the Man Who Told Him He Was W | instagram (buffer) | 7d | ready | 3 | 3.7% | 0 | 0 | 0 | n/a | too few |
+| Emperor Taizong Kept the Man Who Told Him He Was W | youtube (buffer) | 7d | ready | 5 | n/a | 0 | n/a | n/a | n/a | too few |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Hypatia: Reason Belongs to Everyone, Not One Team" - 70 views, +1675% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Socrates Saved a Life in Battle, Then Gave Away the Prize" - 20 views (ranked by views (no baseline yet))
+- **tiktok shorts, 2 days (buffer):** "Machiavelli’s Night in the Court of the Ancients" - 161 views, +131% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (buffer):** "Emperor Taizong Kept the Man Who Told Him He Was Wrong" - 3 views (ranked by views (no baseline yet))
+- **youtube shorts, 7 days (buffer):** "Emperor Taizong Kept the Man Who Told Him He Was Wrong" - 5 views (ranked by views (no baseline yet))
+- **youtube shorts, 2 days (youtube data):** "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity" - 9 views, +308% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Nietzsche’s Last Man: When Comfort Becomes the Goal" - 2 views, -50% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Seneca's Cure for Fear: Eat Stale Bread on Purpose" - 1 views (ranked by views (no baseline yet))
+- **tiktok shorts, 2 days (buffer):** "Marcus Aurelius and the Unverified Letters" - 63 views, -10% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "Demosthenes’ Half-Shaved Head: Discipline by Design" - 0 views, -67% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- instagram shorts at 2 days (buffer): opening style "question" got +221% views vs the channel's other videos (n=6 vs 7, p=0.0741), retention +6.0 points
+
+Brief version brief-2026-12-22-22e782ab59 (shadow: not used by production).
+
+### 6. What should change
+
+- No new change proposed today.
+
+### 7. What should remain unchanged
+
+- instagram shorts, 2 days (buffer): publish time (utc) "14-20" (n=6): no clear difference, so no reason to change it
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-7b5d9b` (observational) on hook_style: question, story moment, quote first, bold truth.
+    - instagram/buffer/2: provisional (needs 8 judged videos per arm); bold truth 2 judged, question 8 judged, quote first 4 judged, story moment 3 judged
+    - tiktok/buffer/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 7 judged, quote first 5 judged, story moment 1 judged
+    - youtube/buffer/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 0 judged, quote first 0 judged, story moment 1 judged
+    - youtube/youtube_data/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 7 judged, quote first 5 judged, story moment 1 judged
+- Watch: instagram shorts at 2 days (buffer): publish time (utc) "14-20" got -33% views vs the channel's other videos (n=6 vs 7, p=0.6171), retention +2.6 points - not yet supported, keep testing
+- Fix: YourDailyMindEater: YouTube watch time and retention can't be collected (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected )
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 19 | 1 | 0 | 0 |
+| instagram shorts at 7d (buffer) | 5 | 15 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 15 | 0 | 0 | 0 |
+| tiktok shorts at 7d (buffer) | 0 | 15 | 0 | 0 |
+| youtube shorts at 2d (buffer) | 1 | 0 | 0 | 0 |
+| youtube shorts at 7d (buffer) | 1 | 0 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 15 | 0 | 0 | 0 |
+| youtube shorts at 7d (youtube data) | 0 | 15 | 0 | 0 |
+
+Collection: buffer ok (36 posts measured); youtube analytics not_configured (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (Connect YouTube, access: stats).); youtube data ok (15 videos measured)
+
 ## 2026-12-23 (shadow mode, 05:24 UTC)
 
 **Data problems today - no conclusions are drawn from these:**

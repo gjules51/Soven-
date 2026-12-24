@@ -37,28 +37,28 @@
      "views": 146
     },
     {
-     "hook": "Why did Ignatius call himself the Godbearer?",
-     "lift": 0.084,
-     "published_at": "2026-12-20T12:02:13+00:00",
-     "retention_pct": 18.2,
-     "title": "Ignatius: Carrying Christ Through Hardship",
+     "hook": "When you see their name, the hurt can return.",
+     "lift": 0.141,
+     "published_at": "2026-12-21T23:04:16+00:00",
+     "retention_pct": 25.6,
+     "title": "The Mercy You Can Choose to Give",
      "traits": {
-      "angle": "saint",
-      "hook_style": "question",
+      "angle": "reflection",
+      "hook_style": "direct address",
       "length": "45-60s",
-      "slot": "08-14",
-      "title_pattern": "name: claim",
+      "slot": "20-24",
+      "title_pattern": "statement",
       "voice": "eren"
      },
-     "video": "2026-12-20-short-1",
-     "views": 135
+     "video": "2026-12-21-short-5",
+     "views": 145
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
     "pending": 11,
-    "ready": 20,
+    "ready": 25,
     "unavailable": 0
    },
    "format": "short",
@@ -70,28 +70,30 @@
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
-       "2026-12-19-short-3"
+       "2026-12-19-short-3",
+       "2026-12-21-short-3"
       ]
      },
      "philosophy": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-4"
+       "2026-12-17-short-4",
+       "2026-12-21-short-4"
       ]
      },
      "practice": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -99,39 +101,42 @@
       ]
      },
      "reflection": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-21-short-5"
       ]
      },
      "saint": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 15,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-short-1",
        "2026-12-19-short-1",
-       "2026-12-20-short-1"
+       "2026-12-20-short-1",
+       "2026-12-21-short-1"
       ]
      },
      "saints": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-2",
-       "2026-12-20-short-2"
+       "2026-12-20-short-2",
+       "2026-12-21-short-2"
       ]
      },
      "scripture": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 18,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-5"
@@ -140,7 +145,7 @@
      "scripture study": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-4",
@@ -150,30 +155,32 @@
     },
     "hook_style": {
      "direct address": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-21-short-5"
       ]
      },
      "question": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 15,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-2",
        "2026-12-20-short-1",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-21-short-3"
       ]
      },
      "scripture line": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -182,34 +189,42 @@
       ]
      },
      "story moment": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
-      "state": "insufficient_data",
+      "lift": -0.008,
+      "lift_without_extreme": -0.0,
+      "n": 6,
+      "p": 0.8264,
+      "rest_n": 13,
+      "retention_points": 0.2,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-3",
        "2026-12-18-short-1",
        "2026-12-19-short-3",
-       "2026-12-20-short-2"
+       "2026-12-20-short-2",
+       "2026-12-21-short-1",
+       "2026-12-21-short-4"
       ]
      },
      "surprising fact": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-1",
-       "2026-12-19-short-4"
+       "2026-12-19-short-4",
+       "2026-12-21-short-2"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 12,
+      "n": 17,
       "reason": "needs 5+ videos on each side",
       "rest_n": 2,
-      "retention_points": 0.5,
+      "retention_points": 1.1,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -223,13 +238,18 @@
        "2026-12-20-short-1",
        "2026-12-20-short-2",
        "2026-12-20-short-4",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-21-short-1",
+       "2026-12-21-short-2",
+       "2026-12-21-short-3",
+       "2026-12-21-short-4",
+       "2026-12-21-short-5"
       ]
      },
      "60s+": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -239,23 +259,24 @@
     },
     "slot": {
      "08-14": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 15,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-short-1",
        "2026-12-19-short-1",
-       "2026-12-20-short-1"
+       "2026-12-20-short-1",
+       "2026-12-21-short-1"
       ]
      },
      "14-20": {
-      "lift": -0.012,
-      "lift_without_extreme": -0.006,
-      "n": 5,
-      "p": 0.505,
-      "rest_n": 9,
-      "retention_points": -4.2,
+      "lift": -0.03,
+      "lift_without_extreme": -0.024,
+      "n": 7,
+      "p": 0.2204,
+      "rest_n": 12,
+      "retention_points": -3.9,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -264,15 +285,17 @@
        "2026-12-17-short-3",
        "2026-12-19-short-2",
        "2026-12-19-short-3",
-       "2026-12-20-short-2"
+       "2026-12-20-short-2",
+       "2026-12-21-short-2",
+       "2026-12-21-short-3"
       ]
      },
      "20-24": {
-      "lift": 0.023,
-      "lift_without_extreme": 0.002,
-      "n": 6,
-      "p": 0.8465,
-      "rest_n": 8,
+      "lift": 0.017,
+      "lift_without_extreme": -0.004,
+      "n": 8,
+      "p": 0.6497,
+      "rest_n": 11,
       "retention_points": 1.6,
       "robust": false,
       "state": "ready",
@@ -283,18 +306,20 @@
        "2026-12-19-short-4",
        "2026-12-19-short-5",
        "2026-12-20-short-4",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-21-short-4",
+       "2026-12-21-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": -0.004,
-      "lift_without_extreme": -0.002,
-      "n": 9,
-      "p": 0.8939,
-      "rest_n": 5,
-      "retention_points": -0.2,
+      "lift": -0.011,
+      "lift_without_extreme": -0.008,
+      "n": 10,
+      "p": 0.5403,
+      "rest_n": 9,
+      "retention_points": -0.3,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -307,28 +332,38 @@
        "2026-12-19-short-3",
        "2026-12-19-short-4",
        "2026-12-20-short-1",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-21-short-2"
       ]
      },
      "question": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-21-short-4"
       ]
      },
      "statement": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
-      "state": "insufficient_data",
+      "lift": 0.052,
+      "lift_without_extreme": 0.035,
+      "n": 7,
+      "p": 0.0832,
+      "rest_n": 12,
+      "retention_points": 7.6,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-3",
        "2026-12-19-short-5",
        "2026-12-20-short-2",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-21-short-1",
+       "2026-12-21-short-3",
+       "2026-12-21-short-5"
       ]
      }
     }
@@ -351,6 +386,23 @@
      "views": 53
     },
     {
+     "hook": "Aglaida sent Boniface to Tarsus to bring back martyrs’ relics.",
+     "lift": -0.141,
+     "published_at": "2026-12-21T15:05:01+00:00",
+     "retention_pct": 14.3,
+     "title": "Boniface of Tarsus: The Relics He Brought Home",
+     "traits": {
+      "angle": "saints",
+      "hook_style": "surprising fact",
+      "length": "45-60s",
+      "slot": "14-20",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-21-short-2",
+     "views": 109
+    },
+    {
      "hook": "The stranger who wrestled Jacob refused to tell him his name.",
      "lift": -0.076,
      "published_at": "2026-12-19T21:02:56+00:00",
@@ -366,22 +418,6 @@
      },
      "video": "2026-12-19-short-4",
      "views": 115
-    },
-    {
-     "hook": "Three young captives stood in the furnace fire, unburned.",
-     "lift": -0.048,
-     "published_at": "2026-12-17T18:04:51+00:00",
-     "retention_pct": 10.6,
-     "title": "Their Furnace Song Is Still Sung in Orthodox Churches",
-     "traits": {
-      "angle": "practice",
-      "hook_style": "story moment",
-      "length": "60s+",
-      "slot": "14-20",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-17-short-3",
-     "views": 118
     }
    ]
   },
@@ -404,47 +440,47 @@
      "views": 150
     },
     {
-     "hook": "Can you draw near to God but not your neighbor? Abba Dorotheos answered.",
-     "lift": 0.09,
-     "published_at": "2026-12-09T18:04:13+00:00",
-     "retention_pct": 16.3,
-     "title": "Closer to God, Closer to Each Other: Abba Dorotheos",
+     "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
+     "lift": 0.098,
+     "published_at": "2026-12-16T18:04:12+00:00",
+     "retention_pct": 100.0,
+     "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
      "traits": {
       "angle": "church fathers",
-      "hook_style": "question",
+      "hook_style": "story moment",
       "length": "45-60s",
       "slot": "14-20",
       "title_pattern": "name: claim"
      },
-     "video": "2026-12-09-short-3",
+     "video": "2026-12-16-short-3",
      "views": 144
     },
     {
-     "hook": "Why did Saint Alexius hide seventeen years under his parents' stairs?",
-     "lift": 0.083,
-     "published_at": "2026-12-10T15:03:24+00:00",
-     "retention_pct": 12.5,
-     "title": "Saint Alexius: The Stranger Under His Parents' Stairs",
+     "hook": "Martha felt abandoned in her own kitchen. Maybe you do too.",
+     "lift": 0.098,
+     "published_at": "2026-12-16T23:03:46+00:00",
+     "retention_pct": 30.1,
+     "title": "Martha, Martha: Too Busy for the One Thing Needed",
      "traits": {
-      "angle": "saints",
-      "hook_style": "question",
-      "length": "45-60s",
-      "slot": "14-20",
+      "angle": "reflection",
+      "hook_style": "direct address",
+      "length": "under 45s",
+      "slot": "20-24",
       "title_pattern": "name: claim"
      },
-     "video": "2026-12-10-short-2",
-     "views": 142
+     "video": "2026-12-16-short-5",
+     "views": 144
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
     "pending": 31,
-    "ready": 15,
+    "ready": 20,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 18.2,
+   "median_retention_pct": 19.4,
    "median_views": 132,
    "platform": "instagram",
    "ranked_by": "lift vs the channel's earlier videos",
@@ -452,177 +488,258 @@
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-16-short-3"
       ]
      },
      "practice": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
        "2026-12-10-short-5"
       ]
      },
-     "saint": {
+     "reflection": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-10-short-1"
+       "2026-12-16-short-5"
+      ]
+     },
+     "saint": {
+      "n": 2,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 12,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-10-short-1",
+       "2026-12-16-short-1"
       ]
      },
      "saints": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
-       "2026-12-10-short-2"
+       "2026-12-10-short-2",
+       "2026-12-16-short-2"
       ]
      },
      "scripture": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-10-short-4"
       ]
+     },
+     "scripture study": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 13,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-16-short-4"
+      ]
      }
     },
     "hook_style": {
-     "question": {
-      "n": 3,
+     "direct address": {
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 13,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-16-short-5"
+      ]
+     },
+     "question": {
+      "n": 4,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 10,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-09-short-5",
-       "2026-12-10-short-2"
+       "2026-12-10-short-2",
+       "2026-12-16-short-2"
       ]
      },
      "scripture line": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-5"
       ]
      },
      "story moment": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-16-short-3"
       ]
      },
      "surprising fact": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data",
+      "lift": -0.064,
+      "lift_without_extreme": -0.029,
+      "n": 5,
+      "p": 0.3501,
+      "rest_n": 9,
+      "retention_points": -2.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-10-short-1",
-       "2026-12-10-short-4"
+       "2026-12-10-short-4",
+       "2026-12-16-short-1",
+       "2026-12-16-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 6,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
-      "retention_points": -0.4,
-      "state": "insufficient_data",
+      "lift": 0.076,
+      "lift_without_extreme": 0.058,
+      "n": 9,
+      "p": 0.3168,
+      "rest_n": 5,
+      "retention_points": 0.3,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-3",
        "2026-12-09-short-4",
        "2026-12-09-short-5",
        "2026-12-10-short-2",
-       "2026-12-10-short-4"
+       "2026-12-10-short-4",
+       "2026-12-16-short-2",
+       "2026-12-16-short-3",
+       "2026-12-16-short-4"
       ]
      },
      "60s+": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 10,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1",
        "2026-12-10-short-3",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-16-short-1"
+      ]
+     },
+     "under 45s": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 13,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-16-short-5"
       ]
      }
     },
     "slot": {
      "08-14": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-10-short-1"
+       "2026-12-10-short-1",
+       "2026-12-16-short-1"
       ]
      },
      "14-20": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
-      "state": "insufficient_data",
+      "lift": 0.086,
+      "lift_without_extreme": 0.049,
+      "n": 6,
+      "p": 0.4381,
+      "rest_n": 8,
+      "retention_points": -2.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-3",
        "2026-12-10-short-2",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-16-short-2",
+       "2026-12-16-short-3"
       ]
      },
      "20-24": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 5,
-      "state": "insufficient_data",
+      "lift": 0.002,
+      "lift_without_extreme": -0.011,
+      "n": 6,
+      "p": 0.796,
+      "rest_n": 8,
+      "retention_points": 2.8,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-09-short-5",
        "2026-12-10-short-4",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-16-short-4",
+       "2026-12-16-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
+      "lift": 0.033,
+      "lift_without_extreme": -0.025,
+      "n": 8,
+      "p": 1.0,
       "rest_n": 6,
-      "state": "insufficient_data",
+      "retention_points": -2.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-10-short-2",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-16-short-1",
+       "2026-12-16-short-2",
+       "2026-12-16-short-3",
+       "2026-12-16-short-4",
+       "2026-12-16-short-5"
       ]
      },
      "question": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -633,7 +750,7 @@
      "statement": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
@@ -644,6 +761,22 @@
     }
    },
    "worst": [
+    {
+     "hook": "Zacchaeus means \"pure.\" He was Jericho's most hated man.",
+     "lift": -0.132,
+     "published_at": "2026-12-16T21:02:58+00:00",
+     "retention_pct": 16.7,
+     "title": "Zacchaeus: Jericho's Most Hated Man Climbs a Tree",
+     "traits": {
+      "angle": "scripture study",
+      "hook_style": "surprising fact",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "name: claim"
+     },
+     "video": "2026-12-16-short-4",
+     "views": 114
+    },
     {
      "hook": "Hermogenes came to execute Saint Menas. He left a bishop.",
      "lift": -0.117,
@@ -675,22 +808,6 @@
      },
      "video": "2026-12-10-short-3",
      "views": 118
-    },
-    {
-     "hook": "Paul stood to make his defense. Every friend had fled.",
-     "lift": -0.049,
-     "published_at": "2026-12-09T21:02:18+00:00",
-     "retention_pct": 26.7,
-     "title": "Every Friend Left St. Paul. Then the Lord Stood With Him.",
-     "traits": {
-      "angle": "scripture",
-      "hook_style": "story moment",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "statement"
-     },
-     "video": "2026-12-09-short-4",
-     "views": 126
     }
    ]
   },
@@ -752,89 +869,94 @@
    "counts": {
     "insufficient_data": 15,
     "pending": 15,
-    "ready": 16,
+    "ready": 21,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 7.0,
-   "median_views": 177,
+   "median_retention_pct": 7.4,
+   "median_views": 179,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
-       "2026-12-19-short-3"
+       "2026-12-19-short-3",
+       "2026-12-20-short-3"
       ]
      },
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
       ]
      },
      "practice": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-20-short-4"
       ]
      },
      "reflection": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
       ]
      },
      "saint": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-short-1",
-       "2026-12-19-short-1"
+       "2026-12-19-short-1",
+       "2026-12-20-short-1"
       ]
      },
      "saints": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-19-short-2"
+       "2026-12-19-short-2",
+       "2026-12-20-short-2"
       ]
      },
      "scripture": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-5"
       ]
      },
      "scripture study": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-19-short-4"
+       "2026-12-19-short-4",
+       "2026-12-20-short-5"
       ]
      }
     },
@@ -842,7 +964,7 @@
      "direct address": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
@@ -850,52 +972,57 @@
       ]
      },
      "question": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-19-short-2"
+       "2026-12-19-short-2",
+       "2026-12-20-short-1",
+       "2026-12-20-short-4"
       ]
      },
      "scripture line": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
-       "2026-12-17-short-4"
+       "2026-12-17-short-4",
+       "2026-12-20-short-5"
       ]
      },
      "story moment": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
        "2026-12-18-short-1",
-       "2026-12-19-short-3"
+       "2026-12-19-short-3",
+       "2026-12-20-short-2"
       ]
      },
      "surprising fact": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-1",
-       "2026-12-19-short-4"
+       "2026-12-19-short-4",
+       "2026-12-20-short-3"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 8,
+      "n": 13,
       "reason": "needs 5+ videos on each side",
       "rest_n": 2,
-      "retention_points": -0.8,
+      "retention_points": -0.3,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -905,13 +1032,18 @@
        "2026-12-19-short-2",
        "2026-12-19-short-3",
        "2026-12-19-short-4",
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-20-short-1",
+       "2026-12-20-short-2",
+       "2026-12-20-short-3",
+       "2026-12-20-short-4",
+       "2026-12-20-short-5"
       ]
      },
      "60s+": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -921,47 +1053,66 @@
     },
     "slot": {
      "08-14": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-short-1",
-       "2026-12-19-short-1"
+       "2026-12-19-short-1",
+       "2026-12-20-short-1"
       ]
      },
      "14-20": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data",
+      "lift": -0.031,
+      "lift_without_extreme": 0.011,
+      "n": 6,
+      "p": 0.8597,
+      "rest_n": 9,
+      "retention_points": -0.9,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-17-short-3",
        "2026-12-19-short-2",
-       "2026-12-19-short-3"
+       "2026-12-19-short-3",
+       "2026-12-20-short-2",
+       "2026-12-20-short-3"
       ]
      },
      "20-24": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data",
+      "lift": -0.451,
+      "lift_without_extreme": -0.209,
+      "n": 6,
+      "p": 0.1116,
+      "rest_n": 9,
+      "retention_points": -0.4,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-4",
        "2026-12-17-short-5",
        "2026-12-19-short-4",
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-20-short-4",
+       "2026-12-20-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 7,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
-      "retention_points": -1.2,
-      "state": "insufficient_data",
+      "lift": 1.497,
+      "lift_without_extreme": 1.38,
+      "n": 10,
+      "p": 0.0433,
+      "rest_n": 5,
+      "retention_points": 1.9,
+      "robust": true,
+      "state": "ready",
+      "verdict": "better",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-17-short-4",
@@ -969,26 +1120,31 @@
        "2026-12-19-short-1",
        "2026-12-19-short-2",
        "2026-12-19-short-3",
-       "2026-12-19-short-4"
+       "2026-12-19-short-4",
+       "2026-12-20-short-1",
+       "2026-12-20-short-3",
+       "2026-12-20-short-4"
       ]
      },
      "question": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
       ]
      },
      "statement": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-20-short-2",
+       "2026-12-20-short-5"
       ]
      }
     }
@@ -1099,7 +1255,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 31,
+    "pending": 36,
     "ready": 15,
     "unavailable": 0
    },
@@ -1359,7 +1515,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 1,
+    "pending": 2,
     "ready": 0,
     "unavailable": 0
    },
@@ -1377,7 +1533,7 @@
    "checkpoint": 28,
    "counts": {
     "insufficient_data": 0,
-    "pending": 1,
+    "pending": 2,
     "ready": 0,
     "unavailable": 0
    },
@@ -1392,6 +1548,40 @@
   },
   {
    "best": [
+    {
+     "hook": "When you see their name, the hurt can return.",
+     "lift": 3.091,
+     "published_at": "2026-12-21T23:00:16+00:00",
+     "retention_pct": null,
+     "title": "The Mercy You Can Choose to Give",
+     "traits": {
+      "angle": "reflection",
+      "hook_style": "direct address",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "statement",
+      "voice": "eren"
+     },
+     "video": "2026-12-21-short-5",
+     "views": 645
+    },
+    {
+     "hook": "A mother pleaded with her son to consider heaven and earth.",
+     "lift": 2.444,
+     "published_at": "2026-12-21T21:00:31+00:00",
+     "retention_pct": null,
+     "title": "Why Creation Is a Gift",
+     "traits": {
+      "angle": "philosophy",
+      "hook_style": "story moment",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "question",
+      "voice": "eren"
+     },
+     "video": "2026-12-21-short-4",
+     "views": 526
+    },
     {
      "hook": "When Jesus saw their faith",
      "lift": 0.546,
@@ -1408,100 +1598,87 @@
      },
      "video": "2026-12-20-short-5",
      "views": 251
-    },
-    {
-     "hook": "The stranger who wrestled Jacob refused to tell him his name.",
-     "lift": 0.498,
-     "published_at": "2026-12-19T21:00:37+00:00",
-     "retention_pct": null,
-     "title": "Jacob Wrestles with God: A Blessing at Dawn",
-     "traits": {
-      "angle": "scripture study",
-      "hook_style": "surprising fact",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "name: claim",
-      "voice": "eren"
-     },
-     "video": "2026-12-19-short-4",
-     "views": 895
-    },
-    {
-     "hook": "Boniface joked that he might return as a relic.",
-     "lift": -0.091,
-     "published_at": "2026-12-19T12:00:06+00:00",
-     "retention_pct": null,
-     "title": "Saint Boniface: A Heart Turned Toward Christ",
-     "traits": {
-      "angle": "saint",
-      "hook_style": "surprising fact",
-      "length": "45-60s",
-      "slot": "08-14",
-      "title_pattern": "name: claim",
-      "voice": "eren"
-     },
-     "video": "2026-12-19-short-1",
-     "views": 606
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 15,
     "pending": 10,
-    "ready": 16,
+    "ready": 21,
     "unavailable": 0
    },
    "format": "short",
    "median_retention_pct": null,
-   "median_views": 251,
+   "median_views": 162,
    "platform": "youtube",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "youtube_data",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-3",
-       "2026-12-20-short-3"
+       "2026-12-20-short-3",
+       "2026-12-21-short-3"
+      ]
+     },
+     "philosophy": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 14,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-21-short-4"
       ]
      },
      "practice": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-20-short-4"
       ]
      },
-     "saint": {
-      "n": 2,
+     "reflection": {
+      "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 14,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-21-short-5"
+      ]
+     },
+     "saint": {
+      "n": 3,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-1",
-       "2026-12-20-short-1"
+       "2026-12-20-short-1",
+       "2026-12-21-short-1"
       ]
      },
      "saints": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-2",
-       "2026-12-20-short-2"
+       "2026-12-20-short-2",
+       "2026-12-21-short-2"
       ]
      },
      "scripture": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-5"
@@ -1510,7 +1687,7 @@
      "scripture study": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-4",
@@ -1520,98 +1697,120 @@
     },
     "hook_style": {
      "direct address": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-21-short-5"
       ]
      },
      "question": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-2",
        "2026-12-20-short-1",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-21-short-3"
       ]
      },
      "scripture line": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-20-short-5"
       ]
      },
      "story moment": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-3",
-       "2026-12-20-short-2"
+       "2026-12-20-short-2",
+       "2026-12-21-short-1",
+       "2026-12-21-short-4"
       ]
      },
      "surprising fact": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
+      "rest_n": 11,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-1",
        "2026-12-19-short-4",
-       "2026-12-20-short-3"
+       "2026-12-20-short-3",
+       "2026-12-21-short-2"
       ]
      }
     },
     "slot": {
      "08-14": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 12,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-1",
-       "2026-12-20-short-1"
+       "2026-12-20-short-1",
+       "2026-12-21-short-1"
       ]
      },
      "14-20": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data",
+      "lift": -0.566,
+      "lift_without_extreme": -0.472,
+      "n": 6,
+      "p": 0.0292,
+      "rest_n": 9,
+      "robust": true,
+      "state": "ready",
+      "verdict": "worse",
       "videos": [
        "2026-12-19-short-2",
        "2026-12-19-short-3",
        "2026-12-20-short-2",
-       "2026-12-20-short-3"
+       "2026-12-20-short-3",
+       "2026-12-21-short-2",
+       "2026-12-21-short-3"
       ]
      },
      "20-24": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 6,
-      "state": "insufficient_data",
+      "lift": 2.173,
+      "lift_without_extreme": 2.124,
+      "n": 6,
+      "p": 0.0113,
+      "rest_n": 9,
+      "robust": true,
+      "state": "ready",
+      "verdict": "better",
       "videos": [
        "2026-12-19-short-4",
        "2026-12-19-short-5",
        "2026-12-20-short-4",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-21-short-4",
+       "2026-12-21-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 7,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
-      "state": "insufficient_data",
+      "lift": -0.232,
+      "lift_without_extreme": -0.162,
+      "n": 8,
+      "p": 0.148,
+      "rest_n": 7,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-19-short-1",
        "2026-12-19-short-2",
@@ -1619,18 +1818,35 @@
        "2026-12-19-short-4",
        "2026-12-20-short-1",
        "2026-12-20-short-3",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-21-short-2"
+      ]
+     },
+     "question": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 14,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-21-short-4"
       ]
      },
      "statement": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 7,
-      "state": "insufficient_data",
+      "lift": 0.185,
+      "lift_without_extreme": 0.177,
+      "n": 6,
+      "p": 0.4437,
+      "rest_n": 9,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-19-short-5",
        "2026-12-20-short-2",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-21-short-1",
+       "2026-12-21-short-3",
+       "2026-12-21-short-5"
       ]
      }
     }
@@ -1743,7 +1959,7 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 26,
+    "pending": 31,
     "ready": 15,
     "unavailable": 0
    },
@@ -2000,6 +2216,6 @@
  ],
  "mode": "shadow",
  "name": "Lost Sheep Vision",
- "updated": "2026-12-23T05:24:35+00:00",
- "version": "2026-12-23-42f207c6a3"
+ "updated": "2026-12-24T05:25:20+00:00",
+ "version": "2026-12-24-b1365fd4a5"
 }
