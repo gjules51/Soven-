@@ -4,10 +4,11 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Needs attention (latest run)
 
-- YouTube login can only upload: run Connect YouTube again to allow playlists, thumbnails and watch-time stats.
+- YouTube login failed: posting to the other apps only.
 
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-24 10:05 | post | 5 / 0 | 5 | 5 | 2 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-23 10:05 | post | 5 / 0 | 5 | 5 | 2 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-22 10:04 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-21 10:16 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
@@ -25,3 +26,5 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 - 2026-12-23 rejected st-vladimir-of-kyiv-a-pagan-prince-with--2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
 - 2026-12-23 rejected st-john-of-damascus-if-god-knows-your-fu-2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
+- 2026-12-24 rejected saint-2026-12-24: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
+- 2026-12-24 rejected st-vladimir-of-kyiv-a-pagan-prince-with--2026-12-24: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
