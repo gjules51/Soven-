@@ -42,6 +42,9 @@ Put the line it prints in `.env`. The locked key goes to
 the passphrase, delete that file and run it again; open requests must be
 approved again.
 
+To test your passphrase at any time: `python -m soven.commerce check-owner`. It
+only says whether it works; nothing is stored, logged or approved.
+
 ## Encrypted backups
 
     database -> checked copy -> encrypted with your public key -> your folder

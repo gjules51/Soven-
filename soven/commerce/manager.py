@@ -19,13 +19,16 @@ from soven.base_agent import BaseAgent
 from soven.commerce.approvals import ApprovalService
 from soven.commerce.audit import AuditTrail
 from soven.commerce.backups import encrypt_copy, encrypted_copies
+from soven.commerce.builder import StoreBuilder
 from soven.commerce.clock import parse, stamp, utc_now
 from soven.commerce.config import CommerceConfig, load_config
 from soven.commerce.control import ControlSwitch
 from soven.commerce.database import CommerceDatabase
 from soven.commerce.jobs import JobQueue, PermanentError, Schedule
 from soven.commerce.logs import commerce_logger
+from soven.commerce.research import ProductResearch
 from soven.commerce.store import CommerceStore
+from soven.commerce.suppliers import SupplierDirectory, mock_suppliers
 from soven.data_backup import MemoryBackup
 from soven.data_integrity import DataIntegrity
 
@@ -45,6 +48,12 @@ class CommerceManager:
         self.approvals = ApprovalService(self.db, self.audit, self.config, self.control, clock)
         self.jobs = JobQueue(self.db, self.audit, self.config.job_max_attempts, clock)
         self.store = CommerceStore(self.db, self.audit, self.approvals, self.config, clock)
+        self.research = ProductResearch(self.db, self.audit, self.store, clock)
+        self.suppliers = SupplierDirectory(
+            self.store, self.research, clock,
+            mock_suppliers() if self.config.mode == "mock" else [])
+        self.builder = StoreBuilder(self.db, self.audit, self.store, self.research, self.config,
+                                    clock)
         self.services, self.handlers, self.schedules = {}, {}, []
 
         day = timedelta(days=1)
@@ -153,7 +162,7 @@ class CommerceManager:
                             "credentials are set but untested"
                             if config.shopify_store and config.shopify_credentials_present
                             else "no credentials")},
-            "suppliers": {"connected": False, "detail": "not built yet (mock in Phase 2)"},
+            "suppliers": self.suppliers.status(),
         }
         for name, service in self.services.items():
             try:
@@ -190,44 +199,72 @@ class CommerceManager:
     # ---------- joining SOVEN ----------
 
     def attach(self, runtime) -> None:
-        """Register with a SOVEN runtime: the agent, its permissions and its tools.
+        """Register with a SOVEN runtime: the agents, their permissions and tools.
 
-        None of the tools can approve anything.
+        None of the tools can approve, publish or buy anything.
         """
 
-        orchestrator, agent = runtime.agent_orchestrator, CommerceManagerAgent(self)
-        orchestrator.registry.register_agent(agent)
-        orchestrator.permission_manager.register_agent(
-            agent.agent_id, allowed_actions=["read_commerce", "run_commerce_jobs"])
-        for name, (action, about, handler) in {
-            "commerce_status": ("read_commerce", "State of the commerce operation.", self.status),
-            "commerce_approvals": ("read_commerce", "Requests waiting for the owner.",
-                                   self.approvals.list),
-            "commerce_run_due": ("run_commerce_jobs", "Run due commerce jobs.", self.run_due),
+        orchestrator, manager_id = runtime.agent_orchestrator, "commerce.manager"
+        research_id, builder_id = "commerce.research", "commerce.store_builder"
+        for agent, actions in (
+                (CommerceManagerAgent(self), ["read_commerce", "run_commerce_jobs"]),
+                (CommerceAgent(research_id, "Product Research",
+                               "Judges products, suppliers and margins.",
+                               {"ranking": self.research.ranking}),
+                 ["read_commerce", "research_products"]),
+                (CommerceAgent(builder_id, "Store Builder",
+                               "Drafts listings and storefront copy for review.",
+                               {"drafts": self.builder.drafts}),
+                 ["read_commerce", "draft_store_content"])):
+            orchestrator.registry.register_agent(agent)
+            orchestrator.permission_manager.register_agent(agent.agent_id, allowed_actions=actions)
+        everyone = [manager_id, research_id, builder_id]
+        for name, (agents, action, about, handler) in {
+            "commerce_status": (everyone, "read_commerce", "State of the commerce operation.", self.status),
+            "commerce_approvals": ([manager_id], "read_commerce",
+                                   "Requests waiting for the owner.", self.approvals.list),
+            "commerce_run_due": ([manager_id], "run_commerce_jobs", "Run due commerce jobs.",
+                                 self.run_due),
+            "commerce_ranking": (everyone, "read_commerce", "Evaluated products, best first.",
+                                 self.research.ranking),
+            "commerce_compare": (everyone, "read_commerce", "Compare suppliers for a product.",
+                                 self.research.compare),
+            "commerce_evaluate": ([research_id], "research_products", "Evaluate a product.",
+                                  lambda product_id: self.research.evaluate(
+                                      product_id, f"agent:{research_id}")),
+            "commerce_draft_listing": ([builder_id], "draft_store_content",
+                                       "Draft a product listing for review.",
+                                       lambda product_id: self.builder.draft_listing(
+                                           product_id, f"agent:{builder_id}")[0]),
         }.items():
             runtime.tool_registry.register_tool(name, about, action, handler,
-                                                allowed_agents=[agent.agent_id])
+                                                allowed_agents=agents)
 
 
-class CommerceManagerAgent(BaseAgent):
-    """The manager as a SOVEN agent, named like the studio's: <domain>.<role>."""
+class CommerceAgent(BaseAgent):
+    """A SOVEN agent named like the studio's, <domain>.<role>, that can run
+    only the actions it was given. The first is its default."""
 
-    def __init__(self, manager: CommerceManager):
-        super().__init__(
-            agent_id="commerce.manager",
-            name="Commerce Manager",
-            description=f"Coordinates {manager.config.brand}'s commerce operations.",
-            supported_tasks=["commerce.manager"],
-            capabilities=["commerce", "status", "scheduling"],
-        )
-        self._actions = {"status": manager.status, "approvals": manager.approvals.list,
-                         "run_due": manager.run_due}
+    def __init__(self, agent_id: str, name: str, description: str, actions: dict):
+        super().__init__(agent_id=agent_id, name=name, description=description,
+                         supported_tasks=[agent_id], capabilities=["commerce", *actions])
+        self._actions = actions
 
     def execute(self, prompt, runtime, context=None):
-        action = (context or {}).get("action", "status")
+        action = (context or {}).get("action", next(iter(self._actions)))
         if action not in self._actions:
             raise ValueError(f"Unknown commerce action: {action}")
         return self._actions[action]()
+
+
+class CommerceManagerAgent(CommerceAgent):
+
+    def __init__(self, manager: CommerceManager):
+        super().__init__(
+            "commerce.manager", "Commerce Manager",
+            f"Coordinates {manager.config.brand}'s commerce operations.",
+            {"status": manager.status, "approvals": manager.approvals.list,
+             "run_due": manager.run_due})
 
 
 def _check_records(manager, job) -> None:

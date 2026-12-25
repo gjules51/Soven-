@@ -6,6 +6,7 @@ Customer names, emails and addresses are deliberately not stored: Shopify
 keeps them, and they are fetched only at the moment they are needed.
 """
 
+import json
 from contextlib import contextmanager
 from datetime import datetime
 
@@ -38,16 +39,22 @@ class CommerceStore:
     # ---------- products (drafts; publishing arrives with Shopify in Phase 3) ----------
 
     def add_product(self, sku: str, title: str, actor: str, category: str = "",
-                    description: str = "", price_cents: int | None = None) -> dict:
+                    description: str = "", price_cents: int | None = None,
+                    facts: dict | None = None, facts_quality: str = "estimate") -> dict:
+        """facts: what the product is (contents, size, material...). Listings
+        are written only from these."""
+
+        self.check_quality(facts_quality)
         if price_cents is not None:
             check_cents(price_cents, "price")
         now = self._now()
         with self.db.transaction() as c:
             new = c.execute(
                 "INSERT INTO products (sku, title, category, description, price_cents, currency, "
-                "created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)",
+                "created_at, updated_at, facts, facts_quality) VALUES (?,?,?,?,?,?,?,?,?,?)",
                 (_text(sku, "SKU"), _text(title, "Title"), category, description, price_cents,
-                 self.config.currency, now, now)).lastrowid
+                 self.config.currency, now, now, json.dumps(facts or {}, sort_keys=True),
+                 facts_quality)).lastrowid
             self.audit.record(actor, "product.create", "product", new, sku=sku,
                               price_cents=price_cents)
             return self.product(new)
@@ -106,10 +113,11 @@ class CommerceStore:
 
     def add_offer(self, product_id: int, supplier_id: int, supplier_sku: str, quality: str,
                   source: str, actor: str, unit_cost_cents: int | None = None,
-                  shipping_cents: int | None = None, checked_at: datetime | None = None) -> dict:
+                  shipping_cents: int | None = None, checked_at: datetime | None = None,
+                  delivery_days: int | None = None) -> dict:
         """Record a supplier's price as seen now. Unknown costs stay None, never 0."""
 
-        self._check_quality(quality)
+        self.check_quality(quality)
         if quality == "verified" and checked_at is None:
             raise ValueError("A verified offer needs the time it was checked.")
         for value, field in ((unit_cost_cents, "unit cost"), (shipping_cents, "shipping")):
@@ -119,10 +127,11 @@ class CommerceStore:
             new = c.execute(
                 "INSERT INTO supplier_offers (product_id, supplier_id, supplier_sku, "
                 "unit_cost_cents, shipping_cents, currency, quality, source, checked_at, "
-                "created_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "created_at, delivery_days) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (product_id, supplier_id, _text(supplier_sku, "Supplier SKU"), unit_cost_cents,
                  shipping_cents, self.config.currency, quality, _text(source, "Source"),
-                 stamp(checked_at) if checked_at else None, self._now())).lastrowid
+                 stamp(checked_at) if checked_at else None, self._now(),
+                 delivery_days)).lastrowid
             self.audit.record(actor, "offer.record", "product", product_id, offer_id=new,
                               supplier_id=supplier_id, quality=quality)
             return self._get("supplier_offers", new)
@@ -137,7 +146,7 @@ class CommerceStore:
                      supplier_id: int | None = None) -> dict:
         """quantity None means the source didn't say, which is not the same as 0."""
 
-        self._check_quality(quality)
+        self.check_quality(quality)
         if quantity is not None and (type(quantity) is not int or quantity < 0):
             raise ValueError("quantity must be a whole number, 0 or more.")
         with self.db.transaction() as c:
@@ -147,6 +156,13 @@ class CommerceStore:
                 (product_id, supplier_id, quantity, quality, _text(source, "Source"),
                  self._now())).lastrowid
             return self._get("inventory_snapshots", new)
+
+    def stock(self, product_id: int, supplier_id: int | None = None) -> dict | None:
+        """The latest stock figure, or None if there is none."""
+
+        return self.db.one("SELECT * FROM inventory_snapshots WHERE product_id = ? "
+                           "AND supplier_id IS ? ORDER BY id DESC LIMIT 1",
+                           (product_id, supplier_id))
 
     # ---------- orders ----------
 
@@ -275,7 +291,7 @@ class CommerceStore:
 
         if kind not in INCOME | EXPENSES:
             raise ValueError(f"Unknown kind of transaction: {kind}")
-        self._check_quality(quality)
+        self.check_quality(quality)
         check_cents(amount_cents)
         source, external_ref = _text(source, "Source"), _text(external_ref, "Reference")
         with self.db.transaction() as c:
@@ -299,8 +315,8 @@ class CommerceStore:
 
     def counts(self) -> dict:
         return {t: self.db.one(f"SELECT COUNT(*) AS n FROM {t}")["n"]
-                for t in ("products", "suppliers", "orders", "fulfillments",
-                          "financial_transactions")}
+                for t in ("products", "suppliers", "supplier_offers", "content_drafts", "orders",
+                          "fulfillments", "financial_transactions")}
 
     def orders_needing_attention(self) -> list[dict]:
         return self.db.query("SELECT id, number, external_id, attention_reason FROM orders "
@@ -315,7 +331,7 @@ class CommerceStore:
     def _now(self) -> str:
         return stamp(self.clock())
 
-    def _check_quality(self, quality: str) -> None:
+    def check_quality(self, quality: str) -> None:
         if quality not in QUALITIES:
             raise ValueError(f"quality must be one of {sorted(QUALITIES)}.")
         if quality == "mock" and self.config.mode != "mock":

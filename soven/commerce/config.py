@@ -68,7 +68,7 @@ def _place(env, name: str) -> Path | None:
         return None
     path = Path(text).expanduser()
     path = (path if path.is_absolute() else PROJECT_ROOT / path).resolve()
-    # The repository is public and only data/ is ignored by git.
+    # Business records never go in git, and only data/ is ignored by git.
     if path.is_relative_to(PROJECT_ROOT) and not path.is_relative_to(DATA_DIR):
         raise ConfigError(f"{name} inside the repository must be under data/, "
                           "so business records are never committed.")

@@ -185,7 +185,7 @@ def test_other_soven_credentials_are_redacted(monkeypatch):
     assert "AGE-SECRET" not in redact_text("AGE-SECRET-KEY-1" + "Q" * 58)
 
 
-# ---------- the public repository ----------
+# ---------- the repository ----------
 
 def test_git_ignores_secret_files():
     names = [".env", "prod.env", ".envrc", "owner.key.age", "shop.db", "shop.sqlite", "x.pem",

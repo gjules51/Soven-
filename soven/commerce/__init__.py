@@ -17,6 +17,15 @@ Phase 1 is the foundation every later part stands on:
     store.py       products, suppliers, offers, orders, fulfillments, stock, money
     manager.py     the Commerce Manager, which ties them together
 
+Phase 2 adds, on simulated data only (docs/commerce/RESEARCH.md):
+
+    research.py    judges products and compares suppliers
+    profit.py      what an order keeps after every cost
+    suppliers.py   the supplier interface and the mock suppliers
+    builder.py     listing and storefront drafts, checked against brand rules
+    simulated.py   the made-up data; simulation.py runs everything on it
+    reports.py     tables for the command line
+
     python -m soven.commerce status
 
 Nothing here contacts Shopify, a supplier or any other service yet. It is

@@ -62,7 +62,8 @@ the AgentRegistry as `<channel>.<role>`, and an operator that runs them,
 recovers from failures and keeps an operations journal (`stats/ops/`).
 
 Business Operations has its first module: `soven/commerce/` (GREY EVERSTEAD).
-Phase 1, the foundation, is built; nothing external is connected. See
+Phases 1 and 2 (foundation, research and drafts) are built on simulated data;
+nothing external is connected. See
 `docs/commerce/ARCHITECTURE.md`.
 
 ### Layer 6 — Memory and Data

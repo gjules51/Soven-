@@ -3,15 +3,19 @@
 import argparse
 import getpass
 import json
+import os
 import sys
+from dataclasses import replace
 
+from soven.commerce import reports, simulation
 from soven.commerce.backups import restore
 from soven.commerce.config import load_config
 from soven.commerce.errors import CommerceError
 from soven.commerce.keys import (SHORTEST_PASSPHRASE, create_backup_key, create_owner_key,
-                                 unlock_backup_key, unlock_owner_key)
+                                 signed_by, unlock_backup_key, unlock_owner_key)
 from soven.commerce.manager import CommerceManager
-from soven.commerce.money import show
+from soven.commerce.money import show, to_cents
+from soven.commerce.profit import Assumptions, order_profit, price_for_margin
 
 
 def show_status(manager) -> int:
@@ -70,6 +74,41 @@ def setup_owner(config) -> int:
     return 0
 
 
+def check_owner(config) -> int:
+    """Prove the passphrase, key file and .env line belong together. Nothing
+    is stored, logged or approved."""
+
+    if not config.owner_public_key:
+        raise CommerceError("COMMERCE_OWNER_PUBLIC_KEY isn't set in .env.")
+    need_terminal()
+    signer = owner(config)
+    if signer.public_key != config.owner_public_key:
+        raise CommerceError("The passphrase opened the key file, but .env has a different public "
+                            f"key. It should be:\nCOMMERCE_OWNER_PUBLIC_KEY={signer.public_key}")
+    message = b"soven-commerce-check-v1:" + os.urandom(32)
+    if not signed_by(config.owner_public_key, message, signer.sign(message)):
+        raise CommerceError("The key did not produce a valid signature.")
+    print("Owner approval works: your passphrase opened the key and SOVEN accepted its signature.")
+    return 0
+
+
+def profit(args) -> int:
+    costs = Assumptions(ad_cost_cents=to_cents(args.ads))
+    if args.returns is not None:
+        costs = replace(costs, return_rate_bp=to_cents(args.returns))    # percent -> basis points
+    unit, shipping = to_cents(args.cost), to_cents(args.shipping)
+    result = order_profit(to_cents(args.price), unit, shipping, costs)
+    print(reports.profit(result, price_for_margin(unit, shipping, 1_500, costs), 1_500))
+    return 0
+
+
+def product_id(manager, sku: str) -> int:
+    for product in manager.store.products():
+        if product["sku"] == sku.upper():
+            return product["id"]
+    raise CommerceError(f"No product {sku}.")
+
+
 def backup_key(args) -> int:
     need_terminal()
     public = create_backup_key(args.to, new_passphrase("the backup key"))
@@ -116,6 +155,20 @@ def main(argv=None) -> int:
         sub.add_argument("id")
         sub.add_argument("--note", default="")
     commands.add_parser("setup-owner", help="make the key that signs your decisions (once)")
+    commands.add_parser("check-owner", help="test your passphrase; changes nothing")
+    commands.add_parser("simulate", help="run research, profit and drafts on made-up data")
+    commands.add_parser("research", help="evaluated products, best first")
+    sub = commands.add_parser("compare", help="compare suppliers for a product")
+    sub.add_argument("sku")
+    sub = commands.add_parser("profit", help="what one order keeps, from your own numbers")
+    for name, about in (("price", "selling price"), ("cost", "product cost"),
+                        ("shipping", "shipping cost")):
+        sub.add_argument(f"--{name}", required=True, help=f"{about} in dollars, like 24.99")
+    sub.add_argument("--ads", default="8.00", help="advertising per order (default 8.00, a guess)")
+    sub.add_argument("--returns", help="percent of orders returned (default 5, a guess)")
+    commands.add_parser("drafts", help="listing and storefront drafts")
+    sub = commands.add_parser("draft", help="show one draft")
+    sub.add_argument("id", type=int)
     sub = commands.add_parser("pause", help="stop all jobs and approved actions now")
     sub.add_argument("reason", nargs="?", default="paused by the owner")
     commands.add_parser("resume", help="start again (needs your passphrase)")
@@ -135,6 +188,10 @@ def main(argv=None) -> int:
         config = load_config()
         if args.command == "setup-owner":
             return setup_owner(config)
+        if args.command == "check-owner":
+            return check_owner(config)
+        if args.command == "profit":
+            return profit(args)
         if args.command == "backup-key":
             return backup_key(args)
         if args.command == "restore":
@@ -148,6 +205,26 @@ def main(argv=None) -> int:
             return 0
         if args.command in ("approve", "reject"):
             return decide(manager, args)
+        if args.command == "simulate":
+            result = simulation.run(manager)
+            print(reports.ranking(result["results"]))
+            for name, problem in result["suppliers"]["failed"].items():
+                print(f"{name}: {problem}")
+            print(f"\n{len(result['drafts'])} drafts are ready to read: drafts")
+            return 0
+        if args.command == "research":
+            print(reports.ranking(manager.research.ranking()))
+            return 0
+        if args.command == "compare":
+            found = product_id(manager, args.sku)
+            print(reports.comparison(manager.store.product(found), manager.research.compare(found)))
+            return 0
+        if args.command == "drafts":
+            print(reports.drafts(manager.builder.drafts()))
+            return 0
+        if args.command == "draft":
+            print(reports.draft(manager.builder.draft(args.id)))
+            return 0
         if args.command == "pause":
             manager.control.pause("cli", args.reason)
             print("Paused.")
@@ -172,7 +249,7 @@ def main(argv=None) -> int:
                   f"{json.dumps(row['details'])}")
         print(f"Audit trail: {'; '.join(problems) if problems else 'intact'}")
         return 1 if problems else 0
-    except CommerceError as error:
+    except (CommerceError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
 

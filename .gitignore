@@ -12,7 +12,7 @@ logs/
 client_secret*.json
 youtube_token*.json
 
-# Secrets and private data (this repository is public)
+# Secrets and private data (never commit)
 *.env
 .envrc
 *.pem

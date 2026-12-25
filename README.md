@@ -157,11 +157,15 @@ goes straight to YouTube.
 
 `soven/commerce/` is the foundation of a Shopify-first commerce operation:
 a database, background jobs, an audit trail and an approval gate that only the
-owner can pass. It is separate from the video system. **Nothing is connected
+owner can pass. On simulated data it also researches products, compares
+suppliers, works out profit and drafts listings and storefront copy
+([docs/commerce/RESEARCH.md](docs/commerce/RESEARCH.md)). It is separate from the video system. **Nothing is connected
 yet**: no Shopify, no supplier, no spending.
 
     pip install -r requirements.txt -r requirements-commerce.txt
     python -m soven.commerce setup-owner      # once: your approval passphrase
+    python -m soven.commerce check-owner      # tests the passphrase, changes nothing
+    python -m soven.commerce simulate         # research, profit and drafts on made-up data
     python -m soven.commerce status
     python -m soven.commerce approvals        # what is waiting for you
     python -m soven.commerce approve <id>     # asks for your passphrase

@@ -239,4 +239,53 @@ MIGRATIONS = [
     CREATE TRIGGER fulfillment_no_delete BEFORE DELETE ON fulfillments
         BEGIN SELECT RAISE(ABORT, 'fulfillments are kept'); END;
     """,
+    # 3: research and drafts
+    """
+    ALTER TABLE products ADD COLUMN facts TEXT NOT NULL DEFAULT '{}';
+    ALTER TABLE products ADD COLUMN facts_quality TEXT NOT NULL DEFAULT 'estimate'
+        CHECK (facts_quality IN ('verified','estimate','mock'));
+    ALTER TABLE supplier_offers ADD COLUMN delivery_days INTEGER CHECK (delivery_days >= 0);
+
+    CREATE TABLE research_signals (
+        id INTEGER PRIMARY KEY,
+        product_id INTEGER REFERENCES products(id),
+        supplier_id INTEGER REFERENCES suppliers(id),
+        name TEXT NOT NULL,
+        value INTEGER NOT NULL,
+        quality TEXT NOT NULL CHECK (quality IN ('verified','estimate','mock')),
+        source TEXT NOT NULL CHECK (source <> ''),
+        noted_at TEXT NOT NULL,
+        CHECK ((product_id IS NULL) <> (supplier_id IS NULL))
+    );
+    CREATE INDEX signals_by_owner ON research_signals(name, product_id, supplier_id, id);
+
+    CREATE TABLE product_evaluations (
+        id INTEGER PRIMARY KEY,
+        product_id INTEGER NOT NULL REFERENCES products(id),
+        offer_id INTEGER REFERENCES supplier_offers(id),
+        verdict TEXT NOT NULL
+            CHECK (verdict IN ('promising','borderline','reject','insufficient_data')),
+        score INTEGER,
+        basis TEXT NOT NULL CHECK (basis IN ('verified','estimate','mock')),
+        details TEXT NOT NULL,
+        created_at TEXT NOT NULL
+    );
+    CREATE INDEX evaluations_by_product ON product_evaluations(product_id, id);
+
+    -- Drafts are never edited: a change is a new version.
+    CREATE TABLE content_drafts (
+        id INTEGER PRIMARY KEY,
+        kind TEXT NOT NULL,
+        name TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK (version > 0),
+        product_id INTEGER REFERENCES products(id),
+        body TEXT NOT NULL,
+        to_do TEXT NOT NULL,
+        basis TEXT NOT NULL CHECK (basis IN ('verified','estimate','mock')),
+        created_at TEXT NOT NULL,
+        UNIQUE (kind, name, version)
+    );
+    CREATE TRIGGER drafts_no_update BEFORE UPDATE ON content_drafts
+        BEGIN SELECT RAISE(ABORT, 'a draft is not edited; save a new version'); END;
+    """,
 ]

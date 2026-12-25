@@ -51,7 +51,7 @@ file was changed, and commerce and the video system don't import each other.
 1. **SQLite, one file per mode.** SOVEN already uses it, it is free, and one
    shop's volume is far below its limits. Mock and sandbox records are in
    different files, and a file refuses to open in the other mode.
-2. **Business records never go in git.** This repository is public. The video
+2. **Business records never go in git.** The repository has been public before. The video
    system's habit of committing `stats/` is not used here, and a database path
    inside the repository but outside `data/` is refused.
 3. **Stored approvals, not `approved=True`.** SOVEN's tool permissions trust a
@@ -110,7 +110,8 @@ and 2 run on any computer.
 ## Phases
 
 1. **Foundation (built).** Everything above.
-2. Product research and profitability, mock supplier, store builder drafts.
+2. **Research and drafts (built, on simulated data).** See
+   [RESEARCH.md](RESEARCH.md).
 3. Shopify: official GraphQL Admin API with a Dev Dashboard app (client id and
    secret exchanged for short-lived tokens), signed webhooks, product sync,
    order handling.
