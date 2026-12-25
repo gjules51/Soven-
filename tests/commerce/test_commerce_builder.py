@@ -173,6 +173,7 @@ def run(monkeypatch, tmp_path, key):
     monkeypatch.setenv("COMMERCE_DB_PATH", str(tmp_path / "cli.db"))
     monkeypatch.setenv("COMMERCE_OWNER_KEY_FILE", str(key[0]))
     monkeypatch.setenv("COMMERCE_OWNER_PUBLIC_KEY", key[1])
+    monkeypatch.setattr(cli, "ENV_FILE", tmp_path / ".env")
     monkeypatch.setattr(cli.sys.stdin, "isatty", lambda: True, raising=False)
     monkeypatch.setattr(cli.getpass, "getpass", lambda prompt="": PHRASE)
     return lambda *args: cli.main(list(args))
@@ -197,6 +198,29 @@ def test_check_owner(run, monkeypatch, capsys, caplog, tmp_path):
 def test_check_owner_needs_a_person(run, monkeypatch):
     monkeypatch.setattr(cli.sys.stdin, "isatty", lambda: False, raising=False)
     assert run("check-owner") == 2
+
+
+@pytest.mark.parametrize("before", [
+    None, "A=1\nB=2", "A=1\nCOMMERCE_OWNER_PUBLIC_KEY=\nB=2\n",
+    "A=1\nexport COMMERCE_OWNER_PUBLIC_KEY=junk\nB=2\nCOMMERCE_OWNER_PUBLIC_KEY=old\n"])
+def test_a_missing_or_wrong_public_key_can_be_repaired(run, key, monkeypatch, tmp_path, capsys,
+                                                       before):
+    env = tmp_path / ".env"
+    if before is not None:
+        env.write_text(before)
+    monkeypatch.setenv("COMMERCE_OWNER_PUBLIC_KEY", "")
+    assert run("check-owner") == 2 and "--fix" in capsys.readouterr().err
+    monkeypatch.setenv("COMMERCE_OWNER_PUBLIC_KEY", "damaged")
+    assert run("check-owner", "--fix") == 0
+    lines = env.read_text().splitlines()
+    assert lines.count(f"COMMERCE_OWNER_PUBLIC_KEY={key[1]}") == 1
+    assert [x for x in lines if "OWNER" not in x] == (["A=1", "B=2"] if before else [])
+    assert len(lines) == (3 if before else 1) and "horse" not in env.read_text()
+
+
+def test_a_wrong_passphrase_repairs_nothing(run, monkeypatch, tmp_path):
+    monkeypatch.setattr(cli.getpass, "getpass", lambda prompt="": "wrong horse battery")
+    assert run("check-owner", "--fix") == 2 and not (tmp_path / ".env").exists()
 
 
 def test_commands(run, capsys):

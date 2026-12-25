@@ -37,13 +37,14 @@ Also:
     pip install -r requirements.txt -r requirements-commerce.txt
     python -m soven.commerce setup-owner
 
-Put the line it prints in `.env`. The locked key goes to
+It saves the public key in `.env`. The locked key goes to
 `~/.config/soven/commerce-owner.key.age`, outside the repository. If you lose
 the passphrase, delete that file and run it again; open requests must be
 approved again.
 
 To test your passphrase at any time: `python -m soven.commerce check-owner`. It
-only says whether it works; nothing is stored, logged or approved.
+only says whether it works; the passphrase is never stored or logged. If SOVEN
+says the public key is missing or wrong, `check-owner --fix` saves the right one.
 
 ## Encrypted backups
 

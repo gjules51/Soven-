@@ -12,10 +12,12 @@ from soven.commerce.backups import restore
 from soven.commerce.config import load_config
 from soven.commerce.errors import CommerceError
 from soven.commerce.keys import (SHORTEST_PASSPHRASE, create_backup_key, create_owner_key,
-                                 signed_by, unlock_backup_key, unlock_owner_key)
+                                 signed_by, unlock_backup_key, unlock_owner_key,
+                                 write_private)
 from soven.commerce.manager import CommerceManager
 from soven.commerce.money import show, to_cents
 from soven.commerce.profit import Assumptions, order_profit, price_for_margin
+from soven.settings import ENV_FILE
 
 
 def show_status(manager) -> int:
@@ -69,22 +71,49 @@ def owner(config):
 def setup_owner(config) -> int:
     need_terminal()
     public = create_owner_key(config.owner_key_path, new_passphrase("the owner key"))
-    print(f"\nLocked key saved to {config.owner_key_path}\nAdd this line to .env:\n"
+    save_public_key(public)
+    print(f"\nLocked key saved to {config.owner_key_path}\nIts public key was saved in {ENV_FILE}:\n"
           f"COMMERCE_OWNER_PUBLIC_KEY={public}")
     return 0
 
 
-def check_owner(config) -> int:
-    """Prove the passphrase, key file and .env line belong together. Nothing
-    is stored, logged or approved."""
+def save_public_key(public: str) -> None:
+    """Put the owner's public key in .env, leaving every other line alone."""
 
-    if not config.owner_public_key:
-        raise CommerceError("COMMERCE_OWNER_PUBLIC_KEY isn't set in .env.")
+    name, wanted = "COMMERCE_OWNER_PUBLIC_KEY", f"COMMERCE_OWNER_PUBLIC_KEY={public}"
+    if not ENV_FILE.exists():
+        write_private(ENV_FILE, f"{wanted}\n".encode())
+        return
+    lines, done = [], False
+    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        if line.strip().removeprefix("export ").split("=")[0].strip() != name:
+            lines.append(line)
+        elif not done:
+            lines.append(wanted)
+            done = True
+    ENV_FILE.write_text("\n".join(lines if done else [*lines, wanted]) + "\n", encoding="utf-8")
+
+
+def check_owner(config, fix: bool = False) -> int:
+    """Prove the passphrase, key file and .env line belong together. The
+    passphrase is never stored or shown, and nothing is approved. With fix,
+    the public key is worked out from the key file and saved in .env."""
+
+    if not config.owner_public_key and not fix:
+        raise CommerceError("COMMERCE_OWNER_PUBLIC_KEY isn't set in .env. "
+                            "To fill it in for you, run: check-owner --fix")
     need_terminal()
+    if not config.owner_key_path.exists():
+        raise CommerceError(f"There is no owner key at {config.owner_key_path}. "
+                            "Run: setup-owner")
     signer = owner(config)
+    if fix:
+        save_public_key(signer.public_key)
+        print(f"Saved your public key in {ENV_FILE}.")
+        config = replace(config, owner_public_key=signer.public_key)
     if signer.public_key != config.owner_public_key:
         raise CommerceError("The passphrase opened the key file, but .env has a different public "
-                            f"key. It should be:\nCOMMERCE_OWNER_PUBLIC_KEY={signer.public_key}")
+                            "key. To correct it, run: check-owner --fix")
     message = b"soven-commerce-check-v1:" + os.urandom(32)
     if not signed_by(config.owner_public_key, message, signer.sign(message)):
         raise CommerceError("The key did not produce a valid signature.")
@@ -155,7 +184,8 @@ def main(argv=None) -> int:
         sub.add_argument("id")
         sub.add_argument("--note", default="")
     commands.add_parser("setup-owner", help="make the key that signs your decisions (once)")
-    commands.add_parser("check-owner", help="test your passphrase; changes nothing")
+    sub = commands.add_parser("check-owner", help="test your passphrase")
+    sub.add_argument("--fix", action="store_true", help="save your public key in .env")
     commands.add_parser("simulate", help="run research, profit and drafts on made-up data")
     commands.add_parser("research", help="evaluated products, best first")
     sub = commands.add_parser("compare", help="compare suppliers for a product")
@@ -185,11 +215,14 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        fix = args.command == "check-owner" and args.fix
+        if fix:
+            os.environ.pop("COMMERCE_OWNER_PUBLIC_KEY", None)     # it may be damaged
         config = load_config()
         if args.command == "setup-owner":
             return setup_owner(config)
         if args.command == "check-owner":
-            return check_owner(config)
+            return check_owner(config, fix)
         if args.command == "profit":
             return profit(args)
         if args.command == "backup-key":
