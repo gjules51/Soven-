@@ -2,7 +2,7 @@ name: YouTube one-off test
 
 # Temporary: makes one Lost Sheep Short and uploads it to YouTube as PRIVATE.
 # It has no Buffer or TikTok keys, so it can't post anywhere else. It runs the
-# code on main and saves nothing back. Delete it after the test.
+# code on main and saves nothing back. Delete it after the test. (Try 2.)
 on:
   push:
     branches: [claude/dreamy-archimedes-ep7kk3]
