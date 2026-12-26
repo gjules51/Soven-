@@ -45,7 +45,7 @@ _OTHER = re.compile(
 
 # Alone these prove nothing: Christian is a name, and orthodox a boxing stance.
 _WEAK = re.compile(r"\b(christian|orthodox)\b", re.I)
-_FAITH = re.compile(r"\b(orthodox christian\w*|(christian|orthodox) (church\w*|faith|saints?|monks?|"
+_FAITH = re.compile(r"\b(orthodox christian\w*|(christian|orthodox) (church\w*|faith|saints|monks?|"
                     r"monaster\w*|prayers?|priests?|bishops?|nuns?|icons?|liturg\w*|life|living|"
                     r"teaching\w*|chant\w*|tradition\w*)|church|god|"
                     r"prayers?|pray\w*|faith|lord|baptis\w*|monks?|priests?)\b", re.I)
@@ -151,7 +151,8 @@ def ask(videos: list[dict], ours: list[dict], router, days: int) -> dict:
         return {"analysis": f"no AI answered ({reason})"[:200]}
     try:
         # One object and nothing else, as asked; a code fence around it is fine.
-        out = checked(json.loads(re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text)))
+        fenced = re.fullmatch(r"\s*```(?:json)?\s*(.*?)\s*```\s*", text, re.S)
+        out = checked(json.loads(fenced[1] if fenced else text))
     except ValueError:
         out = None
     if out is None:

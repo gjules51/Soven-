@@ -7,14 +7,15 @@ Posts finished Shorts to TikTok with the official Content Posting API
 
 GitHub repository secrets:
     TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET   from the TikTok developer app
-    TIKTOK_REFRESH_TOKEN                      from the "Connect TikTok" workflow
+    TIKTOK_REFRESH_TOKEN                      from "connect" below
 
 One-time connect:
-    1. python -m soven.content.tiktok_uploader login-link   (prints the link)
-    2. open it, approve, copy the code the callback page shows
-    3. run the "Connect TikTok" workflow with that code; it saves nothing
-       itself, it shows the refresh token once so you can store it as the
-       TIKTOK_REFRESH_TOKEN secret.
+    On your own computer, with the client key and secret in .env:
+        python -m soven.content.tiktok_uploader connect
+    Open the link, approve, and paste the code the page shows. The refresh
+    token goes into .env, never on the screen; copy it from there into the
+    GitHub secret. It is never made on GitHub: downloads of a public
+    repository are open to everyone who is signed in.
 
 Test the connection (prints nothing secret):
     python -m soven.content.tiktok_uploader check
@@ -213,6 +214,27 @@ def check() -> bool:
     return True
 
 
+def connect(env_path=None, ask=None, session=None) -> int:
+    """Sign in once; the refresh token goes into .env only."""
+
+    import getpass
+    from dotenv import load_dotenv, set_key
+
+    env_path = Path(env_path or Path(__file__).resolve().parents[2] / ".env")
+    env_path.touch(mode=0o600, exist_ok=True)
+    env_path.chmod(0o600)
+    load_dotenv(env_path)
+    if not (os.getenv("TIKTOK_CLIENT_KEY") and os.getenv("TIKTOK_CLIENT_SECRET")):
+        print(f"Put TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET in {env_path} first.")
+        return 1
+    print("Open this link and approve:\n" + login_link(os.environ["TIKTOK_CLIENT_KEY"]))
+    tokens = exchange_code((ask or getpass.getpass)("Code from the page (stays hidden): "), session)
+    set_key(str(env_path), "TIKTOK_REFRESH_TOKEN", tokens["refresh_token"])
+    env_path.chmod(0o600)
+    print(f"Saved TIKTOK_REFRESH_TOKEN to {env_path}. Now put it in the GitHub secret.")
+    return 0
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     command = argv[0] if argv else "check"
@@ -220,6 +242,8 @@ def main(argv=None):
     if command == "login-link":
         print(login_link(os.environ["TIKTOK_CLIENT_KEY"]))
         return 0
+    if command == "connect":
+        return connect()
     if command == "check":
         return 0 if check() else 1
     print(__doc__)

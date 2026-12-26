@@ -1,0 +1,90 @@
+"""
+Lost Sheep's AI: Claude, and OpenAI when Claude can't.
+
+The shared router (soven/runtime.py) ends its list with a simulated AI made
+for tests, and gives OpenAI 30 seconds and one try. When Claude declined a
+subject and OpenAI was slow, the simulated answer hid both reasons and the
+script was lost (2026-12-18, 23 and 24). Here only real AIs answer, OpenAI
+gets the time a script takes, and a failure says why. The other channel keeps
+the shared router as it is.
+"""
+
+from soven.anthropic_provider import RequestSpecificError
+from soven.openai_provider import OpenAIProvider
+
+SIMULATED = ("mock", "backup")
+SECONDS = 240.0      # a script took 21 s when measured; a long one takes minutes
+
+
+class PatientOpenAI(OpenAIProvider):
+    """OpenAI with time to finish; an unfinished answer is a failure."""
+
+    def __init__(self, **options):
+        super().__init__(max_output_tokens=16000, **options)
+        self.client = self.client.with_options(timeout=SECONDS, max_retries=1)
+
+    def generate_response(self, prompt: str) -> str:
+        if not prompt or not prompt.strip():
+            raise ValueError("Prompt cannot be empty.")
+        response = self.client.responses.create(
+            model=self.model, input=prompt, max_output_tokens=self.max_output_tokens)
+        if getattr(response, "status", "completed") != "completed":
+            why = getattr(getattr(response, "incomplete_details", None), "reason", "") or "no reason"
+            raise RequestSpecificError(f"the answer wasn't finished ({why})")
+        if not (response.output_text or "").strip():
+            raise RequestSpecificError("the answer was empty")
+        return response.output_text
+
+
+class RealAnswers:
+    """The router, with every AI's own reason when none of them answered."""
+
+    def __init__(self, router):
+        self._router = router
+        self.last_error = ""
+
+    def __getattr__(self, name):
+        return getattr(self._router, name)
+
+    def route(self, task_type, prompt):
+        before = len(self._router.routing_history)
+        reply = self._router.route(task_type, prompt)
+        calls = self._router.routing_history[before:]
+        reasons = [f"{c['provider']}: {c['error']}" for c in calls
+                   if c.get("error") and "is not registered" not in str(c["error"])]
+        # Nothing was asked: both are resting after a failure a moment ago.
+        self.last_error = "; ".join(reasons) or (
+            self.last_error if not any(c.get("status") == "success" for c in calls) else "")
+        return reply
+
+
+def router(openai_key: str = ""):
+    """openai_key: for a job whose OPENAI_API_KEY isn't set because the other
+    channel's part of that job must not have it (the nightly review)."""
+
+    from soven import runtime as shared
+    from soven.settings import settings
+
+    runtime = shared.create_runtime()
+    providers = runtime.manager.providers
+    for name in SIMULATED:
+        providers.pop(name, None)
+    if openai_key and not settings.OPENAI_API_KEY:
+        providers["openai"] = _with_key(openai_key)
+        runtime.provider_config.enable_provider("openai")
+        runtime.health.mark_available("openai")
+    elif "openai" in providers:
+        providers["openai"] = PatientOpenAI()
+    return RealAnswers(runtime.router)
+
+
+def _with_key(key: str) -> PatientOpenAI:
+    """The provider reads its key from the settings: lend it, then take it back."""
+
+    from soven.settings import settings
+
+    before, settings.OPENAI_API_KEY = settings.OPENAI_API_KEY, key
+    try:
+        return PatientOpenAI()
+    finally:
+        settings.OPENAI_API_KEY = before

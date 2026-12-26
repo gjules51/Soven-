@@ -41,7 +41,7 @@ from soven.studio.core import (
     AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
     PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
 )
-from soven.studio import lost_sheep_experiment as experiment, review
+from soven.studio import lost_sheep_experiment as experiment, lost_sheep_repair as repair, review
 from soven.studio.quality import video_problems
 from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 
@@ -85,7 +85,8 @@ def shorts_playlists() -> bool:
 
 
 SAVED = ("stats/videos.jsonl", "stats/lost-sheep/long-videos.jsonl",
-         "stats/lost-sheep/topics.jsonl")    # what a later run needs to not repeat a post
+         "stats/lost-sheep/topics.jsonl", "stats/lost-sheep/repairs.jsonl",
+         "stats/lost-sheep/missed.jsonl")    # what a later run needs to not repeat a post
 
 
 def save_to_repo(branch: str, folder=".", wait=5) -> str:
@@ -96,8 +97,6 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
     only counts as posted for the next run once its line is in the repo. The
     missing lines are added to a separate copy of the newest version, so
     nothing here can clash with, or pick up, any other change."""
-
-    folder = Path(folder).resolve()
 
     def git(*args, where=folder):
         done = subprocess.run(
@@ -140,6 +139,10 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
                 except (OSError, RuntimeError, subprocess.SubprocessError):
                     pass  # the folder goes anyway
 
+    try:
+        folder = Path(folder).resolve()
+    except OSError as error:
+        return f"the folder can't be read ({type(error).__name__})"
     problem = ""
     for n in range(3):
         if n:
@@ -150,24 +153,28 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
         except subprocess.TimeoutExpired as error:
             problem = f"git took too long ({error.timeout:.0f}s)"
         except RuntimeError as error:
-            problem = str(error)
+            problem = str(error) or "git failed"
         except Exception as error:  # whatever it is, it isn't saved
             problem = f"the copy couldn't be made ({type(error).__name__})"
     return problem
 
 
 def settle(branch: str, folder=".", wait=5) -> str:
-    """Before the day's last save: the history goes in on its own, and this
-    copy takes the repo's version of it, so the reports can't clash with it."""
+    """Before the day's last save: the history goes in on its own, and is then
+    left out of this copy's changes, so the reports can't clash with it."""
 
     problem = save_to_repo(branch, folder, wait)
     if not problem:
-        for args in (["fetch", "origin", branch],
-                     *(["checkout", "FETCH_HEAD", "--", name] for name in SAVED
-                       if (Path(folder) / name).exists())):
-            if subprocess.run(["git", *args], cwd=folder, capture_output=True,
-                              timeout=60).returncode:
-                return f"git {args[0]} failed"
+        for name in SAVED:
+            if not (Path(folder) / name).exists():
+                continue
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=folder, capture_output=True,
+                                      timeout=60).returncode
+            if git("cat-file", "-e", f"HEAD:{name}"):
+                (Path(folder) / name).unlink()     # new today, and in the repo now
+            elif git("checkout", "HEAD", "--", name):
+                return "git checkout failed"
     return problem
 
 
@@ -429,7 +436,7 @@ class LostSheepPublisher(PublishingAgent):
 
         from soven.content.youtube_uploader import is_scope_error
 
-        reconnect = ("YouTube login can only upload: run Connect YouTube again to "
+        reconnect = ("YouTube login can only upload: run get_youtube_token.py again to "
                      "allow playlists, thumbnails and watch-time stats.")
         if package.get("thumbnail") and hasattr(self.uploader, "set_thumbnail"):
             try:
@@ -452,6 +459,31 @@ class LostSheepPublisher(PublishingAgent):
                     self._warn_once(plan, "scope", reconnect)
                 else:
                     plan.journal.note("playlist", item.id, f"{title}: {str(error)[:160]}")
+
+    def _to_buffer(self, video, package, publish_at):
+        """Lost Sheep: once more after a failure, leaving out what Buffer did
+        take (an answer that never came doesn't mean nothing was posted)."""
+
+        try:
+            return self.buffer.post(video, package, due_at=publish_at)
+        except Exception:
+            if self.channel != CHANNEL:
+                raise
+            title = repair.key(package["script"].get("title", ""))
+            since = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(
+                timespec="seconds").replace("+00:00", "Z")
+            there = {p["service"]: p["id"] for p in repair.buffer_posts(self.buffer, since)
+                     if repair.key(p["title"]) == title and p["status"] != "error"}
+            rest = self.buffer.services() - set(there)
+            if not rest:
+                return there
+            try:
+                return {**there, **self.buffer.post(video, package, due_at=publish_at,
+                                                    only=rest)}
+            except Exception as error:
+                if not there:
+                    raise
+                return {**there, **{s: f"error: {error}" for s in rest}}
 
     def ready(self):
         return any((self.uploader, self.buffer, self.tiktok))
@@ -491,7 +523,7 @@ class LostSheepPublisher(PublishingAgent):
 
         if self.buffer and short:
             try:
-                posted = self.buffer.post(video, package, due_at=publish_at)
+                posted = self._to_buffer(video, package, publish_at)
                 package["buffer"] = posted
                 results.update(posted)
             except Exception as error:
@@ -625,6 +657,12 @@ class LostSheepAnalyst(AnalyticsAgent):
             plan.extra["unsaved"] = self.unsaved = package["id"]
             raise
         finally:
+            try:  # so a platform that didn't take it can get it later
+                repair.note_missed(package, self.buffer.services() if self.buffer else (),
+                                   self.history)
+            except Exception as error:
+                plan.journal.attention(f"{package['id']}: its texts couldn't be kept for "
+                                       f"another try ({type(error).__name__}).")
             branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
             if branch:
                 plan.extra["unpushed"] = package["id"]   # until it is known to be there
@@ -693,8 +731,8 @@ def build(day=None, privacy="public", connect=True, long_day=False, router=None)
             if tiktok_uploader.enabled() and tiktok_uploader.check():
                 tiktok = tiktok_uploader.TikTokUploader()
     if router is None:
-        from soven.runtime import create_runtime
-        router = create_runtime().router
+        from soven.studio.lost_sheep_ai import router as own_router
+        router = own_router()
 
     limits = PlatformLimits(OPS_DIR / f"{CHANNEL}-limits.json", DEFAULT_CAPS,
                             "LOST_SHEEP_DAILY_CAPS")
@@ -745,6 +783,25 @@ def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
     return True
 
 
+def finish_day(operator: Operator, plan: Plan, long_video=None) -> bool:
+    """After the Shorts: the long video, then what a platform missed."""
+
+    plan.extra["long_day"] = bool(long_video)
+    fine = True
+    try:
+        if long_video:
+            fine = long_video(plan)
+    finally:
+        branch = os.getenv("SOVEN_SAVE_BRANCH")
+        try:
+            repair.retry(operator.publishing, plan,
+                         save=(lambda: save_to_repo(branch)) if branch else None)
+        except Exception as error:
+            plan.journal.attention(f"Late posts weren't tried: {type(error).__name__}: "
+                                   f"{str(error)[:120]}")
+    return fine
+
+
 def main(args) -> int:
     from soven.content.pipeline import is_paused
 
@@ -760,7 +817,21 @@ def main(args) -> int:
         print(f"The long video for {day} is already posted.")
         long_day = False
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
-    after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    if mode == "post":  # what a stopped run posted counts as posted
+        try:
+            notes = repair.check(operator.publishing, day)["notes"]
+            branch = os.getenv("SOVEN_SAVE_BRANCH")
+            problem = save_to_repo(branch) if branch and notes else ""
+        except Exception as error:
+            notes, problem = [], f"{type(error).__name__}: {str(error)[:120]}"
+        for note in notes + ([f"Checking the history: {problem}"] if problem else []):
+            operator.journal.attention(note)
+        if long_day and any(v.get("date") == day.isoformat()
+                            for v in performance.load_history(LONG_HISTORY)):
+            long_day = operator.analytics.long_day = False
+    long_video = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    after = long_video if mode != "post" or args.now else (
+        lambda plan: finish_day(operator, plan, long_video))
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:
         print(f"{operator.analytics.unsaved} is live but not fully in the history. Add it by hand "

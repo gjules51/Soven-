@@ -140,10 +140,12 @@ def videos(channel: str, project_root=None) -> list[dict]:
     """Every published video of the channel, from its own history files,
     with "format" set (short / long)."""
 
+    from soven.content.performance import with_repairs
+
     base = Path(project_root or PROJECT_ROOT)
     found, seen = [], set()
     for relative, fmt in CHANNELS[channel]["histories"]:
-        for row in read_jsonl(base / relative):
+        for row in with_repairs(read_jsonl(base / relative), base / relative):
             if not row.get("id") or row["id"] in seen:
                 continue
             if not (row.get("youtube_id") or row.get("posts")
