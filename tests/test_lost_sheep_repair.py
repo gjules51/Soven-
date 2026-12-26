@@ -237,6 +237,9 @@ def test_two_candidates_are_never_chosen_between(home):
                     Buffer([post("i1", "A", "instagram"), post("i2", "A", "instagram")]))
     found = rp.check(pub, DAY, home.shorts, home.longs)
     assert not found["repairs"] and len(found["notes"]) == 4
+    write(home.shorts, [])                                 # and none of it is in the history
+    row, = rp.check(pub, DAY, home.shorts, home.longs)["shorts"]
+    assert (row["youtube_id"], row["posts"]) == ("y1", {"instagram": "i1"})
 
 
 def test_a_lost_video_is_put_together_from_the_same_days_only(home):
@@ -264,6 +267,7 @@ def test_the_public_journal_gets_no_foreign_words():
         "the key was refused (401)")
     assert ai.plain("Error code: 400 - credit balance SECRET") == "out of credit (400)"
     assert ai.plain("SECRET") == "it failed"
+    assert ai.plain("timed out at https://x?key=SECRET " + "x" * 100) == "it failed"
 
 
 # ---------- YouTube, later ----------
@@ -489,7 +493,7 @@ def test_a_file_buffer_threw_away_is_said_once_and_a_hiccup_is_not_final(home, t
 def test_nothing_is_uploaded_unless_the_try_is_saved(home, tmp_path):
     missed(home, old(1), old(2))
     tube = YouTube()
-    assert late(home, tmp_path, tube, save=None)[0] == 0
+    assert late(home, tmp_path, tube, save=None) == (0, [])
     assert late(home, tmp_path, tube, save=lambda: "git push failed")[0] == 0
     assert late(home, tmp_path, tube, now=NOW.replace(day=29))[0] == 0       # past midnight
     assert late(home, tmp_path, tube, made=plan(tmp_path, target=0, unsaved="x"))[0] == 0
@@ -690,6 +694,9 @@ def test_a_reason_is_kept_while_that_ai_rests(keys):
     providers["openai"].generate_response = fail(RuntimeError("Request timed out."))
     providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined"))
     router.route("content", "x")
+    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("key sk-SECRET"))
+    router.route("content", "x")
+    assert "SECRET" not in str(router.routing_history)      # the journal quotes it too
     providers["anthropic"].generate_response = fail(ai.RequestSpecificError("the answer was empty"))
     router.route("content", "x")
     assert "timed out" in router.last_error and "anthropic: the answer was empty" in router.last_error
