@@ -14,6 +14,7 @@ def off(*a, **k): raise SystemExit("posting is switched off")
 tube, buffer = YouTubeUploader(), BufferPoster()
 tube.service                                      # signs in
 buffer.post = off
+rp.PER_DAY = 2
 ask = buffer.graphql
 def only_questions(query, variables=None):
     assert "mutation" not in query
@@ -38,7 +39,15 @@ def plan(target):
     p = core.Plan("lost-sheep", day, target, 0, 0, "", "post", False, [], {}, extra={"long_day": False})
     p.journal = core.Journal("lost-sheep", tmp / "ops", echo=print)
     return p
-print("ROOM on a normal day", rp.youtube_room(plan(0), [{"date": day.isoformat(), "youtube_id": str(i)} for i in range(5)], [], 6))
-print("SENT", rp.retry(pub, plan(5), history, longs))
-print("SENT again", rp.retry(pub, plan(5), history, longs))
-print("left:", len(rp.waiting(performance.load_history(history), buffer.services(), performance.load_history(rp.missed_file(history)))))
+there = rp.youtube_videos(tube.service, "2026-12-16")
+missed = performance.load_history(rp.missed_file(history))
+todo = rp.waiting(performance.load_history(history), missed, day.isoformat())
+print("ROOM today with 5 still to make:", rp.youtube_room(plan(5), performance.load_history(history), performance.load_history(longs), 6, there), "| listed:", len(there), "| waiting:", len(todo))
+for v, w, post in todo:
+    text = ask(rp.FILE, {"id": post})["post"]["text"].partition(rp.TAGS)
+    assert text[1] and rp.key(text[0]) == rp.key(v["title"]), v["id"]
+print("every waiting Short's words match Buffer's post; private or other uploads with these titles:",
+      [(v["title"], v["live"]) for v in there if rp.key(v["title"]) in {rp.key(t[0]["title"]) for t in todo}])
+print("SENT", rp.retry(pub, plan(0), history, longs))
+print("SENT again", rp.retry(pub, plan(0), history, longs))
+print(performance.repairs_file(history).read_text())

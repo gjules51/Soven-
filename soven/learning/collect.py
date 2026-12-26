@@ -382,7 +382,9 @@ def collect(channel: str, now=None, buffer=None, youtube_api_key: str = "",
                 status["buffer"] = {"state": "failed", "detail": str(error)[:300]}
 
     # YouTube direct uploads.
-    on_youtube = [v for v in videos if v.get("youtube_id")]
+    # (a Short YouTube got on a later day than the others: by that day)
+    on_youtube = [{**v, "date": v["youtube_at"][:10], "hour": v["youtube_at"][11:13]}
+                  if v.get("youtube_at") else v for v in videos if v.get("youtube_id")]
     if on_youtube:
         items = {}
         if not youtube_api_key:

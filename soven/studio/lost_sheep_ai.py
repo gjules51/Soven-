@@ -9,7 +9,7 @@ gets the time a script takes, and a failure says why. The other channel keeps
 the shared router as it is.
 """
 
-from soven.anthropic_provider import RequestSpecificError
+from soven.anthropic_provider import AnthropicProvider, RequestSpecificError
 from soven.openai_provider import OpenAIProvider
 
 SIMULATED = ("mock", "backup")
@@ -36,25 +36,38 @@ class PatientOpenAI(OpenAIProvider):
         return response.output_text
 
 
+class WholeClaude(AnthropicProvider):
+    """A blank answer is a failure too, so OpenAI is asked."""
+
+    def generate_response(self, prompt: str) -> str:
+        reply = super().generate_response(prompt)
+        if not reply.strip():
+            raise RequestSpecificError("the answer was empty")
+        return reply
+
+
 class RealAnswers:
-    """The router, with every AI's own reason when none of them answered."""
+    """The router, with every AI's own last reason when none of them answered
+    (a failed one rests for a minute, so it may not have been asked)."""
 
     def __init__(self, router):
-        self._router = router
-        self.last_error = ""
+        self._router, self._reasons = router, {}
 
     def __getattr__(self, name):
         return getattr(self._router, name)
 
+    @property
+    def last_error(self) -> str:
+        return "; ".join(f"{name}: {reason}" for name, reason in self._reasons.items())
+
     def route(self, task_type, prompt):
         before = len(self._router.routing_history)
         reply = self._router.route(task_type, prompt)
-        calls = self._router.routing_history[before:]
-        reasons = [f"{c['provider']}: {c['error']}" for c in calls
-                   if c.get("error") and "is not registered" not in str(c["error"])]
-        # Nothing was asked: both are resting after a failure a moment ago.
-        self.last_error = "; ".join(reasons) or (
-            self.last_error if not any(c.get("status") == "success" for c in calls) else "")
+        for call in self._router.routing_history[before:]:
+            if call.get("status") == "success":
+                self._reasons.pop(call["provider"], None)
+            elif call.get("error") and "is not registered" not in str(call["error"]):
+                self._reasons[call["provider"]] = str(call["error"])
         return reply
 
 
@@ -69,6 +82,8 @@ def router(openai_key: str = ""):
     providers = runtime.manager.providers
     for name in SIMULATED:
         providers.pop(name, None)
+    if "anthropic" in providers:
+        providers["anthropic"] = WholeClaude(model=providers["anthropic"].model)
     if openai_key and not settings.OPENAI_API_KEY:
         providers["openai"] = _with_key(openai_key)
         runtime.provider_config.enable_provider("openai")

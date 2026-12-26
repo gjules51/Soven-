@@ -132,10 +132,14 @@ def with_repairs(videos: list[dict], path) -> list[dict]:
             continue
         if row.get("youtube_id") and not video.get("youtube_id"):
             video["youtube_id"] = row["youtube_id"]
-            if row.get("youtube_late"):
-                video["youtube_late"] = row["youtube_late"]
+            if (row.get("publish_at") or "")[:10] > (video.get("date") or ""):
+                video["youtube_at"] = row["publish_at"]       # a later day than the others
+            if row.get("uploaded"):
+                video["youtube_uploaded"] = row["uploaded"]
         if row.get("posts"):
             video["posts"] = {**row["posts"], **(video.get("posts") or {})}
+        if row.get("tried"):
+            video["youtube_tried"] = row["tried"]
         if row.get("file_gone"):
             video["file_gone"] = True
     return videos

@@ -141,9 +141,9 @@ def unmeasured(videos: list, measured: list, platform: str, source: str, age: in
 
     seen = {e["video"] for e in measured}
     missing = [v for v in tagged(videos) if v["id"] not in seen and v.get("voice") != "backup"
-               and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))]
-    coming = sum(not overdue(source, age, (platform == "youtube" and v.get("youtube_late"))
-                             or v["date"], today) for v in missing)
+               and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))
+               and not (platform == "youtube" and v.get("youtube_at"))]
+    coming = sum(not overdue(source, age, v["date"], today) for v in missing)
     return coming, len(missing) - coming
 
 
@@ -152,7 +152,11 @@ def results(evaluations: list, videos=(), today=None) -> list[dict]:
     Backup-voice videos are left out: another narrator is another change."""
 
     trait = f"exp:{TAG}"
-    shorts = [e for e in evaluations if e["format"] == "short"]
+    # A Short YouTube got days later was posted under other conditions, and a
+    # late one must not change a finished comparison.
+    late = {v["id"] for v in videos if v.get("youtube_at")}
+    shorts = [e for e in evaluations if e["format"] == "short"
+              and not (e.get("platform") == "youtube" and e["video"] in late)]
     starts = [e["published_at"] for e in shorts if e["traits"].get(trait)
               and e.get("published_at")]
     start = min(starts, default="9999")

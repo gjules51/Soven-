@@ -436,8 +436,9 @@ class LostSheepPublisher(PublishingAgent):
 
         from soven.content.youtube_uploader import is_scope_error
 
-        reconnect = ("YouTube login can only upload: run get_youtube_token.py again to "
-                     "allow playlists, thumbnails and watch-time stats.")
+        reconnect = ("YouTube login can only upload: run get_youtube_token.py"
+                     f"{' --clips' if self.channel != CHANNEL else ''} again to "
+                     "allow playlists and thumbnails.")
         if package.get("thumbnail") and hasattr(self.uploader, "set_thumbnail"):
             try:
                 self.uploader.set_thumbnail(video_id, package["thumbnail"])
@@ -460,31 +461,6 @@ class LostSheepPublisher(PublishingAgent):
                 else:
                     plan.journal.note("playlist", item.id, f"{title}: {str(error)[:160]}")
 
-    def _to_buffer(self, video, package, publish_at):
-        """Lost Sheep: once more after a failure, leaving out what Buffer did
-        take (an answer that never came doesn't mean nothing was posted)."""
-
-        try:
-            return self.buffer.post(video, package, due_at=publish_at)
-        except Exception:
-            if self.channel != CHANNEL:
-                raise
-            title = repair.key(package["script"].get("title", ""))
-            since = (datetime.now(timezone.utc) - timedelta(hours=2)).isoformat(
-                timespec="seconds").replace("+00:00", "Z")
-            there = {p["service"]: p["id"] for p in repair.buffer_posts(self.buffer, since)
-                     if repair.key(p["title"]) == title and p["status"] != "error"}
-            rest = self.buffer.services() - set(there)
-            if not rest:
-                return there
-            try:
-                return {**there, **self.buffer.post(video, package, due_at=publish_at,
-                                                    only=rest)}
-            except Exception as error:
-                if not there:
-                    raise
-                return {**there, **{s: f"error: {error}" for s in rest}}
-
     def ready(self):
         return any((self.uploader, self.buffer, self.tiktok))
 
@@ -504,6 +480,7 @@ class LostSheepPublisher(PublishingAgent):
         else:
             publish_at = daily_run.schedule_for(package, 0)
         package["publish_at"] = publish_at
+        plan.extra["public"] = self.privacy == "public" and not plan.now
         results = {}
 
         if self.uploader and (not short or plan.allowance.get("youtube", 1) > 0):
@@ -523,7 +500,7 @@ class LostSheepPublisher(PublishingAgent):
 
         if self.buffer and short:
             try:
-                posted = self._to_buffer(video, package, publish_at)
+                posted = self.buffer.post(video, package, due_at=publish_at)
                 package["buffer"] = posted
                 results.update(posted)
             except Exception as error:
@@ -632,7 +609,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         allowance = {}
         cap = self.limits.cap("youtube", day) if self.limits else None
         if cap is not None:
-            used = sum(1 for v in today if v.get("youtube_id"))
+            used = sum(1 for v in videos if v.get("youtube_id")
+                       and (v.get("youtube_uploaded") or v.get("date")) == day.isoformat())
             allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
         # Only scheduled videos are part of the experiment, not --count or --now runs.
         mix = [] if count or now else experiment.slots(videos, day, batch)
@@ -657,9 +635,9 @@ class LostSheepAnalyst(AnalyticsAgent):
             plan.extra["unsaved"] = self.unsaved = package["id"]
             raise
         finally:
-            try:  # so a platform that didn't take it can get it later
-                repair.note_missed(package, self.buffer.services() if self.buffer else (),
-                                   self.history)
+            try:  # so YouTube can get it later, if it was meant to
+                if not self.unsaved and plan.extra.get("public"):
+                    repair.note_missed(package, self.history)
             except Exception as error:
                 plan.journal.attention(f"{package['id']}: its texts couldn't be kept for "
                                        f"another try ({type(error).__name__}).")
@@ -713,6 +691,17 @@ class LostSheepAnalyst(AnalyticsAgent):
                 "", f"**Formats (1.00 = average):** {formats}", ""])
 
 
+def patient_session():
+    """Buffer's answers have a time limit: a silent one must not hold the day."""
+
+    import requests
+
+    class Session(requests.Session):
+        def request(self, *args, timeout=None, **kwargs):
+            return super().request(*args, timeout=timeout or (15, 300), **kwargs)
+    return Session()
+
+
 def build(day=None, privacy="public", connect=True, long_day=False, router=None):
     """The five Lost Sheep agents and their operator. connect=False builds
     without logging in anywhere (list and build runs)."""
@@ -726,7 +715,7 @@ def build(day=None, privacy="public", connect=True, long_day=False, router=None)
         else:
             journal_notes.append("YouTube login failed: posting to the other apps only.")
         if buffer_poster.enabled() and buffer_poster.check():
-            buffer = buffer_poster.BufferPoster()
+            buffer = buffer_poster.BufferPoster(session=patient_session())
         if not (buffer and "tiktok" in buffer.services()):
             if tiktok_uploader.enabled() and tiktok_uploader.check():
                 tiktok = tiktok_uploader.TikTokUploader()
@@ -784,7 +773,7 @@ def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
 
 
 def finish_day(operator: Operator, plan: Plan, long_video=None) -> bool:
-    """After the Shorts: the long video, then what a platform missed."""
+    """After the Shorts: the long video, then what YouTube missed."""
 
     plan.extra["long_day"] = bool(long_video)
     fine = True
@@ -830,8 +819,11 @@ def main(args) -> int:
                             for v in performance.load_history(LONG_HISTORY)):
             long_day = operator.analytics.long_day = False
     long_video = (lambda plan: make_long(operator, plan, mode)) if long_day else None
-    after = long_video if mode != "post" or args.now else (
-        lambda plan: finish_day(operator, plan, long_video))
+    # Late uploads only in the normal daily run, never in one started by hand
+    # for a date, a number of videos, a test or another visibility.
+    normal = mode == "post" and args.privacy == "public" and not (
+        args.now or args.count or args.date)
+    after = (lambda plan: finish_day(operator, plan, long_video)) if normal else long_video
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:
         print(f"{operator.analytics.unsaved} is live but not fully in the history. Add it by hand "

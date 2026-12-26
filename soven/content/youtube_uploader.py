@@ -183,7 +183,7 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
 
     if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
         raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
-                           "isn't connected (get_youtube_token.py --stats).")
+                           f"isn't connected (get_youtube_token.py --stats{' --clips' if prefix else ''}).")
     if refresh_token:
         creds = Credentials(
             token=None,
