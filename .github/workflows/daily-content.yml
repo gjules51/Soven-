@@ -95,6 +95,7 @@ jobs:
           TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_SERVICES: ${{ vars.BUFFER_SERVICES }}
+          SOVEN_SAVE_BRANCH: ${{ github.ref_name }}  # save the history after every video
           SOVEN_CONTENT_PAUSED: ${{ vars.SOVEN_CONTENT_PAUSED }}
           SOVEN_PUBLISH_HOURS_UTC: ${{ vars.SOVEN_PUBLISH_HOURS_UTC }}
           SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
@@ -131,8 +132,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Stats history: videos posted $(date -u +%F)"
+          # Push even with nothing new: a save after a video may still be waiting.
+          git diff --cached --quiet || git commit -m "Stats history: videos posted $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
             sleep 5

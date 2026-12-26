@@ -30,6 +30,7 @@ the full life of a saint of the day. --long makes one on any day.
 import json
 import os
 import re
+import subprocess
 from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -79,6 +80,45 @@ LONG_PLAYLISTS = {"gospel": "Gospel Sundays", "life": "Lives of the Saints"}
 
 def shorts_playlists() -> bool:
     return (os.getenv("YOUTUBE_SHORTS_PLAYLISTS") or "").strip().lower() in ("1", "true", "yes")
+
+
+def save_to_repo(branch: str, folder=".") -> str:
+    """Commit and push stats/ now. "" when saved, else what went wrong.
+
+    The daily run happens on a computer that is erased afterwards, so a video
+    only counts as posted for the next run once its line is in the repo."""
+
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=folder, capture_output=True, text=True,
+                              timeout=60, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+
+    problem = "unknown"
+    try:
+        git("add", "stats")
+        if git("diff", "--cached", "--quiet").returncode:
+            done = git("-c", "user.name=github-actions[bot]", "-c",
+                       "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                       "commit", "-m", "Stats history: video posted")
+            if done.returncode:
+                return f"commit failed: {done.stderr.strip()[-200:]}"
+        for _ in range(3):
+            done = git("-c", "user.name=github-actions[bot]", "-c",
+                       "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                       "pull", "--rebase", "--autostash", "origin", branch)
+            if done.returncode:
+                git("rebase", "--abort")  # never leave the files half merged
+            else:
+                done = git("push", "origin", f"HEAD:{branch}")
+                if not done.returncode:
+                    return ""
+            problem = done.stderr.strip()[-200:]
+    except (OSError, subprocess.SubprocessError) as error:
+        try:
+            git("rebase", "--abort")
+        except (OSError, subprocess.SubprocessError):
+            pass
+        problem = str(error)[:200]
+    return problem or "unknown"
 
 
 def credit_forecast(status: dict | None, videos: list[dict], day: date_type,
@@ -490,12 +530,20 @@ class LostSheepAnalyst(AnalyticsAgent):
         try:
             if package.get("format") == "long":
                 record_long(LONG_HISTORY, package)
-                return
-            performance.record([package], self.history)
+            else:
+                performance.record([package], self.history)
         except Exception:
             plan.extra["unsaved"] = package["id"]
             raise
-        self.researcher.remember(item.subject, plan.day)
+        try:
+            if package.get("format") != "long":
+                self.researcher.remember(item.subject, plan.day)
+        finally:
+            branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
+            problem = save_to_repo(branch) if branch else ""
+            if problem:  # kept on this computer; the next video and the last step try again
+                plan.journal.attention(f"{package['id']} was posted, but the history couldn't "
+                                       f"be saved to the repo yet: {problem}")
 
     def youtube_report(self):
         if self.youtube is None:

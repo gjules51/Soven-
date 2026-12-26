@@ -444,3 +444,90 @@ def test_stock_pictures_instead_of_painted_scenes_are_reported(tmp_path, monkeyp
     maker.produce(core.Item("i", {}, {}, {"angle": "saint"}), plan)
     assert package.get("pictures") == (None if painted else "stock")
     assert ("stock pictures" in str(plan.journal.__dict__)) != painted
+
+
+# ---------- saved after every video ----------
+
+def git(folder, *args):
+    import subprocess
+    return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=folder,
+                          capture_output=True, text=True, check=True).stdout
+
+
+@pytest.fixture
+def clones(tmp_path):
+    """The repo on GitHub, the daily run's copy, and someone else's copy."""
+
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", "hub")
+    git(tmp_path, "clone", "-q", "hub", "run")
+    (tmp_path / "run/stats").mkdir()
+    (tmp_path / "run/stats/videos.jsonl").write_text("")
+    (tmp_path / "run/code.py").write_text("old")
+    git(tmp_path / "run", "checkout", "-q", "-B", "main")
+    git(tmp_path / "run", "add", ".")
+    git(tmp_path / "run", "commit", "-qm", "start")
+    git(tmp_path / "run", "push", "-q", "origin", "main")
+    git(tmp_path, "clone", "-q", "hub", "other")
+    return tmp_path
+
+
+def push_from_other(clones, name, text):
+    (clones / "other" / name).write_text(text)
+    git(clones / "other", "add", ".")
+    git(clones / "other", "commit", "-qm", "other")
+    git(clones / "other", "push", "-q", "origin", "main")
+
+
+def test_each_save_reaches_the_repo_even_after_someone_else_pushed(clones):
+    run = clones / "run"
+    push_from_other(clones, "new.txt", "x")
+    (run / "stats/videos.jsonl").write_text("one\n")
+    (run / "code.py").write_text("not ours to save")
+    assert ls.save_to_repo("main", run) == ""
+    assert git(clones / "hub", "show", "main:stats/videos.jsonl") == "one\n"
+    assert git(clones / "hub", "show", "main:code.py") == "old"
+    assert (run / "code.py").read_text() == "not ours to save"
+
+
+def test_a_failed_save_leaves_the_history_whole_and_is_sent_later(clones):
+    run = clones / "run"
+    (run / "stats/videos.jsonl").write_text("one\n")
+    (clones / "hub").rename(clones / "away")
+    assert ls.save_to_repo("main", run)
+    (clones / "away").rename(clones / "hub")
+    assert ls.save_to_repo("main", run) == ""          # nothing new, the waiting one still goes
+    assert git(clones / "hub", "show", "main:stats/videos.jsonl") == "one\n"
+
+
+def test_a_clash_never_leaves_the_history_half_merged(clones):
+    run = clones / "run"
+    push_from_other(clones, "stats/videos.jsonl", "theirs\n")
+    (run / "stats/videos.jsonl").write_text("ours\n")
+    assert ls.save_to_repo("main", run)
+    assert (run / "stats/videos.jsonl").read_text() == "ours\n"
+    assert not (run / ".git/rebase-merge").exists()
+
+
+def test_every_posted_video_is_saved_at_once_and_only_in_the_daily_run(tmp_path, monkeypatch):
+    saves, history = [], tmp_path / "h.jsonl"
+    monkeypatch.setattr(ls, "save_to_repo", lambda branch: saves.append(
+        (branch, len(performance.load_history(history)))) or "")
+    monkeypatch.delenv("SOVEN_SAVE_BRANCH", raising=False)
+    batch(tmp_path, monkeypatch, history)
+    assert saves == []
+    history.unlink()
+    monkeypatch.setenv("SOVEN_SAVE_BRANCH", "main")
+    batch(tmp_path, monkeypatch, history)
+    assert saves == [("main", n) for n in range(1, 6)]
+
+
+def test_a_long_video_is_saved_at_once_and_a_failed_save_is_reported(tmp_path, monkeypatch):
+    monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "long.jsonl")
+    monkeypatch.setattr(ls, "save_to_repo", lambda branch: "no network")
+    monkeypatch.setenv("SOVEN_SAVE_BRANCH", "main")
+    plan = SimpleNamespace(day=DAY, extra={}, journal=core.Journal("lost-sheep", tmp_path / "j",
+                                                                   echo=lambda _: None))
+    package = {"id": "L", "date": DAY.isoformat(), "format": "long", "angle": "gospel"}
+    analyst(tmp_path).record(core.Item("L", {}, {}, {"package": package}), plan)
+    assert len(performance.load_history(ls.LONG_HISTORY)) == 1
+    assert "no network" in str(vars(plan.journal)) and "unsaved" not in plan.extra
