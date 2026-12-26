@@ -503,6 +503,9 @@ class LostSheepPublisher(PublishingAgent):
                 if is_limit_error(error) and self.limits:
                     self.limits.hit("youtube", plan.extra.get("youtube_used", 0), plan.day)
                     plan.allowance["youtube"] = 0
+                    if self.channel == CHANNEL and re.search(
+                            r"quotaExceeded|uploadLimitExceeded", str(error)):   # not a hiccup
+                        plan.extra.pop("long_kept", None)   # nor the long video
                     plan.journal.note("limit", item.id, f"youtube: {error}")
             if self.channel == CHANNEL and not short and not plan.extra.pop("long_kept", 0) \
                     and "youtube" in plan.allowance:

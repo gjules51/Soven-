@@ -489,6 +489,72 @@ def test_a_list_that_ends_too_soon_is_not_believed(home, tmp_path):
         assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
 
 
+@pytest.mark.parametrize("pages", [
+    {0: ("n0 n1 n2", 5), 3: ("n3", 5)},                    # one short of its own count
+    {0: ("n0 n1 n2", 5), 3: ("n3", None)},                 # the last page says no count
+    {0: ("n0 n1 n2", 5), 3: ("n3", 4)},                    # two counts
+    {0: ("n0 n1 n2", 5), 3: ("n2 n3", 5)}])                # one video on two pages
+def test_a_list_must_match_youtubes_own_count(home, tmp_path, pages):
+    missed(home, old(1))
+    clips = [clip(f"n{n}", f"New {n}") for n in range(4)]
+    tube = YouTube(clips)
+    for start, (ids, total) in pages.items():
+        tube._service.empty[start] = {
+            "items": [{"contentDetails": {"videoId": i}, "snippet": {
+                "publishedAt": "2026-12-28T12:00:00Z"}} for i in ids.split()],
+            "pageInfo": {"totalResults": total}, **({} if start else {"nextPageToken": "3"})}
+    sent, notes = late(home, tmp_path, tube)
+    assert sent == 0 and tube.uploads == [] and "it counts" in notes[0]
+
+
+def test_an_older_twin_makes_a_title_unsure(home):
+    write(home.shorts, [short(1, "A", tiktok="t")])
+    tube = YouTube([clip("new", "A"), clip("old", "A", at="2026-10-01T12:00:00Z")])
+    found = rp.check(publisher(tube, None), DAY, home.shorts, home.longs)
+    assert not found["repairs"] and "twice?" in found["notes"][0]
+
+
+def test_late_uploads_stay_inside_what_the_run_has_left(home, tmp_path):
+    missed(home, old(1), old(2), old(3))
+    made = plan(tmp_path, target=0)
+    made.allowance = {"youtube": 1}                        # one more than the history shows is used
+    assert late(home, tmp_path, YouTube(), made=made)[0] == 1
+
+
+@pytest.mark.parametrize("error, long_too", [("quotaExceeded", False),
+                                             ("Max retries exceeded with url", True)])
+def test_a_full_quota_ends_the_long_video_too(tmp_path, error, long_too):
+    made, pub = plan(tmp_path), publisher(YouTube(error=RuntimeError(error)))
+    made.allowance, made.extra["long_kept"] = {"youtube": 3}, 1
+    pub.limits.hit = lambda *a: None
+    package = {"id": "p", "date": "2026-12-28", "format": "short", "path": str(tmp_path / "p.json"),
+               "script": {"title": "T"}}
+    pub.publish(core.Item("i", {}, {}, {"video": __file__, "package": package}), 0, made)
+    assert pub.youtube_open(made, False) is long_too and not pub.youtube_open(made, True)
+
+
+def test_midnight_during_the_save_and_bad_words(home, tmp_path, monkeypatch):
+    missed(home, old(1), old(2))
+    kept = performance.load_history(rp.missed_file(home.shorts))
+    kept[1]["script"]["description"] = 5                   # "Old 2", the first in line
+    write(rp.missed_file(home.shorts), kept)
+    tube = YouTube()
+    sent, notes = late(home, tmp_path, tube)
+    assert sent == 1 and tube.uploads[0][0] == "Old 1" and "words can't be used" in notes[0]
+    missed(home, old(3))
+    moment = [NOW]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return moment[0]
+    monkeypatch.setattr(rp, "datetime", Clock)
+    tube = YouTube([clip("late1", "Old 1")])
+    late(home, tmp_path, tube, now=None,
+         save=lambda: moment.__setitem__(0, NOW.replace(day=29, hour=0)) or "")
+    assert tube.uploads == []
+
+
 def test_an_old_video_with_the_title_is_seen_however_far_back(home, tmp_path):
     missed(home, old(1))
     tube = YouTube([clip(f"n{n}", f"New {n}", at=f"2026-12-{20 - n}T12:00:00Z") for n in range(8)]
@@ -574,7 +640,7 @@ def test_a_silent_buffer_is_asked_twice_only_and_midnight_ends_it(home, tmp_path
             asked.append(1)
             raise TimeoutError
     assert late(home, tmp_path, YouTube(), Silent())[0] == 0 and len(asked) == 2
-    moments = [NOW, NOW, NOW.replace(hour=23, minute=59), NOW.replace(day=29, hour=0)]
+    moments = [NOW, NOW, NOW, NOW.replace(hour=23, minute=59), NOW.replace(day=29, hour=0)]
 
     class Clock(datetime):
         @classmethod

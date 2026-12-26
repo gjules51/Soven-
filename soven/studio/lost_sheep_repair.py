@@ -127,14 +127,14 @@ def youtube_videos(service, since: str) -> list[dict]:
 
     channel = service.channels().list(part="contentDetails", mine=True).execute()["items"][0]
     uploads = channel["contentDetails"]["relatedPlaylists"]["uploads"]
-    found, token = [], None
+    found, token, totals = {}, None, set()
     for _ in range(PAGES):
         page = service.playlistItems().list(part="contentDetails,snippet", maxResults=50,
                                             playlistId=uploads, pageToken=token).execute()
         added = {i["contentDetails"]["videoId"]: i["snippet"]["publishedAt"]
                  for i in page["items"]}
-        total = (page.get("pageInfo") or {}).get("totalResults")
-        if not added and (token or page.get("nextPageToken") or total != 0):
+        totals.add((page.get("pageInfo") or {}).get("totalResults"))
+        if not added and (token or page.get("nextPageToken") or totals != {0}):
             raise Told("YouTube's list has an empty page")
         items = service.videos().list(part="snippet,status,contentDetails",
                                       id=",".join(added)).execute().get("items", []) if added else []
@@ -143,17 +143,18 @@ def youtube_videos(service, since: str) -> list[dict]:
         for item in items:
             seconds = _duration_seconds((item.get("contentDetails") or {}).get("duration", ""))
             snippet, status = item["snippet"], item["status"]
-            found.append({
+            found[item["id"]] = {
                 "id": item["id"], "title": snippet["title"], "uploaded": added[item["id"]][:10],
                 "at": status.get("publishAt") or snippet["publishedAt"],
                 "ours": OURS in " ".join(snippet.get("description", "").split()),
                 "live": status.get("privacyStatus") == "public" or bool(status.get("publishAt")),
-                "long": seconds > LONG_SECONDS if seconds else None})
+                "long": seconds > LONG_SECONDS if seconds else None}
         token = page.get("nextPageToken")
-        if not token and len(found) < 0.9 * (total or 0):   # it may count deleted ones
-            raise Told(f"YouTube's list ends at {len(found)} of {total} videos")
+        if len(totals) != 1 or None in totals or not token and totals != {len(found)}:
+            raise Told(f"YouTube's list has {len(found)} videos, but it counts "
+                       f"{' or '.join(sorted(map(str, totals)))}")
         if not token or min(added.values()) < since:
-            return found
+            return list(found.values())
     raise Told("the channel has more videos than expected")
 
 
@@ -173,11 +174,11 @@ def near(video: dict, at: str, youtube=False) -> bool:
 
 
 def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
-            videos: list[dict], recent: str = "") -> dict:
+            videos: list[dict], recent: str = "", older: list[dict] = ()) -> dict:
     """{"repairs", "shorts", "longs", "notes"}: the lines the history lacks.
     A post belongs to the video with exactly its title, posted the same days.
     Anything less certain is only named. recent: failed posts from that day
-    on are named."""
+    on are named. older: videos from before, that only make a title unsure."""
 
     ids = {i for v in shorts for i in (v.get("posts") or {}).values()} | {
         v["youtube_id"] for v in shorts + longs if v.get("youtube_id")}
@@ -195,7 +196,7 @@ def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
     # Titles that came more than once from one platform, on YouTube whoever
     # made it and whether or not it is public.
     seen = Counter([(p["service"], key(p["title"])) for p in posts if p["status"] != "error"]
-                   + [("youtube", key(v["title"])) for v in videos])
+                   + [("youtube", key(v["title"])) for v in [*videos, *older]])
     double = {k for k, n in seen.items() if n > 1}
 
     def add_lost(kind, item, name):
@@ -292,7 +293,8 @@ def check(publisher, day: date_type, history=performance.HISTORY, long_history=N
         except Exception as error:
             notes.append(f"Couldn't check the history against YouTube: {why(error)}")
     found = compare(performance.load_history(history), performance.load_history(long_history),
-                    posts, [v for v in videos if v["at"] >= since], (day - timedelta(days=1)).isoformat())
+                    posts, [v for v in videos if v["at"] >= since], (day - timedelta(days=1)).isoformat(),
+                    [v for v in videos if v["at"] < since])
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for row in found["repairs"]:
         _append(performance.repairs_file(history), {**row, "at": now})
@@ -415,6 +417,7 @@ def retry(publisher, plan, save, history=performance.HISTORY, long_history=None,
     puts the written lines in the repo and returns "" when they are there;
     without it nothing is uploaded."""
 
+    from soven.content.youtube_uploader import build_metadata
     from soven.studio import lost_sheep
 
     journal, day = plan.journal, plan.day.isoformat()
@@ -470,6 +473,7 @@ def retry(publisher, plan, save, history=performance.HISTORY, long_history=None,
     room = youtube_room(plan, shorts, longs,
                         publisher.limits.cap("youtube", plan.day) if publisher.limits else None,
                         there)
+    room = min(room, plan.allowance.get("youtube", room))   # knows of tries with no line anywhere
     free = times(clock(), {v.get(k) for v in shorts for k in ("youtube_at", "youtube_tried_at")} | {
         v["at"].replace(".000Z", "Z") for v in there})
     left, sent = max(0, min(room, PER_DAY - tried)), 0
@@ -492,12 +496,19 @@ def retry(publisher, plan, save, history=performance.HISTORY, long_history=None,
                 raise Told(f"Buffer's post has {len(files)} video files, not 1")
             with tempfile.TemporaryDirectory() as folder:
                 path, at = fetch(files[0], Path(folder) / "short.mp4"), free[0]
+                try:
+                    build_metadata({**words, "status": "approved"}, privacy="public",
+                                   publish_at=at)
+                except Exception:
+                    raise Told("its saved words can't be used") from None
                 if clock().date() != plan.day:   # the uploads would count for tomorrow
                     break
                 started = True
                 problem = write(video, tried=day, at=at)
                 if problem:
                     raise Told(f"the try couldn't be saved first: {problem}")
+                if clock().date() != plan.day:   # saving can take minutes
+                    break
                 left, free = left - 1, free[1:]
                 video_id = publisher.uploader.upload(
                     path, {**words, "status": "approved"}, privacy="public", publish_at=at)
