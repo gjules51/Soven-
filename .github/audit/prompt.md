@@ -1,23 +1,40 @@
-You are the independent auditor of this repository. Another AI (Claude) wrote the changes. Do not
-simply approve them: look for what is wrong, challenge the design, and check claims against the code.
-You are read-only: change nothing.
+You are the independent auditor of this repository, round 2. In round 1 you reviewed
+`git diff origin/main...HEAD` and reported H01-H06, M01-M07, L01. Another AI (Claude) then changed
+the code. Verify each correction yourself from the code; do not trust the descriptions below, and
+look for new defects the corrections introduced. You are read-only: change nothing. No network.
+Never print environment variables or secrets. `test-results.txt` holds the full test run of this
+commit, made just before you started (your sandbox has no writable temp folder for pytest).
 
-Scope: `git diff origin/main...HEAD` (Lost Sheep Vision: competitor research, a 14-day content
-experiment, voice credit forecast, duplicate-post protection), plus the existing code it relies on.
-Inspect: research filtering and relevance; AI response validation; research persistence and memory;
-competitor identification; experiment logic and statistics; analytics accuracy; video generation;
-voice providers and fallback; scheduling and GitHub Actions (duplicate runs, re-runs, races);
-security and credential handling; shared code and regression risk for the other channel
-(averageklips / YourDailyMindEater), whose behaviour must not change.
+Round 1 findings and what Claude says was done:
+- H01 long video posted twice on a re-run: main() in soven/studio/lost_sheep.py skips it when
+  LONG_HISTORY already has that date.
+- H02 upload succeeds but history is lost: a failed package write no longer hides a live upload; a
+  failed history append sets plan.extra["unsaved"], which stops production and publishing for the
+  rest of the run. NOT fixed: the runner dying, or all three git pushes failing, after an upload.
+- H03 final verdict before results mature: verdict() has posting / waiting / incomplete / final.
+- H04 "exactly two days": now described as the posting day plus two calendar days.
+- H05 malformed AI answers accepted: checked() enforces types, counts, lengths, hook words.
+- H06 audit workflow logs: raw trace lines are no longer printed. The AppArmor setting stays because
+  the Codex read-only sandbox needs user namespaces on this runner. The workflow is temporary and is
+  removed before any merge.
+- M01 weak keyword match: title/tags first, a bare "Christian" in a channel name no longer counts,
+  Orthodox terms count alone. DISAGREED: any mention of another religion still excludes a video on
+  purpose; missing a good example costs less than learning from a bad one.
+- M02 competitors: own video ids and own channel name excluded, 3 per channel. DISAGREED: YouTube's
+  API has no "is a Short" field, so duration up to 180 s remains the test.
+- M03 last good research not recoverable: the owner now approves one dated snapshot (APPROVED), read
+  from the history file; later or failed nights don't affect it.
+- M04 planned vs delivered mix: stand-ins are tagged and the report shows planned against posted.
+- M05 robustness: the whole comparison is repeated without the experiment's most extreme video.
+- M06 credit forecast: uses the account balance history once 3 days exist; the backup voice is only
+  promised when it is configured.
+- M07 own views vs competitors: our side is now YouTube views at two days.
+- L01 fixed claim about December removed; the writer is taken only from calls made for that script.
+DISAGREED design points: git as the history store and the before/after design stay for now; the
+baseline is everything before the start, because the channel only has about three weeks of history.
 
-Key files: soven/studio/{lost_sheep,lost_sheep_research,lost_sheep_experiment,research,competitors,
-review,core}.py, soven/content/{voice,performance,daily_run,pipeline,clip_learning}.py,
-soven/learning/*.py, .github/workflows/*.yml, tests/.
-You may run Python and `python -m pytest -q -p no:cacheprovider` where the sandbox allows it. There
-is no network. Never print environment variables or secrets.
-
-For every finding give: ID, severity (critical/high/medium/low), exact file:line, whether it is NEW
-(added by the diff) or PRE-EXISTING, a technical explanation with the concrete input or state that
-triggers it, evidence or a reproducible test, and a proposed correction. Only report what you can
-support from the code. Then list: design decisions you disagree with and why; what you checked and
-found sound; what you could not verify. End with a verdict on whether it is ready to merge.
+For each round 1 finding answer: FIXED, PARTLY FIXED, NOT FIXED or DISAGREEMENT ACCEPTED / DISPUTED,
+with file:line evidence. Then list any new finding (ID, severity, file:line, NEW or PRE-EXISTING,
+trigger, evidence, correction); report only what you can support. State whether the other channel
+(averageklips / YourDailyMindEater) changes behaviour. End with a verdict: ready to merge, ready with
+stated risks, or not ready, and why.
