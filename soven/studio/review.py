@@ -156,12 +156,10 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
 
     low, high = bounds(channel)
     target, _ = full_volume(channel, low, high)
-    limited, slot = "", None
+    mix = []
     if channel == "lost-sheep":
         from soven.studio import lost_sheep_experiment
-        next_day = today + timedelta(days=1)
-        target, limited = lost_sheep_experiment.daily_limit(target, history, next_day)
-        slot = lost_sheep_experiment.slot(history, next_day)
+        mix = lost_sheep_experiment.slots(history, today + timedelta(days=1), target)
     judged = [(today - timedelta(days=n)).isoformat() for n in range(1, TREND_DAYS + 1)]
     found, average = trends(channel, history, metrics, judged)
     tomorrow = (today + timedelta(days=1)).isoformat()
@@ -202,14 +200,13 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
     elif not following:
         following = ["- Nothing clearly beat the average yet; " + (
             "the research agent keeps rotating formats and subjects.")]
-    if slot:
-        following = [f"- **Content experiment, video {slot['number']} of "
-                     f"{len(lost_sheep_experiment.PLAN)}:** {slot['angle']}, opening with a "
-                     f"{slot['hook_style']}. The winners below are for information.", *following]
+    if mix:
+        following = ["- **Content experiment:** " + ", ".join(
+            f"{m['angle']} ({m['hook_style']})" for m in mix)
+            + ". The winners below are for information.", *following]
     shown = [(today - timedelta(days=n)).isoformat() for n in range(0, 7)]
     section = [f"## {today.isoformat()} (reviewed {datetime.now(timezone.utc):%H:%M} UTC)", "",
-               f"**Tomorrow ({tomorrow}): {target} post{'' if target == 1 else 's'} "
-               f"({limited or 'full volume'}).** "
+               f"**Tomorrow ({tomorrow}): {target} posts (full volume).** "
                f"Average over {judged[-1]}..{judged[0]}: {average:,.0f} views a post.", "",
                f"Following tomorrow (beat the average by {WINNER - 1:.0%} or more):", "",
                *following, "",

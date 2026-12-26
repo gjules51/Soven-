@@ -1,7 +1,5 @@
 """
-LOST SHEEP: meaningful Orthodox Christian videos (5 a day; one a day and no
-automatic long videos during the content experiment and until the voice credits
-reset on 2027-01-16: lost_sheep_experiment.py).
+LOST SHEEP: meaningful Orthodox Christian videos (5 a day).
 
     research    SubjectResearcher (research.py): the day's saint, readings and
                 feast from the Orthodox calendar, plus subjects it discovers
@@ -32,7 +30,7 @@ the full life of a saint of the day. --long makes one on any day.
 import json
 import os
 import re
-from datetime import date as date_type, datetime, timezone
+from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 
 from soven.content import clip_learning, performance
@@ -80,6 +78,34 @@ LONG_PLAYLISTS = {"gospel": "Gospel Sundays", "life": "Lives of the Saints"}
 
 def shorts_playlists() -> bool:
     return (os.getenv("YOUTUBE_SHORTS_PLAYLISTS") or "").strip().lower() in ("1", "true", "yes")
+
+
+def credit_forecast(status: dict | None, videos: list[dict], day: date_type) -> dict:
+    """How long the voice credits last, from what the last 14 days' videos
+    were really billed. {} when the balance can't be read."""
+
+    if not status:
+        return {}
+    since = (day - timedelta(days=14)).isoformat()
+    spent = {}
+    for v in videos:
+        if since < v.get("date", "") <= day.isoformat() and v.get("characters"):
+            spent[v["date"]] = spent.get(v["date"], 0) + v["characters"]
+    per_day = round(sum(spent.values()) / len(spent)) if spent else 0
+    out = {**status, "per_day": per_day}
+    text = f"{status['left']:,} of {status['limit']:,} left"
+    if per_day:
+        out["days"] = status["left"] // per_day
+        text += f", about {out['days']} days at {per_day:,} a day"
+    text += f" (resets {status.get('resets') or '?'})"
+    try:
+        until = (date_type.fromisoformat(status.get("resets") or "") - day).days
+    except ValueError:
+        until = None
+    out["short"] = bool(per_day and until is not None and out["days"] < until)
+    if out["short"]:
+        text += ". They run out before the reset: the backup voice then takes over"
+    return {**out, "text": text}
 
 
 def playlist_for(package: dict) -> str | None:
@@ -406,8 +432,6 @@ class LostSheepAnalyst(AnalyticsAgent):
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
         target, reason = review.full_volume(CHANNEL, low, high)
         videos = performance.load_history(self.history)
-        target, limited = experiment.daily_limit(target, videos, day)
-        reason = limited or reason
         today = [v for v in videos if v.get("date") == day.isoformat()]
         done = len(today)
         if count:
@@ -426,10 +450,10 @@ class LostSheepAnalyst(AnalyticsAgent):
         if cap is not None:
             used = sum(1 for v in today if v.get("youtube_id"))
             allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
-        # Only the scheduled video is part of the experiment, not --count or --now runs.
-        slot = experiment.slot(videos, day) if batch and not (count or now) else None
+        # Only scheduled videos are part of the experiment, not --count or --now runs.
+        mix = [] if count or now else experiment.slots(videos, day, batch)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
-                    allowance, extra={"youtube_used": 0, "experiment": slot})
+                    allowance, extra={"youtube_used": 0, "experiment": mix})
 
     def record(self, item, plan):
         package = item.data["package"]
@@ -453,10 +477,16 @@ class LostSheepAnalyst(AnalyticsAgent):
             learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
             if k in PILLARS) or "not enough stats yet"
         self.youtube_report()
+        from soven.content.voice import credit_status
+        credits = credit_forecast(credit_status(), performance.load_history(self.history)
+                                  + performance.load_history(LONG_HISTORY), plan.day)
+        if credits.get("short") and plan.journal:
+            plan.journal.attention(f"Voice credits: {credits['text']}.")
         clip_learning.report(
             learned, self.report_path, title="Lost Sheep: what's working",
             platforms="TikTok + Instagram + Facebook", extra=[
                 f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
+                f"**Voice credits:** {credits.get('text') or 'balance not readable'}.",
                 "", f"**Formats (1.00 = average):** {formats}", ""])
 
 
@@ -539,9 +569,7 @@ def main(args) -> int:
     day = (date_type.fromisoformat(args.date) if args.date
            else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
-    # A long video uses as many voice credits as about ten Shorts, so the
-    # automatic ones wait for the reset. --long still makes one.
-    long_day = bool(args.long or (is_long_day(day) and not experiment.saving_credits(day))) and mode != "list" and not args.now
+    long_day = bool(args.long or is_long_day(day)) and mode != "list" and not args.now
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
     return operator.run(mode, args.count, args.now, after=after)

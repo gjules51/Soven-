@@ -7,9 +7,7 @@ name: Daily content
 # saints, scripture study, Christian philosophy, reflections) and never
 # repeats one. Long 8-12 minute YouTube videos on LOST_SHEEP_LONG_DAYS
 # (default Sunday: the Gospel, and Wednesday: a saint's life).
-# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (5 / 5), but one a day and
-# no automatic long videos during the content experiment and until the voice
-# credits reset on 2027-01-16 (soven/studio/lost_sheep_experiment.py).
+# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (5 / 5).
 # What each run did: stats/ops/lost-sheep.md. What works: stats/lost-sheep/report.md.
 # Pause everything: Settings > Secrets and variables > Actions > Variables,
 # set SOVEN_CONTENT_PAUSED to 1.
@@ -54,7 +52,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
+      # The branch's newest commit, not the one the run started from: a
+      # re-run of an old run would otherwise not know what was already posted
+      # that day, and post it all again.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:

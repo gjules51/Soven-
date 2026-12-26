@@ -1,4 +1,4 @@
-"""Lost Sheep Vision's 14-video content experiment and its one-a-day limit."""
+"""Lost Sheep Vision's 14-day content experiment, at normal volume."""
 
 import json
 from collections import Counter
@@ -11,14 +11,14 @@ from soven.content import performance
 from soven.content.orthodox_calendar import CalendarDay, Reading
 from soven.studio import core, lost_sheep as ls, lost_sheep_experiment as ex, research as rs, review
 
-DAY = date(2026, 12, 27)   # a Sunday: normally a long-video day
-AFTER = ex.CREDITS_RESET
+DAY = date(2026, 12, 27)   # a Sunday: a long-video day
 TAGS = {"experiments": {ex.TAG: "yes"}}
 
 
-def videos(count, start=DAY):
-    return [{"id": f"v{n}", "date": (start + timedelta(days=n)).isoformat(), **TAGS}
-            for n in range(count)]
+def videos(days, per_day=5, start=DAY):
+    return [{"id": f"v{n}-{i}", "date": (start + timedelta(days=n)).isoformat(),
+             "angle": ex.PLAN[(n * per_day + i) % 14][0], **TAGS}
+            for n in range(days) for i in range(per_day)]
 
 
 def analyst(tmp_path, day=DAY, history=()):
@@ -28,6 +28,12 @@ def analyst(tmp_path, day=DAY, history=()):
     return ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=day, history=path)
 
 
+@pytest.fixture(autouse=True)
+def normal_volume(monkeypatch):
+    monkeypatch.setenv("LOST_SHEEP_DAILY_MIN", "5")
+    monkeypatch.setenv("LOST_SHEEP_DAILY_MAX", "5")
+
+
 # ---------- the plan ----------
 
 def test_the_mix_is_what_was_approved():
@@ -35,63 +41,87 @@ def test_the_mix_is_what_was_approved():
     assert themes == {"Scripture, teaching and prayer": 9, "Saint stories": 3, "Church Fathers": 2}
     assert sum(hook == "question" for _, hook in ex.PLAN) == 2
     assert "philosophy" in {a for a, _ in ex.PLAN}               # Christian philosophy stays
-    assert all(a in rs.PILLARS and h in performance.HOOK_STYLES for a, h in ex.PLAN)
+    assert all(a in rs.PILLARS and h in performance.HOOK_STYLES for a, h in ex.PLAN + ex.SPARES)
 
 
-def test_it_moves_on_only_when_a_video_is_posted_and_then_ends():
-    assert ex.slot([], DAY)["number"] == 1
-    assert ex.slot([{"id": "x", "date": "2026-12-20"}], DAY)["number"] == 1    # older, untagged
-    assert ex.slot(videos(3), DAY + timedelta(days=9))["number"] == 4          # missed days made up
-    assert ex.slot(videos(14), DAY + timedelta(days=14)) is None
-    assert ex.slot(videos(3), DAY + timedelta(days=20)) and not ex.slot(
-        videos(3), DAY + timedelta(days=21))
+def test_fourteen_days_at_five_a_day_keep_the_mix():
+    history, angles, hooks = [], Counter(), Counter()
+    for n in range(14):
+        day = DAY + timedelta(days=n)
+        mix = ex.slots(history, day, 5)
+        assert len(mix) == 5
+        calendar = [m["angle"] for m in mix if m["angle"] in ex.STAND_IN]
+        assert len(calendar) == len(set(calendar))               # one of each type a day
+        for i, m in enumerate(mix):
+            angles[ex.theme_of(m["angle"])] += 1
+            hooks[m["hook_style"]] += 1
+            history.append({"id": f"{n}-{i}", "date": day.isoformat(), "angle": m["angle"], **TAGS})
+    assert angles == {"Scripture, teaching and prayer": 45, "Saint stories": 15,
+                      "Church Fathers": 10}
+    assert hooks["question"] == 10
+    assert ex.slots(history, DAY + timedelta(days=14), 5) == []
 
 
-def test_a_failed_subject_is_replaced_from_the_same_theme():
-    for done, (angle, _) in enumerate(ex.PLAN):
-        pillars = ex.slot(videos(done), DAY)["pillars"]
-        assert pillars[0] == angle and len(pillars) == 3
-        assert {ex.theme_of(p) for p in pillars} == {ex.theme_of(angle)}
-        calendar = [p for p in pillars if rs.PILLARS[p].get("calendar")]
-        assert len(calendar) == len(set(calendar))
+def test_missed_days_are_made_up_but_not_for_ever():
+    old = [{"id": "x", "date": "2026-12-20", "angle": "saint"}]
+    assert ex.running([], DAY) and ex.running(old, DAY)
+    assert ex.running(videos(13), DAY + timedelta(days=20))
+    assert not ex.running(videos(13), DAY + timedelta(days=21))
+    assert ex.running(videos(14), DAY + timedelta(days=13))      # finishing the last day
+    assert not ex.running(videos(14), DAY + timedelta(days=14))
 
 
-# ---------- one a day ----------
-
-@pytest.mark.parametrize("day, history, expected", [
-    (DAY, [], 1), (date(2027, 1, 15), videos(14), 1), (AFTER, videos(14), 5),
-    (AFTER, videos(12, date(2027, 1, 2)), 1)])
-def test_one_a_day_until_credits_reset_and_the_experiment_ends(tmp_path, monkeypatch, day,
-                                                              history, expected):
-    monkeypatch.setenv("LOST_SHEEP_DAILY_MIN", "5")
-    monkeypatch.setenv("LOST_SHEEP_DAILY_MAX", "5")
-    a = analyst(tmp_path, day, history)
-    assert a.plan(a.empty(), "post", None, False).batch == expected
+def test_topping_up_a_day_never_repeats_its_calendar_subject():
+    posted = [{"id": "a", "date": DAY.isoformat(), "angle": "practice", **TAGS}] * 3
+    assert ex.slots(posted, DAY, 1)[0]["angle"] == "reflection"
 
 
-def test_a_second_run_the_same_day_makes_nothing_more(tmp_path):
-    a = analyst(tmp_path, DAY, videos(1))
+# ---------- volume ----------
+
+def test_normal_volume_goes_on_during_the_experiment(tmp_path):
+    a = analyst(tmp_path)
+    plan = a.plan(a.empty(), "post", None, False)
+    assert plan.batch == 5 and len(plan.extra["experiment"]) == 5
+    a = analyst(tmp_path, DAY, videos(1))                        # the same day again
     assert a.plan(a.empty(), "post", None, False).batch == 0
 
 
 def test_hand_started_runs_are_not_part_of_the_experiment(tmp_path):
     a = analyst(tmp_path)
-    assert a.plan(a.empty(), "post", None, False).extra["experiment"]["number"] == 1
-    assert a.plan(a.empty(), "post", 2, False).extra["experiment"] is None
-    assert a.plan(a.empty(), "post", None, True).extra["experiment"] is None
+    assert a.plan(a.empty(), "post", 2, False).extra["experiment"] == []
+    assert a.plan(a.empty(), "post", None, True).extra["experiment"] == []
 
 
-@pytest.mark.parametrize("day, asked, made", [
-    (DAY, False, False), (DAY, True, True), (date(2027, 1, 17), False, True)])
-def test_automatic_long_videos_wait_for_credits(monkeypatch, day, asked, made):
+def test_long_videos_go_on(monkeypatch):
     seen = {}
     monkeypatch.setattr(ls, "build", lambda *a, long_day=False, **k: SimpleNamespace(
         run=lambda *a, after=None: seen.update(long=long_day, after=after is not None) or 0))
     monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
     monkeypatch.delenv("LOST_SHEEP_LONG_DAYS", raising=False)
-    ls.main(SimpleNamespace(date=day.isoformat(), list=False, build=True, long=asked, now=False,
+    ls.main(SimpleNamespace(date=DAY.isoformat(), list=False, build=True, long=False, now=False,
                             privacy="private", count=None))
-    assert seen == {"long": made, "after": made}
+    assert seen == {"long": True, "after": True}
+
+
+# ---------- voice credits ----------
+
+STATUS = {"used": 1000, "limit": 40000, "left": 6000, "tier": "x", "resets": "2027-01-16"}
+
+
+def test_credit_forecast_uses_what_was_really_billed():
+    history = [{"date": "2026-12-26", "characters": 1000}, {"date": "2026-12-26", "characters": 500},
+               {"date": "2026-12-27", "characters": 500}, {"date": "2026-11-01", "characters": 9999},
+               {"date": "2026-12-27", "characters": 0}]
+    found = ls.credit_forecast(STATUS, history, DAY)
+    assert found["per_day"] == 1000 and found["days"] == 6 and found["short"]
+    assert "6,000 of 40,000 left" in found["text"] and "run out before" in found["text"]
+    assert not ls.credit_forecast({**STATUS, "left": 39000}, history, DAY)["short"]
+
+
+def test_credit_forecast_never_guesses():
+    assert ls.credit_forecast(None, [], DAY) == {}
+    unknown = ls.credit_forecast({**STATUS, "resets": ""}, [], DAY)
+    assert "days" not in unknown and not unknown["short"]
 
 
 # ---------- from subject to history ----------
@@ -118,55 +148,77 @@ class Router:
                            "scenes": ["a"]})
 
 
-def one_day(tmp_path, done, router, down=False):
+def one_day(tmp_path, day_number, router, down=False, calendar=True):
     def fake(url):
         if down:
             raise OSError("down")
         return ({"text": "And he said unto them. " * 30} if "bible-api" in url else
                 {"query": {"pages": {"1": {"extract": "A true life. " * 60}}}})
-    a = analyst(tmp_path, DAY + timedelta(days=done), videos(done))
+    a = analyst(tmp_path, DAY + timedelta(days=day_number), videos(day_number))
     plan = a.plan(a.empty(), "post", None, False)
-    plan.learned, plan.journal = a.empty(), core.Journal("lost-sheep", folder=tmp_path / "ops")
-    researcher = rs.SubjectResearcher("lost-sheep", calendar=Calendar(), get_json=fake,
-                                      ledger=tmp_path / "t.jsonl", backlog=tmp_path / "b.jsonl")
+    plan.learned, plan.journal = a.empty(), core.Journal("lost-sheep", tmp_path / "ops",
+                                                          echo=lambda _: None)
+    researcher = rs.SubjectResearcher("lost-sheep", calendar=Calendar() if calendar else object(),
+                                      get_json=fake, ledger=tmp_path / "t.jsonl",
+                                      backlog=tmp_path / "b.jsonl")
     items = researcher.discover(plan.batch + 2, plan.learned, plan)
     maker = ls.SermonMaker("lost-sheep", router)
-    items[0].data["index"] = 0
     maker._setup(plan)
     maker.pipeline.output_dir = tmp_path / "out"
-    package = maker.write(items[0], plan)
-    return items, package, plan
+    packages = []
+    for index, item in enumerate(items):
+        item.data["index"] = index
+        packages.append(maker.write(item, plan))
+    return items, packages, plan
 
 
-def test_every_step_reaches_the_script_and_the_history(tmp_path):
-    for done, (angle, hook) in enumerate(ex.PLAN):
-        router = Router()
-        folder = tmp_path / str(done)
-        folder.mkdir()
-        items, package, _ = one_day(folder, done, router)
-        assert items[0].data["angle"] == angle
-        assert package["angle"] == angle and package["script"]["hook_style"] == hook
+@pytest.mark.parametrize("day_number", range(3))
+def test_the_mix_reaches_the_scripts_and_the_history(tmp_path, day_number):
+    router = Router()
+    items, packages, plan = one_day(tmp_path, day_number, router)
+    expected = plan.extra["experiment"]
+    assert len(items) == 7 and len({i.id for i in items}) == 7   # 5 and 2 different spares
+    for n, (package, prompt) in enumerate(zip(packages, router.prompts)):
         assert package["experiments"] == {ex.TAG: "yes"} and package["writer"] == "anthropic"
-        assert f"Opening style for this video: {hook}" in router.prompts[0]
-        assert ("ONE true moment" in router.prompts[0]) == (angle in ("saint", "saints"))
+        if n < 5:
+            assert package["angle"] == expected[n]["angle"]
+            assert package["script"]["hook_style"] == expected[n]["hook_style"]
+        assert f"Opening style for this video: {package['script']['hook_style']}" in prompt
+        assert ("ONE true moment" in prompt) == (package["angle"] in ("saint", "saints"))
 
     history = tmp_path / "h.jsonl"
-    performance.record([{**package, "buffer": {"tiktok": "p1"}}], history)
+    performance.record([{**packages[0], "buffer": {"tiktok": "p1"}}], history)
     row = json.loads(history.read_text())
     assert row["experiments"] == {ex.TAG: "yes"} and row["writer"] == "anthropic"
-    assert ex.slot([row], DAY)["number"] == 2
+    assert ex.tagged([row]) == [row]
 
 
-def test_when_sources_are_down_a_calendar_subject_of_the_theme_is_used(tmp_path):
-    items, package, _ = one_day(tmp_path, 0, Router(), down=True)
-    assert items and items[0].data["angle"] == "scripture" and package["experiments"]
+def test_without_the_calendar_the_theme_is_kept(tmp_path):
+    items, _, plan = one_day(tmp_path, 0, Router(), calendar=False)
+    wanted = [ex.theme_of(m["angle"]) for m in plan.extra["experiment"]]
+    assert [ex.theme_of(i.data["angle"]) for i in items[:5]] == wanted
+
+
+def test_when_sources_are_down_calendar_subjects_are_still_made(tmp_path):
+    items, _, _ = one_day(tmp_path, 0, Router(), down=True)
+    assert items and all(i.data["angle"] in ex.STAND_IN for i in items)
+    assert len({i.id for i in items}) == len(items)
+
+
+def test_more_subjects_are_asked_for_when_a_needed_type_runs_low(tmp_path, monkeypatch):
+    asked = []
+    monkeypatch.setattr(rs, "CATALOG", [c for c in rs.CATALOG if c[0] != "reflection"])
+    monkeypatch.setattr(rs.SubjectResearcher, "discover_more",
+                        lambda self, day, pillars, count=12: asked.append(pillars) or 0)
+    one_day(tmp_path, 0, Router())
+    assert asked == [["reflection"]]
 
 
 def test_a_backup_ai_writing_the_script_is_reported(tmp_path):
-    _, package, plan = one_day(tmp_path, 0, Router("openai"))
-    assert package["writer"] == "openai"
+    _, packages, plan = one_day(tmp_path, 0, Router("openai"))
+    assert packages[0]["writer"] == "openai"
     notes = str(vars(plan.journal))
-    assert "Claude didn't write" in notes and "credit balance" in notes
+    assert notes.count("Claude didn't write") == 1 and "credit balance" in notes
 
 
 # ---------- measuring ----------
@@ -215,14 +267,14 @@ def test_only_comparable_videos_are_compared():
 def test_report_before_during_and_after(tmp_path):
     path = tmp_path / "r.md"
     assert "Not started" in ex.report([], [], NOW, path) and path.exists()
-    assert "Running: 3 of 14" in ex.report(videos(3), [evaluation(0, 9, new=True)], NOW, path)
-    assert "Ended: 14 of 14" in ex.report(videos(14), [], NOW, path)
+    text = ex.report(videos(3), [evaluation(0, 9, new=True)], NOW, path)
+    assert "day 3 of 14, 15 videos" in text and "**(main)**" in text
+    assert "Posting ended: 70 videos on 14 days" in ex.report(videos(14), [], NOW, path)
 
 
 def test_nightly_review_announces_the_experiment_for_lost_sheep_only(tmp_path):
     out = review.review("lost-sheep", [], {}, DAY, folder=tmp_path)
     text = (tmp_path / "lost-sheep-review.md").read_text()
-    assert out["target"] == 1 and "Content experiment, video 1 of 14" in text
-    other = review.review("averageklips", [], {}, DAY, folder=tmp_path)
-    text = (tmp_path / "averageklips-review.md").read_text()
-    assert other["target"] > 1 and "(full volume)" in text and "experiment, video" not in text
+    assert out["target"] == 5 and "**Content experiment:** scripture study (scripture line)" in text
+    review.review("averageklips", [], {}, DAY, folder=tmp_path)
+    assert "xperiment:" not in (tmp_path / "averageklips-review.md").read_text()

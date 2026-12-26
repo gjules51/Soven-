@@ -1,14 +1,14 @@
 """
-Lost Sheep Vision only: the 14-video content experiment the owner approved
-on 2026-12-26 (one Short a day, so 14 days; missed days are made up).
+Lost Sheep Vision only: the 14-day content experiment the owner approved on
+2026-12-26, run at the channel's normal volume.
 
-    question   do Scripture, prayer and practical teaching, with fewer
-               question openings and better-told saint stories, get more
-               views than what the channel posted before?
-    plan       PLAN below: one subject type and opening per video
+    question   do more Scripture, prayer and practical teaching, fewer question
+               openings and better-told saint stories get more views than what
+               the channel posted before?
+    plan       PLAN below, repeated in order across the 14 posting days
     tag        each video's history line carries {"experiments": {TAG: "yes"}}.
-               The experiment's day is counted from those lines, so nothing
-               else has to be remembered between runs
+               Progress is counted from those lines, so nothing else has to be
+               remembered between runs. Missed days are made up
     judging    the learning system's own evaluations and guards
                (soven/learning/analyze.py), each platform on its own, against
                the videos posted before the start. This is a before/after
@@ -28,10 +28,11 @@ from soven.learning.store import READY
 
 ENABLED = True
 TAG = "content-14d"
-MAX_DAYS = 21                               # stop here even if days were missed
-CREDITS_RESET = date_type(2027, 1, 16)      # one Short a day and no long videos before this
+DAYS = 14                 # posting days
+MAX_DAYS = 21             # stop here even if days were missed
+MAIN = ("youtube", 2)     # the result that decides; fixed before the start
 
-# (subject type, opening). 9 teaching, 3 saints, 2 Church Fathers;
+# (subject type, opening). Of every 14: 9 teaching, 3 saints, 2 Church Fathers;
 # 2 question openings (they were about 1 in 4).
 PLAN = [
     ("scripture study", "scripture line"), ("reflection", "direct address"),
@@ -42,7 +43,12 @@ PLAN = [
     ("scripture study", "question"), ("church fathers", "surprising fact"),
     ("practice", "question"), ("saints", "surprising fact"),
 ]
-# If a subject fails, the next one tried is of the same theme.
+# Extra candidates, for when a video fails.
+SPARES = [("scripture study", "story moment"), ("reflection", "direct address")]
+# There is one calendar subject of each type a day; a second one, or any when
+# the calendar is down, becomes a researched subject of the same theme.
+LOW = 4                   # ask for more subjects of a type below this
+STAND_IN = {"saint": "saints", "scripture": "scripture study", "practice": "reflection"}
 THEMES = {
     "Scripture, teaching and prayer": ("scripture study", "scripture", "reflection",
                                        "practice", "philosophy"),
@@ -67,32 +73,31 @@ def tagged(videos: list[dict]) -> list[dict]:
                   key=lambda v: v.get("date", ""))
 
 
-def slot(videos: list[dict], day: date_type) -> dict | None:
-    """Today's place in the plan, or None when the experiment isn't running."""
+def running(videos: list[dict], day: date_type) -> bool:
+    days = sorted({v["date"] for v in tagged(videos)})
+    if not ENABLED:
+        return False
+    if not days or day.isoformat() in days:
+        return True
+    return (len(days) < DAYS
+            and day < date_type.fromisoformat(days[0]) + timedelta(days=MAX_DAYS))
 
+
+def slots(videos: list[dict], day: date_type, count: int) -> list[dict]:
+    """The next `count` videos of the plan, [] when it isn't running."""
+
+    if not running(videos, day):
+        return []
     done = tagged(videos)
-    if not ENABLED or len(done) >= len(PLAN):
-        return None
-    if done and day > date_type.fromisoformat(done[0]["date"]) + timedelta(days=MAX_DAYS - 1):
-        return None
-    angle, hook = PLAN[len(done)]
-    same = [a for a in THEMES[theme_of(angle)] if a != angle]
-    return {"number": len(done) + 1, "angle": angle, "hook_style": hook,
-            "pillars": ([angle] + same + [THEMES[theme_of(angle)][0]] * 2)[:3]}
-
-
-def saving_credits(day: date_type) -> bool:
-    return day < CREDITS_RESET
-
-
-def daily_limit(target: int, videos: list[dict], day: date_type) -> tuple[int, str]:
-    """(videos today, why), "" when nothing limits it."""
-
-    if saving_credits(day):
-        return min(target, 1), f"one a day until voice credits reset on {CREDITS_RESET}"
-    if slot(videos, day):
-        return min(target, 1), "one a day during the content experiment"
-    return target, ""
+    taken = {v.get("angle") for v in done if v["date"] == day.isoformat()}
+    out = []
+    for n in range(count):
+        angle, hook = PLAN[(len(done) + n) % len(PLAN)]
+        if angle in taken:
+            angle = STAND_IN.get(angle, angle)
+        taken.add(angle)
+        out.append({"angle": angle, "hook_style": hook})
+    return out
 
 
 def brief_for(angle: str, usual: str) -> str:
@@ -141,27 +146,32 @@ def verdict(row: dict, finished: bool) -> str:
 
 def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
     done = tagged(videos)
-    current = slot(videos, now.date())
+    current = running(videos, now.date())
+    days = len({v["date"] for v in done})
+    current = current and days < DAYS
     status = ("Not started: it begins with the next daily run." if not done and current else
-              f"Running: {len(done)} of {len(PLAN)} videos posted since {done[0]['date']}."
-              if current else
-              f"Ended: {len(done)} of {len(PLAN)} videos posted." if done else "Switched off.")
+              f"Running: day {days} of {DAYS}, {len(done)} videos posted since "
+              f"{done[0]['date']}." if current else
+              f"Posting ended: {len(done)} videos on {days} days." if done else "Switched off.")
     lines = ["# Lost Sheep Vision: 14-day content experiment", "",
              f"Updated {now:%Y-%m-%d %H:%M} UTC. {status}", "",
              "Typical views (median), with the number of videos measured in brackets. Each "
              "platform is compared only with itself. A verdict needs "
              f"{analyze.MIN_GROUP}+ videos on each side and must hold without its most "
-             "extreme video.", "",
+             f"extreme video. The result that counts is {MAIN[0]} at {MAIN[1]} days; the "
+             "others are cross-checks, because with this many rows one can look good by "
+             "luck.", "",
              "| Platform | Age | Before | Experiment | Verdict |", "|---|---|---|---|---|"]
     rows = results(evaluations)
     for r in rows:
         lines.append(f"| {r['platform']} ({r['source'].replace('_', ' ')}) | {r['age']} days | "
                      f"{_middle(r['old'])} | {_middle(r['new'])} | "
-                     f"{verdict(r, current is None)} |")
+                     f"{verdict(r, not current)}"
+                     f"{' **(main)**' if (r['platform'], r['age']) == MAIN else ''} |")
     if not rows:
         lines.append("| - | - | no measured videos yet | - | - |")
     lines += ["", "## By theme", "",
-              "Too few videos per theme to prove anything on their own: read as hints.", "",
+              "Few videos per theme: read as hints, not proof.", "",
               "| Platform | Age | Theme | Before | Experiment |", "|---|---|---|---|---|"]
     for r in rows:
         for theme, angles in THEMES.items():
@@ -176,8 +186,9 @@ def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
                   f"{v.get('title', '').replace('|', '/')} | {v.get('voice', '')} | "
                   f"{v.get('writer', '')} |" for n, v in enumerate(done, 1)]
     lines += ["", "## What this can't tell you", "",
-              "- The channel also went from five videos a day to one, and holidays and channel "
-              "growth change views too. A better result isn't proof that the subjects caused it.",
+              "- This compares before with after. Holidays and channel growth change views too, "
+              "and several things change at once, so a better result doesn't prove which change "
+              "caused it.",
               "- SOVEN has no record of Claude writing any script from Dec 18 to 24, so many "
               "earlier videos were probably written by its backup AI.",
               "- Backup-voice videos are listed but not compared.", ""]
