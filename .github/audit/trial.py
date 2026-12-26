@@ -34,15 +34,17 @@ pub.extras = lambda *a: None
 day = datetime.now(timezone.utc).date()
 before = history.read_bytes()
 found = rp.check(pub, day, history, longs)
-print("CHECK", {k: v for k, v in found.items()}, "history untouched:", history.read_bytes() == before)
+print("CHECK", {k: v for k, v in found.items() if k != "uploads"}, "history untouched:", history.read_bytes() == before)
 def plan(target):
     p = core.Plan("lost-sheep", day, target, 0, 0, "", "post", False, [], {}, extra={"long_day": False})
     p.journal = core.Journal("lost-sheep", tmp / "ops", echo=print)
     return p
-there = rp.youtube_videos(tube.service, "2026-12-16")
+there = rp.youtube_videos(tube.service, "")
+uploads = tube.service.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+print("LISTED", len(there), "YouTube counts", tube.service.playlistItems().list(part="id", playlistId=uploads, maxResults=1).execute().get("pageInfo"), "long unknown:", sum(v["long"] is None for v in there))
 missed = performance.load_history(rp.missed_file(history))
 todo = rp.waiting(performance.load_history(history), missed, day.isoformat())
-print("ROOM today with 5 still to make:", rp.youtube_room(plan(5), performance.load_history(history), performance.load_history(longs), 6, there), "| listed:", len(there), "| waiting:", len(todo))
+print("ROOM today with 5 still to make:", rp.youtube_room(plan(5), performance.load_history(history), performance.load_history(longs), 6, there), "| in all:", len(there), "| waiting:", len(todo))
 for v, w, post in todo:
     text = ask(rp.FILE, {"id": post})["post"]["text"].partition(rp.TAGS)
     assert text[1] and rp.key(text[0]) == rp.key(v["title"]), v["id"]

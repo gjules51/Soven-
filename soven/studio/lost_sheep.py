@@ -464,6 +464,13 @@ class LostSheepPublisher(PublishingAgent):
     def ready(self):
         return any((self.uploader, self.buffer, self.tiktok))
 
+    def youtube_open(self, plan, short: bool) -> bool:
+        """Whether YouTube's daily limit leaves room for this one. The long
+        video has its own place, kept free by the plan."""
+
+        return plan.allowance.get("youtube", 1) > 0 or not short and bool(
+            self.channel != CHANNEL or plan.extra.get("long_kept"))
+
     def publish(self, item, slot, plan):
         stop = must_stop(plan)
         if stop:
@@ -483,7 +490,7 @@ class LostSheepPublisher(PublishingAgent):
         plan.extra["public"] = self.privacy == "public" and not plan.now
         results = {}
 
-        if self.uploader and (not short or plan.allowance.get("youtube", 1) > 0):
+        if self.uploader and self.youtube_open(plan, short):
             try:
                 video_id = self.uploader.upload(video, package, privacy=self.privacy,
                                                 publish_at=publish_at)
@@ -491,10 +498,15 @@ class LostSheepPublisher(PublishingAgent):
                 self.extras(video_id, package, plan, item)
             except Exception as error:
                 results["youtube"] = f"error: {error}"
+                if self.channel == CHANNEL and short and "youtube" in plan.allowance:
+                    plan.allowance["youtube"] -= 1   # it may have arrived all the same
                 if is_limit_error(error) and self.limits:
                     self.limits.hit("youtube", plan.extra.get("youtube_used", 0), plan.day)
                     plan.allowance["youtube"] = 0
                     plan.journal.note("limit", item.id, f"youtube: {error}")
+            if self.channel == CHANNEL and not short and not plan.extra.pop("long_kept", 0) \
+                    and "youtube" in plan.allowance:
+                plan.allowance["youtube"] -= 1       # core counts the Shorts
         elif self.uploader:
             plan.journal.note("held back", item.id, "youtube: daily upload quota")
 
@@ -540,6 +552,7 @@ class SeenPictures:
 
 class LostSheepAnalyst(AnalyticsAgent):
     unsaved = ""     # a posted video whose line couldn't be written
+    uploads = ()     # what YouTube itself has from these days (repair.check)
 
     summary = "Learns which formats and openings hold people, sets the daily volume, reports."
 
@@ -606,16 +619,18 @@ class LostSheepAnalyst(AnalyticsAgent):
             if h.strip().isdigit()], done + batch)
         from soven.content.daily_run import publish_time
         slots = [publish_time(day, hours[(done + i) % len(hours)]) for i in range(batch)]
-        allowance = {}
+        allowance, long_kept = {}, 0
         cap = self.limits.cap("youtube", day) if self.limits else None
         if cap is not None:
             used = repair.used_today(videos, performance.load_history(LONG_HISTORY),
-                                     day.isoformat())
-            allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
+                                     day.isoformat(), self.uploads)
+            long_kept = int(self.long_day and cap > used)
+            allowance["youtube"] = max(0, cap - used - long_kept)
         # Only scheduled videos are part of the experiment, not --count or --now runs.
         mix = [] if count or now else experiment.slots(videos, day, batch)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
                     allowance, extra={"youtube_used": 0, "experiment": mix,
+                                      "long_kept": long_kept,
                                       "posted_kinds": {v.get("angle") for v in today}})
 
     def record(self, item, plan):
@@ -763,6 +778,9 @@ def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
                 {"angle": kind},
                 {"pack": calendar_day, "angle": kind, "fmt": "long", "index": 0})
     journal = operator.journal
+    if mode == "post" and not operator.publishing.youtube_open(plan, False):
+        journal.attention("The long video wasn't made: YouTube's daily limit is used up.")
+        return False
     try:
         operator.production.produce(item, plan)
     except Exception as error:
@@ -818,7 +836,8 @@ def main(args) -> int:
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     if mode == "post":  # what a stopped run posted counts as posted
         try:
-            notes = repair.check(operator.publishing, day)["notes"]
+            found = repair.check(operator.publishing, day)
+            notes, operator.analytics.uploads = found["notes"], found["uploads"]
             branch = os.getenv("SOVEN_SAVE_BRANCH")
             problem = save_to_repo(branch) if branch and notes else ""
         except Exception as error:
@@ -833,6 +852,8 @@ def main(args) -> int:
     # for a date, a number of videos, a test or another visibility.
     normal = mode == "post" and args.privacy == "public" and not (
         args.now or args.long or args.date) and args.count is None
+    if normal and not long_video and not operator.publishing.ready():
+        normal = False   # nothing to upload with; a finished day stays green
     after = (lambda plan: finish_day(operator, plan, long_video)) if normal else long_video
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:

@@ -48,23 +48,39 @@ class WholeClaude(AnthropicProvider):
         return reply
 
 
-OWN = ("declined", "no text content", "the answer was", "timed out")
-CAUSES = (("credit", "out of credit"), ("quota", "out of credit"), ("billing", "out of credit"),
+OWN = re.compile(r"Claude declined this request\.|Anthropic returned no text content\.|"
+                 r"the answer was empty|the answer wasn't finished \([a-z_ ]{1,30}\)")
+CAUSES = (("timed out", "timed out"), ("credit", "out of credit"), ("quota", "out of credit"), ("billing", "out of credit"),
           ("rate limit", "too many requests"), ("overloaded", "overloaded"),
           ("api key", "the key was refused"), ("authentication", "the key was refused"),
           ("connection", "no connection"))
 
 
-def plain(error: str) -> str:
-    """A failure without the service's own words: the journal is public, and
-    those can hold a part of a key."""
+def plain(error: Exception) -> str:
+    """A failure without the service's own words: the journal and the logs
+    are public, and those can hold a part of a key."""
 
     text = str(error)
-    if len(text) < 100 and any(word in text for word in OWN):
+    if OWN.fullmatch(text):
         return text
     code = re.search(r"Error code: (\d{3})", text)
-    cause = next((said for word, said in CAUSES if word in text.lower()), "it failed")
+    cause = next((said for word, said in CAUSES if word in text.lower()),
+                 type(error).__name__)
     return cause + (f" ({code[1]})" if code else "")
+
+
+def careful(ask):
+    """ask, with plain() failures: before the shared router writes them to
+    its logs."""
+
+    def answer(prompt):
+        try:
+            return ask(prompt)
+        except Exception as error:
+            failure = RuntimeError(plain(error))
+            failure.request_specific = getattr(error, "request_specific", False)
+        raise failure
+    return answer
 
 
 class RealAnswers:
@@ -88,7 +104,7 @@ class RealAnswers:
             if call.get("status") == "success":
                 self._reasons.pop(call["provider"], None)
             elif call.get("error") and "is not registered" not in str(call["error"]):
-                self._reasons[call["provider"]] = call["error"] = plain(call["error"])
+                self._reasons[call["provider"]] = str(call["error"])
         return reply
 
 
@@ -111,6 +127,8 @@ def router(openai_key: str = ""):
         runtime.health.mark_available("openai")
     elif "openai" in providers:
         providers["openai"] = PatientOpenAI()
+    for provider in providers.values():
+        provider.generate_response = careful(provider.generate_response)
     return RealAnswers(runtime.router)
 
 

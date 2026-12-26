@@ -60,7 +60,8 @@ class Service:
                 return self.empty[n]
             out = {"items": [{"contentDetails": {"videoId": i["id"]},
                               "snippet": {"publishedAt": i["snippet"]["publishedAt"]}}
-                             for i in self.items[n:n + 3]]}
+                             for i in self.items[n:n + 3]],
+                   "pageInfo": {"totalResults": len(self.items)}}
             return {**out, "nextPageToken": str(n + 3)} if n + 3 < len(self.items) else out
         return self._list(page)
 
@@ -239,7 +240,31 @@ def test_two_candidates_are_never_chosen_between(home):
     assert not found["repairs"] and len(found["notes"]) == 4
     write(home.shorts, [])                                 # and none of it is in the history
     row, = rp.check(pub, DAY, home.shorts, home.longs)["shorts"]
-    assert (row["youtube_id"], row["posts"]) == ("y1", {"instagram": "i1"})
+    assert (row["youtube_id"], row["posts"]) == ("", {})   # the day counts it, no ID is guessed
+    write(home.shorts, [])
+    for other in (not_public(clip("y2", "A", text="By hand"), "private"),
+                  clip("y2", "A", seconds=600)):           # one is enough to be unsure
+        found = rp.check(publisher(YouTube([clip("y1", "A"), other]), None), DAY, home.shorts, home.longs)
+        assert not any(r["youtube_id"] for r in found["shorts"])
+        write(home.shorts, [])
+
+
+def test_a_video_of_unknown_length_waits(home):
+    unknown = clip("y", "A") | {"contentDetails": {}}
+    found = rp.check(publisher(YouTube([unknown]), None), DAY, home.shorts, home.longs)
+    assert not found["shorts"] and "how long" in found["notes"][0]
+    missed(home, old(1))
+    tube = YouTube([clip("y", "Old 1", at="2026-12-24T12:00:00Z") | {"contentDetails": {}}])
+    assert late(home, home.shorts.parent, tube)[0] == 0 and tube.uploads == []
+    assert not performance.load_history(home.shorts)[0]["youtube_id"]
+
+
+def test_a_lost_video_keeps_its_own_youtube_day(home):
+    found = rp.check(publisher(YouTube([clip("y", "A", at="2026-12-27T12:00:00Z")]), Buffer(
+        [post("t", "A", at="2026-12-26T12:00:00Z"), post("i", "A", "instagram", at="2026-12-23T12:00:00Z")])),
+        DAY, home.shorts, home.longs)
+    row, = found["shorts"]                                 # three days from first to last
+    assert row["posts"] == {"tiktok": "t"} and row["youtube_at"] == "2026-12-27T12:00:00Z"
 
 
 def test_a_lost_video_is_put_together_from_the_same_days_only(home):
@@ -266,8 +291,10 @@ def test_the_public_journal_gets_no_foreign_words():
     assert ai.plain("Error code: 401 - {'message': 'Incorrect API key provided: sk-SECRET'}") == (
         "the key was refused (401)")
     assert ai.plain("Error code: 400 - credit balance SECRET") == "out of credit (400)"
-    assert ai.plain("SECRET") == "it failed"
-    assert ai.plain("timed out at https://x?key=SECRET " + "x" * 100) == "it failed"
+    assert ai.plain(KeyError("SECRET")) == "KeyError"
+    assert ai.plain(RuntimeError("timed out at https://x?key=SECRET")) == "timed out"
+    assert ai.plain(RuntimeError("declined SECRET")) == "RuntimeError"
+    assert ai.plain(RuntimeError("the answer was empty")) == "the answer was empty"
 
 
 # ---------- YouTube, later ----------
@@ -282,6 +309,11 @@ def missed(home, *rows):
     for r in rows:
         rp.note_missed({**r, "format": "short", "script": {"title": r["title"]},
                         "buffer": r["posts"]}, home.shorts)
+    kept = performance.load_history(rp.missed_file(home.shorts))
+    assert not kept or kept[-1].get("failed")
+    for line in kept:
+        line.pop("failed", None)                           # the real day; these tests have their own
+    write(rp.missed_file(home.shorts), kept)
 
 
 def old(n, day="2026-12-24", **more):
@@ -336,6 +368,38 @@ def test_the_days_own_plan_counts_late_uploads_too(home, tmp_path):
     limits = core.PlatformLimits(tmp_path / "l.json", ls.DEFAULT_CAPS, "NONE")
     analyst = ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=DAY, history=home.shorts)
     assert analyst.plan(None, "post", None, False).allowance["youtube"] == 5
+
+
+def test_an_uncertain_upload_and_a_hand_made_one_take_their_place(home, tmp_path):
+    limits = core.PlatformLimits(tmp_path / "l.json", ls.DEFAULT_CAPS, "NONE")
+    analyst = ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=DAY, history=home.shorts)
+    analyst.uploads = [{"id": "by-hand", "uploaded": "2026-12-28"}, {"id": "o", "uploaded": "2026-12-27"}]
+    made = analyst.plan(None, "post", None, False)
+    assert made.allowance["youtube"] == 5
+    made.journal, made.slots = core.Journal("lost-sheep", tmp_path / "ops", echo=lambda _: None), []
+
+    def publish(tube, kind):
+        package = {"id": "p", "date": "2026-12-28", "format": kind, "path": str(tmp_path / "p.json"),
+                   "status": "approved", "script": {"title": "T"}}
+        return publisher(tube).publish(core.Item("i", {}, {}, {"video": __file__, "package": package}), 0, made)
+    publish(YouTube(error=TimeoutError()), "short")
+    assert made.allowance["youtube"] == 4                  # it may have arrived
+    made.allowance["youtube"], tube = 1, YouTube()
+    assert "youtube" in publish(tube, "long") and made.allowance["youtube"] == 0
+    assert "youtube" not in publish(tube, "long") and "youtube" not in publish(tube, "short")
+    made.extra["long_kept"] = 1                            # Sunday: its place was kept free
+    assert "youtube" in publish(tube, "long") and "youtube" not in publish(tube, "long")
+    assert len(tube.uploads) == 2
+
+
+def test_a_long_video_without_room_is_not_even_made(tmp_path, monkeypatch):
+    made = plan(tmp_path)
+    made.allowance = {"youtube": 0}
+    calendar = SimpleNamespace(get_day=lambda d: SimpleNamespace(stories=["s"], title="t"))
+    op = SimpleNamespace(research=SimpleNamespace(calendar=calendar), journal=made.journal,
+                         publishing=publisher(YouTube()), production=None)   # would fail if used
+    assert ls.make_long(op, made, "post") is False
+    assert "limit" in made.journal.entry["attention"][0]
 
 
 def test_a_few_a_day_however_often_it_runs(home, tmp_path):
@@ -412,6 +476,65 @@ def test_an_empty_or_backward_list_is_not_believed(home, tmp_path):
     assert sent == 0 and "lacks videos" in notes[0]
     assert late(home, tmp_path, YouTube([clip(f"known{n}", f"N{n}") for n in range(1, 5)]))[0] == 1
     assert rp.youtube_videos(Service([]), "2026-12-01") == []
+    missed(home, old(1))
+    for page in ({"items": []}, {**Service(clips).playlistItems().list().execute(),
+                                 "nextPageToken": None}):  # says nothing, or ends too soon
+        tube = YouTube(clips)
+        tube._service.empty = {0: page}
+        assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
+
+
+def test_an_old_video_with_the_title_is_seen_however_far_back(home, tmp_path):
+    missed(home, old(1))
+    tube = YouTube([clip(f"n{n}", f"New {n}", at=f"2026-12-{20 - n}T12:00:00Z") for n in range(8)]
+                   + [clip("first", "Old 1", at="2026-06-01T12:00:00Z")])
+    assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
+
+
+def test_yesterdays_videos_must_be_on_the_list(home, tmp_path):
+    before = [short(n, f"N{n}", "2026-12-20", youtube=f"k{n}") for n in range(1, 10)]
+    missed(home, *before, old(1, "2026-12-27"), short(2, "Y", "2026-12-27", youtube="y"))
+    tube = YouTube([clip(v["youtube_id"], v["title"], at="2026-12-20T12:00:00Z") for v in before])
+    sent, notes = late(home, tmp_path, tube)               # nine of ten, but not yesterday's
+    assert sent == 0 and "lacks videos" in notes[0]
+
+
+def test_one_title_twice_in_the_history_is_never_matched(home, tmp_path):
+    twin = {**old(2), "title": "Old 1", "posts": {"tiktok": "u:Old 1"}}
+    missed(home, old(1), twin)
+    for there in ([], [clip("p", "Old 1", at="2026-12-24T12:00:00Z")]):
+        tube = YouTube(there)
+        assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
+        assert not any(v["youtube_id"] for v in performance.load_history(home.shorts))
+
+
+def test_a_line_that_cannot_be_read_does_not_hold_up_the_others():
+    good = {"id": "2026-12-24-short-1", "posts": {"tiktok": "t:Old 1"}, "script": {"title": "Old 1"}}
+    bad = [{"id": "x"}, {**good, "script": None}, {**good, "posts": None}]
+    broken = {**old(2), "date": "no day"}
+    assert len(rp.waiting([broken, {"id": "y"}, old(1)], bad + [good, {**good, "id": broken["id"]}],
+                          "2026-12-28")) == 1
+    assert not rp.waiting([old(1)], [{**good, "failed": "2026-12-28"}], "2026-12-28")
+
+
+def test_a_silent_buffer_is_asked_twice_only_and_midnight_ends_it(home, tmp_path, monkeypatch):
+    missed(home, *[old(n) for n in range(1, 6)])
+    asked = []
+
+    class Silent(Buffer):
+        def graphql(self, query, variables=None):
+            asked.append(1)
+            raise TimeoutError
+    assert late(home, tmp_path, YouTube(), Silent())[0] == 0 and len(asked) == 2
+    moments = [NOW, NOW, NOW.replace(hour=23, minute=59), NOW.replace(day=29, hour=0)]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return moments.pop(0) if len(moments) > 1 else moments[0]
+    monkeypatch.setattr(rp, "datetime", Clock)
+    tube = YouTube()
+    assert late(home, tmp_path, tube, now=None)[0] == 1 and len(tube.uploads) == 1
 
 
 def test_one_bad_entry_does_not_hold_up_the_others(home, tmp_path):
@@ -452,6 +575,8 @@ def test_a_failed_upload_ends_the_round_and_is_tried_another_day(home, tmp_path)
     assert late(home, tmp_path, tube)[0] == 1 and tube.uploads[0][0] == "Old 1"
     tomorrow = plan(tmp_path, target=0)
     tomorrow.day = date(2026, 12, 29)
+    assert late(home, tmp_path, tube, made=tomorrow, now=NOW.replace(day=29))[0] == 0   # not listed yet
+    tube._service.items.append(clip("late1", "Old 1"))
     assert late(home, tmp_path, tube, made=tomorrow, now=NOW.replace(day=29))[0] == 1
     assert tube.uploads[1][0] == "Old 2"
 
@@ -606,6 +731,7 @@ def test_late_uploads_only_in_the_normal_daily_run(monkeypatch, change, late_one
     finished = []
     monkeypatch.setattr(ls, "finish_day", lambda *a: finished.append(1))
     monkeypatch.setattr(ls, "make_long", lambda *a: True)
+    monkeypatch.setattr(ls.LostSheepPublisher, "ready", lambda self: True)
     monkeypatch.setattr(ls, "build", lambda *a, **k: SimpleNamespace(
         analytics=SimpleNamespace(unsaved="", long_day=False), publishing=publisher(),
         journal=SimpleNamespace(attention=seen.append),
@@ -670,13 +796,13 @@ def keys(monkeypatch):
 def fail(error):
     def answer(prompt):
         raise error
-    return answer
+    return ai.careful(answer)
 
 
 def test_no_simulated_answer_and_every_reason_is_kept(keys, monkeypatch):
     router = ai.router()
     providers = router.provider_manager.providers
-    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined"))
+    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined this request."))
     providers["openai"].generate_response = fail(RuntimeError("Request timed out."))
     for _ in range(2):                    # the second time OpenAI is still resting
         assert router.route("content", "x").startswith("No available provider")
@@ -692,7 +818,7 @@ def test_a_reason_is_kept_while_that_ai_rests(keys):
     router = ai.router()
     providers = router.provider_manager.providers
     providers["openai"].generate_response = fail(RuntimeError("Request timed out."))
-    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined"))
+    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined this request."))
     router.route("content", "x")
     providers["anthropic"].generate_response = fail(ai.RequestSpecificError("key sk-SECRET"))
     router.route("content", "x")
@@ -760,6 +886,20 @@ def test_a_cut_off_or_empty_answer_is_a_failure(keys, reply, why):
         create=lambda **k: SimpleNamespace(**reply)))
     with pytest.raises(ai.RequestSpecificError, match=why):
         openai.generate_response("x")
+
+
+def test_the_logs_on_disk_get_no_foreign_words(keys, monkeypatch):
+    def broken(self, prompt):
+        raise RuntimeError("Error code: 401 - Incorrect API key provided: sk-SECRET")
+    monkeypatch.setattr(ai.AnthropicProvider, "generate_response", broken)
+    monkeypatch.setattr(ai.PatientOpenAI, "generate_response", broken)
+    router, written = ai.router(), []
+    monkeypatch.setattr(router._router, "_record", lambda entry: (
+        written.append(entry), router.routing_history.append(entry)))
+    monkeypatch.setattr(router._router, "_record_metric", lambda **k: written.append(k))
+    router.route("content", "x")
+    assert "the key was refused (401)" in router.last_error
+    assert len(written) >= 4 and "SECRET" not in str(written)
 
 
 def test_the_nightly_backup_is_for_lost_sheep_only(keys, monkeypatch):
