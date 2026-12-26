@@ -41,7 +41,7 @@ from soven.studio.core import (
     AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
     PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
 )
-from soven.studio import lost_sheep_experiment as experiment, review
+from soven.studio import lost_sheep_experiment as experiment, lost_sheep_repair as repair, review
 from soven.studio.quality import video_problems
 from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 
@@ -85,7 +85,8 @@ def shorts_playlists() -> bool:
 
 
 SAVED = ("stats/videos.jsonl", "stats/lost-sheep/long-videos.jsonl",
-         "stats/lost-sheep/topics.jsonl")    # what a later run needs to not repeat a post
+         "stats/lost-sheep/topics.jsonl", "stats/lost-sheep/repairs.jsonl",
+         "stats/lost-sheep/missed.jsonl")    # what a later run needs to not repeat a post
 
 
 def save_to_repo(branch: str, folder=".", wait=5) -> str:
@@ -96,8 +97,6 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
     only counts as posted for the next run once its line is in the repo. The
     missing lines are added to a separate copy of the newest version, so
     nothing here can clash with, or pick up, any other change."""
-
-    folder = Path(folder).resolve()
 
     def git(*args, where=folder):
         done = subprocess.run(
@@ -140,6 +139,10 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
                 except (OSError, RuntimeError, subprocess.SubprocessError):
                     pass  # the folder goes anyway
 
+    try:
+        folder = Path(folder).resolve()
+    except OSError as error:
+        return f"the folder can't be read ({type(error).__name__})"
     problem = ""
     for n in range(3):
         if n:
@@ -150,24 +153,28 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
         except subprocess.TimeoutExpired as error:
             problem = f"git took too long ({error.timeout:.0f}s)"
         except RuntimeError as error:
-            problem = str(error)
+            problem = str(error) or "git failed"
         except Exception as error:  # whatever it is, it isn't saved
             problem = f"the copy couldn't be made ({type(error).__name__})"
     return problem
 
 
 def settle(branch: str, folder=".", wait=5) -> str:
-    """Before the day's last save: the history goes in on its own, and this
-    copy takes the repo's version of it, so the reports can't clash with it."""
+    """Before the day's last save: the history goes in on its own, and is then
+    left out of this copy's changes, so the reports can't clash with it."""
 
     problem = save_to_repo(branch, folder, wait)
     if not problem:
-        for args in (["fetch", "origin", branch],
-                     *(["checkout", "FETCH_HEAD", "--", name] for name in SAVED
-                       if (Path(folder) / name).exists())):
-            if subprocess.run(["git", *args], cwd=folder, capture_output=True,
-                              timeout=60).returncode:
-                return f"git {args[0]} failed"
+        for name in SAVED:
+            if not (Path(folder) / name).exists():
+                continue
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=folder, capture_output=True,
+                                      timeout=60).returncode
+            if git("cat-file", "-e", f"HEAD:{name}"):
+                (Path(folder) / name).unlink()     # new today, and in the repo now
+            elif git("checkout", "HEAD", "--", name):
+                return "git checkout failed"
     return problem
 
 
@@ -429,8 +436,9 @@ class LostSheepPublisher(PublishingAgent):
 
         from soven.content.youtube_uploader import is_scope_error
 
-        reconnect = ("YouTube login can only upload: run Connect YouTube again to "
-                     "allow playlists, thumbnails and watch-time stats.")
+        reconnect = ("YouTube login can only upload: run get_youtube_token.py"
+                     f"{' --clips' if self.channel != CHANNEL else ''} again to "
+                     "allow playlists and thumbnails.")
         if package.get("thumbnail") and hasattr(self.uploader, "set_thumbnail"):
             try:
                 self.uploader.set_thumbnail(video_id, package["thumbnail"])
@@ -456,6 +464,13 @@ class LostSheepPublisher(PublishingAgent):
     def ready(self):
         return any((self.uploader, self.buffer, self.tiktok))
 
+    def youtube_open(self, plan, short: bool) -> bool:
+        """Whether YouTube's daily limit leaves room for this one. The long
+        video has its own place, kept free by the plan."""
+
+        return plan.allowance.get("youtube", 1) > 0 or not short and bool(
+            self.channel != CHANNEL or plan.extra.get("long_kept"))
+
     def publish(self, item, slot, plan):
         stop = must_stop(plan)
         if stop:
@@ -472,9 +487,10 @@ class LostSheepPublisher(PublishingAgent):
         else:
             publish_at = daily_run.schedule_for(package, 0)
         package["publish_at"] = publish_at
+        plan.extra["public"] = self.privacy == "public" and not plan.now
         results = {}
 
-        if self.uploader and (not short or plan.allowance.get("youtube", 1) > 0):
+        if self.uploader and self.youtube_open(plan, short):
             try:
                 video_id = self.uploader.upload(video, package, privacy=self.privacy,
                                                 publish_at=publish_at)
@@ -482,10 +498,18 @@ class LostSheepPublisher(PublishingAgent):
                 self.extras(video_id, package, plan, item)
             except Exception as error:
                 results["youtube"] = f"error: {error}"
+                if self.channel == CHANNEL and short and "youtube" in plan.allowance:
+                    plan.allowance["youtube"] -= 1   # it may have arrived all the same
                 if is_limit_error(error) and self.limits:
                     self.limits.hit("youtube", plan.extra.get("youtube_used", 0), plan.day)
                     plan.allowance["youtube"] = 0
+                    if self.channel == CHANNEL and re.search(
+                            r"quotaExceeded|uploadLimitExceeded", str(error)):   # not a hiccup
+                        plan.extra.pop("long_kept", None)   # nor the long video
                     plan.journal.note("limit", item.id, f"youtube: {error}")
+            if self.channel == CHANNEL and not short and not plan.extra.pop("long_kept", 0) \
+                    and "youtube" in plan.allowance:
+                plan.allowance["youtube"] -= 1       # core counts the Shorts
         elif self.uploader:
             plan.journal.note("held back", item.id, "youtube: daily upload quota")
 
@@ -531,6 +555,7 @@ class SeenPictures:
 
 class LostSheepAnalyst(AnalyticsAgent):
     unsaved = ""     # a posted video whose line couldn't be written
+    uploads = ()     # what YouTube itself has from these days (repair.check)
 
     summary = "Learns which formats and openings hold people, sets the daily volume, reports."
 
@@ -597,15 +622,18 @@ class LostSheepAnalyst(AnalyticsAgent):
             if h.strip().isdigit()], done + batch)
         from soven.content.daily_run import publish_time
         slots = [publish_time(day, hours[(done + i) % len(hours)]) for i in range(batch)]
-        allowance = {}
+        allowance, long_kept = {}, 0
         cap = self.limits.cap("youtube", day) if self.limits else None
         if cap is not None:
-            used = sum(1 for v in today if v.get("youtube_id"))
-            allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
+            used = repair.used_today(videos, performance.load_history(LONG_HISTORY),
+                                     day.isoformat(), self.uploads)
+            long_kept = int(self.long_day and cap > used)
+            allowance["youtube"] = max(0, cap - used - long_kept)
         # Only scheduled videos are part of the experiment, not --count or --now runs.
         mix = [] if count or now else experiment.slots(videos, day, batch)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
                     allowance, extra={"youtube_used": 0, "experiment": mix,
+                                      "long_kept": long_kept,
                                       "posted_kinds": {v.get("angle") for v in today}})
 
     def record(self, item, plan):
@@ -625,6 +653,12 @@ class LostSheepAnalyst(AnalyticsAgent):
             plan.extra["unsaved"] = self.unsaved = package["id"]
             raise
         finally:
+            try:  # so YouTube can get it later, if it was meant to
+                if not self.unsaved and plan.extra.get("public"):
+                    repair.note_missed(package, self.history)
+            except Exception as error:
+                plan.journal.attention(f"{package['id']}: its texts couldn't be kept for "
+                                       f"another try ({type(error).__name__}).")
             branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
             if branch:
                 plan.extra["unpushed"] = package["id"]   # until it is known to be there
@@ -641,6 +675,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         from soven.content import youtube_stats
         videos = performance.load_history(self.history) + [
             {**v, "format": "long"} for v in performance.load_history(LONG_HISTORY)]
+        videos = [{**v, "date": v["youtube_at"][:10]} if v.get("youtube_at") else v
+                  for v in videos]    # as late as YouTube got it
         youtube_stats.update("Lost Sheep", videos, FOLDER, self.youtube)
 
     def voice_credits(self, day) -> dict:
@@ -675,6 +711,17 @@ class LostSheepAnalyst(AnalyticsAgent):
                 "", f"**Formats (1.00 = average):** {formats}", ""])
 
 
+def patient_session():
+    """Buffer's answers have a time limit: a silent one must not hold the day."""
+
+    import requests
+
+    class Session(requests.Session):
+        def request(self, *args, timeout=None, **kwargs):
+            return super().request(*args, timeout=timeout or (15, 300), **kwargs)
+    return Session()
+
+
 def build(day=None, privacy="public", connect=True, long_day=False, router=None):
     """The five Lost Sheep agents and their operator. connect=False builds
     without logging in anywhere (list and build runs)."""
@@ -687,14 +734,23 @@ def build(day=None, privacy="public", connect=True, long_day=False, router=None)
             uploader = youtube_uploader.YouTubeUploader()
         else:
             journal_notes.append("YouTube login failed: posting to the other apps only.")
-        if buffer_poster.enabled() and buffer_poster.check():
-            buffer = buffer_poster.BufferPoster()
+        if buffer_poster.enabled():
+            buffer = buffer_poster.BufferPoster(session=patient_session())
+            try:
+                print("Buffer channels:", ", ".join(sorted(buffer.services())) or "none")
+            except Exception as error:
+                journal_notes.append(f"Buffer couldn't be reached ({repair.why(error)}): "
+                                     "TikTok and Instagram are left out.")
+                buffer = None
+            if buffer and not buffer.services():
+                journal_notes.append("No Buffer channel is connected.")
+                buffer = None
         if not (buffer and "tiktok" in buffer.services()):
             if tiktok_uploader.enabled() and tiktok_uploader.check():
                 tiktok = tiktok_uploader.TikTokUploader()
     if router is None:
-        from soven.runtime import create_runtime
-        router = create_runtime().router
+        from soven.studio.lost_sheep_ai import router as own_router
+        router = own_router()
 
     limits = PlatformLimits(OPS_DIR / f"{CHANNEL}-limits.json", DEFAULT_CAPS,
                             "LOST_SHEEP_DAILY_CAPS")
@@ -725,6 +781,9 @@ def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
                 {"angle": kind},
                 {"pack": calendar_day, "angle": kind, "fmt": "long", "index": 0})
     journal = operator.journal
+    if mode == "post" and not operator.publishing.youtube_open(plan, False):
+        journal.attention("The long video wasn't made: YouTube's daily limit is used up.")
+        return False
     try:
         operator.production.produce(item, plan)
     except Exception as error:
@@ -745,6 +804,24 @@ def make_long(operator: Operator, plan: Plan, mode: str) -> bool:
     return True
 
 
+def finish_day(operator: Operator, plan: Plan, long_video=None) -> bool:
+    """After the Shorts: the long video, then what YouTube missed."""
+
+    plan.extra["long_day"] = bool(long_video)
+    fine = True
+    try:
+        if long_video:
+            fine = long_video(plan)
+    finally:
+        branch = os.getenv("SOVEN_SAVE_BRANCH")
+        try:
+            repair.retry(operator.publishing, plan,
+                         (lambda: save_to_repo(branch)) if branch else None)
+        except Exception as error:
+            plan.journal.attention(f"Late uploads stopped: {repair.why(error)}")
+    return fine
+
+
 def main(args) -> int:
     from soven.content.pipeline import is_paused
 
@@ -760,7 +837,27 @@ def main(args) -> int:
         print(f"The long video for {day} is already posted.")
         long_day = False
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
-    after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    if mode == "post":  # what a stopped run posted counts as posted
+        try:
+            found = repair.check(operator.publishing, day)
+            notes, operator.analytics.uploads = found["notes"], found["uploads"]
+            branch = os.getenv("SOVEN_SAVE_BRANCH")
+            problem = save_to_repo(branch) if branch and notes else ""
+        except Exception as error:
+            notes, problem = [], repair.why(error)
+        for note in notes + ([f"Checking the history: {problem}"] if problem else []):
+            operator.journal.attention(note)
+        if long_day and any(v.get("date") == day.isoformat()
+                            for v in performance.load_history(LONG_HISTORY)):
+            long_day = operator.analytics.long_day = False
+    long_video = (lambda plan: make_long(operator, plan, mode)) if long_day else None
+    # Late uploads only in the normal daily run, never in one started by hand
+    # for a date, a number of videos, a test or another visibility.
+    normal = mode == "post" and args.privacy == "public" and not (
+        args.now or args.long or args.date) and args.count is None
+    if normal and not long_video and not operator.publishing.ready():
+        normal = False   # nothing to upload with; a finished day stays green
+    after = (lambda plan: finish_day(operator, plan, long_video)) if normal else long_video
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:
         print(f"{operator.analytics.unsaved} is live but not fully in the history. Add it by hand "

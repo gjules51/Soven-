@@ -2,6 +2,8 @@
 
 import json
 
+from types import SimpleNamespace
+
 import pytest
 
 from soven.mock_provider import MockProvider
@@ -198,3 +200,35 @@ def test_an_answer_in_a_code_fence_is_read(isolated_ops):
     found = competitors.research("lost-sheep", Search(video("Why did Jesus weep?")), [], fenced,
                                  folder=isolated_ops)
     assert found["patterns"] == ["Fenced"]
+
+
+def test_a_saint_as_a_surname_is_not_a_saint():
+    assert not rules.on_topic({"title": "Christian Saint Laurent fashion show"})
+    assert rules.on_topic({"title": "Orthodox saints and their icons"})
+
+
+@pytest.mark.parametrize("wrap, fine", [("%s", True), ("```json\n%s\n```", True),
+                                        ("```json\n%s", False), ("%s\n```", False)])
+def test_a_code_fence_counts_only_as_a_pair(wrap, fine):
+    answer = json.dumps({k: ["a"] for k in rules.KEYS})
+    router = SimpleNamespace(route=lambda *a: wrap % answer)
+    videos = [{"views": 1, "seconds": 1, "channel": "c", "title": "t", "orthodox": True}]
+    assert (rules.ask(videos, [], router, 7)["analysis"] == "ok") is fine
+
+
+@pytest.mark.parametrize("channel, claude, backup, own", [
+    ("lost-sheep", "x", "", True), ("lost-sheep", "", "k", True), ("lost-sheep", "", "", None),
+    ("averageklips", "x", "k", False), ("averageklips", "", "k", None)])
+def test_who_judges_the_nightly_research(monkeypatch, channel, claude, backup, own):
+    from soven import runtime
+    from soven.studio import competitors, lost_sheep_ai, review
+    seen = []
+    for name, value in (("YOUTUBE_API_KEY", "y"), ("ANTHROPIC_API_KEY", claude),
+                        ("LOST_SHEEP_OPENAI_API_KEY", backup)):
+        monkeypatch.setenv(name, value)
+    monkeypatch.setattr(lost_sheep_ai, "router", lambda key="": ("own", key))
+    monkeypatch.setattr(runtime, "create_runtime", lambda: SimpleNamespace(router="shared"))
+    monkeypatch.setattr(competitors, "YouTubeSearch", lambda: None)
+    monkeypatch.setattr(competitors, "research", lambda c, s, o, router, **k: seen.append(router) or {})
+    review.research_competitors(channel)
+    assert seen == [None if own is None else ("own", backup) if own else "shared"]

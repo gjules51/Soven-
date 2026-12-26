@@ -104,6 +104,44 @@ def load_history(path=HISTORY) -> list[dict]:
             videos.append(json.loads(line))
         except ValueError:
             continue
+    return with_repairs(videos, path)
+
+
+def repairs_file(path=HISTORY) -> Path:
+    return Path(path).parent / "lost-sheep" / "repairs.jsonl"
+
+
+def with_repairs(videos: list[dict], path) -> list[dict]:
+    """Lost Sheep's Shorts with the platforms that were filled in later
+    (soven/studio/lost_sheep_repair.py). Lines are only ever added to the
+    history, so a later ID has its own file."""
+
+    path = Path(path)
+    if path.name != HISTORY.name or path.parent.name == "averageklips":
+        return videos
+    try:
+        lines = repairs_file(path).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return videos
+    by_id = {v.get("id"): v for v in videos if isinstance(v, dict)}
+    for line in lines:
+        try:
+            row = json.loads(line)
+            video = by_id[row["id"]]
+        except (ValueError, KeyError, TypeError):
+            continue
+        if row.get("youtube_id") and not video.get("youtube_id"):
+            video["youtube_id"] = row["youtube_id"]
+            if (row.get("publish_at") or "")[:10] > (video.get("date") or ""):
+                video["youtube_at"] = row["publish_at"]       # a later day than the others
+            if row.get("uploaded"):
+                video["youtube_uploaded"] = row["uploaded"]
+        if row.get("posts"):
+            video["posts"] = {**row["posts"], **(video.get("posts") or {})}
+        if row.get("tried"):
+            video["youtube_tried"], video["youtube_tried_at"] = row["tried"], row.get("at", "")
+        if row.get("file_gone"):
+            video["file_gone"] = True
     return videos
 
 

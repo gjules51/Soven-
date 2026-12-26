@@ -102,3 +102,15 @@ def test_login_link_asks_for_posting_scopes():
     link = tt.login_link("KEY")
     assert "client_key=KEY" in link
     assert "video.publish" in link and "callback.html" in link
+
+
+def test_connecting_keeps_the_login_off_the_screen(tmp_path, monkeypatch, capsys):
+    env = tmp_path / ".env"
+    env.write_text("OTHER=1\n")
+    monkeypatch.setenv("TIKTOK_CLIENT_KEY", "KEY")
+    monkeypatch.setenv("TIKTOK_CLIENT_SECRET", "SECRET")
+    monkeypatch.setattr(tt, "exchange_code", lambda code, session: {"refresh_token": "rft-" + code})
+    assert tt.connect(env, ask=lambda text: "abc") == 0
+    text = env.read_text()
+    assert "rft-abc" in text and "OTHER=1" in text and env.stat().st_mode & 0o777 == 0o600
+    assert "rft-abc" not in capsys.readouterr().out

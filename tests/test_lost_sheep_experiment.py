@@ -16,6 +16,8 @@ from soven.content.orthodox_calendar import CalendarDay, Reading
 from soven.studio import core, lost_sheep as ls, lost_sheep_experiment as ex, research as rs, review
 
 DAY = date(2026, 12, 27)   # a Sunday: a long-video day
+QUIET = {"publishing": SimpleNamespace(buffer=None, uploader=None),
+         "journal": SimpleNamespace(attention=lambda text: None)}
 TAGS = {"experiments": {ex.TAG: "yes"}}
 
 
@@ -170,8 +172,8 @@ def test_a_posted_long_video_is_not_posted_again(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "long.jsonl")
     monkeypatch.setattr(ls, "build", lambda *a, long_day=False, **k: SimpleNamespace(
-        analytics=SimpleNamespace(unsaved=""),
-        run=lambda *a, after=None: seen.append((long_day, after is not None)) or 0))
+        analytics=SimpleNamespace(unsaved=""), **QUIET,
+        run=lambda *a, after=None: seen.append(long_day) or 0))
     monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
     monkeypatch.delenv("LOST_SHEEP_LONG_DAYS", raising=False)
     args = SimpleNamespace(date=DAY.isoformat(), list=False, build=False, long=False, now=False,
@@ -179,7 +181,7 @@ def test_a_posted_long_video_is_not_posted_again(tmp_path, monkeypatch):
     ls.main(args)
     ls.record_long(ls.LONG_HISTORY, {"id": "x", "date": DAY.isoformat(), "angle": "gospel"})
     ls.main(args)
-    assert seen == [(True, True), (False, False)]
+    assert seen == [True, False]
 
 
 class Uploader:
@@ -249,7 +251,7 @@ def test_a_run_that_lost_a_line_ends_red(monkeypatch):
                            privacy="public", count=None)
     for unsaved, code in (("", 0), ("p4", 1)):
         monkeypatch.setattr(ls, "build", lambda *a, **k: SimpleNamespace(
-            analytics=SimpleNamespace(unsaved=unsaved), run=lambda *a, after=None: 0))
+            analytics=SimpleNamespace(unsaved=unsaved), **QUIET, run=lambda *a, after=None: 0))
         assert ls.main(args) == code
 
 
@@ -750,3 +752,59 @@ def test_direct_tiktok_posts_are_in_the_experiments_count(tmp_path):
     (tmp_path / HISTORY).write_text(json.dumps({"id": "a", "tiktok_publish_id": "t"}) + "\n"
                                     + json.dumps({"id": "b"}) + "\n")
     assert [v["id"] for v in store.videos("lost-sheep", tmp_path)] == ["a"]
+
+
+def test_a_final_verdict_no_longer_moves_and_a_missing_main_result_is_said(tmp_path, monkeypatch):
+    done = [{"id": f"v{n}", "date": (DAY + timedelta(days=n)).isoformat(), "angle": "saint", **TAGS}
+            for n in range(ex.DAYS)]
+    words = ["final: better, +69%"]
+    row = {"platform": "tiktok", "source": "buffer", "age": 2, "old": [], "new": []}
+    monkeypatch.setattr(ex, "results", lambda *a: [row])
+    monkeypatch.setattr(ex, "verdict", lambda r, posting: words[0])
+    now = datetime(2027, 1, 20, tzinfo=timezone.utc)
+    first = ex.report(done, [], now, tmp_path / "content-experiment.md")
+    assert "final: better, +69% (fixed on 2027-01-20)" in first
+    assert "nothing is decided without them **(main)**" in first
+    words[0] = "final: better, +65%"
+    later = ex.report(done, [], now + timedelta(days=1), tmp_path / "content-experiment.md")
+    assert "+69%" in later and "+65%" not in later
+
+
+def test_the_reports_cannot_clash_with_a_history_that_moved_on(clones):
+    run, new = clones / "run", "stats/lost-sheep/repairs.jsonl"
+    (run / HISTORY).write_text("one\n")
+    (run / "stats/lost-sheep").mkdir()
+    (run / new).write_text("late\n")
+    assert ls.settle("main", run, wait=0) == ""
+    (run / "stats/report.md").write_text("report")
+    git(run, "add", "stats")
+    assert git(run, "diff", "--cached", "--name-only").split() == ["stats/report.md"]
+    git(clones / "other", "pull", "-q")
+    push_from_other(clones, HISTORY, on_hub(clones) + "theirs\n")       # after the settling
+    git(run, "commit", "-qm", "reports")
+    git(run, "pull", "-q", "--rebase", "origin", "main")
+    git(run, "push", "-q", "origin", "HEAD:main")
+    assert on_hub(clones) == "one\ntheirs\n" and on_hub(clones, new) == "late\n"
+
+
+def test_a_failure_without_words_is_still_a_failure(monkeypatch, tmp_path):
+    def silent(*a, **k):
+        raise RuntimeError()
+    monkeypatch.setattr(ls.subprocess, "run", silent)
+    assert ls.save_to_repo("main", tmp_path, wait=0)
+    monkeypatch.setattr(ls.Path, "resolve", fail_with(OSError("gone")))
+    assert "OSError" in ls.save_to_repo("main", tmp_path, wait=0)
+
+
+def fail_with(error):
+    def fail(*a, **k):
+        raise error
+    return fail
+
+
+def test_a_short_youtube_got_days_later_is_not_compared():
+    evaluations = [evaluation(0, 5, new=True), evaluation(1, 5, new=True),
+                   evaluation(0, 5, new=True, platform="tiktok")]
+    late = [{"id": "True0", "date": DAY.isoformat(), "youtube_at": "2027-01-06T13:30:00Z"}]
+    counted = {r["platform"]: len(r["new"]) for r in ex.results(evaluations, late)}
+    assert counted == {"youtube": 1, "tiktok": 1}

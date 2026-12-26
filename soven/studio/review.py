@@ -253,7 +253,12 @@ def research_competitors(channel: str, history=None, metrics=None) -> dict | Non
         ours = lost_sheep_research.own_youtube(store.ROOT / channel / "evaluations.json")
         extra["own_ids"] = {h["youtube_id"] for h in history or [] if h.get("youtube_id")}
     router = None
-    if os.getenv("ANTHROPIC_API_KEY"):
+    if channel == "lost-sheep":  # Claude, and OpenAI when Claude can't
+        backup = os.getenv("LOST_SHEEP_OPENAI_API_KEY") or ""
+        if os.getenv("ANTHROPIC_API_KEY") or backup:
+            from soven.studio.lost_sheep_ai import router as own_router
+            router = own_router(backup)
+    elif os.getenv("ANTHROPIC_API_KEY"):
         from soven.runtime import create_runtime
         router = create_runtime().router
     try:

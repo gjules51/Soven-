@@ -141,7 +141,8 @@ def unmeasured(videos: list, measured: list, platform: str, source: str, age: in
 
     seen = {e["video"] for e in measured}
     missing = [v for v in tagged(videos) if v["id"] not in seen and v.get("voice") != "backup"
-               and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))]
+               and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))
+               and not (platform == "youtube" and v.get("youtube_at"))]
     coming = sum(not overdue(source, age, v["date"], today) for v in missing)
     return coming, len(missing) - coming
 
@@ -151,7 +152,11 @@ def results(evaluations: list, videos=(), today=None) -> list[dict]:
     Backup-voice videos are left out: another narrator is another change."""
 
     trait = f"exp:{TAG}"
-    shorts = [e for e in evaluations if e["format"] == "short"]
+    # A Short YouTube got days later was posted under other conditions, and a
+    # late one must not change a finished comparison.
+    late = {v["id"] for v in videos if v.get("youtube_at")}
+    shorts = [e for e in evaluations if e["format"] == "short"
+              and not (e.get("platform") == "youtube" and e["video"] in late)]
     starts = [e["published_at"] for e in shorts if e["traits"].get(trait)
               and e.get("published_at")]
     start = min(starts, default="9999")
@@ -203,6 +208,24 @@ def verdict(row: dict, posting: bool) -> str:
     return f"final: {text}"
 
 
+def _frozen(rows: list, posting: bool, path: Path, now) -> dict:
+    """{platform/source/age: [before, experiment, verdict]}: a final verdict
+    stays as it was on the day it was reached. Numbers can still trickle in
+    after that, and a result that keeps moving isn't final."""
+
+    kept = store.read_json(path)
+    fresh = {}
+    for r in rows:
+        key, words = f"{r['platform']}/{r['source']}/{r['age']}", verdict(r, posting)
+        if key not in kept and words.startswith("final"):
+            fresh[key] = [_middle(r["old"]), _middle(r["new"]),
+                          f"{words} (fixed on {now:%Y-%m-%d})"]
+    if fresh:
+        kept = {**kept, **fresh}
+        store.write_json(path, kept)
+    return kept
+
+
 def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
     done = tagged(videos)
     current = running(videos, now.date())
@@ -223,13 +246,23 @@ def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
              "luck.", "",
              "| Platform | Age | Before | Experiment | Verdict |", "|---|---|---|---|---|"]
     rows = results(evaluations, videos, now.date())
+    if done and not any((r["platform"], r["source"], r["age"]) == MAIN for r in rows):
+        lines.append(f"| {MAIN[0]} ({MAIN[1].replace('_', ' ')}) | {MAIN[2]} days | - (0) | - (0) | "
+                     "no numbers yet: nothing is decided without them **(main)** |")
+    frozen = _frozen(rows, current, path.with_name("content-experiment-final.json"), now)
     for r in rows:
+        key = f"{r['platform']}/{r['source']}/{r['age']}"
+        old, new, words = frozen.get(key) or (_middle(r["old"]), _middle(r["new"]),
+                                              verdict(r, current))
         lines.append(f"| {r['platform']} ({r['source'].replace('_', ' ')}) | {r['age']} days | "
-                     f"{_middle(r['old'])} | {_middle(r['new'])} | "
-                     f"{verdict(r, current)}"
+                     f"{old} | {new} | {words}"
                      f"{' **(main)**' if (r['platform'], r['source'], r['age']) == MAIN else ''} |")
-    if not rows:
+    if not rows and not done:
         lines.append("| - | - | no measured videos yet | - | - |")
+    direct = sum(1 for v in done if v.get("tiktok_publish_id"))
+    if direct:
+        lines += ["", f"{direct} videos went straight to TikTok: they count as posted, but TikTok "
+                  "didn't confirm them here and their views can't be measured."]
     lines += ["", "## By theme", "",
               "Few videos per theme: read as hints, not proof.", "",
               "| Platform | Age | Theme | Before | Experiment |", "|---|---|---|---|---|"]
