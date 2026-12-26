@@ -2,6 +2,40 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-25 (reviewed 05:16 UTC)
+
+**Tomorrow (2026-12-26): 5 posts (full volume).** Average over 2026-12-22..2026-12-24: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-19 | 5 | 500 views / 5 posts | 83 views / 4 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 5,112,048 views, median length 43s (most between 37-51s).
+
+- They state one universal life lesson as a command or verdict ('Don't Follow the Crowd', 'Comfort Grows Weak Roots'). Ours lead with a historical fact or name.
+- They need no prior knowledge. There are no names like Helvidius, Cleanthes or Demosthenes, just 'he', 'they' or 'you', so anyone can step into the story.
+- They pack a story with a twist into one line ('He Won Everything. And Lost.', 'Everyone marched to the edge. One took off the helmet.'). Ours give a topic but no twist.
+- They pit one person against the crowd (the crowd vs. the one, all smiles vs. the one who removed his). Conformity and standing apart is the single most repeated frame.
+- They speak to the viewer's own life right now: discipline, comfort, self-respect, being rescued ('Nobody Is Coming To Save You', 'Who's pulling yours?'). Ours are history questions about the past.
+- **In the top videos:** Not following the crowd / conformity, Comfort makes you weak / hardship builds strength, Discipline and self-mastery (aura, grind), Hard work beating talent / consistency, Starting again after failure, Self-reliance ('nobody is coming to save you'), Winning everything but losing yourself, Who controls you (puppet strings, manipulation)
+- **Their hashtags:** #mindset #motivation #discipline #foryou #animation #consistency
+
+Biggest:
+- 65,061,695 views, 43s: Don't Follow the Crowd (Simply Animated)
+- 44,882,887 views, 51s: Comfort Grows Weak Roots (Never Draw Back)
+- 21,784,496 views, 19s: Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit (RKBX- EDITZ)
+- 13,770,177 views, 22s: Talent Watered It Twice… Hard Work Never Stopped 🌱 #shorts (KeepTrying)
+- 12,058,241 views, 35s: He Wasn't Better. He Just Started Again. (MindFrame Animation )
+
+
 ## 2026-12-23 (reviewed 05:25 UTC)
 
 **Tomorrow (2026-12-24): 5 posts (full volume).** Average over 2026-12-20..2026-12-22: 0 views a post.

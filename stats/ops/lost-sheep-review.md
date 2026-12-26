@@ -2,6 +2,60 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-25 (reviewed 05:16 UTC)
+
+**Tomorrow (2026-12-26): 5 posts (full volume).** Average over 2026-12-22..2026-12-24: 299 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Content experiment:** scripture study (scripture line), reflection (direct address), saints (story moment), practice (surprising fact), scripture study (story moment). The winners below are for information.
+- **Formats:** saints (415 views a post, 3 posts)
+- **Opening kinds:** scripture line (685 views a post, 1 post)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-25 | 5 | 0 views / 5 posts | 642 views / 5 posts | - |
+| 2026-12-24 | 5 | 610 views / 5 posts | 686 views / 5 posts | - |
+| 2026-12-23 | 5 | 719 views / 5 posts | 1,051 views / 5 posts | - |
+| 2026-12-22 | 5 | 732 views / 5 posts | 681 views / 5 posts | - |
+| 2026-12-21 | 5 | 815 views / 5 posts | 652 views / 5 posts | - |
+| 2026-12-20 | 5 | 970 views / 5 posts | 526 views / 4 posts | - |
+| 2026-12-19 | 5 | 803 views / 5 posts | 688 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 31,751 views, median length 49s (most between 20-105s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2026-12-26 05:16 2c22be5e).
+- They often withhold who or what the story is about until the end: 'No one knew who he was. Until a coffin passed his gate.' Our weakest titles lead with an unfamiliar name ('Aglaida sent Boniface...', 'Mark of Ephesus first favored...') and the fact, with nothing held back.
+- They quote a striking line as the title: '"Take My Legs"', '"Why Have You FORSAKEN Me?"', '"stand firm in the faith"'. We rarely open on a saint's or Scripture's own words, though our 'Boniface joked...' title, built on a remark, did well.
+- They name a well-known figure plus a short tag of the conflict: 'SUSANNA – The Woman Falsely Accused', 'Why the Hero of This Parable Was Everyone's Enemy'. Our 'why' titles ask scholarly questions ('Why did Rome write to a troubled Corinth?') rather than human, dramatic ones.
+- They attach a real place or the present day: 'Lord Protected this Church | Mosul', 'Christmas Mass at a Persian Orthodox Church'. Our titles rarely give place or stakes.
+- They speak to the viewer directly ('Christians, wait for it…'). Our second-person titles ('When you see their name, the hurt can return', 'When you enter a room...') and our emotional family story (the mother pleading with her son) beat our historical statements.
+- **In the top videos:** Susanna falsely accused (Daniel 13), The Three Wise Men's journey, The Flight into Egypt, Christ's cry 'Why have You forsaken Me?', Saint Jonah of Hankou, An unknown holy man revealed at a funeral, A parable whose hero was everyone's enemy, God protecting a church in Mosul
+- **Their hashtags:** #orthodox #christian #jesuschrist #christianity #jesus #orthodoxy
+
+Biggest:
+- 516,803 views, 21s: jesus love you all 🥺 (@__VISHAL_SHARMA_¥¥. )
+- 446,119 views, 57s: Lord Protected this Church | Mosul (Syrian Orthodoxy)
+- 214,993 views, 16s: Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic (Triune Watch Official)
+- 115,991 views, 16s: Christians, wait till the end..✝️☦️🙏 #christian #jesuslovesyou #christmas  #orthodox #catholic (Triune Watch Official)
+- 82,416 views, 17s: Let everything that has breath praise the Lord!” (The Great Schema)
+
+
+Best:
+- 685 views: saints - "Who then can be saved?"
+- 396 views: saint - "Anastasia dressed as a poor woman to visit prisoners at night."
+- 297 views: saint - "Why did an emperor kneel before a scarred bishop?"
+
+Worst:
+- 228 views: philosophy - "John of Damascus’s Easter hymns are sung even in Lutheran churches."
+- 217 views: church fathers - "Basil was founding a place of care for the poor."
+- 211 views: scripture - "The old offerings could not perfect the worshipper’s conscience."
+
 ## 2026-12-23 (reviewed 05:25 UTC)
 
 **Tomorrow (2026-12-24): 5 posts (full volume).** Average over 2026-12-20..2026-12-22: 287 views a post.

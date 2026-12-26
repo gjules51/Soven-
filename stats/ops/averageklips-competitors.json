@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24 05:25",
+ "at": "2026-12-26 05:16",
  "searched": [
   "stoicism",
   "marcus aurelius",
@@ -10,104 +10,126 @@
   "musashi",
   "ancient leaders lessons"
  ],
- "median_seconds": 38,
+ "median_seconds": 43,
  "seconds_range": [
-  35,
-  43
+  37,
+  51
  ],
  "hashtags": [
   "mindset",
   "motivation",
   "discipline",
+  "foryou",
+  "animation",
   "consistency",
   "inspiration",
-  "foryou",
-  "selfimprovement",
-  "animation"
+  "selfimprovement"
  ],
- "median_views": 4846748,
+ "median_views": 5112048,
  "patterns": [
-  "5 short, concrete things the top videos' titles/hooks do that ours don't"
+  "They state one universal life lesson as a command or verdict ('Don't Follow the Crowd', 'Comfort Grows Weak Roots'). Ours lead with a historical fact or name.",
+  "They need no prior knowledge. There are no names like Helvidius, Cleanthes or Demosthenes, just 'he', 'they' or 'you', so anyone can step into the story.",
+  "They pack a story with a twist into one line ('He Won Everything. And Lost.', 'Everyone marched to the edge. One took off the helmet.'). Ours give a topic but no twist.",
+  "They pit one person against the crowd (the crowd vs. the one, all smiles vs. the one who removed his). Conformity and standing apart is the single most repeated frame.",
+  "They speak to the viewer's own life right now: discipline, comfort, self-respect, being rescued ('Nobody Is Coming To Save You', 'Who's pulling yours?'). Ours are history questions about the past."
  ],
  "example_hooks": [
-  "8 hooks for OUR kind of video in the style of the top ones (max 10 words each, no hashtags, nothing untrue)"
+  "Seneca's advice on what to avoid most: the crowd.",
+  "Stop arguing what a good man is. Be one.",
+  "He was born a slave. No one owned his mind.",
+  "Seneca practiced being poor, on purpose. Here's why.",
+  "They cast him out. He went back to grinding lenses.",
+  "He hauled water all night so he could study.",
+  "The Thirty gave an order. Socrates simply went home.",
+  "He shaved half his head so he couldn't go out."
  ],
  "subjects": [
-  "up to 10 thinkers, ideas or themes that appear in the top videos, most-viewed first"
+  "Not following the crowd / conformity",
+  "Comfort makes you weak / hardship builds strength",
+  "Discipline and self-mastery (aura, grind)",
+  "Hard work beating talent / consistency",
+  "Starting again after failure",
+  "Self-reliance ('nobody is coming to save you')",
+  "Winning everything but losing yourself",
+  "Who controls you (puppet strings, manipulation)",
+  "Self-respect and boundaries",
+  "Removing the mask / authenticity"
  ],
  "notes": [
-  "2-3 other things worth copying (format, length, pacing, topic choice)"
+  "Copy the proven topic directly. 'Don't Follow the Crowd' appears five times in the top 25, with tens of millions of views across channels. Make your own version with a real Stoic line (Seneca, Letters 7: avoid the crowd) as the payoff.",
+  "Keep to 35–50 seconds and tell it as a simple visual parable: one figure, one conflict, one twist, then the quote at the end. Use the historical name as the reveal, not the hook.",
+  "Title with short declarative statements or two-beat fragments ('He Won Everything. And Lost.'), not questions about history. Let the painted scene show the story with minimal narration up front, so the first two seconds are pure conflict."
  ],
  "top": [
   {
    "title": "Don't Follow the Crowd",
    "channel": "Simply Animated",
-   "views": 63315623,
+   "views": 65061695,
    "seconds": 43,
    "id": "87qHBPt6mJ4"
   },
   {
+   "title": "Comfort Grows Weak Roots",
+   "channel": "Never Draw Back",
+   "views": 44882887,
+   "seconds": 51,
+   "id": "Z7eSDKnpw8I"
+  },
+  {
    "title": "Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit",
    "channel": "RKBX- EDITZ",
-   "views": 19930906,
+   "views": 21784496,
    "seconds": 19,
    "id": "kyjYyb-oEfc"
   },
   {
-   "title": "Discipline VS Motivation VS Obsession: Who Digs Out Of The Polar Bear Cave First 🐻‍❄️ #discipline",
-   "channel": "ThoughtTheory",
-   "views": 17124032,
-   "seconds": 37,
-   "id": "4CtfvWWdB7E"
+   "title": "Talent Watered It Twice… Hard Work Never Stopped 🌱 #shorts",
+   "channel": "KeepTrying",
+   "views": 13770177,
+   "seconds": 22,
+   "id": "aN4Y-K5gkjI"
   },
   {
    "title": "He Wasn't Better. He Just Started Again.",
    "channel": "MindFrame Animation ",
-   "views": 11454473,
+   "views": 12058241,
    "seconds": 35,
    "id": "gOFdeyq2BTM"
   },
   {
-   "title": "Motivation vs Discipline vs Obsession: Who Digs Out Of The Bear Cave First 🐻 #motivation #discipline",
-   "channel": "The Mind Race",
-   "views": 11170475,
-   "seconds": 36,
-   "id": "tLau1YR0yQE"
-  },
-  {
-   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
-   "channel": "DECONANCE",
-   "views": 7832600,
-   "seconds": 43,
-   "id": "5RD3SvHqHPw"
-  },
-  {
-   "title": "Better times will come. Keep going.",
-   "channel": "Simply Animated",
-   "views": 6513851,
-   "seconds": 59,
-   "id": "qtoT27ciAXY"
-  },
-  {
    "title": "Nobody Is Coming To Save You #discipline #motivation #inspiration #foryou #mindset #consistency",
    "channel": "Francis Motivates ",
-   "views": 6247165,
+   "views": 9443824,
    "seconds": 57,
    "id": "6wbR7bYPXtY"
   },
   {
+   "title": "Its Just an Old Pistol....",
+   "channel": "NEVER STOP",
+   "views": 9351330,
+   "seconds": 38,
+   "id": "HKLYXHDv1Gg"
+  },
+  {
+   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
+   "channel": "DECONANCE",
+   "views": 8127565,
+   "seconds": 43,
+   "id": "5RD3SvHqHPw"
+  },
+  {
    "title": "DON'T FOLLOW THE CROWD. BE DIFFERENT. 🔥 | #Shorts #motivation #mindset",
    "channel": "MINDFUEL",
-   "views": 5270462,
+   "views": 7874246,
    "seconds": 43,
    "id": "CDxV0pwinxo"
   },
   {
-   "title": "Every Morning, Comfort Fights You",
-   "channel": "Simply Animated",
-   "views": 5268123,
-   "seconds": 37,
-   "id": "N3_6x-JAqAc"
+   "title": "Don't Blindly Follow the Crowd",
+   "channel": "Simply Wordless",
+   "views": 6655506,
+   "seconds": 61,
+   "id": "wRMh-jqy6ws"
   }
  ]
 }

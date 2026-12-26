@@ -1,0 +1,4 @@
+{"at": "2026-12-26T05:16:26+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 1886, "output_tokens": 2053, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.048604}
+{"at": "2026-12-26T05:16:50+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 2039, "output_tokens": 1981, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.047776}
+{"at": "2026-12-26T05:17:02+00:00", "purpose": "learning_summary", "model": "claude-sonnet-5-5", "input_tokens": 6866, "output_tokens": 800, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.021732}
+{"at": "2026-12-26T05:17:09+00:00", "purpose": "learning_summary", "model": "claude-sonnet-5-5", "input_tokens": 5101, "output_tokens": 800, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.018202}

@@ -1,111 +1,131 @@
 {
- "at": "2026-12-24 05:25",
+ "id": "2026-12-26 05:16 2c22be5e",
+ "at": "2026-12-26 05:16",
  "searched": [
   "orthodox christian",
-  "orthodox saint story",
-  "church fathers",
-  "life of a saint",
-  "bible story explained",
-  "christian philosophy"
+  "orthodox saint life",
+  "orthodox church fathers",
+  "desert fathers wisdom",
+  "jesus parable explained",
+  "bible story explained"
  ],
- "median_seconds": 45,
+ "median_seconds": 49,
  "seconds_range": [
-  21,
-  64
+  20,
+  105
  ],
  "hashtags": [
   "orthodox",
-  "rockmusic",
-  "aestheticlyrics",
-  "letmelivemylife",
-  "englishsongs",
-  "wuzuh",
-  "alternativerock",
-  "emotionalrock"
+  "christian",
+  "jesuschrist",
+  "christianity",
+  "jesus",
+  "orthodoxy",
+  "jesuslovesyou",
+  "christmas"
  ],
- "median_views": 119026,
+ "median_views": 31751,
+ "analysis": "ok",
  "patterns": [
-  "5 short, concrete things the top videos' titles/hooks do that ours don't"
+  "They often withhold who or what the story is about until the end: 'No one knew who he was. Until a coffin passed his gate.' Our weakest titles lead with an unfamiliar name ('Aglaida sent Boniface...', 'Mark of Ephesus first favored...') and the fact, with nothing held back.",
+  "They quote a striking line as the title: '\"Take My Legs\"', '\"Why Have You FORSAKEN Me?\"', '\"stand firm in the faith\"'. We rarely open on a saint's or Scripture's own words, though our 'Boniface joked...' title, built on a remark, did well.",
+  "They name a well-known figure plus a short tag of the conflict: 'SUSANNA – The Woman Falsely Accused', 'Why the Hero of This Parable Was Everyone's Enemy'. Our 'why' titles ask scholarly questions ('Why did Rome write to a troubled Corinth?') rather than human, dramatic ones.",
+  "They attach a real place or the present day: 'Lord Protected this Church | Mosul', 'Christmas Mass at a Persian Orthodox Church'. Our titles rarely give place or stakes.",
+  "They speak to the viewer directly ('Christians, wait for it…'). Our second-person titles ('When you see their name, the hurt can return', 'When you enter a room...') and our emotional family story (the mother pleading with her son) beat our historical statements."
  ],
  "example_hooks": [
-  "8 hooks for OUR kind of video in the style of the top ones (max 10 words each, no hashtags, nothing untrue)"
+  "A stranger wrestled Jacob all night and would not give his name.",
+  "Spyridon squeezed a brick. Fire rose, water fell, clay remained.",
+  "One bishop refused to sign at Florence.",
+  "Philaret kept giving until his own household had almost nothing."
  ],
  "subjects": [
-  "up to 10 saints, Bible stories or themes that appear in the top videos, most-viewed first"
+  "Susanna falsely accused (Daniel 13)",
+  "The Three Wise Men's journey",
+  "The Flight into Egypt",
+  "Christ's cry 'Why have You forsaken Me?'",
+  "Saint Jonah of Hankou",
+  "An unknown holy man revealed at a funeral",
+  "A parable whose hero was everyone's enemy",
+  "God protecting a church in Mosul",
+  "King David dancing before the Lord",
+  "Marriage or the monastery as roads to heaven"
  ],
  "notes": [
-  "2-3 other things worth copying (format, length, pacing, topic choice)"
+  "Test length. Many top Orthodox Shorts run 11 to 21 seconds with one moment and a payoff at the end, while story pieces (Light Through the Ages) run 90 to 166 seconds. Try a very short single-scene version of a story beside our usual cut.",
+  "The Nativity season is driving views right now (Christmas tags, Magi, Flight into Egypt). Test timely Nativity and Theophany saints and feasts in our painted style.",
+  "Our best results so far are Old Testament stories (Jacob, the Maccabean mother) and moments of human warmth or wit (Boniface). Test more well-known Scripture figures and turning-point moments before obscure hagiographic or historical detail."
  ],
  "top": [
   {
-   "title": "Saint Asonia – Let Me Live My Life | Powerful Aesthetic Lyrics | WhatsApp status | 4k Status #Shorts",
-   "channel": "ᴡᴜ ᴢᴜʜ",
-   "views": 652855,
+   "title": "jesus love you all 🥺",
+   "channel": "@__VISHAL_SHARMA_¥¥. ",
+   "views": 516803,
    "seconds": 21,
-   "id": "Wb7OIJ_Dn5A"
-  },
-  {
-   "title": "Saint Asonia – Let Me Live My Life | Powerful Rock Song | Aesthetic | Trending Song | Lyrics #Shorts",
-   "channel": "ᴡᴜ ᴢᴜʜ",
-   "views": 530484,
-   "seconds": 21,
-   "id": "vTAr8DTYVYk"
-  },
-  {
-   "title": "Avengers Doomsday Ending Explained #marvel #avengersdoomsday",
-   "channel": "Devski",
-   "views": 354977,
-   "seconds": 64,
-   "id": "5eSgOY4Zxvw"
-  },
-  {
-   "title": "Matei-Mina-Daian was baptized and born again for the Kingdom of Heaven. Glory to God!",
-   "channel": "Your humble brother in Christ, Father Christopher",
-   "views": 343633,
-   "seconds": 11,
-   "id": "YUl6hu-tRf4"
-  },
-  {
-   "title": "WHO BENEFITS FROM YOUR BELIEF? | OSHOISM | English | #shorts",
-   "channel": "OSHOISM",
-   "views": 324795,
-   "seconds": 58,
-   "id": "w9EQ5P4edSQ"
+   "id": "9VdQye7EQA8"
   },
   {
    "title": "Lord Protected this Church | Mosul",
    "channel": "Syrian Orthodoxy",
-   "views": 317507,
+   "views": 446119,
    "seconds": 57,
    "id": "UQBRxQNxufY"
   },
   {
-   "title": "Let Me Live My Life - Saint Asonia | My Life My Rules | Aesthetic Rock Lyrics | Trending Song#Shorts",
-   "channel": "ᴡᴜ ᴢᴜʜ",
-   "views": 218296,
-   "seconds": 21,
-   "id": "fvRqG-9WMmQ"
+   "title": "Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic",
+   "channel": "Triune Watch Official",
+   "views": 214993,
+   "seconds": 16,
+   "id": "K-y6vFgRX_8"
   },
   {
-   "title": "Before the Beginning #shorts",
-   "channel": "Devote",
-   "views": 201219,
-   "seconds": 177,
-   "id": "FdTKS8e5blI"
+   "title": "Christians, wait till the end..✝️☦️🙏 #christian #jesuslovesyou #christmas  #orthodox #catholic",
+   "channel": "Triune Watch Official",
+   "views": 115991,
+   "seconds": 16,
+   "id": "miaw4oxT_Zw"
   },
   {
-   "title": "December 21, 2026",
-   "channel": "Lady33",
-   "views": 185531,
-   "seconds": 115,
-   "id": "RgvVt1NOfxs"
+   "title": "Let everything that has breath praise the Lord!”",
+   "channel": "The Great Schema",
+   "views": 82416,
+   "seconds": 17,
+   "id": "e1iGnIvYo9s"
   },
   {
-   "title": "Neem Karoli Baba: The Saint Whose Divine Teachings Inspired Millions | Life Story & Spiritual J",
-   "channel": "BeHiNd ThE sTaRcOdE",
-   "views": 183198,
-   "seconds": 25,
-   "id": "yiLfoUVLOng"
+   "title": "SUSANNA – The Woman Falsely Accused | A Powerful Bible Story of Faith, Courage & Justice | Daniel 13",
+   "channel": "His Word, My Light",
+   "views": 54077,
+   "seconds": 165,
+   "id": "uRCO069rxPA"
+  },
+  {
+   "title": "Evangelicals are PANICKING about Orthodoxy…",
+   "channel": "MaximosPTO",
+   "views": 41945,
+   "seconds": 124,
+   "id": "3vl6JIIfB8I"
+  },
+  {
+   "title": "Christians wait for it…☦️✝️🙏 #christmas #christian #jesuschrist #orthodox #catholic",
+   "channel": "Triune Watch Official",
+   "views": 41758,
+   "seconds": 16,
+   "id": "tKa_fXQ4amg"
+  },
+  {
+   "title": "🔔 Christmas Mass at a Persian Orthodox Church",
+   "channel": "ബൈബിൾ വിശേഷങ്ങൾ",
+   "views": 41724,
+   "seconds": 11,
+   "id": "QtZhhor4C-M"
+  },
+  {
+   "title": "Jesus Love U 😭 #jesus #jesuschrist #jesuslovesyou #jesusislord",
+   "channel": "Jesus ART Bible Official",
+   "views": 39335,
+   "seconds": 16,
+   "id": "Qh9hk6J83As"
   }
  ]
 }
