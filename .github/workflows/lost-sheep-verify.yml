@@ -16,57 +16,27 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install -q -r requirements.txt
-      - name: Buffer
-        if: always()
+      - name: Buffer, the videos YouTube never got
         env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
         run: |
           python - <<'PY'
-          import json, urllib.parse as u, requests
+          import json, collections, requests
+          from urllib.parse import urlparse
           from soven.content.buffer_poster import BufferPoster
+          from soven.content import performance
           p = BufferPoster()
-          def t(x): 
-              while x and x.get("ofType"): x = x["ofType"]
-              return (x or {}).get("name")
-          T = "name kind ofType { name kind ofType { name kind ofType { name kind ofType { name } } } }"
-          for name in ("Post", "Asset", "VideoAsset", "PostStatus", "PostsFiltersInput", "AssetInterface"):
-              d = p.graphql('query($n:String!){__type(name:$n){kind fields{name type{%s}} inputFields{name type{%s}} enumValues{name} possibleTypes{name}}}' % (T, T), {"n": name}).get("__type")
-              if d: print(name, d["kind"], [(f["name"], t(f["type"])) for f in (d.get("fields") or d.get("inputFields") or [])], [e["name"] for e in d.get("enumValues") or []], [e["name"] for e in d.get("possibleTypes") or []])
-          PY
-      - name: YouTube
-        if: always()
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: |
-          python - <<'PY'
-          from soven.content.youtube_uploader import YouTubeUploader
-          s = YouTubeUploader().service
+          Q = "query($id:PostId!){post(input:{id:$id}){status createdAt dueAt sentAt externalLink text via assets{type status mimeType source}}}"
+          for v in [v for v in performance.load_history() if not v.get("youtube_id")]:
+              for service, pid in v["posts"].items():
+                  try: post = p.graphql(Q, {"id": pid})["post"]
+                  except Exception as e: print(v["id"], service, str(e)[:120]); continue
+                  a = (post["assets"] or [{}])[0]; src = a.get("source") or ""
+                  r = requests.get(src, stream=True, timeout=30) if src.startswith("http") else None
+                  print(v["id"], service, post["status"], post["via"], post["createdAt"], bool(post["externalLink"]), "text ok", post["text"].startswith(v["title"]), a.get("mimeType"), urlparse(src).netloc, r is not None and (r.status_code, r.headers.get("content-length"), r.headers.get("content-type")))
+          Q = """query($org:OrganizationId!,$at:DateTime!){posts(first:50,input:{organizationId:$org,filter:{createdAt:{start:$at}}}){edges{node{id channelService status via createdAt text}} pageInfo{hasNextPage}}}"""
           try:
-              up = s.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-              ids = [i["contentDetails"]["videoId"] for i in s.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute()["items"]]
-              for v in s.videos().list(part="snippet,status", id=",".join(ids)).execute()["items"]:
-                  if v["status"]["privacyStatus"] == "public" or v["status"].get("publishAt"): print(v["id"], v["snippet"]["publishedAt"], v["status"]["privacyStatus"], "made with the help of AI" in v["snippet"]["description"], v["snippet"]["title"][:60])
-                  else: print("(a private one)", "made with the help of AI" in v["snippet"]["description"])
-          except Exception as e: print("YouTube:", type(e).__name__, getattr(getattr(e, "resp", None), "status", ""))
-          PY
-      - name: Backup AI, one real script, timed
-        if: always()
-        env: {OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"}
-        run: |
-          python - <<'PY'
-          import time, datetime
-          from soven.openai_provider import OpenAIProvider
-          from soven.content import script_writer as w
-          from soven.content.orthodox_calendar import OrthodoxCalendar
-          day = OrthodoxCalendar().get_day(datetime.date(2026, 12, 24))
-          o = OpenAIProvider(max_output_tokens=16000)
-          o.client = o.client.with_options(timeout=240.0)
-          t = time.time()
-          try:
-              text = o.generate_response(w.build_prompt(day, fmt="short", angle="saint"))
-              print("seconds", round(time.time() - t, 1), "characters", len(text))
-              try: print("valid script:", bool(w.parse_script(text).narration))
-              except Exception as e: print("parse:", e)
-          except Exception as e: print("failed after", round(time.time() - t, 1), type(e).__name__, getattr(e, "code", ""))
+              d = p.graphql(Q, {"org": p.organization_id, "at": "2026-12-24T00:00:00Z"})["posts"]
+              print(len(d["edges"]), d["pageInfo"], [(e["node"]["channelService"], e["node"]["status"], e["node"]["createdAt"], e["node"]["text"][-60:]) for e in d["edges"][:4]])
+          except Exception as e: print("list:", str(e)[:300])
+          t = p.graphql('{a:__type(name:"DateTimeComparator"){inputFields{name}} b:__type(name:"PostVia"){enumValues{name}}}'); print(t)
           PY
