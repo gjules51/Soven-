@@ -7,7 +7,6 @@ on:
     paths: [".github/audit/**"]
 permissions:
   contents: read
-  actions: read
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -42,18 +41,7 @@ jobs:
         if: always()
         run: |
           git status --short | head
-          [ -s "$RUNNER_TEMP/report.md" ] || { echo "no report"; exit 1; }
+          [ -s "$RUNNER_TEMP/report.md" ] || { echo "no report: sending the end of the trace"; tail -c 6000 "$RUNNER_TEMP/trace.txt" > "$RUNNER_TEMP/report.md"; }
           echo BEGIN-REPORT
           openssl cms -encrypt -aes256 -binary -outform DER -in "$RUNNER_TEMP/report.md" .github/audit/audit.pem | base64 -w 200
           echo END-REPORT
-  look:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {name: verify-video, run-id: 51871377898, github-token: "${{ github.token }}"}
-      - run: |
-          sudo apt-get update -q >/dev/null && sudo apt-get install -yq ffmpeg >/dev/null
-          ffmpeg -v error -i *.mp4 -vf "fps=1/5.2,scale=270:-1,tile=6x2" -frames:v 1 -q:v 6 sheet.jpg
-          ffmpeg -hide_banner -i *.mp4 -af volumedetect,silencedetect=n=-45dB:d=1.5 -vf blackdetect=d=0.5 -f null - 2>&1 | grep -E "mean_volume|max_volume|silence_|black_" || true
-          echo BEGIN-SHEET; base64 -w 200 sheet.jpg; echo END-SHEET

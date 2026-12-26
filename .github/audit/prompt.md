@@ -38,3 +38,4 @@ with file:line evidence. Then list any new finding (ID, severity, file:line, NEW
 trigger, evidence, correction); report only what you can support. State whether the other channel
 (averageklips / YourDailyMindEater) changes behaviour. End with a verdict: ready to merge, ready with
 stated risks, or not ready, and why.
+
