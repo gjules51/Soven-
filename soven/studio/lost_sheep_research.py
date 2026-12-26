@@ -104,6 +104,15 @@ def ask(videos: list[dict], ours: list[dict], router, days: int) -> dict:
     return {"analysis": "ok", **out}
 
 
+def remember(found: dict, path) -> None:
+    """Good findings are kept for good: the file itself is replaced every
+    night, so one failed night used to wipe the last real research."""
+
+    if found.get("analysis") == "ok":
+        with open(path.with_name(f"{path.stem}-history.jsonl"), "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(found, ensure_ascii=False) + "\n")
+
+
 def usable(found: dict) -> dict:
     """What the scripts and subjects may use of the saved findings."""
 

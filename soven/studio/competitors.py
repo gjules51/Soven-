@@ -242,6 +242,8 @@ def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
     path = competitors_file(channel, folder)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if channel == "lost-sheep":
+        lost_sheep_rules.remember(result, path)
     return result
 
 

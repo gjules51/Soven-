@@ -99,3 +99,21 @@ def test_old_template_text_already_saved_is_ignored(isolated_ops, monkeypatch):
          "median_seconds": 21}))
     assert research.trending_hint() == "" and competitors.writer_note("lost-sheep") == ""
     assert competitors.length_bucket_of("lost-sheep") == ""
+
+
+def test_a_failed_night_never_wipes_earlier_findings(isolated_ops):
+    search = Search(video("Why did Jesus weep?"))
+    competitors.research("lost-sheep", search, [], GOOD, folder=isolated_ops)
+    competitors.research("lost-sheep", search, [], Router("sorry"), folder=isolated_ops)
+    assert competitors.load("lost-sheep", isolated_ops)["analysis"] != "ok"
+    kept = (isolated_ops / "lost-sheep-competitors-history.jsonl").read_text().splitlines()
+    assert len(kept) == 1 and "Name the moment" in kept[0]
+
+
+def test_a_failed_ai_never_adds_subjects(tmp_path):
+    from datetime import date
+    for answer in (MockProvider().generate_response, "No available provider could handle this request.", ""):
+        agent = research.SubjectResearcher("lost-sheep", calendar=object(), router=Router(answer),
+                                           ledger=tmp_path / "t", backlog=tmp_path / "b")
+        assert agent.discover_more(date(2026, 12, 27), ["saints"]) == 0
+        assert not (tmp_path / "b").exists()
