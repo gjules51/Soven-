@@ -39,3 +39,4 @@ trigger, evidence, correction); report only what you can support. State whether 
 (averageklips / YourDailyMindEater) changes behaviour. End with a verdict: ready to merge, ready with
 stated risks, or not ready, and why.
 
+
