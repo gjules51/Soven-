@@ -253,6 +253,11 @@ class SermonMaker(ProductionAgent):
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
         video = daily_run.produce(package, self.voice, self.finder, workroot)
+        if package.get("format") == "short" and not any(
+                (Path(workroot) / package["id"] / "visuals").glob("scene*.png")):
+            package["pictures"] = "stock"
+            plan.journal.attention(f"{package['id']}: no painted scenes could be made (is the "
+                                   "OpenAI account out of credit?), so it uses stock pictures.")
         if package.get("voice") == "backup":
             from soven.content.voice import BACKUP_NOTE
             plan.journal.attention(f"{package['id']}: " + BACKUP_NOTE.format(

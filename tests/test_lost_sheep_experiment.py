@@ -426,3 +426,21 @@ def test_nightly_review_announces_the_experiment_for_lost_sheep_only(tmp_path):
     assert out["target"] == 5 and "**Content experiment:** scripture study (scripture line)" in text
     review.review("averageklips", [], {}, DAY, folder=tmp_path)
     assert "xperiment:" not in (tmp_path / "averageklips-review.md").read_text()
+
+
+@pytest.mark.parametrize("painted", [True, False])
+def test_stock_pictures_instead_of_painted_scenes_are_reported(tmp_path, monkeypatch, painted):
+    from soven.content import daily_run
+    plan = SimpleNamespace(extra={}, journal=core.Journal("lost-sheep", tmp_path / "j",
+                                                          echo=lambda _: None))
+    maker = ls.SermonMaker("lost-sheep", None, workroot=tmp_path)
+    package = {"id": "p", "status": "approved", "format": "short", "script": {"title": "t"}}
+    maker.write = lambda item, plan: package
+    maker.voice, maker.pipeline = SimpleNamespace(), SimpleNamespace(save=lambda p: None)
+    (tmp_path / "p" / "visuals").mkdir(parents=True)
+    if painted:
+        (tmp_path / "p" / "visuals" / "scene00.png").write_text("x")
+    monkeypatch.setattr(daily_run, "produce", lambda *a: tmp_path / "v.mp4")
+    maker.produce(core.Item("i", {}, {}, {"angle": "saint"}), plan)
+    assert package.get("pictures") == (None if painted else "stock")
+    assert ("stock pictures" in str(plan.journal.__dict__)) != painted
