@@ -6,6 +6,7 @@ on:
     paths: [".github/workflows/lost-sheep-verify.yml"]
 permissions:
   contents: read
+  actions: read
 jobs:
   ask:
     runs-on: ubuntu-latest
@@ -13,30 +14,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: pip install -q -r requirements.txt
-      - name: Buffer, the videos YouTube never got
-        env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+      - name: The scripts of the 15 public videos YouTube never got
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          python - <<'PY'
-          import json, collections, requests
-          from urllib.parse import urlparse
-          from soven.content.buffer_poster import BufferPoster
-          from soven.content import performance
-          p = BufferPoster()
-          Q = "query($id:PostId!){post(input:{id:$id}){status createdAt dueAt sentAt externalLink text via assets{type status mimeType source}}}"
-          for v in [v for v in performance.load_history() if not v.get("youtube_id")]:
-              for service, pid in v["posts"].items():
-                  try: post = p.graphql(Q, {"id": pid})["post"]
-                  except Exception as e: print(v["id"], service, str(e)[:120]); continue
-                  a = (post["assets"] or [{}])[0]; src = a.get("source") or ""
-                  r = requests.get(src, stream=True, timeout=30) if src.startswith("http") else None
-                  print(v["id"], service, post["status"], post["via"], post["createdAt"], bool(post["externalLink"]), "text ok", post["text"].startswith(v["title"]), a.get("mimeType"), urlparse(src).netloc, r is not None and (r.status_code, r.headers.get("content-length"), r.headers.get("content-type")))
-          Q = """query($org:OrganizationId!,$at:DateTime!){posts(first:50,input:{organizationId:$org,filter:{createdAt:{start:$at}}}){edges{node{id channelService status via createdAt text}} pageInfo{hasNextPage}}}"""
-          try:
-              d = p.graphql(Q, {"org": p.organization_id, "at": "2026-12-24T00:00:00Z"})["posts"]
-              print(len(d["edges"]), d["pageInfo"], [(e["node"]["channelService"], e["node"]["status"], e["node"]["createdAt"], e["node"]["text"][-60:]) for e in d["edges"][:4]])
-          except Exception as e: print("list:", str(e)[:300])
-          t = p.graphql('{a:__type(name:"DateTimeComparator"){inputFields{name}} b:__type(name:"PostVia"){enumValues{name}}}'); print(t)
+          mkdir -p "$RUNNER_TEMP/a"; cd "$RUNNER_TEMP/a"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[]|select(.expired|not)|select(.name|startswith("content-"))|"\(.id) \(.created_at) \(.name)"' | tee list
+          for id in $(cut -d' ' -f1 list); do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > $id.zip && mkdir $id && unzip -q $id.zip -d $id; done
+          python3 -I - "$GITHUB_WORKSPACE/stats/videos.jsonl" <<'PY'
+          import sys, json, pathlib, base64, zlib
+          want = {v["id"]: v for v in map(json.loads, open(sys.argv[1])) if not v.get("youtube_id")}
+          out = {}
+          for f in pathlib.Path(".").rglob("*.json"):
+              try: p = json.loads(f.read_text())
+              except Exception: continue
+              v = want.get(p.get("id") if isinstance(p, dict) else None)
+              if v and (p.get("script") or {}).get("title") == v["title"]:
+                  out[p["id"]] = {k: p.get(k) for k in ("id", "date", "status", "format", "angle", "subject", "script", "credits", "disclosure", "category_id", "publish_at", "ai_generated")}
+          print("FOUND", len(out), sorted(set(want) - set(out)))
+          b = base64.b64encode(zlib.compress(json.dumps(out, ensure_ascii=False).encode())).decode()
+          for n in range(0, len(b), 3000): print("DATA", b[n:n+3000])
           PY
