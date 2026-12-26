@@ -3,24 +3,25 @@ SOVEN YouTube Uploader
 
 Uploads finished Shorts to YouTube with the official YouTube Data API v3.
 
-One-time login (run on your own computer, opens a browser):
-    python -m soven.content.youtube_uploader login
+One-time login, on the Mac that publishes (docs/local-publishing.md):
+    python -m soven.local set YOUTUBE_CLIENT_ID        (and YOUTUBE_CLIENT_SECRET)
+    python -m soven.local connect youtube --channel lost-sheep --access publishing
 
-That saves youtube_token.json in the project root (never commit it).
-For GitHub Actions, put these three values in repository secrets instead:
-    YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN
-(`login` prints them for you.)
+The refresh token is kept in the macOS Keychain (service SOVEN), never in a
+file or GitHub. `python -m soven.local run ...` hands it to this module as
+YOUTUBE_REFRESH_TOKEN for that run only.
 
 Test the login (prints nothing secret):
     python -m soven.content.youtube_uploader check
 
-A second channel (Averageklips) logs in the same way with --clips: sign in
-as THAT channel's Google account. Its secrets are CLIPS_YOUTUBE_REFRESH_TOKEN
+A second channel (Averageklips) logs in the same way with
+--channel averageklips: sign in as THAT channel's Google account. Its
+credentials are CLIPS_YOUTUBE_REFRESH_TOKEN
 and, from its own Google Cloud project so it has its own upload quota,
 CLIPS_YOUTUBE_CLIENT_ID and CLIPS_YOUTUBE_CLIENT_SECRET (without them it uses
 YOUTUBE_CLIENT_ID/SECRET and shares their quota):
-    python -m soven.content.youtube_uploader login --clips
-    python -m soven.content.youtube_uploader check --clips
+    python -m soven.local connect youtube --channel averageklips --access publishing
+    python -m soven.local verify
 
 Upload a video by hand:
     python -m soven.content.youtube_uploader upload video.mp4 data/content/2026-12-06.json
@@ -37,7 +38,7 @@ TOKEN_FILE = PROJECT_ROOT / "youtube_token.json"
 
 # The publishing login: uploading, plus playlists and thumbnails
 # ("youtube"). A login made before "youtube" was added still uploads;
-# reconnect it (Connect YouTube workflow) to turn playlists on.
+# reconnect it (python -m soven.local connect youtube) to turn playlists on.
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube",
@@ -183,7 +184,7 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
 
     if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
         raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
-                           "isn't connected (Connect YouTube, access: stats).")
+                           "isn't connected (python -m soven.local connect youtube --access stats).")
     if refresh_token:
         creds = Credentials(
             token=None,
@@ -198,9 +199,8 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
         creds = Credentials.from_authorized_user_file(str(saved))
     else:
         raise RuntimeError(
-            "No YouTube login found. Run: "
-            "python -m soven.content.youtube_uploader login"
-            + (" --clips" if prefix == "CLIPS_" else "")
+            "No YouTube login found. Run: python -m soven.local connect youtube "
+            + ("--channel averageklips" if prefix == "CLIPS_" else "--channel lost-sheep")
         )
 
     if not creds.valid:
@@ -210,32 +210,15 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
 
 
 def login(prefix: str = ""):
-    """One-time browser login. Saves a refresh token."""
+    """One-time sign-in. The refresh token goes to the macOS Keychain
+    (it used to be written to youtube_token.json in plaintext)."""
 
-    from google_auth_oauthlib.flow import InstalledAppFlow
+    from soven.local.connect import connect_youtube
 
-    if not CLIENT_SECRET_FILE.exists():
-        raise RuntimeError(
-            f"Put your OAuth client file at {CLIENT_SECRET_FILE} "
-            "(Google Cloud > Credentials > OAuth client > Download JSON)."
-        )
-
-    flow = InstalledAppFlow.from_client_secrets_file(
-        str(CLIENT_SECRET_FILE), SCOPES
-    )
-    creds = flow.run_local_server(port=0, prompt="consent")
-
-    saved = token_file(prefix)
-    saved.write_text(creds.to_json())
-
-    print(f"Saved login to {saved}")
-    print("\nFor GitHub Actions, add these repository secrets:")
-    print(f"  {prefix}YOUTUBE_CLIENT_ID     = {creds.client_id}")
-    print(f"  {prefix}YOUTUBE_CLIENT_SECRET = (client_secret from client_secret.json)")
-    print(f"  {prefix}YOUTUBE_REFRESH_TOKEN = (refresh_token from {saved.name})")
+    connect_youtube("averageklips" if prefix == "CLIPS_" else "lost-sheep", "publishing")
 
 
-# ---------- sign-in without a terminal (GitHub "Connect YouTube" workflow) ----------
+# ---------- sign-in helpers (used by soven.local.connect) ----------
 
 REDIRECT_URI = "http://localhost"
 AUTH_URI = "https://accounts.google.com/o/oauth2/auth"

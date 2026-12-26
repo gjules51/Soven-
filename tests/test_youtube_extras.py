@@ -101,7 +101,7 @@ def test_upload_only_login_is_reported_once_and_upload_stands(tmp_path):
     plan = _plan(tmp_path)
     for _ in range(2):
         assert publisher.publish(_long_item(tmp_path), 0, plan)["youtube"] == "vid1"
-    notes = [a for a in plan.journal.entry["attention"] if "Connect YouTube" in a]
+    notes = [a for a in plan.journal.entry["attention"] if "soven.local connect youtube" in a]
     assert len(notes) == 1
 
 

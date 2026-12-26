@@ -5,16 +5,11 @@ Posts finished Shorts to TikTok with the official Content Posting API
 (Direct Post). Until TikTok approves the app, posts can only be private
 ("only me"); set TIKTOK_PRIVACY=PUBLIC_TO_EVERYONE after approval.
 
-GitHub repository secrets:
-    TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET   from the TikTok developer app
-    TIKTOK_REFRESH_TOKEN                      from the "Connect TikTok" workflow
-
-One-time connect:
-    1. python -m soven.content.tiktok_uploader login-link   (prints the link)
-    2. open it, approve, copy the code the callback page shows
-    3. run the "Connect TikTok" workflow with that code; it saves nothing
-       itself, it shows the refresh token once so you can store it as the
-       TIKTOK_REFRESH_TOKEN secret.
+Credentials, in the macOS Keychain of the Mac that publishes:
+    TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET   python -m soven.local set NAME
+    TIKTOK_REFRESH_TOKEN                      python -m soven.local connect tiktok
+`connect tiktok` opens the sign-in link, asks for the code the callback
+page shows, and keeps the refresh token in the Keychain without showing it.
 
 Test the connection (prints nothing secret):
     python -m soven.content.tiktok_uploader check
