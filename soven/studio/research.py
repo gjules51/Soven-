@@ -504,6 +504,11 @@ class SubjectResearcher(ResearchAgent):
                 break
             if pillar not in taken:
                 items.append(self._calendar_item(pillar, calendar_day, day))
+        if tests:  # stand-ins count too, so what was posted can be set against the plan
+            for item in items:
+                if not item.data.get("experiment"):
+                    item.data.update(experiment=True, hook_style=mix.SPARES[0][1],
+                                     brief=mix.brief_for(item.data["angle"], item.data["brief"]))
         return items
 
     def _calendar_item(self, pillar, calendar_day, day):

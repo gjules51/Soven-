@@ -64,8 +64,9 @@ def load(channel: str, folder=None) -> dict:
 def usable(channel: str, folder=None) -> dict:
     """The findings a channel may act on. Lost Sheep's wait for the owner."""
 
-    found = load(channel, folder)
-    return lost_sheep_rules.usable(found) if channel == "lost-sheep" else found
+    if channel == "lost-sheep":
+        return lost_sheep_rules.usable(competitors_file(channel, folder))
+    return load(channel, folder)
 
 
 def seconds_of(duration: str) -> int:
@@ -224,14 +225,15 @@ def analyze(channel: str, videos: list[dict], ours: list[dict], router) -> dict:
 
 
 def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
-             folder=None, now=None) -> dict:
-    """Search, study and save. ours: our recent posts [{"hook", "views"}]."""
+             folder=None, now=None, own_ids=()) -> dict:
+    """Search, study and save. ours: our recent posts [{"hook", "views"}].
+    own_ids: our own YouTube videos (Lost Sheep), which are not competitors."""
 
     now = now or datetime.now(timezone.utc)
     videos = search.top_shorts(SEARCHES[channel], now=now)
     if channel == "lost-sheep":
-        videos = lost_sheep_rules.similar(videos)[:TOP]
-        findings = lost_sheep_rules.ask(videos, ours, router, DAYS, now)
+        videos = lost_sheep_rules.similar(videos, own_ids)[:TOP]
+        findings = lost_sheep_rules.ask(videos, ours, router, DAYS)
     else:
         videos = [v for v in videos if v["views"] >= MIN_VIEWS[channel]][:TOP]
         findings = analyze(channel, videos, ours, router)
@@ -305,8 +307,9 @@ def report_lines(channel: str, folder=None) -> list[str]:
     if channel == "lost-sheep":
         if found.get("analysis", "ok") != "ok":
             lines.append(f"- No analysis: {found['analysis']}.")
-        elif not lost_sheep_rules.IDEAS_APPROVED:
-            lines.append("- For you to read. None of this is used in the videos until you approve it.")
+        elif lost_sheep_rules.APPROVED != found.get("at"):
+            lines.append("- For you to read. None of this is used in the videos until you approve it "
+                         f"(findings of {found.get('at', '?')}).")
     for p in found.get("patterns", [])[:5]:
         lines.append(f"- {p}")
     who = found.get(WHO[channel][0]) or []

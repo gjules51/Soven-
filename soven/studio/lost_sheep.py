@@ -45,6 +45,7 @@ from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 CHANNEL = "lost-sheep"
 REPORT = FOLDER / "report.md"
 LONG_HISTORY = FOLDER / "long-videos.jsonl"
+CREDITS = FOLDER / "voice-credits.jsonl"   # the balance after each day's run
 
 # YouTube's default API quota (10,000 units a day) covers 6 uploads.
 DEFAULT_CAPS = {"youtube": 6}
@@ -80,23 +81,33 @@ def shorts_playlists() -> bool:
     return (os.getenv("YOUTUBE_SHORTS_PLAYLISTS") or "").strip().lower() in ("1", "true", "yes")
 
 
-def credit_forecast(status: dict | None, videos: list[dict], day: date_type) -> dict:
-    """How long the voice credits last, from what the last 14 days' videos
-    were really billed. {} when the balance can't be read."""
+def credit_forecast(status: dict | None, videos: list[dict], day: date_type,
+                    balances=(), backup: bool = True) -> dict:
+    """How long the voice credits last. Daily use comes from the account's own
+    balance over the last days (it includes failed videos and everything else
+    on the account); until 3 days of balances exist, from what the last 14
+    days' posted videos were billed. {} when the balance can't be read."""
 
     if not status:
         return {}
     since = (day - timedelta(days=14)).isoformat()
+    seen = [b for b in balances if since < b.get("date", "") < day.isoformat()
+            and b.get("resets") == status.get("resets") and b.get("used", 0) <= status["used"]]
     spent = {}
     for v in videos:
         if since < v.get("date", "") <= day.isoformat() and v.get("characters"):
             spent[v["date"]] = spent.get(v["date"], 0) + v["characters"]
-    per_day = round(sum(spent.values()) / len(spent)) if spent else 0
-    out = {**status, "per_day": per_day}
+    per_day, basis = (round(sum(spent.values()) / len(spent)) if spent else 0), "posted videos only"
+    if seen:
+        first = min(seen, key=lambda b: b["date"])
+        days = (day - date_type.fromisoformat(first["date"])).days
+        if days >= 3:
+            per_day, basis = round((status["used"] - first["used"]) / days), "whole account"
+    out = {**status, "per_day": per_day, "basis": basis}
     text = f"{status['left']:,} of {status['limit']:,} left"
     if per_day:
         out["days"] = status["left"] // per_day
-        text += f", about {out['days']} days at {per_day:,} a day"
+        text += f", about {out['days']} days at {per_day:,} a day ({basis})"
     text += f" (resets {status.get('resets') or '?'})"
     try:
         until = (date_type.fromisoformat(status.get("resets") or "") - day).days
@@ -104,7 +115,8 @@ def credit_forecast(status: dict | None, videos: list[dict], day: date_type) -> 
         until = None
     out["short"] = bool(per_day and until is not None and out["days"] < until)
     if out["short"]:
-        text += ". They run out before the reset: the backup voice then takes over"
+        text += ". They run out before the reset: " + (
+            "the backup voice then takes over" if backup else "no videos can be made after that")
     return {**out, "text": text}
 
 
@@ -193,22 +205,23 @@ class SermonMaker(ProductionAgent):
         style = plan.learned.hook_style(index, plan.batch, plan.day) if fmt == "short" else ""
         style = item.data.get("hook_style") or style
         slot = "long" if fmt == "long" else f"short-{plan.done + index + 1}"
+        calls = len(getattr(self.router, "routing_history", None) or [])
         package = self.pipeline._make(
             item.data["pack"], plan.day, fmt, item.data["angle"], slot,
             earlier=self.earlier if fmt == "short" else None, hook_style=style,
             brief=item.data.get("brief", ""), subject=item.subject)
         if item.data.get("experiment"):
             package["experiments"] = {experiment.TAG: "yes"}
-        self._note_writer(package, plan)
+        self._note_writer(package, plan, calls)
         item.data["package"] = package
         return package
 
-    def _note_writer(self, package, plan):
+    def _note_writer(self, package, plan, calls):
         """Which AI wrote it. From Dec 18 to 24 no Claude call was
         recorded and nothing said so; the run must say who wrote the script."""
 
         history = getattr(self.router, "routing_history", None) or []
-        writer = next((h.get("provider", "") for h in reversed(history)
+        writer = next((h.get("provider", "") for h in reversed(history[calls:])
                        if h.get("status") == "success"), "")
         if not writer:
             return
@@ -221,6 +234,8 @@ class SermonMaker(ProductionAgent):
                                    f"{reason[:160]}")
 
     def produce(self, item, plan):
+        if plan.extra.get("unsaved"):  # nothing more will be posted: don't pay for it
+            raise RuntimeError(f"stopped: {plan.extra['unsaved']} couldn't be saved")
         if getattr(self.voice, "out_of_credits", False):
             # Don't pay for a script that can't be narrated.
             from soven.content.voice import OUT_OF_CREDITS
@@ -329,6 +344,9 @@ class LostSheepPublisher(PublishingAgent):
         return any((self.uploader, self.buffer, self.tiktok))
 
     def publish(self, item, slot, plan):
+        if plan.extra.get("unsaved"):
+            raise RuntimeError(f"stopped: {plan.extra['unsaved']} was posted but couldn't be "
+                               "saved to the history, so posting more could repeat it")
         from soven.content import daily_run
 
         package = item.data["package"]
@@ -375,7 +393,11 @@ class LostSheepPublisher(PublishingAgent):
 
         if not str(results.get("youtube", "error")).startswith("error"):
             plan.extra["youtube_used"] = plan.extra.get("youtube_used", 0) + 1
-        Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        try:
+            Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        except OSError as error:  # it is live: a full disk must not make it look unposted
+            plan.journal.attention(f"{package['id']} was posted, but its file couldn't be "
+                                   f"saved: {error}")
         return results
 
 
@@ -456,11 +478,18 @@ class LostSheepAnalyst(AnalyticsAgent):
                     allowance, extra={"youtube_used": 0, "experiment": mix})
 
     def record(self, item, plan):
+        """The history is what stops a second run from posting the day again,
+        so when a line can't be saved nothing more is posted this run."""
+
         package = item.data["package"]
-        if package.get("format") == "long":
-            record_long(LONG_HISTORY, package)
-            return
-        performance.record([package], self.history)
+        try:
+            if package.get("format") == "long":
+                record_long(LONG_HISTORY, package)
+                return
+            performance.record([package], self.history)
+        except Exception:
+            plan.extra["unsaved"] = package["id"]
+            raise
         self.researcher.remember(item.subject, plan.day)
 
     def youtube_report(self):
@@ -471,15 +500,28 @@ class LostSheepAnalyst(AnalyticsAgent):
             {**v, "format": "long"} for v in performance.load_history(LONG_HISTORY)]
         youtube_stats.update("Lost Sheep", videos, FOLDER, self.youtube)
 
+    def voice_credits(self, day) -> dict:
+        from soven.content.voice import backup_enabled, credit_status
+
+        status = credit_status()
+        found = credit_forecast(
+            status, performance.load_history(self.history)
+            + performance.load_history(LONG_HISTORY), day, performance.load_history(CREDITS),
+            backup=backup_enabled() and bool(os.getenv("OPENAI_API_KEY")))
+        if status:
+            CREDITS.parent.mkdir(parents=True, exist_ok=True)
+            with open(CREDITS, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"date": day.isoformat(), **{
+                    k: status[k] for k in ("used", "limit", "resets")}}) + "\n")
+        return found
+
     def report(self, learned, plan):
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
         formats = ", ".join(f"{PILLARS[k]['label']} {v:.2f}" for k, v in sorted(
             learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
             if k in PILLARS) or "not enough stats yet"
         self.youtube_report()
-        from soven.content.voice import credit_status
-        credits = credit_forecast(credit_status(), performance.load_history(self.history)
-                                  + performance.load_history(LONG_HISTORY), plan.day)
+        credits = self.voice_credits(plan.day)
         if credits.get("short") and plan.journal:
             plan.journal.attention(f"Voice credits: {credits['text']}.")
         clip_learning.report(
@@ -570,6 +612,10 @@ def main(args) -> int:
            else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
     long_day = bool(args.long or is_long_day(day)) and mode != "list" and not args.now
+    if long_day and mode == "post" and any(
+            v.get("date") == day.isoformat() for v in performance.load_history(LONG_HISTORY)):
+        print(f"The long video for {day} is already posted.")
+        long_day = False
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
     return operator.run(mode, args.count, args.now, after=after)

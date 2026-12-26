@@ -29,7 +29,8 @@ def analyst(tmp_path, day=DAY, history=()):
 
 
 @pytest.fixture(autouse=True)
-def normal_volume(monkeypatch):
+def normal_volume(monkeypatch, tmp_path):
+    monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "no-long-videos.jsonl")
     monkeypatch.setenv("LOST_SHEEP_DAILY_MIN", "5")
     monkeypatch.setenv("LOST_SHEEP_DAILY_MAX", "5")
 
@@ -69,6 +70,11 @@ def test_missed_days_are_made_up_but_not_for_ever():
     assert not ex.running(videos(13), DAY + timedelta(days=21))
     assert ex.running(videos(14), DAY + timedelta(days=13))      # finishing the last day
     assert not ex.running(videos(14), DAY + timedelta(days=14))
+
+
+def test_the_switch_stops_it(monkeypatch):
+    monkeypatch.setattr(ex, "ENABLED", False)
+    assert ex.slots([], DAY, 5) == [] and ex.slots(videos(1), DAY, 5) == []
 
 
 def test_topping_up_a_day_never_repeats_its_calendar_subject():
@@ -118,10 +124,126 @@ def test_credit_forecast_uses_what_was_really_billed():
     assert not ls.credit_forecast({**STATUS, "left": 39000}, history, DAY)["short"]
 
 
+def test_credit_forecast_prefers_the_accounts_own_balance():
+    balances = [{"date": "2026-12-20", "used": 9999, "resets": "2026-12-22"},      # last cycle
+                {"date": "2026-12-22", "used": 100, "resets": "2027-01-16"},
+                {"date": "2026-12-26", "used": 900, "resets": "2027-01-16"}]
+    history = [{"date": "2026-12-26", "characters": 10}]
+    found = ls.credit_forecast({**STATUS, "used": 1100}, history, DAY, balances)
+    assert found["per_day"] == 200 and found["basis"] == "whole account"   # 1,000 in 5 days
+    assert ls.credit_forecast(STATUS, history, DAY, balances[2:])["basis"] == "posted videos only"
+
+
+def test_credit_forecast_only_promises_a_backup_that_exists():
+    history = [{"date": "2026-12-26", "characters": 1000}]
+    assert "backup voice" in ls.credit_forecast(STATUS, history, DAY)["text"]
+    text = ls.credit_forecast(STATUS, history, DAY, backup=False)["text"]
+    assert "backup" not in text and "no videos" in text
+
+
+def test_the_balance_is_kept_for_the_next_forecast(tmp_path, monkeypatch):
+    from soven.content import voice
+    monkeypatch.setattr(ls, "CREDITS", tmp_path / "c.jsonl")
+    monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "l.jsonl")
+    monkeypatch.setattr(voice, "credit_status", lambda: STATUS)
+    analyst(tmp_path).voice_credits(DAY)
+    assert performance.load_history(ls.CREDITS) == [
+        {"date": "2026-12-27", "used": 1000, "limit": 40000, "resets": "2027-01-16"}]
+    monkeypatch.setattr(voice, "credit_status", lambda: None)
+    assert analyst(tmp_path).voice_credits(DAY) == {}
+
+
 def test_credit_forecast_never_guesses():
     assert ls.credit_forecast(None, [], DAY) == {}
     unknown = ls.credit_forecast({**STATUS, "resets": ""}, [], DAY)
     assert "days" not in unknown and not unknown["short"]
+
+
+# ---------- never posted twice ----------
+
+def test_a_posted_long_video_is_not_posted_again(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "long.jsonl")
+    monkeypatch.setattr(ls, "build", lambda *a, long_day=False, **k: SimpleNamespace(
+        run=lambda *a, after=None: seen.append((long_day, after is not None)) or 0))
+    monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
+    monkeypatch.delenv("LOST_SHEEP_LONG_DAYS", raising=False)
+    args = SimpleNamespace(date=DAY.isoformat(), list=False, build=False, long=False, now=False,
+                           privacy="public", count=None)
+    ls.main(args)
+    ls.record_long(ls.LONG_HISTORY, {"id": "x", "date": DAY.isoformat(), "angle": "gospel"})
+    ls.main(args)
+    assert seen == [(True, True), (False, False)]
+
+
+class Uploader:
+    def __init__(self):
+        self.ids = []
+
+    def upload(self, *a, **k):
+        self.ids.append(f"yt{len(self.ids)}")
+        return self.ids[-1]
+
+
+def batch(tmp_path, monkeypatch, history):
+    """A real operator, publisher and analyst; three ready videos."""
+
+    from soven.content import daily_run
+    monkeypatch.setattr(daily_run, "schedule_for", lambda *a: None, raising=False)
+    a = analyst(tmp_path)
+    a.history, a.researcher = history, SimpleNamespace(remember=lambda *x: None)
+    a.report = lambda *x: None
+    a.learn = a.empty
+    uploader = Uploader()
+    publisher = ls.LostSheepPublisher("lost-sheep", uploader)
+    publisher.extras = lambda *x: None
+    items = [core.Item(f"i{n}", {"title": f"t{n}"}, {}, {
+        "video": "v.mp4", "angle": "saint", "package": {
+            "id": f"p{n}", "date": DAY.isoformat(), "format": "short", "angle": "saint",
+            "script": {"title": f"t{n}"}, "path": str(tmp_path / f"p{n}.json")}}) for n in range(5)]
+    made = []
+
+    class Maker(core.ProductionAgent):
+        summary = ""
+
+        def produce(self, item, plan):
+            if plan.extra.get("unsaved"):
+                raise RuntimeError("stopped")
+            made.append(item.id)
+
+    class Pass(core.QualityAgent):
+        summary = ""
+
+        def inspect(self, item, plan):
+            return core.Verdict(True, [])
+
+    class Find(core.ResearchAgent):
+        summary = ""
+
+        def discover(self, count, learned, plan):
+            return items
+
+    op = core.Operator("lost-sheep", Find("lost-sheep"), Maker("lost-sheep"), Pass("lost-sheep"),
+                       publisher, a, core.Journal("lost-sheep", tmp_path / "j", echo=lambda _: None))
+    op.run("post")
+    return uploader, made, items
+
+
+def test_posting_stops_when_the_history_cannot_be_saved(tmp_path, monkeypatch):
+    folder = tmp_path / "is-a-folder"
+    folder.mkdir()
+    monkeypatch.setattr(performance, "load_history", lambda path=None: [])
+    uploader, made, _ = batch(tmp_path, monkeypatch, folder)
+    assert uploader.ids == ["yt0"] and made == ["i0"]
+
+
+def test_a_live_video_is_recorded_even_if_its_file_cannot_be_written(tmp_path, monkeypatch):
+    for n in range(5):
+        (tmp_path / f"p{n}.json").mkdir()          # writing the package fails
+    history = tmp_path / "h.jsonl"
+    uploader, _, _ = batch(tmp_path, monkeypatch, history)
+    assert len(uploader.ids) == 5
+    assert [v["youtube_id"] for v in performance.load_history(history)] == uploader.ids
 
 
 # ---------- from subject to history ----------
@@ -203,6 +325,7 @@ def test_when_sources_are_down_calendar_subjects_are_still_made(tmp_path):
     items, _, _ = one_day(tmp_path, 0, Router(), down=True)
     assert items and all(i.data["angle"] in ex.STAND_IN for i in items)
     assert len({i.id for i in items}) == len(items)
+    assert all(i.data["experiment"] for i in items)              # stand-ins are counted too
 
 
 def test_more_subjects_are_asked_for_when_a_needed_type_runs_low(tmp_path, monkeypatch):
@@ -217,6 +340,10 @@ def test_more_subjects_are_asked_for_when_a_needed_type_runs_low(tmp_path, monke
 def test_a_backup_ai_writing_the_script_is_reported(tmp_path):
     _, packages, plan = one_day(tmp_path, 0, Router("openai"))
     assert packages[0]["writer"] == "openai"
+    quiet = {}
+    ls.SermonMaker("lost-sheep", SimpleNamespace(routing_history=[
+        {"provider": "anthropic", "status": "success"}]))._note_writer(quiet, plan, 1)
+    assert quiet == {}                             # an earlier call says nothing about this script
     notes = str(vars(plan.journal))
     assert notes.count("Claude didn't write") == 1 and "credit balance" in notes
 
@@ -243,8 +370,8 @@ def test_a_real_difference_is_found_and_a_small_sample_is_not_called():
     before = [evaluation(n, 100 + n) for n in range(12)]
     good = [evaluation(n, 500 + n, new=True) for n in range(8)]
     assert row(before + good)["result"]["verdict"] == "better"
-    assert ex.verdict(row(before + good), finished=False).startswith("so far: better")
-    assert ex.verdict(row(before + good[:4]), finished=True).startswith("too early")
+    assert ex.verdict(row(before + good), posting=True).startswith("so far: better")
+    assert ex.verdict(row(before + good[:4]), posting=False).startswith("too early")
     same = [evaluation(n, 100 + n, new=True) for n in range(8)]
     assert row(before + same)["result"]["verdict"] == "no clear difference"
 
@@ -253,6 +380,24 @@ def test_one_viral_video_is_not_a_win():
     before = [evaluation(n, 100 + n) for n in range(12)]
     luck = [evaluation(n, v, new=True) for n, v in enumerate([90, 100, 104, 107, 90_000])]
     assert row(before + luck)["result"]["verdict"] == "no clear difference"
+
+
+def test_no_final_verdict_while_results_are_missing():
+    before = [evaluation(n, 100 + n) for n in range(12)]
+    good = [evaluation(n, 500 + n, new=True) for n in range(8)]
+    waiting = [evaluation(20, 0, new=True, state="pending")]
+    lost = [evaluation(20 + n, 0, new=True, state="insufficient_data") for n in range(4)]
+    assert ex.verdict(row(before + good + waiting), False).startswith("waiting for 1 more")
+    assert ex.verdict(row(before + good + lost), False).startswith("incomplete (8 of 12")
+    assert ex.verdict(row(before + good), False).startswith("final: better")
+
+
+def test_the_whole_verdict_must_hold_without_the_best_video():
+    old = [1.0, 1.01, 1.02, 1.03, 1.04, 1.05]
+    new = [1.045, 1.2, 1.2, 1.2, 1.2]
+    from soven.learning import analyze
+    assert analyze.compare(new, old)["verdict"] == "better"      # 5 videos, 4 without the best
+    assert ex.compare(new, old)["verdict"] == "no clear difference"
 
 
 def test_only_comparable_videos_are_compared():
@@ -270,7 +415,9 @@ def test_report_before_during_and_after(tmp_path):
     text = ex.report(videos(3), [evaluation(0, 9, new=True), {
         **evaluation(0, 9, new=True), "source": "youtube_analytics"}], NOW, path)
     assert "day 3 of 14, 15 videos" in text and text.count("**(main)**") == 1
-    assert "Posting ended: 70 videos on 14 days" in ex.report(videos(14), [], NOW, path)
+    text = ex.report(videos(14), [], NOW, path)
+    assert "Posting ended: 70 videos on 14 days" in text
+    assert "| Scripture, teaching and prayer | 45 | 45 |" in text and "| Saint stories | 15 | 15 |" in text
 
 
 def test_nightly_review_announces_the_experiment_for_lost_sheep_only(tmp_path):

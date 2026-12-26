@@ -9,7 +9,7 @@ from soven.studio import competitors, lost_sheep_research as rules, research
 
 
 def video(title, views=50_000, channel="A Channel", hashtags=(), tags=()):
-    return {"id": title[:8], "title": title, "channel": channel, "views": views, "seconds": 40,
+    return {"id": title, "title": title, "channel": channel, "views": views, "seconds": 40,
             "likes": 1, "comments": 1, "published": "", "hashtags": list(hashtags),
             "tags": list(tags)}
 
@@ -46,13 +46,13 @@ GOOD = Router(json.dumps({"patterns": ["Name the moment, not the saint"], "examp
     ("Christian denominations talking about Star Wars #orthodox", "x"),
     ("Spawning in the orthodox Christian faith", "x"),
     ("DID JESUS APPEAR BEFORE HIS BIRTH?", "End Times Revelation"),
-    ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
+    ("Football highlights", "Christian Smith"), ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
 def test_other_subjects_are_left_out(title, channel):
     assert not rules.on_topic(video(title, channel=channel))
 
 
 @pytest.mark.parametrize("title, channel", [
-    ("Lord Protected this Church | Mosul", "Syrian Orthodoxy"),
+    ("Lord Protected this Church | Mosul", "Syrian Orthodoxy"), ("Mount Athos", "x"),
     ("Baptized for the Kingdom of Heaven", "Your humble brother in Christ, Father Christopher"),
     ("Why did Jesus write in the sand?", "x"), ("St Mary of Egypt, an Orthodox Christian saint", "x")])
 def test_christian_shorts_are_kept(title, channel):
@@ -68,20 +68,21 @@ def test_a_real_answer_is_reported_but_not_used(isolated_ops, monkeypatch):
     assert "Name the moment" in report and "until you approve" in report
     assert "Asonia" not in GOOD.prompt and "Never\nsuggest changing" in GOOD.prompt
 
-    assert rules.IDEAS_APPROVED is False
+    assert rules.APPROVED == ""
     assert competitors.writer_note("lost-sheep") == ""
     assert competitors.length_bucket_of("lost-sheep") == ""
     assert research.trending_hint() == ""
-    monkeypatch.setattr(rules, "IDEAS_APPROVED", True)
+    monkeypatch.setattr(rules, "APPROVED", found["at"])
     assert "Name the moment" in competitors.writer_note("lost-sheep")
     assert "Mary of Egypt" in research.trending_hint()
 
 
 @pytest.mark.parametrize("answer", [
     MockProvider().generate_response, "No available provider could handle this request.",
-    "sorry", "{}", '{"patterns": 5}'])
+    "sorry", "{}", '{"patterns": 5}', '{"patterns": "abc"}', '{"subjects": [null, 42, {"name": "x"}]}',
+    '{"patterns": {"unexpected": "value"}}', '["patterns"]', '{"patterns": ["' + "x" * 500 + '"]}'])
 def test_no_real_answer_is_never_saved_as_findings(isolated_ops, monkeypatch, answer):
-    monkeypatch.setattr(rules, "IDEAS_APPROVED", True)
+    monkeypatch.setattr(rules, "APPROVED", "2026-12-26 05:00")
     found = competitors.research("lost-sheep", Search(video("Why did Jesus weep?")), [],
                                  Router(answer), folder=isolated_ops)
     assert found["analysis"] != "ok" and "patterns" not in found
@@ -96,7 +97,7 @@ def test_the_reason_for_no_answer_is_kept(isolated_ops):
 
 
 def test_old_template_text_already_saved_is_ignored(isolated_ops, monkeypatch):
-    monkeypatch.setattr(rules, "IDEAS_APPROVED", True)
+    monkeypatch.setattr(rules, "APPROVED", "2026-12-26 05:00")
     (isolated_ops / "lost-sheep-competitors.json").write_text(json.dumps(
         {"subjects": ["up to 10 saints, Bible stories or themes"], "patterns": ["5 short things"],
          "median_seconds": 21}))
@@ -122,10 +123,58 @@ def test_a_failed_ai_never_adds_subjects(tmp_path):
         assert not (tmp_path / "b").exists()
 
 
-def test_posts_too_new_to_judge_are_not_shown_as_failures(isolated_ops):
+def test_only_the_findings_the_owner_approved_are_used(isolated_ops, monkeypatch):
     from datetime import datetime, timezone
-    ours = [{"hook": "Settled post", "views": 300, "day": "2026-12-23"},
-            {"hook": "Posted today", "views": 0, "day": "2026-12-25"}]
-    competitors.research("lost-sheep", Search(video("Why did Jesus weep?")), ours, GOOD,
-                         folder=isolated_ops, now=datetime(2026, 12, 26, 5, tzinfo=timezone.utc))
-    assert "Settled post" in GOOD.prompt and "Posted today" not in GOOD.prompt
+    search = Search(video("Why did Jesus weep?"))
+    night = lambda d: datetime(2026, 12, d, 5, tzinfo=timezone.utc)  # noqa: E731
+    first = competitors.research("lost-sheep", search, [], GOOD, isolated_ops, night(26))
+    monkeypatch.setattr(rules, "APPROVED", first["at"])
+    later = Router(json.dumps({"patterns": ["Unread idea"]}))
+    competitors.research("lost-sheep", search, [], later, isolated_ops, night(27))
+    competitors.research("lost-sheep", search, [], Router("sorry"), isolated_ops, night(28))
+    note = competitors.writer_note("lost-sheep")
+    assert "Name the moment" in note and "Unread idea" not in note
+    monkeypatch.setattr(rules, "APPROVED", "2026-12-27 05:00")
+    assert "Unread idea" in competitors.writer_note("lost-sheep")
+    assert "No analysis" in "\n".join(competitors.report_lines("lost-sheep"))
+
+
+def test_answers_are_cut_to_what_was_asked_for():
+    found = rules.checked({"patterns": [str(n) for n in range(9)], "notes": ["a"] * 9,
+                           "example_hooks": ["short one", "far too long " * 9]})
+    assert len(found["patterns"]) == 5 and len(found["notes"]) == 3
+    assert found["example_hooks"] == ["short one"]
+
+
+def test_our_own_videos_and_one_busy_channel_do_not_fill_the_list():
+    found = rules.similar([video("Jesus 1", channel="Lost Sheep Vision"), video("Jesus ours"),
+                           *[video(f"Jesus busy {n}", channel="Busy") for n in range(9)],
+                           video("Jesus other", channel="Other")], own_ids={"Jesus ours"})
+    assert [v["title"] for v in found] == ["Jesus busy 0", "Jesus busy 1", "Jesus busy 2",
+                                           "Jesus other"]
+
+
+def test_our_side_is_youtube_views_at_two_days(tmp_path):
+    def ev(n, source="youtube_data", state="ready", checkpoint=2):
+        return {"hook": f"h{n}", "published_at": f"2026-12-{n}T12:00:00+00:00", "source": source,
+                "state": state, "checkpoint": checkpoint, "format": "short",
+                "metrics": {"views": {"value": n}}}
+    path = tmp_path / "e.json"
+    path.write_text(json.dumps([ev(20), ev(22), ev(21, source="buffer"), ev(23, state="pending"),
+                                ev(24, checkpoint=7)]))
+    assert rules.own_youtube(path) == [{"hook": "h22", "day": "2026-12-22", "views": 22},
+                                       {"hook": "h20", "day": "2026-12-20", "views": 20}]
+    assert rules.own_youtube(tmp_path / "missing") == []
+
+
+def test_the_nightly_review_leaves_our_own_videos_out(isolated_ops, monkeypatch):
+    from soven.studio import review
+    seen = {}
+    monkeypatch.setenv("YOUTUBE_API_KEY", "k")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.setattr(competitors, "YouTubeSearch", lambda: None)
+    monkeypatch.setattr(competitors, "research",
+                        lambda channel, *a, **k: seen.update({channel: k}) or {})
+    review.research_competitors("lost-sheep", [{"youtube_id": "abc"}, {"youtube_id": ""}], {})
+    review.research_competitors("averageklips", [{"youtube_id": "abc"}], {})
+    assert seen == {"lost-sheep": {"own_ids": {"abc"}}, "averageklips": {}}

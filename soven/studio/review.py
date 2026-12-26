@@ -246,12 +246,18 @@ def research_competitors(channel: str, history=None, metrics=None) -> dict | Non
             ours.append({"hook": entry.get("hook") or entry.get("title", ""), "views": total,
                          "day": entry_day(entry)})
     ours.sort(key=lambda o: o["day"], reverse=True)
+    extra = {}
+    if channel == "lost-sheep":  # compare YouTube with YouTube, and never with ourselves
+        from soven.learning import store
+        from soven.studio import lost_sheep_research
+        ours = lost_sheep_research.own_youtube(store.ROOT / channel / "evaluations.json")
+        extra["own_ids"] = {h["youtube_id"] for h in history or [] if h.get("youtube_id")}
     router = None
     if os.getenv("ANTHROPIC_API_KEY"):
         from soven.runtime import create_runtime
         router = create_runtime().router
     try:
-        found = competitors.research(channel, competitors.YouTubeSearch(), ours, router)
+        found = competitors.research(channel, competitors.YouTubeSearch(), ours, router, **extra)
     except Exception as error:
         print(f"[{channel}] competitor research failed: {error}")
         return None
