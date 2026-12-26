@@ -9,6 +9,8 @@ gets the time a script takes, and a failure says why. The other channel keeps
 the shared router as it is.
 """
 
+import re
+
 from soven.anthropic_provider import AnthropicProvider, RequestSpecificError
 from soven.openai_provider import OpenAIProvider
 
@@ -46,6 +48,25 @@ class WholeClaude(AnthropicProvider):
         return reply
 
 
+OWN = ("declined", "no text content", "the answer was", "timed out")
+CAUSES = (("credit", "out of credit"), ("quota", "out of credit"), ("billing", "out of credit"),
+          ("rate limit", "too many requests"), ("overloaded", "overloaded"),
+          ("api key", "the key was refused"), ("authentication", "the key was refused"),
+          ("connection", "no connection"))
+
+
+def plain(error: str) -> str:
+    """A failure without the service's own words: the journal is public, and
+    those can hold a part of a key."""
+
+    text = str(error)
+    if len(text) < 100 and any(word in text for word in OWN):
+        return text
+    code = re.search(r"Error code: (\d{3})", text)
+    cause = next((said for word, said in CAUSES if word in text.lower()), "it failed")
+    return cause + (f" ({code[1]})" if code else "")
+
+
 class RealAnswers:
     """The router, with every AI's own last reason when none of them answered
     (a failed one rests for a minute, so it may not have been asked)."""
@@ -67,7 +88,7 @@ class RealAnswers:
             if call.get("status") == "success":
                 self._reasons.pop(call["provider"], None)
             elif call.get("error") and "is not registered" not in str(call["error"]):
-                self._reasons[call["provider"]] = str(call["error"])
+                self._reasons[call["provider"]] = call["error"] = plain(call["error"])
         return reply
 
 

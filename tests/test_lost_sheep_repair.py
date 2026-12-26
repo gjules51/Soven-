@@ -47,7 +47,7 @@ class Service:
     """The parts of YouTube's API that are used: three uploads to a page."""
 
     def __init__(self, items, hidden=()):
-        self.items, self.hidden = items, hidden
+        self.items, self.hidden, self.empty = items, hidden, {}
 
     def channels(self):
         return self._list(lambda **k: {"items": [
@@ -56,6 +56,8 @@ class Service:
     def playlistItems(self):
         def page(pageToken=None, **k):
             n = int(pageToken or 0)
+            if n in self.empty:
+                return self.empty[n]
             out = {"items": [{"contentDetails": {"videoId": i["id"]},
                               "snippet": {"publishedAt": i["snippet"]["publishedAt"]}}
                              for i in self.items[n:n + 3]]}
@@ -193,7 +195,7 @@ def test_failed_and_double_posts_are_reported(home):
         post("t0", "Long ago", status="error", at="2026-12-23T12:00:00Z")]))
     found = rp.check(pub, DAY, home.shorts, home.longs)
     notes = " ".join(found["notes"])
-    assert "Token expired" in notes and notes.count("posted twice?") == 2
+    assert "Token expired" not in notes and notes.count("posted twice?") == 2
     assert "Never out" in notes and "Long ago" not in notes
     assert not found["shorts"] and not found["repairs"]
 
@@ -224,9 +226,44 @@ def test_an_uncertain_match_changes_nothing(home):
                         short(2, "Twice", tiktok="b")])
     write(home.longs, [{"id": "L", "date": "2026-12-28", "title": "Gospel", "youtube_id": "x"}])
     pub = publisher(YouTube([clip("y1", "Old"), clip("y2", "Twice"), clip("y3", "Gospel", seconds=0) | {
-        "contentDetails": {"duration": "PT9M"}}]), Buffer())
+        "contentDetails": {"duration": "PT9M"}}]), Buffer([post("b1", "Old", "instagram")]))
     found = rp.check(pub, DAY, home.shorts, home.longs)
-    assert not (found["repairs"] or found["shorts"] or found["longs"]) and len(found["notes"]) == 3
+    assert not (found["repairs"] or found["shorts"] or found["longs"]) and len(found["notes"]) == 4
+
+
+def test_two_candidates_are_never_chosen_between(home):
+    write(home.shorts, [short(1, "A", tiktok="t")])
+    pub = publisher(YouTube([clip("y1", "A"), clip("y2", "A")]),
+                    Buffer([post("i1", "A", "instagram"), post("i2", "A", "instagram")]))
+    found = rp.check(pub, DAY, home.shorts, home.longs)
+    assert not found["repairs"] and len(found["notes"]) == 4
+
+
+def test_a_lost_video_is_put_together_from_the_same_days_only(home):
+    posts = [post("t1", "A"), post("i1", "A", "instagram", at="2026-12-23T12:00:00Z")]
+    found = rp.check(publisher(YouTube([clip("y", "A")]), Buffer(posts)), DAY, home.shorts, home.longs)
+    row, = found["shorts"]
+    assert row["posts"] == {"tiktok": "t1"} and row["youtube_id"] == "y"
+    assert row["youtube_uploaded"] == "2026-12-28" and any("twice?" in n for n in found["notes"])
+
+
+def test_a_late_try_only_widens_the_days_for_youtube(home):
+    write(home.shorts, [short(1, "A", "2026-12-16", tiktok="t")])
+    write(performance.repairs_file(home.shorts), [{"id": "2026-12-16-short-1", "tried": "2026-12-27"}])
+    found = rp.check(publisher(YouTube([clip("y", "A")]), Buffer([post("i", "A", "instagram")])),
+                     DAY, home.shorts, home.longs)
+    assert [r.get("youtube_id") for r in found["repairs"]] == ["y"] and "twice?" in found["notes"][0]
+
+
+def test_the_public_journal_gets_no_foreign_words():
+    class HttpError(Exception):
+        resp = SimpleNamespace(status=403)
+    assert rp.why(HttpError("https://x?key=SECRET")) == "HttpError 403"
+    assert rp.why(RuntimeError("SECRET")) == "RuntimeError" and rp.why(rp.Told("mine")) == "mine"
+    assert ai.plain("Error code: 401 - {'message': 'Incorrect API key provided: sk-SECRET'}") == (
+        "the key was refused (401)")
+    assert ai.plain("Error code: 400 - credit balance SECRET") == "out of credit (400)"
+    assert ai.plain("SECRET") == "it failed"
 
 
 # ---------- YouTube, later ----------
@@ -252,7 +289,7 @@ def old(n, day="2026-12-24", **more):
 def late(home, tmp_path, tube, buffer=None, cap=20, now=NOW, made=None, **options):
     made = made or plan(tmp_path, target=0)
     sent = rp.retry(publisher(tube, buffer or Buffer(), cap, options.pop("privacy", "public")),
-                    made, home.shorts, home.longs, now=now, **{"fetch": fetch, **options})
+                    made, history=home.shorts, long_history=home.longs, now=now, **{"fetch": fetch, "save": lambda: "", **options})
     return sent, made.journal.entry["attention"]
 
 
@@ -280,10 +317,12 @@ def test_todays_own_videos_come_first(home, tmp_path, done, long_day, room):
 def test_every_upload_made_today_counts(home, tmp_path):
     day, made = "2026-12-28", plan(tmp_path, target=0)
     history = [{**old(1), "youtube_id": "a", "youtube_uploaded": day},     # an old Short, today
-               {**old(2), "youtube_tried": day}]                           # nobody knows
+               {**old(2), "youtube_tried": day},                          # nobody knows
+               short(1, "Today, no answer")]
     there = [{"id": "a", "uploaded": day}, {"id": "b", "uploaded": day},   # b: not in the history
              {"id": "c", "uploaded": "2026-12-27"}]
-    assert rp.youtube_room(made, history, [], 6, there) == 3
+    assert rp.youtube_room(made, history, [], 6, there) == 2
+    assert rp.youtube_room(made, history, [{"date": day, "youtube_id": "L"}], 6, there) == 1
 
 
 def test_the_days_own_plan_counts_late_uploads_too(home, tmp_path):
@@ -321,10 +360,30 @@ def test_never_on_the_day_it_failed(home, tmp_path):
 
 def test_what_is_there_already_is_noted_not_sent(home, tmp_path):
     missed(home, old(1))
+    write(performance.repairs_file(home.shorts), [])
     newer = [clip(f"n{n}", f"New {n}") for n in range(4)]              # it is on the second page
-    tube = YouTube([*newer, clip("there", "Old 1 #Shorts", at="2026-12-24T12:00:00Z", text="x")])
+    tube = YouTube([*newer, clip("there", "Old 1 #Shorts", at="2026-12-24T12:00:00Z")])
     assert late(home, tmp_path, tube) == (0, []) and tube.uploads == []
     assert performance.load_history(home.shorts)[0]["youtube_id"] == "there"
+
+
+def not_public(clip, state):
+    return {**clip, "status": {"privacyStatus": state}}
+
+
+@pytest.mark.parametrize("there", [
+    [not_public(clip("p", "Old 1", at="2026-12-24T12:00:00Z"), "private")],
+    [not_public(clip("p", "Old 1", at="2026-12-24T12:00:00Z"), "unlisted")],
+    [clip("p", "Old 1", at="2026-12-24T12:00:00Z", text="By hand")],
+    [clip("p", "Old 1", at="2026-11-24T12:00:00Z")],
+    [clip("p", "Old 1", at="2026-12-24T12:00:00Z"), clip("q", "Old 1", at="2026-12-24T12:00:00Z")],
+    [clip("p", "Old 1", at="2026-12-24T12:00:00Z") | {"contentDetails": {"duration": "PT9M"}}]])
+def test_anything_with_its_title_keeps_it_from_going_up_again(home, tmp_path, there):
+    missed(home, old(1))
+    tube = YouTube(there)
+    sent, notes = late(home, tmp_path, tube)
+    assert sent == 0 and tube.uploads == [] and len(notes) == 1
+    assert not performance.load_history(home.shorts)[0]["youtube_id"]
 
 
 @pytest.mark.parametrize("tube", [YouTube(error="login"),
@@ -333,6 +392,51 @@ def test_nothing_is_sent_when_youtubes_list_is_not_complete(home, tmp_path, tube
     missed(home, old(1))
     sent, notes = late(home, tmp_path, tube)
     assert sent == 0 and tube.uploads == [] and len(notes) == 1
+
+
+def test_an_empty_or_backward_list_is_not_believed(home, tmp_path):
+    missed(home, old(1))
+    clips = [clip(f"n{n}", f"New {n}") for n in range(4)]
+    for empty in ({0: {"items": [], "pageInfo": {"totalResults": 4}}}, {3: {"items": []}},
+                  {0: {"pageInfo": {}}}):
+        tube = YouTube(clips)
+        tube._service.empty = empty
+        assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
+    missed(home, old(1), *[short(n, f"N{n}", "2026-12-26", youtube=f"known{n}") for n in range(1, 5)])
+    tube = YouTube(clips)                                  # none of the known ones is listed
+    sent, notes = late(home, tmp_path, tube)
+    assert sent == 0 and "lacks videos" in notes[0]
+    assert late(home, tmp_path, YouTube([clip(f"known{n}", f"N{n}") for n in range(1, 5)]))[0] == 1
+    assert rp.youtube_videos(Service([]), "2026-12-01") == []
+
+
+def test_one_bad_entry_does_not_hold_up_the_others(home, tmp_path):
+    missed(home, old(1), old(2))
+    tube, buffer = YouTube(), Buffer()
+    whole = buffer.graphql
+
+    def graphql(query, variables=None):
+        reply = whole(query, variables)
+        if variables.get("id", "").endswith("Old 2"):
+            reply["post"]["assets"] *= 2                    # which file is it?
+        return reply
+    buffer.graphql = graphql
+    sent, notes = late(home, tmp_path, tube, buffer)
+    assert sent == 1 and tube.uploads[0][0] == "Old 1" and "2 video files" in notes[0]
+
+
+def test_a_lost_answer_keeps_its_moment(home, tmp_path):
+    missed(home, old(1), old(2))
+    late(home, tmp_path, YouTube(error=ValueError()))
+    tube = YouTube()
+    late(home, tmp_path, tube)
+    assert tube.uploads[0][2] == "2026-12-28T16:30:00Z"
+
+
+def test_what_was_missed_long_ago_stays_missed(home, tmp_path):
+    words = {"id": "2026-10-01-short-1", "posts": {"tiktok": "t:Old 1"}, "script": {"title": "Old 1"}}
+    assert rp.waiting([old(1, "2026-10-01")], [words], "2026-11-20")
+    assert not rp.waiting([old(1, "2026-10-01")], [words], "2026-12-28")
 
 
 def test_a_failed_upload_ends_the_round_and_is_tried_another_day(home, tmp_path):
@@ -385,7 +489,9 @@ def test_a_file_buffer_threw_away_is_said_once_and_a_hiccup_is_not_final(home, t
 def test_nothing_is_uploaded_unless_the_try_is_saved(home, tmp_path):
     missed(home, old(1), old(2))
     tube = YouTube()
+    assert late(home, tmp_path, tube, save=None)[0] == 0
     assert late(home, tmp_path, tube, save=lambda: "git push failed")[0] == 0
+    assert late(home, tmp_path, tube, now=NOW.replace(day=29))[0] == 0       # past midnight
     assert late(home, tmp_path, tube, made=plan(tmp_path, target=0, unsaved="x"))[0] == 0
     assert tube.uploads == []
 
@@ -450,9 +556,28 @@ def test_the_fifteen_december_shorts_are_ready_to_send():
 
 # ---------- during the run ----------
 
+@pytest.mark.parametrize("privacy, now, public", [("public", False, True), ("unlisted", False, False),
+                                                  ("public", True, False)])
+def test_what_was_not_public_is_never_public_later(tmp_path, privacy, now, public):
+    made = plan(tmp_path)
+    made.now = now
+    package = {"id": "p", "format": "short", "path": str(tmp_path / "p.json")}
+    publisher(YouTube(), privacy=privacy).publish(
+        core.Item("i", {}, {}, {"video": __file__, "package": {
+            **package, "status": "approved", "script": {"title": "T"}}}), 0, made)
+    assert made.extra["public"] is public
+
+
+def test_an_id_found_the_same_day_is_not_late(home):
+    write(home.shorts, [short(1, "A", tiktok="t")])
+    write(performance.repairs_file(home.shorts), [{"id": "2026-12-28-short-1", "youtube_id": "y",
+                                                   "publish_at": "2026-12-28T12:00:00Z"}])
+    assert "youtube_at" not in performance.load_history(home.shorts)[0]
+
+
 def test_a_day_ends_with_the_long_video_then_the_late_ones(tmp_path, monkeypatch):
     calls = []
-    monkeypatch.setattr(rp, "retry", lambda pub, plan, **k: calls.append(plan.extra["long_day"]))
+    monkeypatch.setattr(rp, "retry", lambda pub, plan, save: calls.append(plan.extra["long_day"]))
     op, made = SimpleNamespace(publishing=None), plan(tmp_path)
     assert ls.finish_day(op, made, lambda p: calls.append("long") or False) is False
     assert ls.finish_day(op, made) is True
@@ -461,7 +586,7 @@ def test_a_day_ends_with_the_long_video_then_the_late_ones(tmp_path, monkeypatch
     assert ls.finish_day(op, made) is True and made.journal.entry["attention"]
 
 
-@pytest.mark.parametrize("change, late_ones", [({}, True), ({"count": 1}, False), ({"now": True}, False),
+@pytest.mark.parametrize("change, late_ones", [({}, True), ({"count": 1}, False), ({"count": 0}, False), ({"long": True}, False), ({"now": True}, False),
                                                ({"date": "2026-12-28"}, False),
                                                ({"privacy": "private"}, False)])
 def test_late_uploads_only_in_the_normal_daily_run(monkeypatch, change, late_ones):
@@ -474,8 +599,15 @@ def test_late_uploads_only_in_the_normal_daily_run(monkeypatch, change, late_one
         analytics=SimpleNamespace(unsaved=""), publishing=publisher(),
         journal=SimpleNamespace(attention=seen.append),
         run=lambda *a, after=None: seen.append(after is not None) or 0))
+    finished = []
+    monkeypatch.setattr(ls, "finish_day", lambda *a: finished.append(1))
+    monkeypatch.setattr(ls, "make_long", lambda *a: True)
+    monkeypatch.setattr(ls, "build", lambda *a, **k: SimpleNamespace(
+        analytics=SimpleNamespace(unsaved="", long_day=False), publishing=publisher(),
+        journal=SimpleNamespace(attention=seen.append),
+        run=lambda *a, after=None: (after(None) if after else None) and 0 or 0))
     ls.main(args)
-    assert seen == [late_ones]
+    assert bool(finished) is late_ones and not seen
 
 
 def test_the_other_channel_gets_no_repairs(tmp_path):
@@ -558,9 +690,9 @@ def test_a_reason_is_kept_while_that_ai_rests(keys):
     providers["openai"].generate_response = fail(RuntimeError("Request timed out."))
     providers["anthropic"].generate_response = fail(ai.RequestSpecificError("Claude declined"))
     router.route("content", "x")
-    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("empty"))
+    providers["anthropic"].generate_response = fail(ai.RequestSpecificError("the answer was empty"))
     router.route("content", "x")
-    assert "timed out" in router.last_error and "anthropic: empty" in router.last_error
+    assert "timed out" in router.last_error and "anthropic: the answer was empty" in router.last_error
     providers["anthropic"].generate_response = lambda prompt: "{}"
     router.route("content", "x")
     assert "anthropic" not in router.last_error
@@ -579,6 +711,26 @@ def test_buffer_cannot_hold_the_day(monkeypatch):
     monkeypatch.setattr(requests.Session, "request", lambda self, *a, timeout=None, **k: seen.append(timeout))
     ls.patient_session().post("https://x")
     assert seen == [(15, 300)]
+
+
+@pytest.mark.parametrize("fails, kept", [(True, False), (False, True)])
+def test_a_day_is_made_even_when_buffer_is_down(monkeypatch, tmp_path, fails, kept):
+    from soven.content import buffer_poster, tiktok_uploader, youtube_uploader
+    monkeypatch.setattr(youtube_uploader, "check", lambda: False)
+    monkeypatch.setattr(tiktok_uploader, "enabled", lambda: False)
+    monkeypatch.setattr(buffer_poster, "enabled", lambda: True)
+    monkeypatch.setattr(ls, "OPS_DIR", tmp_path)
+
+    def services(self):
+        assert isinstance(self.session, type(self.session)) and self.session
+        if fails:
+            raise TimeoutError("SECRET")
+        return {"tiktok"}
+    monkeypatch.setattr(buffer_poster.BufferPoster, "services", services)
+    op = ls.build(DAY, router=object())
+    assert (op.publishing.buffer is not None) is kept
+    notes = " ".join(op.journal.entry["attention"])
+    assert ("TimeoutError" in notes) is fails and "SECRET" not in notes
 
 
 def test_openai_takes_over_with_time_to_finish(keys):

@@ -11,7 +11,8 @@ the file Buffer still keeps. It would rather leave a Short out than post one
 twice or with the wrong words:
   - never on the day it failed: by the next day YouTube's own list shows
     whether that upload arrived after all;
-  - never when it is on YouTube already, or when YouTube can't be asked;
+  - never when YouTube has anything with its title, public or not, or when
+    YouTube's list isn't complete;
   - the words were saved with Buffer's post ID, and Buffer's post must start
     with the same title;
   - the try is saved to the repo before the upload starts;
@@ -26,6 +27,7 @@ A post that TikTok or Instagram refuses is reported, not sent again.
 import json
 import re
 import tempfile
+from collections import Counter
 from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,6 +38,7 @@ from soven.content import performance
 DAYS = 7                   # how far back check() looks
 PER_DAY = 3                # late Shorts a day, at most
 TIMES = ((13, 30), (16, 30), (19, 30), (22, 30))   # UTC, between the day's own
+OLDEST = 60                # days; a Short missed longer ago stays missed
 LONG_SECONDS = 185         # a Short is at most 3 minutes
 OURS = "made with the help of AI. Scripture and the lives of the saints"  # every description
 TAGS = " #orthodox #orthodoxchristian"        # every caption: title, these, more tags
@@ -56,7 +59,11 @@ query Posts($org: OrganizationId!, $since: DateTime!, $after: String) {
 FILE = "query Post($id: PostId!) { post(input: { id: $id }) { text assets { mimeType source } } }"
 
 
-class Gone(RuntimeError):
+class Told(RuntimeError):
+    """A failure in this file's own words."""
+
+
+class Gone(Told):
     """The file no longer exists; trying again won't help."""
 
 
@@ -68,12 +75,14 @@ def key(title: str) -> str:
 
 
 def why(error) -> str:
-    """For the journal, which is public: never an address."""
+    """For the journal, which is public: this file's own words, else only the
+    kind of error. Another service's words could hold anything."""
 
-    if isinstance(error, RuntimeError):
-        return str(error)[:160] or "no reason given"
-    return " ".join(filter(None, (type(error).__name__, str(getattr(error, "reason", ""))[:120]
-                                  if type(error).__name__ == "HttpError" else "")))
+    if isinstance(error, Told):
+        return str(error)[:160]
+    code = getattr(getattr(error, "resp", None), "status", None) or getattr(
+        getattr(error, "response", None), "status_code", None)
+    return type(error).__name__ + (f" {code}" if str(code).isdigit() else "")
 
 
 def _append(path, row: dict) -> None:
@@ -104,7 +113,7 @@ def buffer_posts(buffer, since: str) -> list[dict]:
         if not page.get("hasNextPage"):
             return found
         after = page.get("endCursor")
-    raise RuntimeError("Buffer has more posts than expected")
+    raise Told("Buffer has more posts than expected")
 
 
 def youtube_videos(service, since: str) -> list[dict]:
@@ -121,11 +130,14 @@ def youtube_videos(service, since: str) -> list[dict]:
         page = service.playlistItems().list(part="contentDetails,snippet", maxResults=50,
                                             playlistId=uploads, pageToken=token).execute()
         added = {i["contentDetails"]["videoId"]: i["snippet"]["publishedAt"]
-                 for i in page.get("items", [])}
+                 for i in page["items"]}
+        if not added and (token or page.get("nextPageToken")
+                          or (page.get("pageInfo") or {}).get("totalResults")):
+            raise Told("YouTube's list has an empty page")
         items = service.videos().list(part="snippet,status,contentDetails",
                                       id=",".join(added)).execute().get("items", []) if added else []
         if {i["id"] for i in items} != set(added):
-            raise RuntimeError("YouTube didn't describe every video")
+            raise Told("YouTube didn't describe every video")
         for item in items:
             snippet, status = item["snippet"], item["status"]
             found.append({
@@ -136,12 +148,25 @@ def youtube_videos(service, since: str) -> list[dict]:
                 "long": (_duration_seconds(item.get("contentDetails", {})
                                            .get("duration", "")) or 0) > LONG_SECONDS})
         token = page.get("nextPageToken")
-        if not token or min(added.values(), default="") < since:
+        if not token or min(added.values()) < since:
             return found
-    raise RuntimeError("the channel has more videos than expected")
+    raise Told("the channel has more videos than expected")
 
 
 # ---------- compare ----------
+
+def _apart(one: str, other: str) -> int:
+    return (date_type.fromisoformat(other[:10]) - date_type.fromisoformat(one[:10])).days
+
+
+def near(video: dict, at: str, youtube=False) -> bool:
+    """Posted on the video's own days, or, on YouTube, those of its late try."""
+
+    days = [video["date"]]
+    if youtube and video.get("youtube_tried") and not video.get("youtube_id"):
+        days.append(video["youtube_tried"])
+    return any(-1 <= _apart(day, at) <= 2 for day in days)
+
 
 def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
             videos: list[dict], recent: str = "") -> dict:
@@ -155,30 +180,46 @@ def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
     out = {"repairs": [], "shorts": [], "longs": [], "notes": []}
     lost = {}
 
-    def same(title, at, history):
-        """(the video, sure): the one video with this title, near this day."""
+    def same(item, history, youtube=False):
+        """(the video, sure): the one with this title, posted these days."""
 
-        found = [v for v in history if key(v.get("title")) == key(title)]
+        found = [v for v in history if key(v.get("title")) == key(item["title"])]
         if not found:
             return None, True
-        apart = (date_type.fromisoformat(at[:10])
-                 - date_type.fromisoformat(found[-1]["date"])).days
-        late = found[-1].get("youtube_tried") and not found[-1].get("youtube_id")
-        return found[-1], len(found) == 1 and (-1 <= apart <= 2 or bool(late))
+        return found[-1], len(found) == 1 and near(found[-1], item["at"], youtube)
+
+    def twins(items, kind):
+        """Titles that came more than once from one platform."""
+
+        seen = Counter((i.get("service"), kind(i), key(i["title"])) for i in items)
+        return {k for k, n in seen.items() if n > 1}
+
+    live = [p for p in posts if p["status"] != "error"]
+    double = twins(live, lambda p: False) | twins(
+        [v for v in videos if v["ours"] and v["live"]], lambda v: v["long"])
+
+    def add_lost(kind, item, name):
+        group = lost.setdefault((kind, key(item["title"])), [])
+        if any(g["service"] == item["service"] for g in group) or (
+                group and abs(_apart(group[0]["at"], item["at"])) > 2):
+            out["notes"].append(f"{name} has the title of another post that isn't in the history "
+                                "either: was it posted twice?")
+        else:
+            group.append(item)
 
     for post in posts:
         name = f"\"{post['title'][:60]}\" on {post['service']}"
         if post["status"] == "error":
             if post["at"] >= recent:
-                out["notes"].append(f"Buffer couldn't publish {name}: "
-                                    f"{post['error'][:120] or 'no reason given'}")
+                out["notes"].append(f"Buffer couldn't publish {name}; Buffer shows why.")
             continue
         if post["id"] in ids:
             continue
-        video, sure = same(post["title"], post["at"], shorts)
+        video, sure = same(post, shorts)
         if video is None:
-            lost.setdefault(("short", key(post["title"])), []).append(post)
-        elif not sure or (video.get("posts") or {}).get(post["service"]):
+            add_lost("short", post, name)
+        elif not sure or (video.get("posts") or {}).get(post["service"]) or (
+                post["service"], False, key(post["title"])) in double:
             out["notes"].append(f"{name} isn't in the history, but another post with this title "
                                 f"is ({video['id']}): was it posted twice?")
         else:
@@ -186,13 +227,14 @@ def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
     for item in videos:
         if item["id"] in ids or not item["ours"] or not item["live"]:
             continue
-        video, sure = same(item["title"], item["at"], longs if item["long"] else shorts)
+        name = f"\"{item['title'][:60]}\" on YouTube"
+        video, sure = same(item, longs if item["long"] else shorts, True)
         if video is None:
-            lost.setdefault(("long" if item["long"] else "short", key(item["title"])), []).append(
-                {**item, "service": "youtube"})
-        elif not sure or video.get("youtube_id") or item["long"]:
-            out["notes"].append(f"\"{item['title'][:60]}\" on YouTube isn't in the history, but "
-                                f"another with this title is ({video['id']}): was it posted twice?")
+            add_lost("long" if item["long"] else "short", {**item, "service": "youtube"}, name)
+        elif not sure or video.get("youtube_id") or item["long"] or (
+                None, False, key(item["title"])) in double:
+            out["notes"].append(f"{name} isn't in the history, but another with this title is "
+                                f"({video['id']}): was it posted twice?")
         else:
             out["repairs"].append({"id": video["id"], "youtube_id": item["id"],
                                    "uploaded": item["uploaded"], "publish_at": item["at"]})
@@ -200,8 +242,10 @@ def compare(shorts: list[dict], longs: list[dict], posts: list[dict],
     for places in lost.values():
         at, title = min(p["at"] for p in places), places[0]["title"]
         youtube = next((p["id"] for p in places if p["service"] == "youtube"), "")
+        uploaded = next((p["uploaded"] for p in places if p["service"] == "youtube"), "")
         row = {"date": at[:10], "title": re.sub(r"\s*#shorts\s*$", "", title, flags=re.I),
-               "youtube_id": youtube, "characters": 0, "recovered": True}
+               "youtube_id": youtube, "characters": 0, "recovered": True,
+               **({"youtube_uploaded": uploaded} if uploaded else {})}
         if any(p.get("long") for p in places):
             new = f"{at[:10]}-long"
             row = {"id": new, "kind": "", **row}
@@ -294,7 +338,7 @@ def download(url: str, path: Path, session=None) -> Path:
     host = urlparse(url)
     if host.scheme != "https" or not re.search(r"(^|\.)(buffer\.com|amazonaws\.com)$",
                                                host.hostname or ""):
-        raise RuntimeError("the file isn't at Buffer")
+        raise Told("the file isn't at Buffer")
     if session is None:
         import requests
         session = requests.Session()
@@ -302,14 +346,14 @@ def download(url: str, path: Path, session=None) -> Path:
         if response.status_code in (404, 410):
             raise Gone("Buffer no longer has the file")
         if response.status_code != 200:
-            raise RuntimeError(f"Buffer's storage answered {response.status_code}")
+            raise Told(f"Buffer's storage answered {response.status_code}")
         size = 0
         with open(path, "wb") as handle:
             for chunk in response.iter_content(1 << 20):
                 size += handle.write(chunk)
     expected = int(response.headers.get("content-length") or 0)
     if not size or (expected and size != expected):
-        raise RuntimeError("the file from Buffer isn't whole")
+        raise Told("the file from Buffer isn't whole")
     return path
 
 
@@ -319,7 +363,8 @@ def waiting(shorts: list[dict], missed: list[dict], today: str) -> list[tuple]:
 
     out = []
     for video in sorted(shorts, key=lambda v: (v["date"], v["id"]), reverse=True):
-        if video.get("youtube_id") or video.get("file_gone") or video["date"] >= today:
+        if video.get("youtube_id") or video.get("file_gone") or not (
+                0 < _apart(video["date"], today) <= OLDEST):
             continue
         for words in missed:
             post = next((i for s, i in (words.get("posts") or {}).items()
@@ -331,93 +376,120 @@ def waiting(shorts: list[dict], missed: list[dict], today: str) -> list[tuple]:
     return out
 
 
+def used_today(shorts, longs, day: str, there=()) -> int:
+    """YouTube uploads of this day: from the history and from YouTube's list
+    (there). One whose answer never came counts too: it may have arrived."""
+
+    known = {v["youtube_id"] for v in shorts + longs if v.get("youtube_id")
+             and (v.get("youtube_uploaded") or v.get("date")) == day}
+    unsure = sum(1 for v in shorts if not v.get("youtube_id")
+                 and day in (v.get("youtube_tried"), v.get("date")))
+    return unsure + len(known | {v["id"] for v in there if v["uploaded"] == day})
+
+
 def youtube_room(plan, shorts, longs, cap, there=()) -> int:
-    """Uploads left today, with today's own videos and the long one kept
-    free. Counted from the history and from YouTube's list, whichever knows
-    more; a try whose end isn't known counts as an upload."""
+    """Uploads left today, with today's own videos and the long one kept free."""
 
     day = plan.day.isoformat()
-    used = {v["youtube_id"] for v in shorts + longs if v.get("youtube_id")
-            and (v.get("youtube_uploaded") or v.get("date")) == day}
-    used |= {v["id"] for v in there if v["uploaded"] == day}
-    unsure = sum(1 for v in shorts if v.get("youtube_tried") == day and not v.get("youtube_id"))
     today = sum(1 for v in shorts if v.get("date") == day)
     long_due = plan.extra.get("long_day") and not any(v.get("date") == day for v in longs)
-    return max(0, (cap if cap is not None else PER_DAY)
-               - len(used) - unsure - max(0, plan.target - today) - bool(long_due))
+    return max(0, (cap if cap is not None else PER_DAY) - used_today(shorts, longs, day, there)
+               - max(0, plan.target - today) - bool(long_due))
 
 
-def retry(publisher, plan, history=performance.HISTORY, long_history=None, save=None,
+def retry(publisher, plan, save, history=performance.HISTORY, long_history=None,
           now=None, fetch=download) -> int:
-    """Upload what YouTube missed. Returns how many were uploaded."""
+    """Upload what YouTube missed. Returns how many were uploaded. save()
+    puts the written lines in the repo and returns "" when they are there;
+    without it nothing is uploaded."""
 
     from soven.studio import lost_sheep
 
     journal, day = plan.journal, plan.day.isoformat()
-    if lost_sheep.must_stop(plan) or not (publisher.buffer and publisher.uploader) \
-            or publisher.privacy != "public" or plan.allowance.get("youtube", 1) <= 0:
+    now = now or datetime.now(timezone.utc)
+    if not save or lost_sheep.must_stop(plan) or not (publisher.buffer and publisher.uploader) \
+            or publisher.privacy != "public" or plan.allowance.get("youtube", 1) <= 0 \
+            or now.date() != plan.day:
         return 0
     shorts = performance.load_history(history)
+    longs = performance.load_history(long_history or lost_sheep.LONG_HISTORY)
     todo = waiting(shorts, performance.load_history(missed_file(history)), day)
     if not todo:
         return 0
     first = min(video["date"] for video, _, _ in todo)
     try:
         there = youtube_videos(publisher.uploader.service, first)
+        ids = {v["id"] for v in there}
+        known = [v["youtube_id"] for v in shorts + longs
+                 if v.get("youtube_id") and first < v.get("date", "") < day]
+        if sum(i in ids for i in known) < 0.8 * len(known):   # a few may have been deleted
+            raise Told("it lacks videos that are in the history")
     except Exception as error:
-        journal.attention(f"Shorts YouTube missed weren't tried: its list couldn't be read "
+        journal.attention(f"Shorts YouTube missed weren't tried: its list couldn't be used "
                           f"({why(error)}).")
         return 0
-    repairs, now = performance.repairs_file(history), now or datetime.now(timezone.utc)
 
     def write(video, **row) -> str:
         """"" when the line is in the repo."""
         try:
-            _append(repairs, {"id": video["id"], **row})
+            _append(performance.repairs_file(history), {"id": video["id"], **row})
         except OSError as error:
             return f"it couldn't be written down ({why(error)})"
-        return save() if save else ""
+        return save()
 
-    for video, _, _ in list(todo):       # an earlier try that did arrive
-        match = next((v for v in there if v["live"]
-                      and key(v["title"]) == key(video["title"])), None)
-        if match:
-            todo = [t for t in todo if t[0] is not video]
+    taken = {v["youtube_id"] for v in shorts + longs if v.get("youtube_id")}
+    for video, _, _ in list(todo):
+        found = [v for v in there if key(v["title"]) == key(video["title"])]
+        if not found:
+            continue
+        todo = [t for t in todo if t[0] is not video]   # whatever it is: not again
+        match = found[0]
+        if len(found) == 1 and match["ours"] and match["live"] and not match["long"] \
+                and match["id"] not in taken and near(video, match["at"], True):
             write(video, youtube_id=match["id"], uploaded=match["uploaded"],
                   publish_at=match["at"])
+        else:
+            journal.attention(f"{video['id']} isn't uploaded to YouTube later: a video with its "
+                              "title is there that may not be this one, or isn't public.")
     tried = sum(1 for v in shorts if v.get("youtube_tried") == day)
-    room = youtube_room(plan, shorts, performance.load_history(
-        long_history or lost_sheep.LONG_HISTORY),
-        publisher.limits.cap("youtube", plan.day) if publisher.limits else None, there)
-    free = times(now, {v.get("youtube_at") for v in shorts} | {
+    room = youtube_room(plan, shorts, longs,
+                        publisher.limits.cap("youtube", plan.day) if publisher.limits else None,
+                        there)
+    free = times(now, {v.get(k) for v in shorts for k in ("youtube_at", "youtube_tried_at")} | {
         v["at"].replace(".000Z", "Z") for v in there})
-    sent = 0
-    todo = [t for t in todo if t[0].get("youtube_tried") != day]
-    for (video, words, post_id), at in zip(todo[:max(0, min(room, PER_DAY - tried))], free):
+    left, sent = max(0, min(room, PER_DAY - tried)), 0
+    for video, words, post_id in todo:
+        if left <= 0 or not free:
+            break
+        if video.get("youtube_tried") == day:
+            continue
         name = f"{video['id']} (\"{video['title'][:60]}\")"
+        started = False
         try:
             post = publisher.buffer.graphql(FILE, {"id": post_id})["post"] or {}
             title, tags, _ = (post.get("text") or "").partition(TAGS)
             if not tags or key(title) != key(video["title"]):
-                raise RuntimeError("Buffer's post doesn't have this title")
-            source = next((a["source"] for a in post.get("assets") or []
-                           if a.get("source") and "video" in (a.get("mimeType") or "")), "")
-            if not source:
-                raise RuntimeError("Buffer shows no video file")
+                raise Told("Buffer's post doesn't have this title")
+            files = [a["source"] for a in post.get("assets") or []
+                     if a.get("source") and "video" in (a.get("mimeType") or "")]
+            if len(files) != 1:
+                raise Told(f"Buffer's post has {len(files)} video files, not 1")
             with tempfile.TemporaryDirectory() as folder:
-                path = fetch(source, Path(folder) / "short.mp4")
-                problem = write(video, tried=day)
+                path, at = fetch(files[0], Path(folder) / "short.mp4"), free[0]
+                started = True
+                problem = write(video, tried=day, at=at)
                 if problem:
-                    raise RuntimeError(f"the try couldn't be saved first: {problem}")
+                    raise Told(f"the try couldn't be saved first: {problem}")
+                left, free = left - 1, free[1:]
                 video_id = publisher.uploader.upload(
                     path, {**words, "status": "approved"}, privacy="public", publish_at=at)
-        except Gone as error:
-            write(video, file_gone=True)
-            journal.attention(f"{name} can't be uploaded to YouTube later: {error}.")
-            continue
         except Exception as error:
-            journal.attention(f"{name} was tried on YouTube again and failed: {why(error)}")
-            break  # a login or a limit: the next one would fail too
+            if isinstance(error, Gone):
+                write(video, file_gone=True)
+            journal.attention(f"{name} couldn't be uploaded to YouTube later: {why(error)}")
+            if started:
+                break  # a login or a limit: the next one would fail too
+            continue   # only this one's file or post
         sent += 1
         journal.note("late on YouTube", video["id"], video_id)
         problem = write(video, youtube_id=video_id, uploaded=day, publish_at=at)

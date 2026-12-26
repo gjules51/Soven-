@@ -800,3 +800,11 @@ def fail_with(error):
     def fail(*a, **k):
         raise error
     return fail
+
+
+def test_a_short_youtube_got_days_later_is_not_compared():
+    evaluations = [evaluation(0, 5, new=True), evaluation(1, 5, new=True),
+                   evaluation(0, 5, new=True, platform="tiktok")]
+    late = [{"id": "True0", "date": DAY.isoformat(), "youtube_at": "2027-01-06T13:30:00Z"}]
+    counted = {r["platform"]: len(r["new"]) for r in ex.results(evaluations, late)}
+    assert counted == {"youtube": 1, "tiktok": 1}

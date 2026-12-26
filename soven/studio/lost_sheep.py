@@ -609,8 +609,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         allowance = {}
         cap = self.limits.cap("youtube", day) if self.limits else None
         if cap is not None:
-            used = sum(1 for v in videos if v.get("youtube_id")
-                       and (v.get("youtube_uploaded") or v.get("date")) == day.isoformat())
+            used = repair.used_today(videos, performance.load_history(LONG_HISTORY),
+                                     day.isoformat())
             allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
         # Only scheduled videos are part of the experiment, not --count or --now runs.
         mix = [] if count or now else experiment.slots(videos, day, batch)
@@ -657,6 +657,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         from soven.content import youtube_stats
         videos = performance.load_history(self.history) + [
             {**v, "format": "long"} for v in performance.load_history(LONG_HISTORY)]
+        videos = [{**v, "date": v["youtube_at"][:10]} if v.get("youtube_at") else v
+                  for v in videos]    # as late as YouTube got it
         youtube_stats.update("Lost Sheep", videos, FOLDER, self.youtube)
 
     def voice_credits(self, day) -> dict:
@@ -714,8 +716,17 @@ def build(day=None, privacy="public", connect=True, long_day=False, router=None)
             uploader = youtube_uploader.YouTubeUploader()
         else:
             journal_notes.append("YouTube login failed: posting to the other apps only.")
-        if buffer_poster.enabled() and buffer_poster.check():
+        if buffer_poster.enabled():
             buffer = buffer_poster.BufferPoster(session=patient_session())
+            try:
+                print("Buffer channels:", ", ".join(sorted(buffer.services())) or "none")
+            except Exception as error:
+                journal_notes.append(f"Buffer couldn't be reached ({repair.why(error)}): "
+                                     "TikTok and Instagram are left out.")
+                buffer = None
+            if buffer and not buffer.services():
+                journal_notes.append("No Buffer channel is connected.")
+                buffer = None
         if not (buffer and "tiktok" in buffer.services()):
             if tiktok_uploader.enabled() and tiktok_uploader.check():
                 tiktok = tiktok_uploader.TikTokUploader()
@@ -784,10 +795,9 @@ def finish_day(operator: Operator, plan: Plan, long_video=None) -> bool:
         branch = os.getenv("SOVEN_SAVE_BRANCH")
         try:
             repair.retry(operator.publishing, plan,
-                         save=(lambda: save_to_repo(branch)) if branch else None)
+                         (lambda: save_to_repo(branch)) if branch else None)
         except Exception as error:
-            plan.journal.attention(f"Late posts weren't tried: {type(error).__name__}: "
-                                   f"{str(error)[:120]}")
+            plan.journal.attention(f"Late uploads stopped: {repair.why(error)}")
     return fine
 
 
@@ -812,7 +822,7 @@ def main(args) -> int:
             branch = os.getenv("SOVEN_SAVE_BRANCH")
             problem = save_to_repo(branch) if branch and notes else ""
         except Exception as error:
-            notes, problem = [], f"{type(error).__name__}: {str(error)[:120]}"
+            notes, problem = [], repair.why(error)
         for note in notes + ([f"Checking the history: {problem}"] if problem else []):
             operator.journal.attention(note)
         if long_day and any(v.get("date") == day.isoformat()
@@ -822,7 +832,7 @@ def main(args) -> int:
     # Late uploads only in the normal daily run, never in one started by hand
     # for a date, a number of videos, a test or another visibility.
     normal = mode == "post" and args.privacy == "public" and not (
-        args.now or args.count or args.date)
+        args.now or args.long or args.date) and args.count is None
     after = (lambda plan: finish_day(operator, plan, long_video)) if normal else long_video
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:

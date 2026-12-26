@@ -139,7 +139,7 @@ def with_repairs(videos: list[dict], path) -> list[dict]:
         if row.get("posts"):
             video["posts"] = {**row["posts"], **(video.get("posts") or {})}
         if row.get("tried"):
-            video["youtube_tried"] = row["tried"]
+            video["youtube_tried"], video["youtube_tried_at"] = row["tried"], row.get("at", "")
         if row.get("file_gone"):
             video["file_gone"] = True
     return videos

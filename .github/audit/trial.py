@@ -48,6 +48,6 @@ for v, w, post in todo:
     assert text[1] and rp.key(text[0]) == rp.key(v["title"]), v["id"]
 print("every waiting Short's words match Buffer's post; private or other uploads with these titles:",
       [(v["title"], v["live"]) for v in there if rp.key(v["title"]) in {rp.key(t[0]["title"]) for t in todo}])
-print("SENT", rp.retry(pub, plan(0), history, longs))
-print("SENT again", rp.retry(pub, plan(0), history, longs))
+print("SENT", rp.retry(pub, plan(0), lambda: "", history, longs))
+print("SENT again", rp.retry(pub, plan(0), lambda: "", history, longs))
 print(performance.repairs_file(history).read_text())
