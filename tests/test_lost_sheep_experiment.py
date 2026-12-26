@@ -101,6 +101,7 @@ def test_hand_started_runs_are_not_part_of_the_experiment(tmp_path):
 def test_long_videos_go_on(monkeypatch):
     seen = {}
     monkeypatch.setattr(ls, "build", lambda *a, long_day=False, **k: SimpleNamespace(
+        analytics=SimpleNamespace(unsaved=""),
         run=lambda *a, after=None: seen.update(long=long_day, after=after is not None) or 0))
     monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
     monkeypatch.delenv("LOST_SHEEP_LONG_DAYS", raising=False)
@@ -165,6 +166,7 @@ def test_a_posted_long_video_is_not_posted_again(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(ls, "LONG_HISTORY", tmp_path / "long.jsonl")
     monkeypatch.setattr(ls, "build", lambda *a, long_day=False, **k: SimpleNamespace(
+        analytics=SimpleNamespace(unsaved=""),
         run=lambda *a, after=None: seen.append((long_day, after is not None)) or 0))
     monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
     monkeypatch.delenv("LOST_SHEEP_LONG_DAYS", raising=False)
@@ -185,7 +187,7 @@ class Uploader:
         return self.ids[-1]
 
 
-def batch(tmp_path, monkeypatch, history):
+def batch(tmp_path, monkeypatch, history, tiktok=None):
     """A real operator, publisher and analyst; three ready videos."""
 
     from soven.content import daily_run
@@ -195,7 +197,8 @@ def batch(tmp_path, monkeypatch, history):
     a.report = lambda *x: None
     a.learn = a.empty
     uploader = Uploader()
-    publisher = ls.LostSheepPublisher("lost-sheep", uploader)
+    publisher = ls.LostSheepPublisher("lost-sheep", None if tiktok else uploader,
+                                      tiktok=tiktok)
     publisher.extras = lambda *x: None
     items = [core.Item(f"i{n}", {"title": f"t{n}"}, {}, {
         "video": "v.mp4", "angle": "saint", "package": {
@@ -227,6 +230,39 @@ def batch(tmp_path, monkeypatch, history):
                        publisher, a, core.Journal("lost-sheep", tmp_path / "j", echo=lambda _: None))
     op.run("post")
     return uploader, made, items
+
+
+def test_a_video_only_tiktok_took_is_recorded_too(tmp_path, monkeypatch):
+    history, tiktok = tmp_path / "h.jsonl", Uploader()
+    batch(tmp_path, monkeypatch, history, tiktok)
+    assert [v["tiktok_publish_id"] for v in performance.load_history(history)] == tiktok.ids
+    assert len(tiktok.ids) == 5
+
+
+def test_a_run_that_lost_a_line_ends_red(monkeypatch):
+    monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
+    args = SimpleNamespace(date="2026-12-29", list=False, build=False, long=False, now=False,
+                           privacy="public", count=None)
+    for unsaved, code in (("", 0), ("p4", 1)):
+        monkeypatch.setattr(ls, "build", lambda *a, **k: SimpleNamespace(
+            analytics=SimpleNamespace(unsaved=unsaved), run=lambda *a, after=None: 0))
+        assert ls.main(args) == code
+
+
+def test_the_other_channel_keeps_its_own_failure_handling(tmp_path):
+    (tmp_path / "p.json").mkdir()
+    for channel in ("lost-sheep", "averageklips"):
+        publisher = ls.LostSheepPublisher(channel, Uploader())
+        publisher.extras = lambda *x: None
+        plan = core.Plan(channel, DAY, 1, 0, 1, "", "post", True, [], {}, extra={})
+        plan.journal = core.Journal(channel, tmp_path / channel, echo=lambda _: None)
+        item = core.Item("i", {}, {}, {"video": "v", "package": {
+            "id": "p", "format": "short", "path": str(tmp_path / "p.json")}})
+        if channel == "lost-sheep":
+            assert publisher.publish(item, 0, plan) == {"youtube": "yt0"}
+        else:
+            with pytest.raises(OSError):
+                publisher.publish(item, 0, plan)
 
 
 def test_posting_stops_when_the_history_cannot_be_saved(tmp_path, monkeypatch):
@@ -392,6 +428,37 @@ def test_no_final_verdict_while_results_are_missing():
     assert ex.verdict(row(before + good), False).startswith("final: better")
 
 
+def test_the_newest_videos_count_as_waiting_before_their_first_numbers():
+    """The real collection rules and evaluation, 14 days of 5 Shorts."""
+
+    from soven.learning import analyze, collect, store
+    old = [{"id": f"o{n}", "date": (DAY - timedelta(days=30 - n)).isoformat()} for n in range(20)]
+    posted = [{**v, "youtube_id": "x"} for v in videos(14)]
+    everything = [{**v, "channel": "lost-sheep", "format": "short", "hook": "", "title": ""}
+                  for v in old + posted]
+
+    def on(now, lost=()):
+        snaps = []
+        for n, v in enumerate(everything):
+            published = store.parse_time(f"{v['date']}T12:00:00+00:00")
+            for checkpoint, start, end in collect.windows_due(v, published, now, set()):
+                row = {"views": (500 if v in everything[20:] else 100) + n}
+                if v["id"] not in lost:
+                    snap = collect.analytics_snapshot(v, published, "platform", checkpoint, start,
+                                                      end, row, None, "", now)
+                    snaps.append(snap)
+        rows = ex.results(analyze.evaluate("lost-sheep", snaps, everything, now), posted, now.date())
+        return next(ex.verdict(r, False) for r in rows
+                    if (r["platform"], r["source"], r["age"]) == ex.MAIN)
+
+    last = datetime(2027, 1, 9, 6, tzinfo=timezone.utc)      # the last posting day
+    assert on(last + timedelta(days=1)).startswith("waiting for")
+    assert on(last + timedelta(days=5)).startswith("final: better")
+    lost = [v["id"] for v in posted[-20:]]
+    assert on(last + timedelta(days=5), lost).startswith("waiting for 20 more")
+    assert on(last + timedelta(days=20), lost).startswith("incomplete (50 of 70")
+
+
 def test_the_whole_verdict_must_hold_without_the_best_video():
     old = [1.0, 1.01, 1.02, 1.03, 1.04, 1.05]
     new = [1.045, 1.2, 1.2, 1.2, 1.2]
@@ -428,22 +495,36 @@ def test_nightly_review_announces_the_experiment_for_lost_sheep_only(tmp_path):
     assert "xperiment:" not in (tmp_path / "averageklips-review.md").read_text()
 
 
-@pytest.mark.parametrize("painted", [True, False])
-def test_stock_pictures_instead_of_painted_scenes_are_reported(tmp_path, monkeypatch, painted):
-    from soven.content import daily_run
+@pytest.mark.parametrize("worked, pictures", [(4, None), (1, "stock"), (0, "stock")])
+def test_stock_pictures_instead_of_painted_scenes_are_reported(tmp_path, monkeypatch, worked,
+                                                                pictures):
+    """The real picture finder; 1 of 4 scenes painted is thrown away for stock."""
+
+    from soven.content import daily_run, visuals
+    monkeypatch.delenv("SOVEN_VISUAL_STYLE", raising=False)
+
+    def paint_all(scenes, folder, portrait=True):
+        folder.mkdir(parents=True)
+        paths = [folder / f"scene{n:02d}.png" for n in range(worked)]
+        return [p for p in paths if p.write_text("x")]
+
+    finder = visuals.VisualFinder()
+    finder._painter = SimpleNamespace(paint_all=paint_all)
+    finder.icons = lambda *a, **k: [visuals.Visual(tmp_path / "i.png", "image", "")]
+    finder.open_images = finder.stock = lambda *a, **k: []
+    monkeypatch.setattr(daily_run, "produce", lambda package, voice, finder, workroot: finder.gather(
+        package["script"], workroot / "visuals", portrait=True, long_form=False) and tmp_path / "v")
     plan = SimpleNamespace(extra={}, journal=core.Journal("lost-sheep", tmp_path / "j",
                                                           echo=lambda _: None))
     maker = ls.SermonMaker("lost-sheep", None, workroot=tmp_path)
-    package = {"id": "p", "status": "approved", "format": "short", "script": {"title": "t"}}
+    package = {"id": "p", "status": "approved", "format": "short",
+               "script": {"title": "t", "scenes": ["a", "b", "c", "d"], "icon_subject": "x"}}
     maker.write = lambda item, plan: package
-    maker.voice, maker.pipeline = SimpleNamespace(), SimpleNamespace(save=lambda p: None)
-    (tmp_path / "p" / "visuals").mkdir(parents=True)
-    if painted:
-        (tmp_path / "p" / "visuals" / "scene00.png").write_text("x")
-    monkeypatch.setattr(daily_run, "produce", lambda *a: tmp_path / "v.mp4")
+    maker.voice, maker.finder = SimpleNamespace(), finder
+    maker.pipeline = SimpleNamespace(save=lambda p: None)
     maker.produce(core.Item("i", {}, {}, {"angle": "saint"}), plan)
-    assert package.get("pictures") == (None if painted else "stock")
-    assert ("stock pictures" in str(plan.journal.__dict__)) != painted
+    assert package.get("pictures") == pictures
+    assert ("stock pictures" in str(vars(plan.journal))) == bool(pictures)
 
 
 # ---------- saved after every video ----------
@@ -478,34 +559,82 @@ def push_from_other(clones, name, text):
     git(clones / "other", "push", "-q", "origin", "main")
 
 
-def test_each_save_reaches_the_repo_even_after_someone_else_pushed(clones):
+HISTORY = "stats/videos.jsonl"
+
+
+def on_hub(clones, name=HISTORY):
+    return git(clones / "hub", "show", f"main:{name}")
+
+
+def test_each_save_reaches_the_repo_and_touches_nothing_else(clones):
     run = clones / "run"
     push_from_other(clones, "new.txt", "x")
-    (run / "stats/videos.jsonl").write_text("one\n")
-    (run / "code.py").write_text("not ours to save")
-    assert ls.save_to_repo("main", run) == ""
-    assert git(clones / "hub", "show", "main:stats/videos.jsonl") == "one\n"
-    assert git(clones / "hub", "show", "main:code.py") == "old"
-    assert (run / "code.py").read_text() == "not ours to save"
+    (run / HISTORY).write_text("one\n")
+    (run / "code.py").write_text("staged, not ours")
+    git(run, "add", "code.py")
+    assert ls.save_to_repo("main", run, wait=0) == ""
+    assert on_hub(clones) == "one\n" and on_hub(clones, "code.py") == "old"
+    assert git(clones / "hub", "show", "--name-only", "--format=", "main").split() == [HISTORY]
+    assert git(run, "status", "--porcelain").split() == ["M", "code.py", "M", HISTORY]
+    before = git(clones / "hub", "rev-parse", "main")
+    assert ls.save_to_repo("main", run, wait=0) == ""                  # already there
+    assert git(clones / "hub", "rev-parse", "main") == before
+    assert len(git(run, "worktree", "list").splitlines()) == 1
 
 
-def test_a_failed_save_leaves_the_history_whole_and_is_sent_later(clones):
+def test_a_clash_keeps_both_sides(clones):
     run = clones / "run"
-    (run / "stats/videos.jsonl").write_text("one\n")
+    push_from_other(clones, HISTORY, "theirs\n")
+    (run / HISTORY).write_text("ours\n")
+    assert ls.save_to_repo("main", run, wait=0) == ""
+    assert on_hub(clones) == "theirs\nours\n" and (run / HISTORY).read_text() == "ours\n"
+
+
+def test_a_failed_save_says_so_without_gits_words_and_is_sent_later(clones):
+    run = clones / "run"
+    (run / HISTORY).write_text("one\n")
     (clones / "hub").rename(clones / "away")
-    assert ls.save_to_repo("main", run)
+    assert ls.save_to_repo("main", run, wait=0) == "git fetch failed (code 128)"
     (clones / "away").rename(clones / "hub")
-    assert ls.save_to_repo("main", run) == ""          # nothing new, the waiting one still goes
-    assert git(clones / "hub", "show", "main:stats/videos.jsonl") == "one\n"
+    assert ls.save_to_repo("main", run, wait=0) == "" and on_hub(clones) == "one\n"
 
 
-def test_a_clash_never_leaves_the_history_half_merged(clones):
+@pytest.mark.parametrize("step", ["fetch", "worktree", "add", "commit", "push"])
+def test_no_failed_step_is_called_saved(clones, monkeypatch, step):
+    real = ls.subprocess.run
+
+    def run(command, **k):
+        if command[5] == step:
+            return SimpleNamespace(returncode=1, stdout="", stderr="SECRET")
+        return real(command, **k)
+
+    (clones / "run" / HISTORY).write_text("one\n")
+    monkeypatch.setattr(ls.subprocess, "run", run)
+    assert ls.save_to_repo("main", clones / "run", wait=0) == f"git {step} failed (code 1)"
+
+
+def test_the_last_step_of_the_day_still_merges_after_the_saves(clones):
+    """The workflow's own commands, after two saves and with a third waiting."""
+
     run = clones / "run"
-    push_from_other(clones, "stats/videos.jsonl", "theirs\n")
-    (run / "stats/videos.jsonl").write_text("ours\n")
-    assert ls.save_to_repo("main", run)
-    assert (run / "stats/videos.jsonl").read_text() == "ours\n"
-    assert not (run / ".git/rebase-merge").exists()
+    for lines in ("one\n", "one\ntwo\n"):
+        (run / HISTORY).write_text(lines)
+        assert ls.save_to_repo("main", run, wait=0) == ""
+    (run / "stats/report.md").write_text("report")
+    git(run, "add", "stats")
+    git(run, "commit", "-qm", "end of day")
+    git(run, "pull", "-q", "--rebase", "--autostash", "origin", "main")
+    git(run, "push", "-q", "origin", "HEAD:main")
+    assert on_hub(clones) == "one\ntwo\n" and on_hub(clones, "stats/report.md") == "report"
+
+
+def test_posting_waits_for_a_save_that_failed(tmp_path, monkeypatch):
+    history, answers = tmp_path / "h.jsonl", ["no network", "", "", "no network", "no network"]
+    monkeypatch.setattr(ls, "save_to_repo", lambda branch: answers.pop(0) if answers else "gone")
+    monkeypatch.setenv("SOVEN_SAVE_BRANCH", "main")
+    uploader, _, _ = batch(tmp_path, monkeypatch, history)
+    # 1: failed, saved before 2. 2: saved. 3: failed, and still failing before 4.
+    assert len(uploader.ids) == 3
 
 
 def test_every_posted_video_is_saved_at_once_and_only_in_the_daily_run(tmp_path, monkeypatch):
@@ -531,3 +660,32 @@ def test_a_long_video_is_saved_at_once_and_a_failed_save_is_reported(tmp_path, m
     analyst(tmp_path).record(core.Item("L", {}, {}, {"package": package}), plan)
     assert len(performance.load_history(ls.LONG_HISTORY)) == 1
     assert "no network" in str(vars(plan.journal)) and "unsaved" not in plan.extra
+
+
+def test_finishing_a_short_day_never_repeats_its_calendar_subjects(tmp_path):
+    day = DAY + timedelta(days=1)
+    a = analyst(tmp_path, day, [{"id": f"v{n}", "date": day.isoformat(), "angle": angle, **TAGS}
+                                for n, angle in enumerate(("practice", "saint", "scripture"))])
+
+    def down(url):
+        raise OSError("down")
+
+    plan = a.plan(a.empty(), "post", None, False)
+    plan.learned, plan.journal = a.empty(), core.Journal("lost-sheep", tmp_path / "ops",
+                                                          echo=lambda _: None)
+    items = rs.SubjectResearcher("lost-sheep", calendar=Calendar(), get_json=down,
+                                 ledger=tmp_path / "t.jsonl", backlog=tmp_path / "b.jsonl"
+                                 ).discover(plan.batch + 2, plan.learned, plan)
+    assert plan.batch == 2 and items == []
+
+
+def test_a_post_that_leaves_no_line_stops_the_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(performance, "record", lambda packages, path: 0)
+    uploader, _, _ = batch(tmp_path, monkeypatch, tmp_path / "h.jsonl")
+    assert len(uploader.ids) == 1
+
+
+def test_backup_voice_videos_are_not_waited_for():
+    posted = [{**v, "youtube_id": "x", "voice": "backup"} for v in videos(1)]
+    assert ex.unmeasured(posted, [], "youtube", 2, DAY) == (0, 0)
+    assert ex.unmeasured([{**posted[0], "voice": "eren"}], [], "youtube", 2, DAY) == (1, 0)

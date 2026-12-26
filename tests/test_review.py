@@ -130,7 +130,7 @@ def test_lost_sheep_discovery_leans_on_subjects_getting_views(isolated_ops, monk
     from soven.studio import lost_sheep_research, research
     monkeypatch.setattr(lost_sheep_research, "APPROVED", "now")
     (isolated_ops / "lost-sheep-competitors-history.jsonl").write_text(json.dumps(
-        {"at": "now", "analysis": "ok", "subjects": ["Ascetics living in caves (stylites)"], "patterns": ["Name a famous saint"]}))
+        {"id": "now", "analysis": "ok", "subjects": ["Ascetics living in caves (stylites)"], "patterns": ["Name a famous saint"]}))
     prompt = research.discovery_prompt([], ["saints"], 5)
     assert "GETTING MANY VIEWS" in prompt and "stylites" in prompt and "Name a famous saint" in prompt
     assert "GETTING MANY VIEWS" not in research.discovery_prompt([], ["saints"], 5, trending="")

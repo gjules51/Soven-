@@ -498,7 +498,8 @@ class SubjectResearcher(ResearchAgent):
             if item:
                 items.append(item)
         # Last resort (sources down, nothing new left): the other calendar formats.
-        taken = {i.data["angle"] for i in items}
+        taken = ({i.data["angle"] for i in items}
+                 | (getattr(plan, "extra", None) or {}).get("posted_kinds", set()))
         for pillar in [p for p in PILLARS if PILLARS[p].get("calendar")]:
             if len(items) >= count or calendar_day is None:
                 break

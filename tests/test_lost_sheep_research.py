@@ -33,6 +33,10 @@ class Router:
         return self.answer(prompt) if callable(self.answer) else self.answer
 
 
+def answer(**keys):
+    return json.dumps({**{k: [] for k in rules.KEYS}, **keys})
+
+
 GOOD = Router(json.dumps({"patterns": ["Name the moment, not the saint"], "example_hooks": ["x"],
                           "subjects": ["St Mary of Egypt"], "notes": []}))
 
@@ -46,13 +50,15 @@ GOOD = Router(json.dumps({"patterns": ["Name the moment, not the saint"], "examp
     ("Christian denominations talking about Star Wars #orthodox", "x"),
     ("Spawning in the orthodox Christian faith", "x"),
     ("DID JESUS APPEAR BEFORE HIS BIRTH?", "End Times Revelation"),
-    ("Football highlights", "Christian Smith"), ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
+    ("Football highlights", "Christian Smith"), ("Christian Bale interview", "x"),
+    ("Orthodox stance boxing drills", "x"), ("Christian Dior show", "x"), ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
 def test_other_subjects_are_left_out(title, channel):
     assert not rules.on_topic(video(title, channel=channel))
 
 
 @pytest.mark.parametrize("title, channel", [
-    ("Lord Protected this Church | Mosul", "Syrian Orthodoxy"), ("Mount Athos", "x"),
+    ("Lord Protected this Church | Mosul", "Syrian Orthodoxy"), ("Mount Athos", "x"), ("Christian prayer for tonight", "x"),
+    ("An Orthodox monk on anger", "x"), ("How to forgive #orthodoxchristian", "x"),
     ("Baptized for the Kingdom of Heaven", "Your humble brother in Christ, Father Christopher"),
     ("Why did Jesus write in the sand?", "x"), ("St Mary of Egypt, an Orthodox Christian saint", "x")])
 def test_christian_shorts_are_kept(title, channel):
@@ -72,14 +78,16 @@ def test_a_real_answer_is_reported_but_not_used(isolated_ops, monkeypatch):
     assert competitors.writer_note("lost-sheep") == ""
     assert competitors.length_bucket_of("lost-sheep") == ""
     assert research.trending_hint() == ""
-    monkeypatch.setattr(rules, "APPROVED", found["at"])
+    monkeypatch.setattr(rules, "APPROVED", found["id"])
     assert "Name the moment" in competitors.writer_note("lost-sheep")
     assert "Mary of Egypt" in research.trending_hint()
 
 
 @pytest.mark.parametrize("answer", [
     MockProvider().generate_response, "No available provider could handle this request.",
-    "sorry", "{}", '{"patterns": 5}', '{"patterns": "abc"}', '{"subjects": [null, 42, {"name": "x"}]}',
+    "sorry", "{}", answer(), answer(patterns=5), answer(patterns="abc"), answer(notes=["x" * 500]),
+    answer(subjects=[None, 42, {"name": "x"}]), answer(patterns={"a": "b"}),
+    f'[{answer(patterns=["in a list"])}]', '{"patterns": ["keys missing"]}', '{"patterns": 5}', '{"patterns": "abc"}', '{"subjects": [null, 42, {"name": "x"}]}',
     '{"patterns": {"unexpected": "value"}}', '["patterns"]', '{"patterns": ["' + "x" * 500 + '"]}'])
 def test_no_real_answer_is_never_saved_as_findings(isolated_ops, monkeypatch, answer):
     monkeypatch.setattr(rules, "APPROVED", "2026-12-26 05:00")
@@ -128,20 +136,22 @@ def test_only_the_findings_the_owner_approved_are_used(isolated_ops, monkeypatch
     search = Search(video("Why did Jesus weep?"))
     night = lambda d: datetime(2026, 12, d, 5, tzinfo=timezone.utc)  # noqa: E731
     first = competitors.research("lost-sheep", search, [], GOOD, isolated_ops, night(26))
-    monkeypatch.setattr(rules, "APPROVED", first["at"])
-    later = Router(json.dumps({"patterns": ["Unread idea"]}))
-    competitors.research("lost-sheep", search, [], later, isolated_ops, night(27))
+    monkeypatch.setattr(rules, "APPROVED", first["id"])
+    later = Router(answer(patterns=["Unread idea"]))
+    second = competitors.research("lost-sheep", search, [], later, isolated_ops, night(26))
+    assert second["at"] == first["at"] and second["id"] != first["id"]      # the same minute
+    assert second["id"] in "\n".join(competitors.report_lines("lost-sheep"))
     competitors.research("lost-sheep", search, [], Router("sorry"), isolated_ops, night(28))
     note = competitors.writer_note("lost-sheep")
     assert "Name the moment" in note and "Unread idea" not in note
-    monkeypatch.setattr(rules, "APPROVED", "2026-12-27 05:00")
+    monkeypatch.setattr(rules, "APPROVED", second["id"])
     assert "Unread idea" in competitors.writer_note("lost-sheep")
     assert "No analysis" in "\n".join(competitors.report_lines("lost-sheep"))
 
 
 def test_answers_are_cut_to_what_was_asked_for():
-    found = rules.checked({"patterns": [str(n) for n in range(9)], "notes": ["a"] * 9,
-                           "example_hooks": ["short one", "far too long " * 9]})
+    found = rules.checked({"subjects": [], "patterns": [str(n) for n in range(9)], "notes": ["a"] * 9,
+                           "example_hooks": ["short one", "one " * 13]})
     assert len(found["patterns"]) == 5 and len(found["notes"]) == 3
     assert found["example_hooks"] == ["short one"]
 

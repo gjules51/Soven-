@@ -136,6 +136,7 @@ jobs:
           git diff --cached --quiet || git commit -m "Stats history: videos posted $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 5
           done
           echo "Could not save stats history"; exit 1

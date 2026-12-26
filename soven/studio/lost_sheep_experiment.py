@@ -24,7 +24,7 @@ from datetime import date as date_type, timedelta
 from pathlib import Path
 from statistics import median
 
-from soven.learning import analyze, store
+from soven.learning import analyze, collect, store
 from soven.learning.store import PENDING, READY
 
 ENABLED = True
@@ -119,7 +119,20 @@ def _middle(evs: list) -> str:
     return f"{median(map(_views, evs)):,.0f} ({len(evs)})" if evs else "- (0)"
 
 
-def results(evaluations: list) -> list[dict]:
+def unmeasured(videos: list, measured: list, platform: str, age: int, today) -> tuple[int, int]:
+    """(still to come, never came): the experiment's posts on this platform
+    that have no measurement record at this age at all. A record only appears
+    with a video's first numbers, so the newest posts have none."""
+
+    seen = {e["video"] for e in measured}
+    missing = [v for v in tagged(videos) if v["id"] not in seen and v.get("voice") != "backup"
+               and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))]
+    wait = timedelta(days=age + collect.ANALYTICS_LAG_DAYS + collect.ANALYTICS_GIVE_UP_DAYS)
+    coming = sum(today <= date_type.fromisoformat(v["date"]) + wait for v in missing)
+    return coming, len(missing) - coming
+
+
+def results(evaluations: list, videos=(), today=None) -> list[dict]:
     """Experiment against the videos before it, per platform, source and age.
     Backup-voice videos are left out: another narrator is another change."""
 
@@ -138,9 +151,10 @@ def results(evaluations: list) -> list[dict]:
         old = [e for e in ready if not e["traits"].get(trait) and e["published_at"] < start]
         result = compare([analyze._log(_views(e)) for e in new],
                          [analyze._log(_views(e)) for e in old])
+        coming, never = unmeasured(videos, planned, key[0], key[3], today)
         out.append({"platform": key[0], "source": key[1], "age": key[3], "new": new, "old": old,
-                    "result": result, "planned": len(planned),
-                    "pending": sum(e["state"] == PENDING for e in planned)})
+                    "result": result, "planned": len(planned) + coming + never,
+                    "pending": coming + sum(e["state"] == PENDING for e in planned)})
     return out
 
 
@@ -192,7 +206,7 @@ def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
              "others are cross-checks, because with this many rows one can look good by "
              "luck.", "",
              "| Platform | Age | Before | Experiment | Verdict |", "|---|---|---|---|---|"]
-    rows = results(evaluations)
+    rows = results(evaluations, videos, now.date())
     for r in rows:
         lines.append(f"| {r['platform']} ({r['source'].replace('_', ' ')}) | {r['age']} days | "
                      f"{_middle(r['old'])} | {_middle(r['new'])} | "

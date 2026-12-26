@@ -7,18 +7,19 @@ Lost Sheep Vision only: rules for its competitor research.
     what's saved   only a real answer from the AI. If none answers, SOVEN's
                    practice AI repeats the question back; that is not research.
     what's used    nothing, until the owner approves one night's findings by
-                   date (APPROVED). Until then they are only reported; they
+                   their id (APPROVED). Until then they are only reported; they
                    don't reach the scripts, the subjects or the video length.
 
 The channel's teaching and style are not up for optimisation: findings are
 about presentation (openings, titles, length), and the prompt says so.
 """
 
+import hashlib
 import json
 import re
 from collections import Counter
 
-# The "at" of the findings the owner read and approved, e.g. "2026-12-26 05:25".
+# The "id" of the findings the owner read and approved, as the report gives it.
 # Only the owner sets it. Later findings need their own approval.
 APPROVED = ""
 
@@ -42,16 +43,28 @@ _OTHER = re.compile(
     r"spawn(ing|ed)?|end times?|rapture|prophecy update)\b", re.I)
 
 
+# Alone these prove nothing: Christian is a name, and orthodox a boxing stance.
+_WEAK = re.compile(r"\b(christian|orthodox)\b", re.I)
+_FAITH = re.compile(r"\b(orthodox christian\w*|(christian|orthodox) (church\w*|faith|saints?|monks?|"
+                    r"monaster\w*|prayers?|priests?|bishops?|nuns?|icons?|liturg\w*|life|living|"
+                    r"wom[ae]n|m[ae]n|teaching\w*|chant\w*|tradition\w*)|saints?|st|church|god|"
+                    r"prayers?|pray\w*|faith|lord|baptis\w*|monks?|priests?)\b", re.I)
+
+
 def on_topic(video: dict) -> bool:
-    """Christian by its title or tags, or by a channel name that can't be
-    just a person's name ("Christian Smith"). One word of another subject
-    anywhere rules it out: losing a good example costs less than a bad one."""
+    """Christian by its title, tags or channel name. "Christian" or
+    "orthodox" alone needs a second word of faith beside it. One word of
+    another subject anywhere rules it out: losing a good example costs less
+    than learning from a bad one."""
 
     about = " ".join([video.get("title", ""), *video.get("hashtags", []), *video.get("tags", [])])
-    channel = video.get("channel", "")
-    named = re.sub(r"\bchristian\b", " ", channel, flags=re.I)
-    found = any(rule.search(text) for rule in (_CHRISTIAN, _ORTHODOX) for text in (about, named))
-    return found and not _OTHER.search(f"{about} {channel}")
+    text = f"{about} | {video.get('channel', '')}"
+    if _OTHER.search(text):
+        return False
+    strong = _WEAK.sub(" ", text)
+    if _CHRISTIAN.search(strong) or _ORTHODOX.search(strong):
+        return True
+    return bool(_WEAK.search(about) and _FAITH.search(about))
 
 
 def similar(videos: list[dict], own_ids=()) -> list[dict]:
@@ -93,18 +106,19 @@ example_hooks: up to 6 true, reverent openings for our kind of video, at most 12
 subjects: up to 10 saints, Bible stories or themes that really appear in the titles above
 notes: up to 3 other things worth testing"""
 KEYS = {"patterns": 5, "example_hooks": 6, "subjects": 10, "notes": 3}   # the most of each
-MAX_CHARS, HOOK_WORDS = 400, 16
+MAX_CHARS, HOOK_WORDS = 400, 12
 
 
 def checked(found) -> dict | None:
     """The answer when it has the shape that was asked for, else None: a
-    wrong shape is refused, never bent into findings."""
+    wrong shape is refused, never bent into findings. Extra entries and
+    openings that are too long are dropped."""
 
     if not isinstance(found, dict):
         return None
     out = {}
     for key, most in KEYS.items():
-        values = found.get(key, [])
+        values = found.get(key)
         if not isinstance(values, list) or not all(isinstance(v, str) for v in values):
             return None
         values = [" ".join(v.split()) for v in values if v.strip()]
@@ -136,14 +150,22 @@ def ask(videos: list[dict], ours: list[dict], router, days: int) -> dict:
         reason = getattr(router, "last_error", "") or "no details"
         return {"analysis": f"no AI answered ({reason})"[:200]}
     try:
-        out = checked(json.loads(text[text.index("{"):text.rindex("}") + 1]))
-    except ValueError:
+        # The first JSON value in the answer, so a list around it is seen too.
+        out = checked(json.JSONDecoder().raw_decode(text, re.search(r"[\[{]", text).start())[0])
+    except (ValueError, AttributeError):
         out = None
     if out is None:
         return {"analysis": "the AI's answer couldn't be read"}
     if not any(out.values()):
         return {"analysis": "the AI's answer was empty"}
     return {"analysis": "ok", **out}
+
+
+def new_id(found: dict) -> str:
+    """Names exactly these findings: the time, and a mark of the content."""
+
+    mark = hashlib.sha256(json.dumps(found, sort_keys=True).encode()).hexdigest()[:8]
+    return f"{found['at']} {mark}"
 
 
 def _history(path):
@@ -170,7 +192,7 @@ def usable(path) -> dict:
             found = json.loads(line)
         except ValueError:
             continue
-        if found.get("at") == APPROVED and found.get("analysis") == "ok":
+        if found.get("id") == APPROVED and found.get("analysis") == "ok":
             return found
     return {}
 

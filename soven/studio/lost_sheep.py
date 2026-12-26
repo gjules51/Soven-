@@ -31,6 +31,8 @@ import json
 import os
 import re
 import subprocess
+import tempfile
+import time
 from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -82,43 +84,87 @@ def shorts_playlists() -> bool:
     return (os.getenv("YOUTUBE_SHORTS_PLAYLISTS") or "").strip().lower() in ("1", "true", "yes")
 
 
-def save_to_repo(branch: str, folder=".") -> str:
-    """Commit and push stats/ now. "" when saved, else what went wrong.
+SAVED = ("stats/videos.jsonl", "stats/lost-sheep/long-videos.jsonl",
+         "stats/lost-sheep/topics.jsonl")    # what a later run needs to not repeat a post
+
+
+def save_to_repo(branch: str, folder=".", wait=5) -> str:
+    """Put the posting history in the repo now. "" when it is there, else
+    which step failed (never git's own words: the journal is public).
 
     The daily run happens on a computer that is erased afterwards, so a video
-    only counts as posted for the next run once its line is in the repo."""
+    only counts as posted for the next run once its line is in the repo. The
+    missing lines are added to a separate copy of the newest version, so
+    nothing here can clash with, or pick up, any other change."""
 
-    def git(*args):
-        return subprocess.run(["git", *args], cwd=folder, capture_output=True, text=True,
-                              timeout=60, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+    folder = Path(folder).resolve()
 
-    problem = "unknown"
-    try:
-        git("add", "stats")
-        if git("diff", "--cached", "--quiet").returncode:
-            done = git("-c", "user.name=github-actions[bot]", "-c",
-                       "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-                       "commit", "-m", "Stats history: video posted")
-            if done.returncode:
-                return f"commit failed: {done.stderr.strip()[-200:]}"
-        for _ in range(3):
-            done = git("-c", "user.name=github-actions[bot]", "-c",
-                       "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-                       "pull", "--rebase", "--autostash", "origin", branch)
-            if done.returncode:
-                git("rebase", "--abort")  # never leave the files half merged
-            else:
-                done = git("push", "origin", f"HEAD:{branch}")
-                if not done.returncode:
-                    return ""
-            problem = done.stderr.strip()[-200:]
-    except (OSError, subprocess.SubprocessError) as error:
-        try:
-            git("rebase", "--abort")
-        except (OSError, subprocess.SubprocessError):
-            pass
-        problem = str(error)[:200]
-    return problem or "unknown"
+    def git(*args, where=folder):
+        done = subprocess.run(
+            ["git", "-c", "user.name=github-actions[bot]", "-c",
+             "user.email=41898282+github-actions[bot]@users.noreply.github.com", *args],
+            cwd=where, capture_output=True, text=True, timeout=60,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        if done.returncode:
+            raise RuntimeError(f"git {args[0]} failed (code {done.returncode})")
+
+    def attempt(copy):
+        git("fetch", "origin", branch)
+        git("worktree", "add", "--detach", str(copy), "FETCH_HEAD")
+        changed = []
+        for name in SAVED:
+            if not (folder / name).exists():
+                continue
+            there = (copy / name).read_text(encoding="utf-8") if (copy / name).exists() else ""
+            known = set(there.splitlines())
+            new = [line for line in (folder / name).read_text(encoding="utf-8").splitlines()
+                   if line.strip() and line not in known]
+            if new:
+                (copy / name).parent.mkdir(parents=True, exist_ok=True)
+                (copy / name).write_text(there + ("\n" if there and not there.endswith("\n") else "")
+                                         + "\n".join(new) + "\n", encoding="utf-8")
+                changed.append(name)
+        if changed:
+            git("add", "--", *changed, where=copy)
+            git("commit", "-m", "Stats history: video posted", where=copy)
+            git("push", "origin", f"HEAD:refs/heads/{branch}", where=copy)
+
+    problem = ""
+    for n in range(3):
+        if n:
+            time.sleep(wait * n)
+        with tempfile.TemporaryDirectory() as temp:
+            copy = Path(temp) / "copy"
+            try:
+                attempt(copy)
+                problem = ""
+            except subprocess.TimeoutExpired as error:
+                problem = f"git took too long ({error.timeout:.0f}s)"
+            except RuntimeError as error:
+                problem = str(error)
+            except (OSError, ValueError) as error:
+                problem = f"the copy couldn't be written ({type(error).__name__})"
+            try:
+                git("worktree", "remove", "--force", str(copy))
+            except (OSError, RuntimeError, subprocess.SubprocessError):
+                pass  # the folder goes anyway
+        if not problem:
+            return ""
+    return problem
+
+
+def must_stop(plan) -> str:
+    """Why nothing more may be posted in this run, or "". A save that failed
+    is tried once more first: the trouble may have passed."""
+
+    if plan.extra.get("unsaved"):
+        return f"{plan.extra['unsaved']} was posted but couldn't be saved to the history"
+    if plan.extra.get("unpushed"):
+        problem = save_to_repo(os.environ["SOVEN_SAVE_BRANCH"])
+        if problem:
+            return f"{plan.extra['unpushed']} was posted but isn't in the repo yet: {problem}"
+        plan.extra.pop("unpushed")
+    return ""
 
 
 def credit_forecast(status: dict | None, videos: list[dict], day: date_type,
@@ -257,8 +303,7 @@ class SermonMaker(ProductionAgent):
         return package
 
     def _note_writer(self, package, plan, calls):
-        """Which AI wrote it. From Dec 18 to 24 no Claude call was
-        recorded and nothing said so; the run must say who wrote the script."""
+        """Which AI wrote it, from the calls made for this script only."""
 
         history = getattr(self.router, "routing_history", None) or []
         writer = next((h.get("provider", "") for h in reversed(history[calls:])
@@ -268,14 +313,19 @@ class SermonMaker(ProductionAgent):
         package["writer"] = writer
         if writer != "anthropic" and not self.warned:
             self.warned = True
-            reason = next((h.get("error", "") for h in reversed(history)
-                           if h.get("provider") == "anthropic" and h.get("error")), "no details")
+            def why(entries):
+                return next((h["error"] for h in reversed(entries)
+                             if h.get("provider") == "anthropic" and h.get("error")), "")
+            earlier = why(history[:calls])
+            reason = why(history[calls:]) or (
+                f"no details, but an earlier call failed: {earlier}" if earlier else "no details")
             plan.journal.attention(f"Claude didn't write today's script ({writer} did): "
                                    f"{reason[:160]}")
 
     def produce(self, item, plan):
-        if plan.extra.get("unsaved"):  # nothing more will be posted: don't pay for it
-            raise RuntimeError(f"stopped: {plan.extra['unsaved']} couldn't be saved")
+        stop = must_stop(plan)
+        if stop:  # nothing more will be posted: don't pay for it
+            raise RuntimeError(f"stopped: {stop}")
         if getattr(self.voice, "out_of_credits", False):
             # Don't pay for a script that can't be narrated.
             from soven.content.voice import OUT_OF_CREDITS
@@ -292,9 +342,9 @@ class SermonMaker(ProductionAgent):
             self.finder = VisualFinder()
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
-        video = daily_run.produce(package, self.voice, self.finder, workroot)
-        if package.get("format") == "short" and not any(
-                (Path(workroot) / package["id"] / "visuals").glob("scene*.png")):
+        pictures = SeenPictures(self.finder)
+        video = daily_run.produce(package, self.voice, pictures, workroot)
+        if package.get("format") == "short" and not pictures.painted:
             package["pictures"] = "stock"
             plan.journal.attention(f"{package['id']}: no painted scenes could be made (is the "
                                    "OpenAI account out of credit?), so it uses stock pictures.")
@@ -389,9 +439,9 @@ class LostSheepPublisher(PublishingAgent):
         return any((self.uploader, self.buffer, self.tiktok))
 
     def publish(self, item, slot, plan):
-        if plan.extra.get("unsaved"):
-            raise RuntimeError(f"stopped: {plan.extra['unsaved']} was posted but couldn't be "
-                               "saved to the history, so posting more could repeat it")
+        stop = must_stop(plan)
+        if stop:
+            raise RuntimeError(f"stopped: {stop}, so posting more could repeat it")
         from soven.content import daily_run
 
         package = item.data["package"]
@@ -440,13 +490,30 @@ class LostSheepPublisher(PublishingAgent):
             plan.extra["youtube_used"] = plan.extra.get("youtube_used", 0) + 1
         try:
             Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
-        except OSError as error:  # it is live: a full disk must not make it look unposted
+        except OSError as error:
+            if self.channel != CHANNEL:
+                raise
+            # It is live: a full disk must not make it look unposted.
             plan.journal.attention(f"{package['id']} was posted, but its file couldn't be "
                                    f"saved: {error}")
         return results
 
 
+class SeenPictures:
+    """The picture finder, remembering whether the chosen ones were painted."""
+
+    def __init__(self, finder):
+        self.finder, self.painted = finder, False
+
+    def gather(self, *args, **kwargs):
+        found = self.finder.gather(*args, **kwargs)
+        self.painted = any(getattr(v, "scene", False) for v in found)
+        return found
+
+
 class LostSheepAnalyst(AnalyticsAgent):
+    unsaved = ""     # a posted video whose line couldn't be written
+
     summary = "Learns which formats and openings hold people, sets the daily volume, reports."
 
     def __init__(self, channel, buffer, limits, researcher, day=None,
@@ -520,20 +587,22 @@ class LostSheepAnalyst(AnalyticsAgent):
         # Only scheduled videos are part of the experiment, not --count or --now runs.
         mix = [] if count or now else experiment.slots(videos, day, batch)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
-                    allowance, extra={"youtube_used": 0, "experiment": mix})
+                    allowance, extra={"youtube_used": 0, "experiment": mix,
+                                      "posted_kinds": {v.get("angle") for v in today}})
 
     def record(self, item, plan):
         """The history is what stops a second run from posting the day again,
-        so when a line can't be saved nothing more is posted this run."""
+        so when a line can't be saved nothing more is posted this run, and
+        the run ends red."""
 
         package = item.data["package"]
         try:
             if package.get("format") == "long":
                 record_long(LONG_HISTORY, package)
-            else:
-                performance.record([package], self.history)
+            elif performance.record([package], self.history) != 1:
+                raise RuntimeError("nothing was written")
         except Exception:
-            plan.extra["unsaved"] = package["id"]
+            plan.extra["unsaved"] = self.unsaved = package["id"]
             raise
         try:
             if package.get("format") != "long":
@@ -541,7 +610,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         finally:
             branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
             problem = save_to_repo(branch) if branch else ""
-            if problem:  # kept on this computer; the next video and the last step try again
+            if problem:  # tried again before the next video, which waits for it
+                plan.extra["unpushed"] = package["id"]
                 plan.journal.attention(f"{package['id']} was posted, but the history couldn't "
                                        f"be saved to the repo yet: {problem}")
 
@@ -671,4 +741,9 @@ def main(args) -> int:
         long_day = False
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
-    return operator.run(mode, args.count, args.now, after=after)
+    code = operator.run(mode, args.count, args.now, after=after)
+    if operator.analytics.unsaved:
+        print(f"{operator.analytics.unsaved} is live but not in the history. Add it by hand "
+              "before running this day again, or it may be posted twice.")
+        return 1
+    return code

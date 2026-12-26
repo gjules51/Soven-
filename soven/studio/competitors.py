@@ -241,6 +241,8 @@ def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
               **numbers(videos), **findings,
               "top": [{k: v[k] for k in ("title", "channel", "views", "seconds", "id")}
                       for v in videos[:10]]}
+    if channel == "lost-sheep":
+        result = {"id": lost_sheep_rules.new_id(result), **result}
     path = competitors_file(channel, folder)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -307,9 +309,9 @@ def report_lines(channel: str, folder=None) -> list[str]:
     if channel == "lost-sheep":
         if found.get("analysis", "ok") != "ok":
             lines.append(f"- No analysis: {found['analysis']}.")
-        elif lost_sheep_rules.APPROVED != found.get("at"):
+        elif lost_sheep_rules.APPROVED != found.get("id"):
             lines.append("- For you to read. None of this is used in the videos until you approve it "
-                         f"(findings of {found.get('at', '?')}).")
+                         f"(findings {found.get('id', '?')}).")
     for p in found.get("patterns", [])[:5]:
         lines.append(f"- {p}")
     who = found.get(WHO[channel][0]) or []
