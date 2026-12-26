@@ -16,6 +16,7 @@ about presentation (openings, titles, length), and the prompt says so.
 
 import json
 import re
+from datetime import datetime, timedelta, timezone
 
 # The owner turns this on after reading the reports. Nothing else may.
 IDEAS_APPROVED = False
@@ -34,7 +35,8 @@ _OTHER = re.compile(
     r"\b(lyrics?|official (video|audio)|song|playlist|trailer|marvel|avengers|anime|gameplay|nfl|"
     r"orthodox jew\w*|judaism|rabbi|islam\w*|muslim\w*|quran|allah|hindu\w*|krishna|baba|guru|"
     r"buddh\w*|osho\w*|stoic\w*|marcus aurelius|seneca|epictetus|nietzsche|mindset|motivation\w*|"
-    r"manifest(ing|ation)|tarot|astrology|zodiac)\b", re.I)
+    r"manifest(ing|ation)|tarot|astrology|zodiac|star ?wars|minecraft|roblox|fortnite|"
+    r"spawn(ing|ed)?|end times?|rapture|prophecy update)\b", re.I)
 
 
 def on_topic(video: dict) -> bool:
@@ -74,8 +76,13 @@ notes: up to 3 other things worth testing"""
 KEYS = ("patterns", "example_hooks", "subjects", "notes")
 
 
-def ask(videos: list[dict], ours: list[dict], router, days: int) -> dict:
+def ask(videos: list[dict], ours: list[dict], router, days: int, now=None) -> dict:
     """{"analysis": "ok", ...} or {"analysis": why there is none}."""
+
+    # Posts under two days old have next to no views yet. Shown to the AI,
+    # they read as failures ("drew 0 views").
+    settled = ((now or datetime.now(timezone.utc)) - timedelta(days=2)).date().isoformat()
+    ours = [o for o in ours if o.get("day", "") <= settled]
 
     if not videos:
         return {"analysis": "no similar Shorts found"}

@@ -267,8 +267,9 @@ def test_only_comparable_videos_are_compared():
 def test_report_before_during_and_after(tmp_path):
     path = tmp_path / "r.md"
     assert "Not started" in ex.report([], [], NOW, path) and path.exists()
-    text = ex.report(videos(3), [evaluation(0, 9, new=True)], NOW, path)
-    assert "day 3 of 14, 15 videos" in text and "**(main)**" in text
+    text = ex.report(videos(3), [evaluation(0, 9, new=True), {
+        **evaluation(0, 9, new=True), "source": "youtube_analytics"}], NOW, path)
+    assert "day 3 of 14, 15 videos" in text and text.count("**(main)**") == 1
     assert "Posting ended: 70 videos on 14 days" in ex.report(videos(14), [], NOW, path)
 
 

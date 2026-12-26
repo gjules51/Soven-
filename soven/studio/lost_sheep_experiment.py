@@ -30,7 +30,9 @@ ENABLED = True
 TAG = "content-14d"
 DAYS = 14                 # posting days
 MAX_DAYS = 21             # stop here even if days were missed
-MAIN = ("youtube", 2)     # the result that decides; fixed before the start
+# The result that decides, fixed before the start: YouTube Analytics' views in
+# exactly the first 2 days (the other source is read at 2.3 to 3.5 days).
+MAIN = ("youtube", "youtube_analytics", 2)
 
 # (subject type, opening). Of every 14: 9 teaching, 3 saints, 2 Church Fathers;
 # 2 question openings (they were about 1 in 4).
@@ -158,7 +160,7 @@ def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
              "Typical views (median), with the number of videos measured in brackets. Each "
              "platform is compared only with itself. A verdict needs "
              f"{analyze.MIN_GROUP}+ videos on each side and must hold without its most "
-             f"extreme video. The result that counts is {MAIN[0]} at {MAIN[1]} days; the "
+             f"extreme video. The result that counts is YouTube Analytics at {MAIN[2]} days; the "
              "others are cross-checks, because with this many rows one can look good by "
              "luck.", "",
              "| Platform | Age | Before | Experiment | Verdict |", "|---|---|---|---|---|"]
@@ -167,7 +169,7 @@ def report(videos: list[dict], evaluations: list, now, path: Path) -> str:
         lines.append(f"| {r['platform']} ({r['source'].replace('_', ' ')}) | {r['age']} days | "
                      f"{_middle(r['old'])} | {_middle(r['new'])} | "
                      f"{verdict(r, not current)}"
-                     f"{' **(main)**' if (r['platform'], r['age']) == MAIN else ''} |")
+                     f"{' **(main)**' if (r['platform'], r['source'], r['age']) == MAIN else ''} |")
     if not rows:
         lines.append("| - | - | no measured videos yet | - | - |")
     lines += ["", "## By theme", "",

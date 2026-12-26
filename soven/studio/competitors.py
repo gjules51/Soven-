@@ -231,7 +231,7 @@ def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
     videos = search.top_shorts(SEARCHES[channel], now=now)
     if channel == "lost-sheep":
         videos = lost_sheep_rules.similar(videos)[:TOP]
-        findings = lost_sheep_rules.ask(videos, ours, router, DAYS)
+        findings = lost_sheep_rules.ask(videos, ours, router, DAYS, now)
     else:
         videos = [v for v in videos if v["views"] >= MIN_VIEWS[channel]][:TOP]
         findings = analyze(channel, videos, ours, router)

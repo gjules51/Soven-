@@ -43,6 +43,9 @@ GOOD = Router(json.dumps({"patterns": ["Name the moment, not the saint"], "examp
     ("WHO BENEFITS FROM YOUR BELIEF? | OSHOISM", "OSHOISM"),
     ("Neem Karoli Baba: The Saint Whose Divine Teachings Inspired Millions", "x"),
     ("Marcus Aurelius on Christian mindset", "x"), ("New Orleans Saints highlights", "NFL"),
+    ("Christian denominations talking about Star Wars #orthodox", "x"),
+    ("Spawning in the orthodox Christian faith", "x"),
+    ("DID JESUS APPEAR BEFORE HIS BIRTH?", "End Times Revelation"),
     ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
 def test_other_subjects_are_left_out(title, channel):
     assert not rules.on_topic(video(title, channel=channel))
@@ -117,3 +120,12 @@ def test_a_failed_ai_never_adds_subjects(tmp_path):
                                            ledger=tmp_path / "t", backlog=tmp_path / "b")
         assert agent.discover_more(date(2026, 12, 27), ["saints"]) == 0
         assert not (tmp_path / "b").exists()
+
+
+def test_posts_too_new_to_judge_are_not_shown_as_failures(isolated_ops):
+    from datetime import datetime, timezone
+    ours = [{"hook": "Settled post", "views": 300, "day": "2026-12-23"},
+            {"hook": "Posted today", "views": 0, "day": "2026-12-25"}]
+    competitors.research("lost-sheep", Search(video("Why did Jesus weep?")), ours, GOOD,
+                         folder=isolated_ops, now=datetime(2026, 12, 26, 5, tzinfo=timezone.utc))
+    assert "Settled post" in GOOD.prompt and "Posted today" not in GOOD.prompt
