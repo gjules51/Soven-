@@ -1,0 +1,44 @@
+name: Codex audit (temporary)
+# OpenAI Codex reads the branch and reports. Read-only, no publishing logins,
+# no write access. The report is encrypted because this repository's logs are public.
+on:
+  push:
+    branches: [claude/lost-sheep-growth]
+    paths: [".github/audit/**"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt && npm install -g --silent @openai/codex@0.180.0
+      - name: Is the existing key accepted?
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          [ -n "$OPENAI_API_KEY" ] && echo "key present" || { echo "key missing"; exit 1; }
+          code=$(curl -s -o m.json -w '%{http_code}' https://api.openai.com/v1/models -H "Authorization: Bearer $OPENAI_API_KEY")
+          echo "models endpoint: HTTP $code"
+          python -c "import json;print(sorted(m['id'] for m in json.load(open('m.json')).get('data',[]) if 'codex' in m['id'] or m['id'].startswith('gpt-5')))"; rm m.json
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Audit
+        env:
+          CODEX_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          codex exec --sandbox read-only --ephemeral -c shell_environment_policy.inherit=core \
+            -o "$RUNNER_TEMP/report.md" - < .github/audit/prompt.md > "$RUNNER_TEMP/trace.txt" 2>&1 || echo "codex exit $?"
+          grep -iE "^(model|provider|sandbox|reasoning effort|tokens used)|error" -A1 "$RUNNER_TEMP/trace.txt" | grep -v "sk-" | cut -c1-200 | head -20
+          tail -n 3 "$RUNNER_TEMP/trace.txt" | cut -c1-200 > "$RUNNER_TEMP/tail.txt"
+      - name: Print the report, encrypted
+        if: always()
+        run: |
+          git status --short | head
+          [ -s "$RUNNER_TEMP/report.md" ] || { echo "no report"; exit 1; }
+          echo BEGIN-REPORT
+          openssl cms -encrypt -aes256 -binary -outform DER -in "$RUNNER_TEMP/report.md" .github/audit/audit.pem | base64 -w 200
+          echo END-REPORT
