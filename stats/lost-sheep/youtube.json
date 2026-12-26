@@ -1,9 +1,171 @@
 {
- "updated": "2026-12-23T10:31:54.901963+00:00",
- "subscribers": 227,
- "watch_hours_365": null,
- "shorts_views_90": null,
+ "updated": "2026-12-26T10:05:55.684212+00:00",
+ "subscribers": 235,
+ "watch_hours_365": 62.0,
+ "shorts_views_90": 19182,
  "videos": [
+  {
+   "id": "2026-12-25-short-5",
+   "date": "2026-12-26",
+   "hour": "23",
+   "angle": "reflection",
+   "subject": "'What Is That to You?' Christ's Answer When Peter Compared Himself to Someone Else",
+   "hook_style": "scripture line",
+   "title": "Peter Compared His Road to Another's. Christ Said: Follow Me",
+   "hook": "Lord, and what shall this man do?",
+   "seconds": 56.9,
+   "characters": 340,
+   "voice": "eren",
+   "youtube_id": "sCKUkk4StdY",
+   "posts": {
+    "instagram": "6b2ec670b153ef714d4bd2aa",
+    "tiktok": "6b2ec6711190b2fe84b81268"
+   },
+   "youtube_tried": "2026-12-26",
+   "youtube_tried_at": "2026-12-26T13:30:00Z",
+   "youtube_at": "2026-12-26T13:30:00Z",
+   "youtube_uploaded": "2026-12-26",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-26-short-1",
+   "date": "2026-12-26",
+   "hour": "12",
+   "angle": "scripture study",
+   "subject": "'Before Abraham Was, I AM': Why the Crowd Picked Up Stones",
+   "hook_style": "scripture line",
+   "title": "He Said 'Before Abraham Was, I AM' and They Picked Up Stones",
+   "hook": "Before Abraham was, I am.",
+   "seconds": 58.7,
+   "characters": 392,
+   "voice": "eren",
+   "youtube_id": "T2L3hTs44yU",
+   "posts": {
+    "instagram": "6b2f8f522b0a87107432b696",
+    "tiktok": "6b2f8f522b0a87107432ba85"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-26-short-2",
+   "date": "2026-12-26",
+   "hour": "15",
+   "angle": "reflection",
+   "subject": "Envy: The First Murder Happened Because Someone Else's Offering Was Accepted",
+   "hook_style": "direct address",
+   "title": "Envy at the Door: Why Cain's Face Fell Before He Killed",
+   "hook": "Someone near you was blessed, and your heart sank.",
+   "seconds": 56.6,
+   "characters": 350,
+   "voice": "eren",
+   "youtube_id": "6WU2LFowu_k",
+   "posts": {
+    "instagram": "6b2f8fd02b0a87107432ef4f",
+    "tiktok": "6b2f8fd11190b2fe84f935ee"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-26-short-3",
+   "date": "2026-12-26",
+   "hour": "18",
+   "angle": "saints",
+   "subject": "The 40 Soldiers on a Frozen Lake, and the Guard Who Stripped Off His Armor to Join Them",
+   "hook_style": "story moment",
+   "title": "A Guard Watched Forty Men Freeze. Then He Joined Them",
+   "hook": "Aglaius stood guard as forty soldiers froze on the ice.",
+   "seconds": 58.4,
+   "characters": 390,
+   "voice": "eren",
+   "youtube_id": "-5NYnAi_KA4",
+   "posts": {
+    "instagram": "6b2f90572b0a871074334678",
+    "tiktok": "6b2f9058b240e18b87e1b65a"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-26-short-4",
+   "date": "2026-12-26",
+   "hour": "21",
+   "angle": "practice",
+   "subject": "Saturday after Nativity; Synaxis of the Most-Holy Theotokos",
+   "hook_style": "surprising fact",
+   "title": "Why the Day After Christmas Belongs to His Mother",
+   "hook": "The day after Christmas, the Church honors someone else.",
+   "seconds": 64.0,
+   "characters": 399,
+   "voice": "eren",
+   "youtube_id": "ixqo16zHnq4",
+   "posts": {
+    "instagram": "6b2f90dd1190b2fe84f9c547",
+    "tiktok": "6b2f90de6a8dfd2bf7298568"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-26-short-5",
+   "date": "2026-12-26",
+   "hour": "23",
+   "angle": "scripture study",
+   "subject": "Onesimus: A Runaway Slave and Thief, Then a Bishop and Martyr",
+   "hook_style": "story moment",
+   "title": "A Runaway Slave Walked Back to the Master He Fled",
+   "hook": "Onesimus was walking back to the master he had run from.",
+   "seconds": 60.6,
+   "characters": 362,
+   "voice": "eren",
+   "youtube_id": "lM-aDsq3hVc",
+   "posts": {
+    "instagram": "6b2f91771190b2fe84fa0576",
+    "tiktok": "6b2f91781190b2fe84fa0585"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-23-short-1",
    "date": "2026-12-23",
@@ -21,11 +183,11 @@
     "instagram": "6b2b9dd117fd51e0afced95a",
     "tiktok": "6b2b9dd2b205fc5c2e360171"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 146,
+   "likes": 27,
+   "comments": 1,
+   "watch_hours": 0.1,
+   "avg_percent": 36.0
   },
   {
    "id": "2026-12-23-short-2",
@@ -44,11 +206,11 @@
     "instagram": "6b2b9ea2f246ed45ed0f2a08",
     "tiktok": "6b2b9ea217fd51e0afcf2dc6"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 89,
+   "likes": 18,
+   "comments": 0,
+   "watch_hours": 0.1,
+   "avg_percent": 76.2
   },
   {
    "id": "2026-12-23-short-3",
@@ -67,11 +229,11 @@
     "instagram": "6b2b9f19b205fc5c2e366c9f",
     "tiktok": "6b2b9f1997ccd0c07ee9416e"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 150,
+   "likes": 23,
+   "comments": 0,
+   "watch_hours": 0.1,
+   "avg_percent": 43.5
   },
   {
    "id": "2026-12-23-short-4",
@@ -90,11 +252,11 @@
     "instagram": "6b2b9feef246ed45ed0f8983",
     "tiktok": "6b2b9feff246ed45ed0f8992"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 117,
+   "likes": 21,
+   "comments": 0,
+   "watch_hours": 0.1,
+   "avg_percent": 49.0
   },
   {
    "id": "2026-12-23-short-5",
@@ -113,11 +275,11 @@
     "instagram": "6b2ba071f246ed45ed0fca64",
     "tiktok": "6b2ba07197ccd0c07eea10d5"
    },
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 203,
+   "likes": 41,
+   "comments": 0,
+   "watch_hours": 0.1,
+   "avg_percent": 46.2
   },
   {
    "id": "2026-12-23-long",
@@ -130,11 +292,11 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": null,
-   "likes": null,
-   "comments": null,
-   "watch_hours": null,
-   "avg_percent": null
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
+   "watch_hours": 0.0,
+   "avg_percent": 5.8
   },
   {
    "id": "2026-12-22-short-1",
@@ -153,11 +315,11 @@
     "instagram": "6b2a4bf8b846f8e2d7881cbb",
     "tiktok": "6b2a4bf83b9bf9dc7086113b"
    },
-   "views": 647,
-   "likes": 97,
+   "views": 692,
+   "likes": 113,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 1.4,
+   "avg_percent": 51.3
   },
   {
    "id": "2026-12-22-short-2",
@@ -176,11 +338,11 @@
     "instagram": "6b2a4c633b9bf9dc7086405a",
     "tiktok": "6b2a4c643b9bf9dc70864077"
    },
-   "views": 277,
-   "likes": 44,
+   "views": 286,
+   "likes": 45,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.6,
+   "avg_percent": 45.1
   },
   {
    "id": "2026-12-22-short-3",
@@ -199,11 +361,11 @@
     "instagram": "6b2a4cc74bb42e32915a1218",
     "tiktok": "6b2a4cc8b846f8e2d7888f23"
    },
-   "views": 398,
-   "likes": 47,
+   "views": 433,
+   "likes": 62,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 1.2,
+   "avg_percent": 91.9
   },
   {
    "id": "2026-12-22-short-4",
@@ -222,11 +384,11 @@
     "instagram": "6b2a4d2a3e9c41d7d177d7af",
     "tiktok": "6b2a4d2acb80b04a388291c4"
    },
-   "views": 227,
-   "likes": 25,
+   "views": 250,
+   "likes": 29,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 53.4
   },
   {
    "id": "2026-12-22-short-5",
@@ -245,11 +407,11 @@
     "instagram": "6b2a4d9ec56f2ecd8fcf2746",
     "tiktok": "6b2a4d9ecb80b04a3882ad2c"
    },
-   "views": 364,
-   "likes": 58,
+   "views": 456,
+   "likes": 73,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.7,
+   "avg_percent": 56.5
   },
   {
    "id": "2026-12-21-short-1",
@@ -268,11 +430,11 @@
     "instagram": "6b28fd722e8f3e01e01576f0",
     "tiktok": "6b28fd72e7cca698b2133efe"
    },
-   "views": 136,
+   "views": 137,
    "likes": 26,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 21.5
   },
   {
    "id": "2026-12-21-short-2",
@@ -291,11 +453,11 @@
     "instagram": "6b28fde985f7f806491d696a",
     "tiktok": "6b28fde9e7cca698b2137482"
    },
-   "views": 91,
+   "views": 92,
    "likes": 18,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 29.4
   },
   {
    "id": "2026-12-21-short-3",
@@ -314,11 +476,11 @@
     "instagram": "6b28fe5785f7f806491d9831",
     "tiktok": "6b28fe58d1bdf9ff23b753cd"
    },
-   "views": 105,
+   "views": 109,
    "likes": 22,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 39.5
   },
   {
    "id": "2026-12-21-short-4",
@@ -337,11 +499,11 @@
     "instagram": "6b28fec6d1bdf9ff23b76e44",
     "tiktok": "6b28fec7dc1c6b86f05ceda7"
    },
-   "views": 524,
-   "likes": 120,
+   "views": 531,
+   "likes": 124,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.6,
+   "avg_percent": 38.1
   },
   {
    "id": "2026-12-21-short-5",
@@ -360,11 +522,11 @@
     "instagram": "6b28ff3e85f7f806491dce8a",
     "tiktok": "6b28ff3fadb0cbcf98e9a1c4"
    },
-   "views": 630,
-   "likes": 48,
+   "views": 666,
+   "likes": 56,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.5,
+   "avg_percent": 25.6
   },
   {
    "id": "2026-12-20-short-1",
@@ -383,11 +545,11 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 119,
+   "views": 125,
    "likes": 18,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 38.3
   },
   {
    "id": "2026-12-20-short-2",
@@ -406,11 +568,11 @@
     "instagram": "6b27a604544619e160fab9fb",
     "tiktok": "6b27a604c7a6e541bd26f219"
    },
-   "views": 141,
-   "likes": 22,
+   "views": 146,
+   "likes": 23,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 36.7
   },
   {
    "id": "2026-12-20-short-3",
@@ -429,11 +591,11 @@
     "instagram": "6b27a670c7a6e541bd270bcb",
     "tiktok": "6b27a671cdca2b4c2a75bfdc"
    },
-   "views": 152,
+   "views": 156,
    "likes": 15,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 44.6
   },
   {
    "id": "2026-12-20-short-4",
@@ -452,11 +614,11 @@
     "instagram": "6b27a6e1cdca2b4c2a75f9db",
     "tiktok": "6b27a6e2ba690c34a136f9c9"
    },
-   "views": 162,
+   "views": 164,
    "likes": 21,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 30.6
   },
   {
    "id": "2026-12-20-short-5",
@@ -478,8 +640,8 @@
    "views": 251,
    "likes": 14,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.7,
+   "avg_percent": 55.3
   },
   {
    "id": "2026-12-20-long",
@@ -495,8 +657,8 @@
    "views": 2,
    "likes": 0,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 50.1
   },
   {
    "id": "2026-12-19-short-1",
@@ -515,11 +677,11 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": 608,
+   "views": 610,
    "likes": 128,
    "comments": 2,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.7,
+   "avg_percent": 43.2
   },
   {
    "id": "2026-12-19-short-2",
@@ -541,8 +703,8 @@
    "views": 137,
    "likes": 39,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 50.7
   },
   {
    "id": "2026-12-19-short-3",
@@ -561,11 +723,11 @@
     "instagram": "6b265564d0c4ec9f2a507cb1",
     "tiktok": "6b26556487352906be1592ff"
    },
-   "views": 126,
+   "views": 128,
    "likes": 34,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 55.6
   },
   {
    "id": "2026-12-19-short-4",
@@ -584,11 +746,11 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 905,
-   "likes": 91,
+   "views": 909,
+   "likes": 93,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 3.0,
+   "avg_percent": 85.1
   },
   {
    "id": "2026-12-19-short-5",
@@ -610,8 +772,8 @@
    "views": 316,
    "likes": 44,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 1.7,
+   "avg_percent": 167.5
   },
   {
    "id": "2026-12-18-short-1",
@@ -633,8 +795,8 @@
    "views": 10,
    "likes": 0,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 84.0
   },
   {
    "id": "2026-12-17-short-1",
@@ -651,11 +813,11 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1023,
+   "views": 1025,
    "likes": 59,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 4.7,
+   "avg_percent": 82.1
   },
   {
    "id": "2026-12-17-short-2",
@@ -672,11 +834,11 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1107,
+   "views": 1108,
    "likes": 58,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 6.0,
+   "avg_percent": 81.9
   },
   {
    "id": "2026-12-17-short-3",
@@ -693,11 +855,11 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 761,
+   "views": 762,
    "likes": 52,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 2.0,
+   "avg_percent": 53.8
   },
   {
    "id": "2026-12-17-short-4",
@@ -714,11 +876,11 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 607,
+   "views": 613,
    "likes": 26,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 2.4,
+   "avg_percent": 54.7
   },
   {
    "id": "2026-12-17-short-5",
@@ -735,11 +897,11 @@
     "instagram": "6b23b5e4950f1e1630947baf",
     "tiktok": "6b23b5e4e686150189d52d85"
    },
-   "views": 5,
+   "views": 8,
    "likes": 0,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 12.0
   },
   {
    "id": "2026-12-10-short-1",
@@ -756,11 +918,11 @@
     "instagram": "6b1a873d30ad9d1a7dd82e7a",
     "tiktok": "6b1a873d10efe9353f1aad9c"
    },
-   "views": 97,
+   "views": 98,
    "likes": 5,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 43.6
   },
   {
    "id": "2026-12-10-short-2",
@@ -780,8 +942,8 @@
    "views": 270,
    "likes": 11,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.5,
+   "avg_percent": 47.7
   },
   {
    "id": "2026-12-10-short-3",
@@ -801,8 +963,8 @@
    "views": 307,
    "likes": 15,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 30.1
   },
   {
    "id": "2026-12-10-short-4",
@@ -822,8 +984,8 @@
    "views": 0,
    "likes": 0,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 0.0
   },
   {
    "id": "2026-12-10-short-5",
@@ -843,8 +1005,8 @@
    "views": 1094,
    "likes": 27,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 4.2,
+   "avg_percent": 89.6
   },
   {
    "id": "2026-12-09-short-1",
@@ -864,8 +1026,8 @@
    "views": 51,
    "likes": 9,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 80.6
   },
   {
    "id": "2026-12-09-short-2",
@@ -885,8 +1047,8 @@
    "views": 9,
    "likes": 1,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 56.9
   },
   {
    "id": "2026-12-09-short-3",
@@ -906,8 +1068,8 @@
    "views": 8,
    "likes": 1,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 45.8
   },
   {
    "id": "2026-12-09-short-4",
@@ -927,8 +1089,8 @@
    "views": 41,
    "likes": 3,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 51.0
   },
   {
    "id": "2026-12-09-short-5",
@@ -948,8 +1110,8 @@
    "views": 77,
    "likes": 4,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 107.5
   },
   {
    "id": "2026-12-08-short-1",
@@ -966,11 +1128,11 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 79,
+   "views": 80,
    "likes": 4,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.5,
+   "avg_percent": 88.6
   },
   {
    "id": "2026-12-08-short-2",
@@ -990,8 +1152,8 @@
    "views": 10,
    "likes": 1,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 68.5
   },
   {
    "id": "2026-12-08-short-3",
@@ -1011,8 +1173,8 @@
    "views": 17,
    "likes": 2,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 90.2
   },
   {
    "id": "2026-12-08-short-4",
@@ -1032,8 +1194,8 @@
    "views": 238,
    "likes": 20,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 1.3,
+   "avg_percent": 67.6
   },
   {
    "id": "2026-12-08-short-5",
@@ -1050,11 +1212,11 @@
     "instagram": "6b17df868962363c25ffc568",
     "tiktok": "6b17df861c781cfeae6dbbff"
    },
-   "views": 32,
+   "views": 34,
    "likes": 4,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 71.4
   },
   {
    "id": "2026-12-07-short-1",
@@ -1074,8 +1236,8 @@
    "views": 296,
    "likes": 25,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 2.3,
+   "avg_percent": 90.5
   },
   {
    "id": "2026-12-07-short-2",
@@ -1095,8 +1257,8 @@
    "views": 17,
    "likes": 4,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 60.7
   },
   {
    "id": "2026-12-07-short-3",
@@ -1113,11 +1275,11 @@
     "instagram": "6b168f56c2a31e4259a28d29",
     "tiktok": "6b168f564d9287d7b74cec40"
    },
-   "views": 29,
+   "views": 33,
    "likes": 4,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 99.7
   }
  ]
 }

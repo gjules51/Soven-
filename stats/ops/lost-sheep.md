@@ -2,12 +2,9 @@
 
 Each run of this channel's agents, newest first. Written by the operator (soven/studio).
 
-## Needs attention (latest run)
-
-- YouTube login failed: posting to the other apps only.
-
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-26 09:53 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-25 19:28 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-24 10:05 | post | 5 / 0 | 5 | 5 | 2 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-23 10:05 | post | 5 / 0 | 5 | 5 | 2 | 0 | full volume, 5 a day; views steer what gets made |
