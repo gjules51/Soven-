@@ -36,7 +36,10 @@ def test_review_follows_formats_that_beat_the_average(tmp_path, monkeypatch):
     assert "Tomorrow (2026-12-09): 5 posts (full volume)" in text and "story (800" in text
 
 
-def test_no_stats_still_full_volume(tmp_path):
+def test_no_stats_still_full_volume(tmp_path, monkeypatch):
+    from soven.studio import lost_sheep_experiment
+    monkeypatch.setattr(lost_sheep_experiment, "ENABLED", False)      # normal volume
+    monkeypatch.setattr(lost_sheep_experiment, "CREDITS_RESET", TODAY)
     result = rv.review("lost-sheep", [], {}, TODAY, folder=tmp_path)
     assert result["target"] == 5 and result["focus"]["streamers"] == []
     text = (tmp_path / "lost-sheep-review.md").read_text()

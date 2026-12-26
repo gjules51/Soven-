@@ -272,6 +272,9 @@ def test_research_prompt_uses_the_subject_not_the_calendar():
 # ---------- lost sheep analytics ----------
 
 def test_lost_sheep_plan_and_youtube_quota(tmp_path, monkeypatch):
+    from soven.studio import lost_sheep_experiment
+    monkeypatch.setattr(lost_sheep_experiment, "ENABLED", False)      # normal volume
+    monkeypatch.setattr(lost_sheep_experiment, "CREDITS_RESET", DAY)
     monkeypatch.setenv("SOVEN_PUBLISH_HOURS_UTC", "13,18,23")
     limits = core.PlatformLimits(tmp_path / "l.json", ls.DEFAULT_CAPS, "NONE")
     analyst = ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=DAY,

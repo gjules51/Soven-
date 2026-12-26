@@ -7,7 +7,9 @@ name: Daily content
 # saints, scripture study, Christian philosophy, reflections) and never
 # repeats one. Long 8-12 minute YouTube videos on LOST_SHEEP_LONG_DAYS
 # (default Sunday: the Gospel, and Wednesday: a saint's life).
-# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (5 / 5).
+# Volume: LOST_SHEEP_DAILY_MIN / LOST_SHEEP_DAILY_MAX (5 / 5), but one a day and
+# no automatic long videos during the content experiment and until the voice
+# credits reset on 2027-01-16 (soven/studio/lost_sheep_experiment.py).
 # What each run did: stats/ops/lost-sheep.md. What works: stats/lost-sheep/report.md.
 # Pause everything: Settings > Secrets and variables > Actions > Variables,
 # set SOVEN_CONTENT_PAUSED to 1.

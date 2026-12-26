@@ -32,6 +32,7 @@ from datetime import date as date_type, timedelta
 from pathlib import Path
 
 from soven.content.orthodox_calendar import CalendarDay, Reading
+from soven.studio import lost_sheep_experiment
 from soven.studio.core import PROJECT_ROOT, Item, ResearchAgent
 
 FOLDER = PROJECT_ROOT / "stats" / "lost-sheep"
@@ -458,7 +459,9 @@ class SubjectResearcher(ResearchAgent):
             plan.journal.note("research", detail=f"calendar unavailable: {error}")
         # Formats for the videos to make; spares come after, so the
         # experiment slot is always made.
-        pillars = choose_pillars(learned, plan.batch or count, day, calendar_day is not None)
+        test = (getattr(plan, "extra", None) or {}).get("experiment")
+        pillars = (test["pillars"] if test else
+                   choose_pillars(learned, plan.batch or count, day, calendar_day is not None))
         plan.journal.note("research", detail="formats today: " + ", ".join(pillars))
 
         waiting = self.waiting(day)
@@ -471,9 +474,12 @@ class SubjectResearcher(ResearchAgent):
         for slot, pillar in enumerate(pillars):
             item = None
             if PILLARS[pillar].get("calendar"):
-                item = self._calendar_item(pillar, calendar_day, day)
+                item = self._calendar_item(pillar, calendar_day, day) if calendar_day else None
             else:
                 item = self._research_item(pillar, waiting, used, day, plan)
+            if item and test:
+                item.data.update(experiment=True, hook_style=test["hook_style"],
+                                 brief=lost_sheep_experiment.brief_for(pillar, item.data["brief"]))
             if item:
                 items.append(item)
         # Spares: more research subjects of other formats, in case one fails.

@@ -81,6 +81,7 @@ def record(packages, path=HISTORY) -> int:
             "voice": package.get("voice") or "eren",
             "youtube_id": package.get("youtube_id", ""),
             "posts": posts,
+            **{k: package[k] for k in ("experiments", "writer") if package.get(k)},
         }, ensure_ascii=False))
 
     if lines:

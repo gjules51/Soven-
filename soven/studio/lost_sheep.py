@@ -1,5 +1,7 @@
 """
-LOST SHEEP: meaningful Orthodox Christian videos (5 a day).
+LOST SHEEP: meaningful Orthodox Christian videos (5 a day; one a day and no
+automatic long videos during the content experiment and until the voice credits
+reset on 2027-01-16: lost_sheep_experiment.py).
 
     research    SubjectResearcher (research.py): the day's saint, readings and
                 feast from the Orthodox calendar, plus subjects it discovers
@@ -38,7 +40,7 @@ from soven.studio.core import (
     AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
     PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
 )
-from soven.studio import review
+from soven.studio import lost_sheep_experiment as experiment, review
 from soven.studio.quality import video_problems
 from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 
@@ -146,6 +148,7 @@ class SermonMaker(ProductionAgent):
         self.workroot = workroot
         self.pipeline = None
         self.voice = self.finder = None
+        self.warned = False
         self.earlier = []
 
     def _setup(self, plan):
@@ -162,13 +165,34 @@ class SermonMaker(ProductionAgent):
         fmt = item.data.get("fmt", "short")
         index = item.data.get("index", 0)
         style = plan.learned.hook_style(index, plan.batch, plan.day) if fmt == "short" else ""
+        style = item.data.get("hook_style") or style
         slot = "long" if fmt == "long" else f"short-{plan.done + index + 1}"
         package = self.pipeline._make(
             item.data["pack"], plan.day, fmt, item.data["angle"], slot,
             earlier=self.earlier if fmt == "short" else None, hook_style=style,
             brief=item.data.get("brief", ""), subject=item.subject)
+        if item.data.get("experiment"):
+            package["experiments"] = {experiment.TAG: "yes"}
+        self._note_writer(package, plan)
         item.data["package"] = package
         return package
+
+    def _note_writer(self, package, plan):
+        """Which AI wrote it. From Dec 18 to 24 no Claude call was
+        recorded and nothing said so; the run must say who wrote the script."""
+
+        history = getattr(self.router, "routing_history", None) or []
+        writer = next((h.get("provider", "") for h in reversed(history)
+                       if h.get("status") == "success"), "")
+        if not writer:
+            return
+        package["writer"] = writer
+        if writer != "anthropic" and not self.warned:
+            self.warned = True
+            reason = next((h.get("error", "") for h in reversed(history)
+                           if h.get("provider") == "anthropic" and h.get("error")), "no details")
+            plan.journal.attention(f"Claude didn't write today's script ({writer} did): "
+                                   f"{reason[:160]}")
 
     def produce(self, item, plan):
         if getattr(self.voice, "out_of_credits", False):
@@ -381,8 +405,10 @@ class LostSheepAnalyst(AnalyticsAgent):
         low = env_int("LOST_SHEEP_DAILY_MIN", 5)
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
         target, reason = review.full_volume(CHANNEL, low, high)
-        today = [v for v in performance.load_history(self.history)
-                 if v.get("date") == day.isoformat()]
+        videos = performance.load_history(self.history)
+        target, limited = experiment.daily_limit(target, videos, day)
+        reason = limited or reason
+        today = [v for v in videos if v.get("date") == day.isoformat()]
         done = len(today)
         if count:
             batch, reason = count, f"asked for {count}"
@@ -400,8 +426,10 @@ class LostSheepAnalyst(AnalyticsAgent):
         if cap is not None:
             used = sum(1 for v in today if v.get("youtube_id"))
             allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
+        # Only the scheduled video is part of the experiment, not --count or --now runs.
+        slot = experiment.slot(videos, day) if batch and not (count or now) else None
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
-                    allowance, extra={"youtube_used": 0})
+                    allowance, extra={"youtube_used": 0, "experiment": slot})
 
     def record(self, item, plan):
         package = item.data["package"]
@@ -511,7 +539,9 @@ def main(args) -> int:
     day = (date_type.fromisoformat(args.date) if args.date
            else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
-    long_day = bool(args.long or is_long_day(day)) and mode != "list" and not args.now
+    # A long video uses as many voice credits as about ten Shorts, so the
+    # automatic ones wait for the reset. --long still makes one.
+    long_day = bool(args.long or (is_long_day(day) and not experiment.saving_credits(day))) and mode != "list" and not args.now
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
     return operator.run(mode, args.count, args.now, after=after)
