@@ -245,7 +245,7 @@ def trending_hint() -> str:
 
     try:
         from soven.studio import competitors
-        found = competitors.load("lost-sheep")
+        found = competitors.usable("lost-sheep")
     except Exception:
         return ""
     subjects, patterns = found.get("subjects") or [], found.get("patterns") or []
