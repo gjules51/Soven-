@@ -34,19 +34,19 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from soven.studio import lost_sheep_research as lost_sheep_rules
 from soven.studio.core import OPS_DIR
 
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
 DAYS = 7            # how recent the videos must be
 TOP = 25            # videos kept and studied
-MIN_VIEWS = {"averageklips": 20_000, "lost-sheep": 10_000}
+MIN_VIEWS = {"averageklips": 20_000, "lost-sheep": lost_sheep_rules.MIN_VIEWS}
 MAX_SHORT_SECONDS = 180
 
 SEARCHES = {
     "averageklips": ["stoicism", "marcus aurelius", "philosophy shorts", "mindset",
                      "warrior philosopher", "philosopher king", "musashi", "ancient leaders lessons"],
-    "lost-sheep": ["orthodox christian", "orthodox saint story", "church fathers",
-                   "life of a saint", "bible story explained", "christian philosophy"],
+    "lost-sheep": lost_sheep_rules.SEARCHES,
 }
 
 
@@ -59,6 +59,14 @@ def load(channel: str, folder=None) -> dict:
         return json.loads(competitors_file(channel, folder).read_text())
     except (OSError, ValueError):
         return {}
+
+
+def usable(channel: str, folder=None) -> dict:
+    """The findings a channel may act on. Lost Sheep's wait for the owner."""
+
+    if channel == "lost-sheep":
+        return lost_sheep_rules.usable(competitors_file(channel, folder))
+    return load(channel, folder)
 
 
 def seconds_of(duration: str) -> int:
@@ -217,19 +225,29 @@ def analyze(channel: str, videos: list[dict], ours: list[dict], router) -> dict:
 
 
 def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
-             folder=None, now=None) -> dict:
-    """Search, study and save. ours: our recent posts [{"hook", "views"}]."""
+             folder=None, now=None, own_ids=()) -> dict:
+    """Search, study and save. ours: our recent posts [{"hook", "views"}].
+    own_ids: our own YouTube videos (Lost Sheep), which are not competitors."""
 
     now = now or datetime.now(timezone.utc)
-    videos = [v for v in search.top_shorts(SEARCHES[channel], now=now)
-              if v["views"] >= MIN_VIEWS[channel]][:TOP]
+    videos = search.top_shorts(SEARCHES[channel], now=now)
+    if channel == "lost-sheep":
+        videos = lost_sheep_rules.similar(videos, own_ids)[:TOP]
+        findings = lost_sheep_rules.ask(videos, ours, router, DAYS)
+    else:
+        videos = [v for v in videos if v["views"] >= MIN_VIEWS[channel]][:TOP]
+        findings = analyze(channel, videos, ours, router)
     result = {"at": now.strftime("%Y-%m-%d %H:%M"), "searched": SEARCHES[channel],
-              **numbers(videos), **analyze(channel, videos, ours, router),
+              **numbers(videos), **findings,
               "top": [{k: v[k] for k in ("title", "channel", "views", "seconds", "id")}
                       for v in videos[:10]]}
+    if channel == "lost-sheep":
+        result = {"id": lost_sheep_rules.new_id(result), **result}
     path = competitors_file(channel, folder)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if channel == "lost-sheep":
+        lost_sheep_rules.remember(result, path)
     return result
 
 
@@ -238,7 +256,7 @@ def research(channel: str, search: YouTubeSearch, ours: list[dict], router=None,
 def writer_note(channel: str, folder=None) -> str:
     """For the hook / script writer: what bigger videos like ours do."""
 
-    found = load(channel, folder)
+    found = usable(channel, folder)
     if not found.get("patterns") and not found.get("example_hooks"):
         return ""
     lines = [f"Shorts like ours with far more views this week "
@@ -272,7 +290,7 @@ def length_bucket_of(channel: str, folder=None) -> str:
     """The length bucket of the top videos' median length, in the channel's
     own buckets, or "" when unknown."""
 
-    seconds = load(channel, folder).get("median_seconds")
+    seconds = usable(channel, folder).get("median_seconds")
     if not seconds:
         return ""
     from soven.studio.lost_sheep import length_bucket  # both channels use these buckets
@@ -288,6 +306,12 @@ def report_lines(channel: str, folder=None) -> list[str]:
              f"median length {found.get('median_seconds', '?')}s "
              f"(most between {found.get('seconds_range', ['?', '?'])[0]}-"
              f"{found.get('seconds_range', ['?', '?'])[1]}s).", ""]
+    if channel == "lost-sheep":
+        if found.get("analysis", "ok") != "ok":
+            lines.append(f"- No analysis: {found['analysis']}.")
+        elif lost_sheep_rules.APPROVED != found.get("id"):
+            lines.append("- For you to read. None of this is used in the videos until you approve it "
+                         f"(findings {found.get('id', '?')}).")
     for p in found.get("patterns", [])[:5]:
         lines.append(f"- {p}")
     who = found.get(WHO[channel][0]) or []

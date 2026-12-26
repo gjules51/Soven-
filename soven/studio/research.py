@@ -32,6 +32,7 @@ from datetime import date as date_type, timedelta
 from pathlib import Path
 
 from soven.content.orthodox_calendar import CalendarDay, Reading
+from soven.studio import lost_sheep_experiment as mix
 from soven.studio.core import PROJECT_ROOT, Item, ResearchAgent
 
 FOLDER = PROJECT_ROOT / "stats" / "lost-sheep"
@@ -245,7 +246,7 @@ def trending_hint() -> str:
 
     try:
         from soven.studio import competitors
-        found = competitors.load("lost-sheep")
+        found = competitors.usable("lost-sheep")
     except Exception:
         return ""
     subjects, patterns = found.get("subjects") or [], found.get("patterns") or []
@@ -458,12 +459,22 @@ class SubjectResearcher(ResearchAgent):
             plan.journal.note("research", detail=f"calendar unavailable: {error}")
         # Formats for the videos to make; spares come after, so the
         # experiment slot is always made.
-        pillars = choose_pillars(learned, plan.batch or count, day, calendar_day is not None)
+        tests = (getattr(plan, "extra", None) or {}).get("experiment") or []
+        if tests and mix.SPARES:
+            tests = tests + [{"angle": a, "hook_style": h} for a, h in mix.SPARES]
+        if tests and calendar_day is None:
+            tests = [{**t, "angle": mix.STAND_IN.get(t["angle"], t["angle"])} for t in tests]
+        pillars = ([t["angle"] for t in tests] if tests else
+                   choose_pillars(learned, plan.batch or count, day, calendar_day is not None))
         plan.journal.note("research", detail="formats today: " + ", ".join(pillars))
 
         waiting = self.waiting(day)
-        if sum(1 for s in waiting if s.get("found_by") == "research") < BACKLOG_LOW:
-            added = self.discover_more(day, [p for p in PILLARS if not PILLARS[p].get("calendar")])
+        # Ask for the kinds the experiment uses most when they run low, else for all.
+        low = [p for p in dict.fromkeys(pillars) if tests and not PILLARS[p].get("calendar")
+               and sum(1 for s in waiting if s["pillar"] == p) < mix.LOW]
+        if low or sum(1 for s in waiting if s.get("found_by") == "research") < BACKLOG_LOW:
+            added = self.discover_more(day, low or [p for p in PILLARS
+                                                    if not PILLARS[p].get("calendar")])
             plan.journal.note("research", detail=f"{added} new subjects found")
             waiting = self.waiting(day)
 
@@ -471,9 +482,12 @@ class SubjectResearcher(ResearchAgent):
         for slot, pillar in enumerate(pillars):
             item = None
             if PILLARS[pillar].get("calendar"):
-                item = self._calendar_item(pillar, calendar_day, day)
+                item = self._calendar_item(pillar, calendar_day, day) if calendar_day else None
             else:
                 item = self._research_item(pillar, waiting, used, day, plan)
+            if item and tests:
+                item.data.update(experiment=True, hook_style=tests[slot]["hook_style"],
+                                 brief=mix.brief_for(pillar, item.data["brief"]))
             if item:
                 items.append(item)
         # Spares: more research subjects of other formats, in case one fails.
@@ -484,12 +498,18 @@ class SubjectResearcher(ResearchAgent):
             if item:
                 items.append(item)
         # Last resort (sources down, nothing new left): the other calendar formats.
-        taken = {i.data["angle"] for i in items}
+        taken = ({i.data["angle"] for i in items}
+                 | (getattr(plan, "extra", None) or {}).get("posted_kinds", set()))
         for pillar in [p for p in PILLARS if PILLARS[p].get("calendar")]:
             if len(items) >= count or calendar_day is None:
                 break
             if pillar not in taken:
                 items.append(self._calendar_item(pillar, calendar_day, day))
+        if tests:  # stand-ins count too, so what was posted can be set against the plan
+            for item in items:
+                if not item.data.get("experiment"):
+                    item.data.update(experiment=True, hook_style=mix.SPARES[0][1],
+                                     brief=mix.brief_for(item.data["angle"], item.data["brief"]))
         return items
 
     def _calendar_item(self, pillar, calendar_day, day):

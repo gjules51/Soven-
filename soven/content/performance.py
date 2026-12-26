@@ -58,7 +58,8 @@ def record(packages, path=HISTORY) -> int:
         posts = {service: post_id for service, post_id in
                  (package.get("buffer") or {}).items()
                  if not str(post_id).startswith("error")}
-        if package.get("format") != "short" or not (posts or package.get("youtube_id")):
+        if package.get("format") != "short" or not (
+                posts or package.get("youtube_id") or package.get("tiktok_publish_id")):
             continue
         seconds = 0.0
         if package.get("video_path") and Path(package["video_path"]).exists():
@@ -81,6 +82,8 @@ def record(packages, path=HISTORY) -> int:
             "voice": package.get("voice") or "eren",
             "youtube_id": package.get("youtube_id", ""),
             "posts": posts,
+            **{k: package[k] for k in ("experiments", "writer", "pictures",
+                                       "tiktok_publish_id") if package.get(k)},
         }, ensure_ascii=False))
 
     if lines:

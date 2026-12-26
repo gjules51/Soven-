@@ -81,6 +81,12 @@ def review_channel(channel: str, now, conn: dict, root=None, project_root=None,
     if status.get("youtube_analytics", {}).get("state") in ("failed", "not_configured"):
         alerts.append(f"{store.CHANNELS[channel]['name']}: YouTube watch time and retention "
                       f"can't be collected ({status['youtube_analytics']['detail'][:160]})")
+    if channel == "lost-sheep":
+        try:
+            from soven.studio import lost_sheep_experiment
+            lost_sheep_experiment.report(videos, evaluations, now, folder / "content-experiment.md")
+        except Exception as error:  # never costs the channel its review
+            alerts.append(f"Lost Sheep Vision: the content experiment report failed ({error})")
     report.channel_report(channel, now, status, evaluations, data, brief, exps, proposals,
                           lessons, alerts, root)
     return {"status": status, "alerts": alerts, "progress": progress, "experiments": exps,

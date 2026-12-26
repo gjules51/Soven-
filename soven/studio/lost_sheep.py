@@ -30,7 +30,10 @@ the full life of a saint of the day. --long makes one on any day.
 import json
 import os
 import re
-from datetime import date as date_type, datetime, timezone
+import subprocess
+import tempfile
+import time
+from datetime import date as date_type, datetime, timedelta, timezone
 from pathlib import Path
 
 from soven.content import clip_learning, performance
@@ -38,13 +41,14 @@ from soven.studio.core import (
     AnalyticsAgent, Item, Operator, Plan, PlatformLimits, ProductionAgent,
     PublishingAgent, QualityAgent, Verdict, OPS_DIR, env_int, is_limit_error,
 )
-from soven.studio import review
+from soven.studio import lost_sheep_experiment as experiment, review
 from soven.studio.quality import video_problems
 from soven.studio.research import FOLDER, PILLARS, SubjectResearcher
 
 CHANNEL = "lost-sheep"
 REPORT = FOLDER / "report.md"
 LONG_HISTORY = FOLDER / "long-videos.jsonl"
+CREDITS = FOLDER / "voice-credits.jsonl"   # the balance after each day's run
 
 # YouTube's default API quota (10,000 units a day) covers 6 uploads.
 DEFAULT_CAPS = {"youtube": 6}
@@ -78,6 +82,146 @@ LONG_PLAYLISTS = {"gospel": "Gospel Sundays", "life": "Lives of the Saints"}
 
 def shorts_playlists() -> bool:
     return (os.getenv("YOUTUBE_SHORTS_PLAYLISTS") or "").strip().lower() in ("1", "true", "yes")
+
+
+SAVED = ("stats/videos.jsonl", "stats/lost-sheep/long-videos.jsonl",
+         "stats/lost-sheep/topics.jsonl")    # what a later run needs to not repeat a post
+
+
+def save_to_repo(branch: str, folder=".", wait=5) -> str:
+    """Put the posting history in the repo now. "" when it is there, else
+    which step failed (never git's own words: the journal is public).
+
+    The daily run happens on a computer that is erased afterwards, so a video
+    only counts as posted for the next run once its line is in the repo. The
+    missing lines are added to a separate copy of the newest version, so
+    nothing here can clash with, or pick up, any other change."""
+
+    folder = Path(folder).resolve()
+
+    def git(*args, where=folder):
+        done = subprocess.run(
+            ["git", "-c", "user.name=github-actions[bot]", "-c",
+             "user.email=41898282+github-actions[bot]@users.noreply.github.com", *args],
+            cwd=where, capture_output=True, text=True, timeout=60,
+            env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        if done.returncode:
+            raise RuntimeError(f"git {args[0]} failed (code {done.returncode})")
+
+    def attempt(copy):
+        git("fetch", "origin", branch)
+        git("worktree", "add", "--detach", str(copy), "FETCH_HEAD")
+        changed = []
+        for name in SAVED:
+            if not (folder / name).exists():
+                continue
+            there = (copy / name).read_text(encoding="utf-8") if (copy / name).exists() else ""
+            known = set(there.splitlines())
+            new = [line for line in (folder / name).read_text(encoding="utf-8").splitlines()
+                   if line.strip() and line not in known]
+            if new:
+                (copy / name).parent.mkdir(parents=True, exist_ok=True)
+                (copy / name).write_text(there + ("\n" if there and not there.endswith("\n") else "")
+                                         + "\n".join(new) + "\n", encoding="utf-8")
+                changed.append(name)
+        if changed:
+            git("add", "--", *changed, where=copy)
+            git("commit", "-m", "Stats history: video posted", where=copy)
+            git("push", "origin", f"HEAD:refs/heads/{branch}", where=copy)
+
+    def once():
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+            copy = Path(temp) / "copy"
+            try:
+                attempt(copy)
+            finally:
+                try:
+                    git("worktree", "remove", "--force", str(copy))
+                except (OSError, RuntimeError, subprocess.SubprocessError):
+                    pass  # the folder goes anyway
+
+    problem = ""
+    for n in range(3):
+        if n:
+            time.sleep(wait * n)
+        try:
+            once()
+            return ""
+        except subprocess.TimeoutExpired as error:
+            problem = f"git took too long ({error.timeout:.0f}s)"
+        except RuntimeError as error:
+            problem = str(error)
+        except Exception as error:  # whatever it is, it isn't saved
+            problem = f"the copy couldn't be made ({type(error).__name__})"
+    return problem
+
+
+def settle(branch: str, folder=".", wait=5) -> str:
+    """Before the day's last save: the history goes in on its own, and this
+    copy takes the repo's version of it, so the reports can't clash with it."""
+
+    problem = save_to_repo(branch, folder, wait)
+    if not problem:
+        for args in (["fetch", "origin", branch],
+                     *(["checkout", "FETCH_HEAD", "--", name] for name in SAVED
+                       if (Path(folder) / name).exists())):
+            if subprocess.run(["git", *args], cwd=folder, capture_output=True,
+                              timeout=60).returncode:
+                return f"git {args[0]} failed"
+    return problem
+
+
+def must_stop(plan) -> str:
+    """Why nothing more may be posted in this run, or "". A save that failed
+    is tried once more first: the trouble may have passed."""
+
+    if plan.extra.get("unsaved"):
+        return f"{plan.extra['unsaved']} was posted but couldn't be fully saved to the history"
+    if plan.extra.get("unpushed"):
+        problem = save_to_repo(os.environ["SOVEN_SAVE_BRANCH"])
+        if problem:
+            return f"{plan.extra['unpushed']} was posted but isn't in the repo yet: {problem}"
+        plan.extra.pop("unpushed")
+    return ""
+
+
+def credit_forecast(status: dict | None, videos: list[dict], day: date_type,
+                    balances=(), backup: bool = True) -> dict:
+    """How long the voice credits last. Daily use comes from the account's own
+    balance over the last days (it includes failed videos and everything else
+    on the account); until 3 days of balances exist, from what the last 14
+    days' posted videos were billed. {} when the balance can't be read."""
+
+    if not status:
+        return {}
+    since = (day - timedelta(days=14)).isoformat()
+    seen = [b for b in balances if since < b.get("date", "") < day.isoformat()
+            and b.get("resets") == status.get("resets") and b.get("used", 0) <= status["used"]]
+    spent = {}
+    for v in videos:
+        if since < v.get("date", "") <= day.isoformat() and v.get("characters"):
+            spent[v["date"]] = spent.get(v["date"], 0) + v["characters"]
+    per_day, basis = (round(sum(spent.values()) / len(spent)) if spent else 0), "posted videos only"
+    if seen:
+        first = min(seen, key=lambda b: b["date"])
+        days = (day - date_type.fromisoformat(first["date"])).days
+        if days >= 3:
+            per_day, basis = round((status["used"] - first["used"]) / days), "whole account"
+    out = {**status, "per_day": per_day, "basis": basis}
+    text = f"{status['left']:,} of {status['limit']:,} left"
+    if per_day:
+        out["days"] = status["left"] // per_day
+        text += f", about {out['days']} days at {per_day:,} a day ({basis})"
+    text += f" (resets {status.get('resets') or '?'})"
+    try:
+        until = (date_type.fromisoformat(status.get("resets") or "") - day).days
+    except ValueError:
+        until = None
+    out["short"] = bool(per_day and until is not None and out["days"] < until)
+    if out["short"]:
+        text += ". They run out before the reset: " + (
+            "the backup voice then takes over" if backup else "no videos can be made after that")
+    return {**out, "text": text}
 
 
 def playlist_for(package: dict) -> str | None:
@@ -146,6 +290,7 @@ class SermonMaker(ProductionAgent):
         self.workroot = workroot
         self.pipeline = None
         self.voice = self.finder = None
+        self.warned = False
         self.earlier = []
 
     def _setup(self, plan):
@@ -162,15 +307,43 @@ class SermonMaker(ProductionAgent):
         fmt = item.data.get("fmt", "short")
         index = item.data.get("index", 0)
         style = plan.learned.hook_style(index, plan.batch, plan.day) if fmt == "short" else ""
+        style = item.data.get("hook_style") or style
         slot = "long" if fmt == "long" else f"short-{plan.done + index + 1}"
+        calls = len(getattr(self.router, "routing_history", None) or [])
         package = self.pipeline._make(
             item.data["pack"], plan.day, fmt, item.data["angle"], slot,
             earlier=self.earlier if fmt == "short" else None, hook_style=style,
             brief=item.data.get("brief", ""), subject=item.subject)
+        if item.data.get("experiment"):
+            package["experiments"] = {experiment.TAG: "yes"}
+        self._note_writer(package, plan, calls)
         item.data["package"] = package
         return package
 
+    def _note_writer(self, package, plan, calls):
+        """Which AI wrote it, from the calls made for this script only."""
+
+        history = getattr(self.router, "routing_history", None) or []
+        writer = next((h.get("provider", "") for h in reversed(history[calls:])
+                       if h.get("status") == "success"), "")
+        if not writer:
+            return
+        package["writer"] = writer
+        if writer != "anthropic" and not self.warned:
+            self.warned = True
+            def why(entries):
+                return next((h["error"] for h in reversed(entries)
+                             if h.get("provider") == "anthropic" and h.get("error")), "")
+            earlier = why(history[:calls])
+            reason = why(history[calls:]) or (
+                f"no details, but an earlier call failed: {earlier}" if earlier else "no details")
+            plan.journal.attention(f"Claude didn't write today's script ({writer} did): "
+                                   f"{reason[:160]}")
+
     def produce(self, item, plan):
+        stop = must_stop(plan)
+        if stop:  # nothing more will be posted: don't pay for it
+            raise RuntimeError(f"stopped: {stop}")
         if getattr(self.voice, "out_of_credits", False):
             # Don't pay for a script that can't be narrated.
             from soven.content.voice import OUT_OF_CREDITS
@@ -187,7 +360,12 @@ class SermonMaker(ProductionAgent):
             self.finder = VisualFinder()
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
-        video = daily_run.produce(package, self.voice, self.finder, workroot)
+        pictures = SeenPictures(self.finder)
+        video = daily_run.produce(package, self.voice, pictures, workroot)
+        if package.get("format") == "short" and not pictures.painted:
+            package["pictures"] = "stock"
+            plan.journal.attention(f"{package['id']}: no painted scenes could be made (is the "
+                                   "OpenAI account out of credit?), so it uses stock pictures.")
         if package.get("voice") == "backup":
             from soven.content.voice import BACKUP_NOTE
             plan.journal.attention(f"{package['id']}: " + BACKUP_NOTE.format(
@@ -279,6 +457,9 @@ class LostSheepPublisher(PublishingAgent):
         return any((self.uploader, self.buffer, self.tiktok))
 
     def publish(self, item, slot, plan):
+        stop = must_stop(plan)
+        if stop:
+            raise RuntimeError(f"stopped: {stop}, so posting more could repeat it")
         from soven.content import daily_run
 
         package = item.data["package"]
@@ -325,11 +506,32 @@ class LostSheepPublisher(PublishingAgent):
 
         if not str(results.get("youtube", "error")).startswith("error"):
             plan.extra["youtube_used"] = plan.extra.get("youtube_used", 0) + 1
-        Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        try:
+            Path(package["path"]).write_text(json.dumps(package, indent=2, ensure_ascii=False))
+        except OSError as error:
+            if self.channel != CHANNEL:
+                raise
+            # It is live: a full disk must not make it look unposted.
+            plan.journal.attention(f"{package['id']} was posted, but its file couldn't be "
+                                   f"saved: {error}")
         return results
 
 
+class SeenPictures:
+    """The picture finder, remembering whether the chosen ones were painted."""
+
+    def __init__(self, finder):
+        self.finder, self.painted = finder, False
+
+    def gather(self, *args, **kwargs):
+        found = self.finder.gather(*args, **kwargs)
+        self.painted = any(getattr(v, "scene", False) for v in found)
+        return found
+
+
 class LostSheepAnalyst(AnalyticsAgent):
+    unsaved = ""     # a posted video whose line couldn't be written
+
     summary = "Learns which formats and openings hold people, sets the daily volume, reports."
 
     def __init__(self, channel, buffer, limits, researcher, day=None,
@@ -381,8 +583,8 @@ class LostSheepAnalyst(AnalyticsAgent):
         low = env_int("LOST_SHEEP_DAILY_MIN", 5)
         high = max(low, env_int("LOST_SHEEP_DAILY_MAX", 5))
         target, reason = review.full_volume(CHANNEL, low, high)
-        today = [v for v in performance.load_history(self.history)
-                 if v.get("date") == day.isoformat()]
+        videos = performance.load_history(self.history)
+        today = [v for v in videos if v.get("date") == day.isoformat()]
         done = len(today)
         if count:
             batch, reason = count, f"asked for {count}"
@@ -400,16 +602,38 @@ class LostSheepAnalyst(AnalyticsAgent):
         if cap is not None:
             used = sum(1 for v in today if v.get("youtube_id"))
             allowance["youtube"] = max(0, cap - used - (1 if self.long_day else 0))
+        # Only scheduled videos are part of the experiment, not --count or --now runs.
+        mix = [] if count or now else experiment.slots(videos, day, batch)
         return Plan(CHANNEL, day, target, done, batch, reason, mode, now, slots,
-                    allowance, extra={"youtube_used": 0})
+                    allowance, extra={"youtube_used": 0, "experiment": mix,
+                                      "posted_kinds": {v.get("angle") for v in today}})
 
     def record(self, item, plan):
+        """The history is what stops a second run from posting the day again,
+        so when a line can't be saved nothing more is posted this run, and
+        the run ends red."""
+
         package = item.data["package"]
-        if package.get("format") == "long":
-            record_long(LONG_HISTORY, package)
-            return
-        performance.record([package], self.history)
-        self.researcher.remember(item.subject, plan.day)
+        try:
+            if package.get("format") == "long":
+                record_long(LONG_HISTORY, package)
+            elif performance.record([package], self.history) != 1:
+                raise RuntimeError("nothing was written")
+            if package.get("format") != "long":  # so the subject isn't told again
+                self.researcher.remember(item.subject, plan.day)
+        except Exception:
+            plan.extra["unsaved"] = self.unsaved = package["id"]
+            raise
+        finally:
+            branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
+            if branch:
+                plan.extra["unpushed"] = package["id"]   # until it is known to be there
+            problem = save_to_repo(branch) if branch else ""
+            if not problem:
+                plan.extra.pop("unpushed", None)
+            else:  # tried again before the next video, which waits for it
+                plan.journal.attention(f"{package['id']} was posted, but the history couldn't "
+                                       f"be saved to the repo yet: {problem}")
 
     def youtube_report(self):
         if self.youtube is None:
@@ -419,16 +643,35 @@ class LostSheepAnalyst(AnalyticsAgent):
             {**v, "format": "long"} for v in performance.load_history(LONG_HISTORY)]
         youtube_stats.update("Lost Sheep", videos, FOLDER, self.youtube)
 
+    def voice_credits(self, day) -> dict:
+        from soven.content.voice import backup_enabled, credit_status
+
+        status = credit_status()
+        found = credit_forecast(
+            status, performance.load_history(self.history)
+            + performance.load_history(LONG_HISTORY), day, performance.load_history(CREDITS),
+            backup=backup_enabled() and bool(os.getenv("OPENAI_API_KEY")))
+        if status:
+            CREDITS.parent.mkdir(parents=True, exist_ok=True)
+            with open(CREDITS, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"date": day.isoformat(), **{
+                    k: status[k] for k in ("used", "limit", "resets")}}) + "\n")
+        return found
+
     def report(self, learned, plan):
         made = plan.done + (plan.journal.count("published") if plan.journal else 0)
         formats = ", ".join(f"{PILLARS[k]['label']} {v:.2f}" for k, v in sorted(
             learned.effects.get("angle", {}).items(), key=lambda kv: -kv[1])
             if k in PILLARS) or "not enough stats yet"
         self.youtube_report()
+        credits = self.voice_credits(plan.day)
+        if credits.get("short") and plan.journal:
+            plan.journal.attention(f"Voice credits: {credits['text']}.")
         clip_learning.report(
             learned, self.report_path, title="Lost Sheep: what's working",
             platforms="TikTok + Instagram + Facebook", extra=[
                 f"**Today:** {made} of {plan.target} posted. Daily volume: {plan.reason}.",
+                f"**Voice credits:** {credits.get('text') or 'balance not readable'}.",
                 "", f"**Formats (1.00 = average):** {formats}", ""])
 
 
@@ -512,6 +755,15 @@ def main(args) -> int:
            else datetime.now(timezone.utc).date())
     mode = "list" if args.list else "build" if args.build else "post"
     long_day = bool(args.long or is_long_day(day)) and mode != "list" and not args.now
+    if long_day and mode == "post" and any(
+            v.get("date") == day.isoformat() for v in performance.load_history(LONG_HISTORY)):
+        print(f"The long video for {day} is already posted.")
+        long_day = False
     operator = build(day, args.privacy, connect=mode == "post", long_day=long_day)
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
-    return operator.run(mode, args.count, args.now, after=after)
+    code = operator.run(mode, args.count, args.now, after=after)
+    if operator.analytics.unsaved:
+        print(f"{operator.analytics.unsaved} is live but not fully in the history. Add it by hand "
+              "before running this day again, or it may be posted twice.")
+        return 1
+    return code

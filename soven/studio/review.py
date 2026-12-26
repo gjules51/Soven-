@@ -156,6 +156,10 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
 
     low, high = bounds(channel)
     target, _ = full_volume(channel, low, high)
+    mix = []
+    if channel == "lost-sheep":
+        from soven.studio import lost_sheep_experiment
+        mix = lost_sheep_experiment.slots(history, today + timedelta(days=1), target)
     judged = [(today - timedelta(days=n)).isoformat() for n in range(1, TREND_DAYS + 1)]
     found, average = trends(channel, history, metrics, judged)
     tomorrow = (today + timedelta(days=1)).isoformat()
@@ -196,6 +200,10 @@ def review(channel: str, history: list[dict], metrics: dict, today: date_type,
     elif not following:
         following = ["- Nothing clearly beat the average yet; " + (
             "the research agent keeps rotating formats and subjects.")]
+    if mix:
+        following = ["- **Content experiment:** " + ", ".join(
+            f"{m['angle']} ({m['hook_style']})" for m in mix)
+            + ". The winners below are for information.", *following]
     shown = [(today - timedelta(days=n)).isoformat() for n in range(0, 7)]
     section = [f"## {today.isoformat()} (reviewed {datetime.now(timezone.utc):%H:%M} UTC)", "",
                f"**Tomorrow ({tomorrow}): {target} posts (full volume).** "
@@ -238,12 +246,18 @@ def research_competitors(channel: str, history=None, metrics=None) -> dict | Non
             ours.append({"hook": entry.get("hook") or entry.get("title", ""), "views": total,
                          "day": entry_day(entry)})
     ours.sort(key=lambda o: o["day"], reverse=True)
+    extra = {}
+    if channel == "lost-sheep":  # compare YouTube with YouTube, and never with ourselves
+        from soven.learning import store
+        from soven.studio import lost_sheep_research
+        ours = lost_sheep_research.own_youtube(store.ROOT / channel / "evaluations.json")
+        extra["own_ids"] = {h["youtube_id"] for h in history or [] if h.get("youtube_id")}
     router = None
     if os.getenv("ANTHROPIC_API_KEY"):
         from soven.runtime import create_runtime
         router = create_runtime().router
     try:
-        found = competitors.research(channel, competitors.YouTubeSearch(), ours, router)
+        found = competitors.research(channel, competitors.YouTubeSearch(), ours, router, **extra)
     except Exception as error:
         print(f"[{channel}] competitor research failed: {error}")
         return None

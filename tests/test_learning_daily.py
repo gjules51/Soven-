@@ -186,3 +186,16 @@ def test_read_only_stats_login(monkeypatch):
     # A second channel never borrows the first channel's stats login.
     with pytest.raises(RuntimeError):
         yu.load_credentials("CLIPS_", token="YOUTUBE_STATS_REFRESH_TOKEN")
+
+
+def test_the_content_experiment_is_reported_for_lost_sheep_only(tmp_path, monkeypatch):
+    go(tmp_path, setup(tmp_path))
+    folder = tmp_path / "learning"
+    assert "content experiment" in (folder / "lost-sheep" / "content-experiment.md").read_text()
+    assert not (folder / "averageklips" / "content-experiment.md").exists()
+
+    from soven.studio import lost_sheep_experiment
+    monkeypatch.setattr(lost_sheep_experiment, "report", lambda *a: 1 / 0)
+    finished = go(tmp_path, setup(tmp_path))
+    assert "experiment report failed" in str(finished["alerts"])
+    assert "judged" in finished["channels"]["lost-sheep"]      # the review itself still finished

@@ -146,7 +146,8 @@ def videos(channel: str, project_root=None) -> list[dict]:
         for row in read_jsonl(base / relative):
             if not row.get("id") or row["id"] in seen:
                 continue
-            if not (row.get("youtube_id") or row.get("posts")):
+            if not (row.get("youtube_id") or row.get("posts")
+                    or row.get("tiktok_publish_id")):
                 continue  # built but never published
             seen.add(row["id"])
             found.append({**row, "format": row.get("format") or fmt, "channel": channel})
