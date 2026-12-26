@@ -463,7 +463,6 @@ def retry(publisher, plan, save, history=performance.HISTORY, long_history=None,
                 and match["id"] not in taken and near(video, match["at"], True):
             write(video, youtube_id=match["id"], uploaded=match["uploaded"],
                   publish_at=match["at"])
-            taken.add(match["id"])
         else:
             journal.attention(f"{video['id']} isn't uploaded to YouTube later: another with its "
                               "title is there that may not be this one, or isn't public.")

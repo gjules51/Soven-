@@ -294,6 +294,7 @@ def test_the_public_journal_gets_no_foreign_words():
     assert ai.plain(KeyError("SECRET")) == "KeyError"
     assert ai.plain(RuntimeError("timed out at https://x?key=SECRET")) == "timed out"
     assert ai.plain(RuntimeError("declined SECRET")) == "RuntimeError"
+    assert ai.plain(RuntimeError("the answer was empty SECRET")) == "RuntimeError"
     assert ai.plain(RuntimeError("the answer was empty")) == "the answer was empty"
 
 
@@ -476,7 +477,11 @@ def test_an_empty_or_backward_list_is_not_believed(home, tmp_path):
     assert sent == 0 and "lacks videos" in notes[0]
     assert late(home, tmp_path, YouTube([clip(f"known{n}", f"N{n}") for n in range(1, 5)]))[0] == 1
     assert rp.youtube_videos(Service([]), "2026-12-01") == []
+
+
+def test_a_list_that_ends_too_soon_is_not_believed(home, tmp_path):
     missed(home, old(1))
+    clips = [clip(f"n{n}", f"New {n}") for n in range(4)]
     for page in ({"items": []}, {**Service(clips).playlistItems().list().execute(),
                                  "nextPageToken": None}):  # says nothing, or ends too soon
         tube = YouTube(clips)
@@ -497,6 +502,49 @@ def test_yesterdays_videos_must_be_on_the_list(home, tmp_path):
     tube = YouTube([clip(v["youtube_id"], v["title"], at="2026-12-20T12:00:00Z") for v in before])
     sent, notes = late(home, tmp_path, tube)               # nine of ten, but not yesterday's
     assert sent == 0 and "lacks videos" in notes[0]
+
+
+def test_a_late_id_not_listed_yet_does_not_stop_the_same_day(home, tmp_path):
+    missed(home, old(1), old(2), old(3))
+    tube = YouTube()
+    assert late(home, tmp_path, tube, cap=1)[0] == 1
+    assert late(home, tmp_path, tube)[0] == 2              # its own upload is from today
+
+
+def test_an_id_of_another_video_is_never_given_out(home, tmp_path):
+    missed(home, old(1), short(5, "Renamed", "2026-12-24", youtube="p"))
+    tube = YouTube([clip("p", "Old 1", at="2026-12-24T12:00:00Z")])
+    assert late(home, tmp_path, tube)[0] == 0 and tube.uploads == []
+    assert not performance.load_history(home.shorts)[0]["youtube_id"]
+
+
+def test_the_plan_gets_youtubes_own_list_and_a_finished_day_stays_green(monkeypatch, home):
+    monkeypatch.delenv("SOVEN_CONTENT_PAUSED", raising=False)
+    monkeypatch.setattr(ls, "is_long_day", lambda day: False)
+    monkeypatch.setattr(performance, "HISTORY", home.shorts)
+    monkeypatch.setattr(ls, "LONG_HISTORY", home.longs)
+    whole, seen = rp.check, []
+    monkeypatch.setattr(rp, "check", lambda pub, day: whole(pub, day, home.shorts, home.longs))
+    analytics = SimpleNamespace(unsaved="", long_day=False)
+    args = SimpleNamespace(date=None, list=False, build=False, long=False, now=False,
+                           privacy="public", count=None)
+    today = datetime.now(timezone.utc).date().isoformat()
+    for tube in (YouTube([clip("hand", "Mine", at=f"{today}T01:00:00Z", text="By hand")]), None):
+        monkeypatch.setattr(ls, "build", lambda *a, **k: SimpleNamespace(
+            analytics=analytics, publishing=publisher(tube), journal=plan(home.shorts.parent).journal,
+            run=lambda *a, after=None: seen.append((after is not None, len(analytics.uploads))) or 0))
+        assert ls.main(args) == 0
+    assert seen == [(True, 1), (False, 0)]
+
+
+def test_sunday_keeps_a_place_for_the_long_video(home, tmp_path):
+    limits = core.PlatformLimits(tmp_path / "l.json", ls.DEFAULT_CAPS, "NONE")
+    analyst = ls.LostSheepAnalyst("lost-sheep", None, limits, None, day=DAY, history=home.shorts,
+                                  long_day=True)
+    for used, shorts, kept in ((0, 5, 1), (5, 0, 1), (6, 0, 0)):
+        analyst.uploads = [{"id": f"u{n}", "uploaded": "2026-12-28"} for n in range(used)]
+        made = analyst.plan(None, "post", None, False)
+        assert (made.allowance["youtube"], made.extra["long_kept"]) == (shorts, kept)
 
 
 def test_one_title_twice_in_the_history_is_never_matched(home, tmp_path):
