@@ -1,0 +1,72 @@
+name: Lost Sheep verification (temporary)
+# Read-only questions to Buffer, YouTube and OpenAI. Posts and changes nothing.
+on:
+  push:
+    branches: [claude/lost-sheep-growth]
+    paths: [".github/workflows/lost-sheep-verify.yml"]
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - name: Buffer
+        if: always()
+        env: {BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: |
+          python - <<'PY'
+          import json, urllib.parse as u, requests
+          from soven.content.buffer_poster import BufferPoster
+          p = BufferPoster()
+          def t(x): 
+              while x and x.get("ofType"): x = x["ofType"]
+              return (x or {}).get("name")
+          T = "name kind ofType { name kind ofType { name kind ofType { name kind ofType { name } } } }"
+          for name in ("Post", "Asset", "VideoAsset", "PostStatus", "PostsFiltersInput", "AssetInterface"):
+              d = p.graphql('query($n:String!){__type(name:$n){kind fields{name type{%s}} inputFields{name type{%s}} enumValues{name} possibleTypes{name}}}' % (T, T), {"n": name}).get("__type")
+              if d: print(name, d["kind"], [(f["name"], t(f["type"])) for f in (d.get("fields") or d.get("inputFields") or [])], [e["name"] for e in d.get("enumValues") or []], [e["name"] for e in d.get("possibleTypes") or []])
+          PY
+      - name: YouTube
+        if: always()
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          from soven.content.youtube_uploader import YouTubeUploader
+          s = YouTubeUploader().service
+          try:
+              up = s.channels().list(part="contentDetails", mine=True).execute()["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+              ids = [i["contentDetails"]["videoId"] for i in s.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute()["items"]]
+              for v in s.videos().list(part="snippet,status", id=",".join(ids)).execute()["items"]:
+                  if v["status"]["privacyStatus"] == "public" or v["status"].get("publishAt"): print(v["id"], v["snippet"]["publishedAt"], v["status"]["privacyStatus"], "made with the help of AI" in v["snippet"]["description"], v["snippet"]["title"][:60])
+                  else: print("(a private one)", "made with the help of AI" in v["snippet"]["description"])
+          except Exception as e: print("YouTube:", type(e).__name__, getattr(getattr(e, "resp", None), "status", ""))
+          PY
+      - name: Backup AI, one real script, timed
+        if: always()
+        env: {OPENAI_API_KEY: "${{ secrets.OPENAI_API_KEY }}"}
+        run: |
+          python - <<'PY'
+          import time, datetime
+          from soven.openai_provider import OpenAIProvider
+          from soven.content import script_writer as w
+          from soven.content.orthodox_calendar import OrthodoxCalendar
+          day = OrthodoxCalendar().get_day(datetime.date(2026, 12, 24))
+          o = OpenAIProvider(max_output_tokens=16000)
+          o.client = o.client.with_options(timeout=240.0)
+          t = time.time()
+          try:
+              text = o.generate_response(w.build_prompt(day, fmt="short", angle="saint"))
+              print("seconds", round(time.time() - t, 1), "characters", len(text))
+              try: print("valid script:", bool(w.parse_script(text).narration))
+              except Exception as e: print("parse:", e)
+          except Exception as e: print("failed after", round(time.time() - t, 1), type(e).__name__, getattr(e, "code", ""))
+          PY
