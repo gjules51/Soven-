@@ -128,14 +128,18 @@ jobs:
       # it posted. Saved to the repo so the next run can read it.
       - name: Save stats history
         if: always() && !inputs.no_upload && !inputs.buffer_test && !inputs.tiktok_test
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
+          # The posting history first and on its own; then the reports.
+          python -c "import os; from soven.studio.lost_sheep import settle; print(settle(os.environ['BRANCH']) or 'History saved')" || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats
           # Push even with nothing new: a save after a video may still be waiting.
           git diff --cached --quiet || git commit -m "Stats history: videos posted $(date -u +%F)"
           for i in 1 2 3; do
-            git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
             git rebase --abort 2>/dev/null || true
             sleep 5
           done

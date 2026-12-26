@@ -1,8 +1,12 @@
 """Lost Sheep Vision's 14-day content experiment, at normal volume."""
 
 import json
+import os
+import subprocess
+import sys
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -187,13 +191,13 @@ class Uploader:
         return self.ids[-1]
 
 
-def batch(tmp_path, monkeypatch, history, tiktok=None):
+def batch(tmp_path, monkeypatch, history, tiktok=None, remember=lambda *x: None):
     """A real operator, publisher and analyst; three ready videos."""
 
     from soven.content import daily_run
     monkeypatch.setattr(daily_run, "schedule_for", lambda *a: None, raising=False)
     a = analyst(tmp_path)
-    a.history, a.researcher = history, SimpleNamespace(remember=lambda *x: None)
+    a.history, a.researcher = history, SimpleNamespace(remember=remember)
     a.report = lambda *x: None
     a.learn = a.empty
     uploader = Uploader()
@@ -530,7 +534,6 @@ def test_stock_pictures_instead_of_painted_scenes_are_reported(tmp_path, monkeyp
 # ---------- saved after every video ----------
 
 def git(folder, *args):
-    import subprocess
     return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=folder,
                           capture_output=True, text=True, check=True).stdout
 
@@ -613,19 +616,49 @@ def test_no_failed_step_is_called_saved(clones, monkeypatch, step):
     assert ls.save_to_repo("main", clones / "run", wait=0) == f"git {step} failed (code 1)"
 
 
-def test_the_last_step_of_the_day_still_merges_after_the_saves(clones):
-    """The workflow's own commands, after two saves and with a third waiting."""
+def last_step():
+    """The workflow's own commands for the day's last save."""
 
-    run = clones / "run"
-    for lines in ("one\n", "one\ntwo\n"):
-        (run / HISTORY).write_text(lines)
+    text = Path(".github/workflows/daily-content.yml").read_text()
+    step = text[text.index("- name: Save stats history"):]
+    script = step[step.index("run: |\n") + 7:step.index("\n      - name", 10)]
+    return "\n".join(line[10:] for line in script.splitlines())
+
+
+@pytest.mark.parametrize("already", [1, 2, 3])
+def test_the_last_step_of_the_day_sends_what_a_failed_save_left(clones, already):
+    """Of three videos the first `already` were saved at once. Someone else
+    pushed in between, and more of the day's reports changed."""
+
+    run, lines = clones / "run", ["one", "two", "three"]
+    for n in range(1, already + 1):
+        (run / HISTORY).write_text("\n".join(lines[:n]) + "\n")
         assert ls.save_to_repo("main", run, wait=0) == ""
+    git(clones / "other", "pull", "-q")
+    push_from_other(clones, HISTORY, on_hub(clones) + "theirs\n")
+    (run / HISTORY).write_text("one\ntwo\nthree\n")
     (run / "stats/report.md").write_text("report")
-    git(run, "add", "stats")
-    git(run, "commit", "-qm", "end of day")
-    git(run, "pull", "-q", "--rebase", "--autostash", "origin", "main")
-    git(run, "push", "-q", "origin", "HEAD:main")
-    assert on_hub(clones) == "one\ntwo\n" and on_hub(clones, "stats/report.md") == "report"
+    done = subprocess.run(["bash", "-e", "-c", last_step()], cwd=run, capture_output=True, text=True,
+                          env={**os.environ, "BRANCH": "main", "PYTHONPATH": str(Path.cwd()),
+                               "PATH": f"{Path(sys.executable).parent}:{os.environ['PATH']}"})
+    assert done.returncode == 0, done.stderr
+    assert sorted(on_hub(clones).split()) == ["one", "theirs", "three", "two"]
+    assert on_hub(clones, "stats/report.md") == "report"
+
+
+def test_any_trouble_while_saving_counts_as_not_saved(clones, monkeypatch):
+    def full(**k):
+        raise OSError("disk full")
+    (clones / "run" / HISTORY).write_text("one\n")
+    monkeypatch.setattr(ls.tempfile, "TemporaryDirectory", full)
+    assert "OSError" in ls.save_to_repo("main", clones / "run", wait=0)
+
+
+def test_a_subject_that_cannot_be_noted_stops_the_run(tmp_path, monkeypatch):
+    def broken(*a):
+        raise OSError("no")
+    uploader, _, _ = batch(tmp_path, monkeypatch, tmp_path / "h.jsonl", remember=broken)
+    assert len(uploader.ids) == 1
 
 
 def test_posting_waits_for_a_save_that_failed(tmp_path, monkeypatch):
@@ -687,5 +720,33 @@ def test_a_post_that_leaves_no_line_stops_the_run(tmp_path, monkeypatch):
 
 def test_backup_voice_videos_are_not_waited_for():
     posted = [{**v, "youtube_id": "x", "voice": "backup"} for v in videos(1)]
-    assert ex.unmeasured(posted, [], "youtube", 2, DAY) == (0, 0)
-    assert ex.unmeasured([{**posted[0], "voice": "eren"}], [], "youtube", 2, DAY) == (1, 0)
+    assert ex.unmeasured(posted, [], "youtube", "youtube_data", 2, DAY) == (0, 0)
+    assert ex.unmeasured([{**posted[0], "voice": "eren"}], [], "youtube",
+                         "youtube_data", 2, DAY) == (1, 0)
+
+
+@pytest.mark.parametrize("source, last_waiting", [("youtube_analytics", 11), ("youtube_data", 4),
+                                                  ("buffer", 4)])
+def test_waiting_ends_when_the_collector_gives_up(source, last_waiting):
+    posted = [{**v, "youtube_id": "x"} for v in videos(1)]
+    stale = {**evaluation(0, 0, new=True, state="pending"), "source": source}
+    for days, waiting in ((last_waiting, True), (last_waiting + 1, False)):
+        today = DAY + timedelta(days=days)
+        assert ex.unmeasured(posted, [], "youtube", source, 2, today) == (
+            (5, 0) if waiting else (0, 5))
+        found = ex.results([stale], (), today)[0]
+        assert (found["planned"], found["pending"]) == (1, int(waiting))
+
+
+def test_kinds_posted_by_hand_that_day_are_not_repeated():
+    by_hand = [{"id": "m", "date": DAY.isoformat(), "angle": "practice"}]
+    assert "practice" not in [s["angle"] for s in ex.slots(by_hand, DAY, 14)[:5]]
+    assert ex.slots(by_hand, DAY, 1)[0]["hook_style"] == ex.PLAN[0][1]     # the plan still starts
+
+
+def test_direct_tiktok_posts_are_in_the_experiments_count(tmp_path):
+    from soven.learning import store
+    (tmp_path / "stats").mkdir()
+    (tmp_path / HISTORY).write_text(json.dumps({"id": "a", "tiktok_publish_id": "t"}) + "\n"
+                                    + json.dumps({"id": "b"}) + "\n")
+    assert [v["id"] for v in store.videos("lost-sheep", tmp_path)] == ["a"]

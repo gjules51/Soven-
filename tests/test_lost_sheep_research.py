@@ -51,7 +51,9 @@ GOOD = Router(json.dumps({"patterns": ["Name the moment, not the saint"], "examp
     ("Spawning in the orthodox Christian faith", "x"),
     ("DID JESUS APPEAR BEFORE HIS BIRTH?", "End Times Revelation"),
     ("Football highlights", "Christian Smith"), ("Christian Bale interview", "x"),
-    ("Orthodox stance boxing drills", "x"), ("Christian Dior show", "x"), ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
+    ("Orthodox stance boxing drills", "x"), ("Christian Dior show", "x"),
+    ("Christian Dior St. Tropez", "x"), ("Christian Slater at St. Louis Comic Con", "x"),
+    ("Orthodox men boxing drills", "x"), ("Orthodox Jewish wedding", "x"), ("Jesus song (official video)", "x")])
 def test_other_subjects_are_left_out(title, channel):
     assert not rules.on_topic(video(title, channel=channel))
 
@@ -87,7 +89,8 @@ def test_a_real_answer_is_reported_but_not_used(isolated_ops, monkeypatch):
     MockProvider().generate_response, "No available provider could handle this request.",
     "sorry", "{}", answer(), answer(patterns=5), answer(patterns="abc"), answer(notes=["x" * 500]),
     answer(subjects=[None, 42, {"name": "x"}]), answer(patterns={"a": "b"}),
-    f'[{answer(patterns=["in a list"])}]', '{"patterns": ["keys missing"]}', '{"patterns": 5}', '{"patterns": "abc"}', '{"subjects": [null, 42, {"name": "x"}]}',
+    f'[{answer(patterns=["in a list"])}]', f'null {answer(patterns=["x"])}',
+    answer(patterns=["x"]) + answer(patterns=["y"]), '{"patterns": ["keys missing"]}', '{"patterns": 5}', '{"patterns": "abc"}', '{"subjects": [null, 42, {"name": "x"}]}',
     '{"patterns": {"unexpected": "value"}}', '["patterns"]', '{"patterns": ["' + "x" * 500 + '"]}'])
 def test_no_real_answer_is_never_saved_as_findings(isolated_ops, monkeypatch, answer):
     monkeypatch.setattr(rules, "APPROVED", "2026-12-26 05:00")
@@ -188,3 +191,10 @@ def test_the_nightly_review_leaves_our_own_videos_out(isolated_ops, monkeypatch)
     review.research_competitors("lost-sheep", [{"youtube_id": "abc"}, {"youtube_id": ""}], {})
     review.research_competitors("averageklips", [{"youtube_id": "abc"}], {})
     assert seen == {"lost-sheep": {"own_ids": {"abc"}}, "averageklips": {}}
+
+
+def test_an_answer_in_a_code_fence_is_read(isolated_ops):
+    fenced = Router("```json\n" + answer(patterns=["Fenced"]) + "\n```\n")
+    found = competitors.research("lost-sheep", Search(video("Why did Jesus weep?")), [], fenced,
+                                 folder=isolated_ops)
+    assert found["patterns"] == ["Fenced"]

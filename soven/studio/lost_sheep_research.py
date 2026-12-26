@@ -47,7 +47,7 @@ _OTHER = re.compile(
 _WEAK = re.compile(r"\b(christian|orthodox)\b", re.I)
 _FAITH = re.compile(r"\b(orthodox christian\w*|(christian|orthodox) (church\w*|faith|saints?|monks?|"
                     r"monaster\w*|prayers?|priests?|bishops?|nuns?|icons?|liturg\w*|life|living|"
-                    r"wom[ae]n|m[ae]n|teaching\w*|chant\w*|tradition\w*)|saints?|st|church|god|"
+                    r"teaching\w*|chant\w*|tradition\w*)|church|god|"
                     r"prayers?|pray\w*|faith|lord|baptis\w*|monks?|priests?)\b", re.I)
 
 
@@ -150,9 +150,9 @@ def ask(videos: list[dict], ours: list[dict], router, days: int) -> dict:
         reason = getattr(router, "last_error", "") or "no details"
         return {"analysis": f"no AI answered ({reason})"[:200]}
     try:
-        # The first JSON value in the answer, so a list around it is seen too.
-        out = checked(json.JSONDecoder().raw_decode(text, re.search(r"[\[{]", text).start())[0])
-    except (ValueError, AttributeError):
+        # One object and nothing else, as asked; a code fence around it is fine.
+        out = checked(json.loads(re.sub(r"^\s*```(?:json)?\s*|\s*```\s*$", "", text)))
+    except ValueError:
         out = None
     if out is None:
         return {"analysis": "the AI's answer couldn't be read"}

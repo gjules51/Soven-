@@ -21,6 +21,7 @@ The teaching, tone and painted style don't change. ENABLED = False stops it.
 
 from collections import Counter
 from datetime import date as date_type, timedelta
+from math import ceil
 from pathlib import Path
 from statistics import median
 
@@ -94,7 +95,8 @@ def slots(videos: list[dict], day: date_type, count: int) -> list[dict]:
     if not running(videos, day):
         return []
     done = tagged(videos)
-    taken = {v.get("angle") for v in done if v["date"] == day.isoformat()}
+    # Everything posted that day, videos made by hand too.
+    taken = {v.get("angle") for v in videos if v.get("date") == day.isoformat()}
     out = []
     for n in range(count):
         angle, hook = PLAN[(len(done) + n) % len(PLAN)]
@@ -119,7 +121,20 @@ def _middle(evs: list) -> str:
     return f"{median(map(_views, evs)):,.0f} ({len(evs)})" if evs else "- (0)"
 
 
-def unmeasured(videos: list, measured: list, platform: str, age: int, today) -> tuple[int, int]:
+def overdue(source: str, age: int, posted: str, today) -> bool:
+    """No number for this age can still arrive (the collector's own limits)."""
+
+    if today is None:
+        return False
+    day = date_type.fromisoformat(posted[:10])
+    if source == "youtube_analytics":
+        return today >= day + timedelta(
+            days=age + collect.ANALYTICS_LAG_DAYS + collect.ANALYTICS_GIVE_UP_DAYS)
+    return today > day + timedelta(days=ceil(age + collect.TOLERANCE.get(age, 2.0)))
+
+
+def unmeasured(videos: list, measured: list, platform: str, source: str, age: int,
+               today) -> tuple[int, int]:
     """(still to come, never came): the experiment's posts on this platform
     that have no measurement record at this age at all. A record only appears
     with a video's first numbers, so the newest posts have none."""
@@ -127,8 +142,7 @@ def unmeasured(videos: list, measured: list, platform: str, age: int, today) -> 
     seen = {e["video"] for e in measured}
     missing = [v for v in tagged(videos) if v["id"] not in seen and v.get("voice") != "backup"
                and ((v.get("posts") or {}).get(platform) or v.get(f"{platform}_id"))]
-    wait = timedelta(days=age + collect.ANALYTICS_LAG_DAYS + collect.ANALYTICS_GIVE_UP_DAYS)
-    coming = sum(today <= date_type.fromisoformat(v["date"]) + wait for v in missing)
+    coming = sum(not overdue(source, age, v["date"], today) for v in missing)
     return coming, len(missing) - coming
 
 
@@ -151,10 +165,12 @@ def results(evaluations: list, videos=(), today=None) -> list[dict]:
         old = [e for e in ready if not e["traits"].get(trait) and e["published_at"] < start]
         result = compare([analyze._log(_views(e)) for e in new],
                          [analyze._log(_views(e)) for e in old])
-        coming, never = unmeasured(videos, planned, key[0], key[3], today)
+        coming, never = unmeasured(videos, planned, *key[:2], key[3], today)
         out.append({"platform": key[0], "source": key[1], "age": key[3], "new": new, "old": old,
                     "result": result, "planned": len(planned) + coming + never,
-                    "pending": coming + sum(e["state"] == PENDING for e in planned)})
+                    "pending": coming + sum(
+                        e["state"] == PENDING and not (e.get("published_at") and overdue(
+                            key[1], key[3], e["published_at"], today)) for e in planned)})
     return out
 
 

@@ -129,27 +129,45 @@ def save_to_repo(branch: str, folder=".", wait=5) -> str:
             git("commit", "-m", "Stats history: video posted", where=copy)
             git("push", "origin", f"HEAD:refs/heads/{branch}", where=copy)
 
+    def once():
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+            copy = Path(temp) / "copy"
+            try:
+                attempt(copy)
+            finally:
+                try:
+                    git("worktree", "remove", "--force", str(copy))
+                except (OSError, RuntimeError, subprocess.SubprocessError):
+                    pass  # the folder goes anyway
+
     problem = ""
     for n in range(3):
         if n:
             time.sleep(wait * n)
-        with tempfile.TemporaryDirectory() as temp:
-            copy = Path(temp) / "copy"
-            try:
-                attempt(copy)
-                problem = ""
-            except subprocess.TimeoutExpired as error:
-                problem = f"git took too long ({error.timeout:.0f}s)"
-            except RuntimeError as error:
-                problem = str(error)
-            except (OSError, ValueError) as error:
-                problem = f"the copy couldn't be written ({type(error).__name__})"
-            try:
-                git("worktree", "remove", "--force", str(copy))
-            except (OSError, RuntimeError, subprocess.SubprocessError):
-                pass  # the folder goes anyway
-        if not problem:
+        try:
+            once()
             return ""
+        except subprocess.TimeoutExpired as error:
+            problem = f"git took too long ({error.timeout:.0f}s)"
+        except RuntimeError as error:
+            problem = str(error)
+        except Exception as error:  # whatever it is, it isn't saved
+            problem = f"the copy couldn't be made ({type(error).__name__})"
+    return problem
+
+
+def settle(branch: str, folder=".", wait=5) -> str:
+    """Before the day's last save: the history goes in on its own, and this
+    copy takes the repo's version of it, so the reports can't clash with it."""
+
+    problem = save_to_repo(branch, folder, wait)
+    if not problem:
+        for args in (["fetch", "origin", branch],
+                     *(["checkout", "FETCH_HEAD", "--", name] for name in SAVED
+                       if (Path(folder) / name).exists())):
+            if subprocess.run(["git", *args], cwd=folder, capture_output=True,
+                              timeout=60).returncode:
+                return f"git {args[0]} failed"
     return problem
 
 
@@ -158,7 +176,7 @@ def must_stop(plan) -> str:
     is tried once more first: the trouble may have passed."""
 
     if plan.extra.get("unsaved"):
-        return f"{plan.extra['unsaved']} was posted but couldn't be saved to the history"
+        return f"{plan.extra['unsaved']} was posted but couldn't be fully saved to the history"
     if plan.extra.get("unpushed"):
         problem = save_to_repo(os.environ["SOVEN_SAVE_BRANCH"])
         if problem:
@@ -601,17 +619,19 @@ class LostSheepAnalyst(AnalyticsAgent):
                 record_long(LONG_HISTORY, package)
             elif performance.record([package], self.history) != 1:
                 raise RuntimeError("nothing was written")
+            if package.get("format") != "long":  # so the subject isn't told again
+                self.researcher.remember(item.subject, plan.day)
         except Exception:
             plan.extra["unsaved"] = self.unsaved = package["id"]
             raise
-        try:
-            if package.get("format") != "long":
-                self.researcher.remember(item.subject, plan.day)
         finally:
             branch = os.getenv("SOVEN_SAVE_BRANCH")  # only set in the daily run on GitHub
+            if branch:
+                plan.extra["unpushed"] = package["id"]   # until it is known to be there
             problem = save_to_repo(branch) if branch else ""
-            if problem:  # tried again before the next video, which waits for it
-                plan.extra["unpushed"] = package["id"]
+            if not problem:
+                plan.extra.pop("unpushed", None)
+            else:  # tried again before the next video, which waits for it
                 plan.journal.attention(f"{package['id']} was posted, but the history couldn't "
                                        f"be saved to the repo yet: {problem}")
 
@@ -743,7 +763,7 @@ def main(args) -> int:
     after = (lambda plan: make_long(operator, plan, mode)) if long_day else None
     code = operator.run(mode, args.count, args.now, after=after)
     if operator.analytics.unsaved:
-        print(f"{operator.analytics.unsaved} is live but not in the history. Add it by hand "
+        print(f"{operator.analytics.unsaved} is live but not fully in the history. Add it by hand "
               "before running this day again, or it may be posted twice.")
         return 1
     return code
