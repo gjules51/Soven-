@@ -166,9 +166,25 @@ def test_status_reports_publishing_error(key, monkeypatch, capsys):
     assert "facebook (Facebook Page): error - Reels need a Page" in capsys.readouterr().out
 
 
-def test_facebook_off_by_default(monkeypatch):
+def test_facebook_on_by_default(monkeypatch):
     monkeypatch.delenv("BUFFER_SERVICES", raising=False)
-    assert bp.wanted_services() == ["tiktok", "instagram"]
+    assert bp.wanted_services() == ["tiktok", "instagram", "facebook"]
+    monkeypatch.setenv("BUFFER_SERVICES", "")  # how GitHub passes an unset variable
+    assert bp.wanted_services() == ["tiktok", "instagram", "facebook"]
+
+
+def test_facebook_views_are_not_learned_from(monkeypatch):
+    from soven.content import performance
+
+    def node(post_id, service):
+        return {"node": {"id": post_id, "channelService": service, "sentAt": "",
+                         "metrics": [{"type": "views", "value": 100}]}}
+
+    poster = type("Poster", (), {"organization_id": "o", "graphql": lambda self, q, v: {
+        "posts": {"edges": [node("t", "tiktok"), node("f", "facebook")], "pageInfo": {}}}})()
+    metrics = performance.fetch_metrics(poster)
+    video = {"posts": {"tiktok": "t", "facebook": "f"}}
+    assert performance.score([video], metrics)[0]["views"] == 100
 
 
 def test_channels_lists_skipped_accounts(key, monkeypatch, capsys):

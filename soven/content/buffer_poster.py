@@ -2,7 +2,7 @@
 SOVEN Buffer Poster
 
 Posts each finished Short to the social channels connected in Buffer
-(TikTok and Instagram Reels; Facebook Reels if added to BUFFER_SERVICES). The
+(TikTok, Instagram and Facebook Reels, whichever are connected). The
 Orthodox Shorts are not posted to YouTube through Buffer: SOVEN uploads them
 itself. The streamer-clips account can post YouTube Shorts (allow_youtube).
 
@@ -13,8 +13,7 @@ GitHub repository secret:
 
 Optional GitHub variable:
     BUFFER_SERVICES    which connected channels to post to,
-                       default "tiktok,instagram" (add ",facebook" to
-                       post Facebook Reels too)
+                       default "tiktok,instagram,facebook"
 
 Test the connection (prints the channels, nothing secret):
     python -m soven.content.buffer_poster check
@@ -34,7 +33,7 @@ from soven.content.tiktok_uploader import build_caption
 
 API = "https://api.buffer.com"
 UPLOADS = "https://uploads.buffer.com/uploads"
-DEFAULT_SERVICES = "tiktok,instagram"
+DEFAULT_SERVICES = "tiktok,instagram,facebook"
 MAX_SINGLE_UPLOAD = 100 * 1024 * 1024  # one request carries at most 100 MB
 
 
