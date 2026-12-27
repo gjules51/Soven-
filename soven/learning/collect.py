@@ -360,7 +360,8 @@ def collect(channel: str, now=None, buffer=None, youtube_api_key: str = "",
 
     # Buffer: TikTok, Instagram (and YouTube posts made through Buffer).
     wanted = [(v, service, pid) for v in videos
-              for service, pid in (v.get("posts") or {}).items()]
+              for service, pid in (v.get("posts") or {}).items()
+              if service != "facebook"]  # not learned from yet (see fetch_metrics)
     if wanted:
         if buffer is None:
             status["buffer"] = {"state": "not_configured",

@@ -167,7 +167,9 @@ def fetch_metrics(poster, days=LOOKBACK_DAYS, now=None) -> dict:
             if sent and sent < start:
                 continue
             recent += 1
-            if node.get("metrics"):
+            # Facebook isn't learned from yet: adding its views would make
+            # videos posted there look better than the older ones.
+            if node.get("metrics") and node.get("channelService") != "facebook":
                 found[node["id"]] = {m["type"]: m["value"] for m in node["metrics"]}
         page = data.get("pageInfo") or {}
         if not page.get("hasNextPage") or (edges and not recent):
