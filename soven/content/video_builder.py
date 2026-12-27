@@ -258,7 +258,7 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
 
         inputs = ["-stream_loop", "-1", "-i", str(Path(music).resolve())]
         audio_map = ["-filter_complex",
-                     mix_filter(duration, music_volume()) + f";[0:v]{subtitles}[v]",
+                     mix_filter(duration, music_volume(), music) + f";[0:v]{subtitles}[v]",
                      "-map", "[v]", "-map", "[a]"]
     else:
         inputs = []
