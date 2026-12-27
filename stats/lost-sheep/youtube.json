@@ -1,9 +1,161 @@
 {
- "updated": "2026-12-26T10:05:55.684212+00:00",
- "subscribers": 235,
- "watch_hours_365": 62.0,
- "shorts_views_90": 19182,
+ "updated": "2026-12-27T10:20:39.733389+00:00",
+ "subscribers": 251,
+ "watch_hours_365": 62.4,
+ "shorts_views_90": 19445,
  "videos": [
+  {
+   "id": "2026-12-27-short-1",
+   "date": "2026-12-27",
+   "hour": "12",
+   "angle": "church fathers",
+   "subject": "'86 Years I Have Served Him': St. Polycarp's Answer When Told to Curse Christ",
+   "hook_style": "story moment",
+   "title": "Told to Curse Christ, Old Polycarp Said: 86 Years I Served Him",
+   "hook": "Old Bishop Polycarp was ordered to curse Christ.",
+   "seconds": 55.0,
+   "characters": 383,
+   "voice": "eren",
+   "youtube_id": "D4X6vSmQNYA",
+   "posts": {
+    "instagram": "6b30e146cd21efd2627ea506",
+    "tiktok": "6b30e1467ef1858d8508396b"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-27-short-2",
+   "date": "2026-12-27",
+   "hour": "15",
+   "angle": "reflection",
+   "subject": "Don't Let the Sun Go Down on Your Anger",
+   "hook_style": "scripture line",
+   "title": "Still Angry at Someone? Don't Let the Sun Go Down on It",
+   "hook": "Be ye angry, and sin not.",
+   "seconds": 56.8,
+   "characters": 371,
+   "voice": "eren",
+   "youtube_id": "tmp3op778jM",
+   "posts": {
+    "instagram": "6b30e1c0099bea9d03f4578f",
+    "tiktok": "6b30e1c0cd21efd2627ee96c"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-27-short-3",
+   "date": "2026-12-27",
+   "hour": "18",
+   "angle": "scripture",
+   "subject": "30th Sunday after Pentecost",
+   "hook_style": "direct address",
+   "title": "Too Grief-Stricken to See Jesus, Until He Said Her Name",
+   "hook": "Ever been weeping so hard you missed who stood beside you?",
+   "seconds": 53.4,
+   "characters": 344,
+   "voice": "eren",
+   "youtube_id": "OWQbd_1KizQ",
+   "posts": {
+    "instagram": "6b30e23bd030968943728c3b",
+    "tiktok": "6b30e23be1a66c0620b196f8"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-27-short-4",
+   "date": "2026-12-27",
+   "hour": "21",
+   "angle": "saint",
+   "subject": "Theodore, Patriarch of Constantinople",
+   "hook_style": "story moment",
+   "title": "Stoned by a Crowd, St. Stephen Knelt and Prayed for Them",
+   "hook": "Saint Stephen knelt as the stones came down on him.",
+   "seconds": 51.8,
+   "characters": 367,
+   "voice": "eren",
+   "youtube_id": "Xt0nLhZXoRY",
+   "posts": {
+    "instagram": "6b30e2b63e18cd50049e722d",
+    "tiktok": "6b30e2b67b4f623d925d8850"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-27-short-5",
+   "date": "2026-12-27",
+   "hour": "23",
+   "angle": "philosophy",
+   "subject": "Theosis: becoming like God",
+   "hook_style": "surprising fact",
+   "title": "God Became Man So You Could Become Like God?",
+   "hook": "Saint Athanasius wrote: \"He was incarnate that we might be made god.\"",
+   "seconds": 65.7,
+   "characters": 411,
+   "voice": "eren",
+   "youtube_id": "PN8_GkW_vzU",
+   "posts": {
+    "instagram": "6b30e33f3e18cd50049eb462",
+    "tiktok": "6b30e3403e18cd50049eb487"
+   },
+   "experiments": {
+    "content-14d": "yes"
+   },
+   "writer": "anthropic",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-27-long",
+   "date": "2026-12-27",
+   "kind": "gospel",
+   "title": "The Flight into Egypt and the First Martyr: Sunday after Nativity Gospel Explained",
+   "youtube_id": "-rhyWsA3fjo",
+   "characters": 3736,
+   "voice": "eren",
+   "thumbnail": true,
+   "playlist": "",
+   "format": "long",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-25-short-5",
    "date": "2026-12-26",
@@ -25,9 +177,9 @@
    "youtube_tried_at": "2026-12-26T13:30:00Z",
    "youtube_at": "2026-12-26T13:30:00Z",
    "youtube_uploaded": "2026-12-26",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 288,
+   "likes": 39,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -52,9 +204,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 224,
+   "likes": 17,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -79,9 +231,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 228,
+   "likes": 18,
+   "comments": 1,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -106,9 +258,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 152,
+   "likes": 10,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -133,9 +285,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 249,
+   "likes": 62,
+   "comments": 1,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -160,9 +312,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 5,
+   "likes": 2,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -186,8 +338,8 @@
    "views": 146,
    "likes": 27,
    "comments": 1,
-   "watch_hours": 0.1,
-   "avg_percent": 36.0
+   "watch_hours": 0.2,
+   "avg_percent": 32.5
   },
   {
    "id": "2026-12-23-short-2",
@@ -206,7 +358,7 @@
     "instagram": "6b2b9ea2f246ed45ed0f2a08",
     "tiktok": "6b2b9ea217fd51e0afcf2dc6"
    },
-   "views": 89,
+   "views": 90,
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.1,
@@ -232,8 +384,8 @@
    "views": 150,
    "likes": 23,
    "comments": 0,
-   "watch_hours": 0.1,
-   "avg_percent": 43.5
+   "watch_hours": 0.2,
+   "avg_percent": 49.5
   },
   {
    "id": "2026-12-23-short-4",
@@ -252,11 +404,11 @@
     "instagram": "6b2b9feef246ed45ed0f8983",
     "tiktok": "6b2b9feff246ed45ed0f8992"
    },
-   "views": 117,
+   "views": 118,
    "likes": 21,
    "comments": 0,
    "watch_hours": 0.1,
-   "avg_percent": 49.0
+   "avg_percent": 58.4
   },
   {
    "id": "2026-12-23-short-5",
@@ -275,11 +427,11 @@
     "instagram": "6b2ba071f246ed45ed0fca64",
     "tiktok": "6b2ba07197ccd0c07eea10d5"
    },
-   "views": 203,
+   "views": 202,
    "likes": 41,
    "comments": 0,
-   "watch_hours": 0.1,
-   "avg_percent": 46.2
+   "watch_hours": 0.2,
+   "avg_percent": 41.4
   },
   {
    "id": "2026-12-23-long",
@@ -319,7 +471,7 @@
    "likes": 113,
    "comments": 0,
    "watch_hours": 1.4,
-   "avg_percent": 51.3
+   "avg_percent": 51.5
   },
   {
    "id": "2026-12-22-short-2",
@@ -342,7 +494,7 @@
    "likes": 45,
    "comments": 0,
    "watch_hours": 0.6,
-   "avg_percent": 45.1
+   "avg_percent": 45.7
   },
   {
    "id": "2026-12-22-short-3",
@@ -361,7 +513,7 @@
     "instagram": "6b2a4cc74bb42e32915a1218",
     "tiktok": "6b2a4cc8b846f8e2d7888f23"
    },
-   "views": 433,
+   "views": 434,
    "likes": 62,
    "comments": 1,
    "watch_hours": 1.2,
@@ -407,11 +559,11 @@
     "instagram": "6b2a4d9ec56f2ecd8fcf2746",
     "tiktok": "6b2a4d9ecb80b04a3882ad2c"
    },
-   "views": 456,
-   "likes": 73,
+   "views": 458,
+   "likes": 75,
    "comments": 0,
    "watch_hours": 0.7,
-   "avg_percent": 56.5
+   "avg_percent": 56.9
   },
   {
    "id": "2026-12-21-short-1",
@@ -503,7 +655,7 @@
    "likes": 124,
    "comments": 0,
    "watch_hours": 0.6,
-   "avg_percent": 38.1
+   "avg_percent": 38.4
   },
   {
    "id": "2026-12-21-short-5",
@@ -522,11 +674,11 @@
     "instagram": "6b28ff3e85f7f806491dce8a",
     "tiktok": "6b28ff3fadb0cbcf98e9a1c4"
    },
-   "views": 666,
+   "views": 667,
    "likes": 56,
    "comments": 0,
    "watch_hours": 0.5,
-   "avg_percent": 25.6
+   "avg_percent": 25.5
   },
   {
    "id": "2026-12-20-short-1",
@@ -549,7 +701,7 @@
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.2,
-   "avg_percent": 38.3
+   "avg_percent": 40.5
   },
   {
    "id": "2026-12-20-short-2",
@@ -571,8 +723,8 @@
    "views": 146,
    "likes": 23,
    "comments": 0,
-   "watch_hours": 0.1,
-   "avg_percent": 36.7
+   "watch_hours": 0.2,
+   "avg_percent": 35.4
   },
   {
    "id": "2026-12-20-short-3",
@@ -595,7 +747,7 @@
    "likes": 15,
    "comments": 0,
    "watch_hours": 0.3,
-   "avg_percent": 44.6
+   "avg_percent": 43.1
   },
   {
    "id": "2026-12-20-short-4",
@@ -859,7 +1011,7 @@
    "likes": 52,
    "comments": 0,
    "watch_hours": 2.0,
-   "avg_percent": 53.8
+   "avg_percent": 53.6
   },
   {
    "id": "2026-12-17-short-4",
@@ -876,11 +1028,11 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 613,
+   "views": 616,
    "likes": 26,
    "comments": 1,
    "watch_hours": 2.4,
-   "avg_percent": 54.7
+   "avg_percent": 54.8
   },
   {
    "id": "2026-12-17-short-5",
@@ -1002,7 +1154,7 @@
     "instagram": "6b1a89fee56097bf2e2a6d94",
     "tiktok": "6b1a89ff188e09a40a217fa8"
    },
-   "views": 1094,
+   "views": 1095,
    "likes": 27,
    "comments": 0,
    "watch_hours": 4.2,
@@ -1128,7 +1280,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 80,
+   "views": 81,
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.5,
@@ -1212,7 +1364,7 @@
     "instagram": "6b17df868962363c25ffc568",
     "tiktok": "6b17df861c781cfeae6dbbff"
    },
-   "views": 34,
+   "views": 33,
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.2,
@@ -1279,7 +1431,7 @@
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.2,
-   "avg_percent": 99.7
+   "avg_percent": 93.4
   }
  ]
 }
