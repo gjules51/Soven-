@@ -2,6 +2,60 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-26 (reviewed 05:20 UTC)
+
+**Tomorrow (2026-12-27): 5 posts (full volume).** Average over 2026-12-23..2026-12-25: 306 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Content experiment:** church fathers (story moment), reflection (scripture line), scripture (direct address), saint (story moment), philosophy (surprising fact). The winners below are for information.
+- **Formats:** saints (405 views a post, 3 posts)
+- **Opening kinds:** scripture line (484 views a post, 2 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-26 | 5 | 411 views / 5 posts | 676 views / 5 posts | - |
+| 2026-12-25 | 5 | 713 views / 5 posts | 653 views / 5 posts | - |
+| 2026-12-24 | 5 | 761 views / 5 posts | 687 views / 5 posts | - |
+| 2026-12-23 | 5 | 725 views / 5 posts | 1,051 views / 5 posts | - |
+| 2026-12-22 | 5 | 735 views / 5 posts | 682 views / 5 posts | - |
+| 2026-12-21 | 5 | 815 views / 5 posts | 653 views / 5 posts | - |
+| 2026-12-20 | 5 | 971 views / 5 posts | 526 views / 4 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 39,338 views, median length 49s (most between 17-110s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2026-12-27 05:20 32b8e086).
+- They lead with stories viewers already know (the Nativity, Susanna, the Wise Men, Lucifer's fall). Our weakest titles lead with unfamiliar names like Aglaida, Boniface and Basil.
+- They use a two-beat cliffhanger that withholds the payoff ('No one knew who he was. Until a coffin passed his gate'). Ours state the whole situation up front.
+- They address the viewer directly ('Christians, wait till the end', 'Things you shouldn't wear'). Our own 'you' titles (645, 456) beat our third-person biographies.
+- They tie titles to the current season. Christmas and Orthodox Christmas dominate this week, and none of our titles is seasonal.
+- They name a concrete place or visible miracle ('Lord Protected this Church | Mosul') or promise a clear answer ('Explained'). Ours often pose abstract 'Why did...' questions.
+- **In the top videos:** The Nativity of Christ, The journey of the Three Wise Men, Susanna falsely accused (Daniel 13), The fall of Lucifer, The seven seals of Revelation, A church protected by God (Mosul), The date of Orthodox Christmas, Marriage or the monastery as roads to heaven
+- **Their hashtags:** #orthodox #christian #christianity #christmas #jesuschrist #jesus
+
+Biggest:
+- 1,678,453 views, 150s: The Birth of Jesus: Full Nativity Story 🙏 (Alt Take Films)
+- 502,656 views, 57s: Lord Protected this Church | Mosul (Syrian Orthodoxy)
+- 218,463 views, 16s: Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic (Triune Watch Official)
+- 192,045 views, 12s: pray for Jesus 🙏😭 #jesus #faith #jesussaves (Visu Blox)
+- 133,635 views, 110s: How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated (ForestFilms)
+
+
+Best:
+- 685 views: saints - "Who then can be saved?"
+- 325 views: scripture - "Before any angel spoke, Joseph had already chosen mercy."
+- 323 views: reflection - "When worry follows you to bed, what can you pray?"
+
+Worst:
+- 247 views: saints - "Can a prince who took his throne by the sword become a saint?"
+- 222 views: church fathers - "Basil was founding a place of care for the poor."
+- 216 views: saint - "The star that led the Magi was not a star."
+
 ## 2026-12-25 (reviewed 05:16 UTC)
 
 **Tomorrow (2026-12-26): 5 posts (full volume).** Average over 2026-12-22..2026-12-24: 299 views a post.

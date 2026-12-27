@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26 05:16",
+ "at": "2026-12-27 05:20",
  "searched": [
   "stoicism",
   "marcus aurelius",
@@ -12,7 +12,7 @@
  ],
  "median_seconds": 43,
  "seconds_range": [
-  37,
+  38,
   51
  ],
  "hashtags": [
@@ -21,113 +21,113 @@
   "discipline",
   "foryou",
   "animation",
-  "consistency",
   "inspiration",
+  "consistency",
   "selfimprovement"
  ],
- "median_views": 5112048,
+ "median_views": 5413610,
  "patterns": [
-  "They state one universal life lesson as a command or verdict ('Don't Follow the Crowd', 'Comfort Grows Weak Roots'). Ours lead with a historical fact or name.",
-  "They need no prior knowledge. There are no names like Helvidius, Cleanthes or Demosthenes, just 'he', 'they' or 'you', so anyone can step into the story.",
-  "They pack a story with a twist into one line ('He Won Everything. And Lost.', 'Everyone marched to the edge. One took off the helmet.'). Ours give a topic but no twist.",
-  "They pit one person against the crowd (the crowd vs. the one, all smiles vs. the one who removed his). Conformity and standing apart is the single most repeated frame.",
-  "They speak to the viewer's own life right now: discipline, comfort, self-respect, being rescued ('Nobody Is Coming To Save You', 'Who's pulling yours?'). Ours are history questions about the past."
+  "They state a universal lesson as a command or verdict (\"Never Draw Back\", \"Don't Follow the Crowd\", \"Wake up.\") instead of asking a history question.",
+  "They speak to 'you' and your life (\"Nobody Is Coming To Save You\", \"Who's pulling yours?\"), while ours center a named historical figure.",
+  "They use short punchy contrasts and metaphors (\"Money Buys. Hard Work Builds.\", \"Comfort Grows Weak Roots\", \"Talent Watered It Twice\").",
+  "They need no prior knowledge. No obscure names like Helvidius, Cleanthes or Demosthenes; anyone gets the idea instantly.",
+  "They tease a mini-story with an outcome (\"They All Walked Over Him\", \"Everyone marched to the edge. One took off the helmet.\", \"Its Just an Old Pistol....\") instead of a fact."
  ],
  "example_hooks": [
-  "Seneca's advice on what to avoid most: the crowd.",
-  "Stop arguing what a good man is. Be one.",
-  "He was born a slave. No one owned his mind.",
-  "Seneca practiced being poor, on purpose. Here's why.",
-  "They cast him out. He went back to grinding lenses.",
-  "He hauled water all night so he could study.",
-  "The Thirty gave an order. Socrates simply went home.",
-  "He shaved half his head so he couldn't go out."
+  "Things Don't Upset You. Your Judgments Do.",
+  "You Suffer More in Imagination Than in Reality",
+  "What Stands in the Way Becomes the Way",
+  "Avoid the Crowd. Seneca Said It Makes You Worse.",
+  "Practice Poverty Before Life Forces You To",
+  "Epictetus Was a Slave. Nobody Could Enslave His Mind.",
+  "Wake Up. Even Marcus Aurelius Hated Getting Out of Bed.",
+  "The Crowd Laughed. Diogenes Kept Living in His Jar."
  ],
  "subjects": [
-  "Not following the crowd / conformity",
-  "Comfort makes you weak / hardship builds strength",
-  "Discipline and self-mastery (aura, grind)",
-  "Hard work beating talent / consistency",
-  "Starting again after failure",
-  "Self-reliance ('nobody is coming to save you')",
-  "Winning everything but losing yourself",
-  "Who controls you (puppet strings, manipulation)",
+  "Comfort makes you weak; hardship builds strength",
+  "Believe in yourself; ignore others' opinions",
   "Self-respect and boundaries",
-  "Removing the mask / authenticity"
+  "Hard work and persistence over talent",
+  "Self-reliance: nobody is coming to save you",
+  "Don't follow the crowd / nonconformity",
+  "Discipline and consistency",
+  "Who controls you: manipulation and independence of mind",
+  "Waking up / awareness",
+  "Stoicism on aging and what truly matters"
  ],
  "notes": [
-  "Copy the proven topic directly. 'Don't Follow the Crowd' appears five times in the top 25, with tens of millions of views across channels. Make your own version with a real Stoic line (Seneca, Letters 7: avoid the crowd) as the payoff.",
-  "Keep to 35–50 seconds and tell it as a simple visual parable: one figure, one conflict, one twist, then the quote at the end. Use the historical name as the reveal, not the hook.",
-  "Title with short declarative statements or two-beat fragments ('He Won Everything. And Lost.'), not questions about history. Let the painted scene show the story with minimal narration up front, so the first two seconds are pure conflict."
+  "Most hits run 35–55 seconds and tell one visual parable (a tree, a soldier, a crowd at a cliff, a stickman) with a twist ending. Build each video around one painted metaphor scene that shows the quote, not a biography.",
+  "Topics repeat heavily. 'Don't follow the crowd' appears in 5+ top videos, and 'Comfort Grows Weak Roots' hit twice on different channels. Pick proven themes and attach a real Stoic quote to them rather than seeking novel history.",
+  "Put the lesson in the first seconds and the title, and save the thinker's name for the payoff as the source of the real quote. The idea is the hook; the philosopher is the credibility."
  ],
  "top": [
   {
-   "title": "Don't Follow the Crowd",
-   "channel": "Simply Animated",
-   "views": 65061695,
-   "seconds": 43,
-   "id": "87qHBPt6mJ4"
-  },
-  {
    "title": "Comfort Grows Weak Roots",
    "channel": "Never Draw Back",
-   "views": 44882887,
+   "views": 57282856,
    "seconds": 51,
    "id": "Z7eSDKnpw8I"
   },
   {
-   "title": "Bro's aura built different 💀 #discipline #selfimprovement #mindset #motivation #grind #edit",
-   "channel": "RKBX- EDITZ",
-   "views": 21784496,
-   "seconds": 19,
-   "id": "kyjYyb-oEfc"
+   "title": "Never Listen To Anyone. Always Believe in Yourself...",
+   "channel": "Prime Obstacle",
+   "views": 14139456,
+   "seconds": 48,
+   "id": "UUTauYFGJ-A"
+  },
+  {
+   "title": "They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts",
+   "channel": "Unbent Animated",
+   "views": 14090837,
+   "seconds": 37,
+   "id": "vwNZPPng43s"
   },
   {
    "title": "Talent Watered It Twice… Hard Work Never Stopped 🌱 #shorts",
    "channel": "KeepTrying",
-   "views": 13770177,
+   "views": 13823450,
    "seconds": 22,
    "id": "aN4Y-K5gkjI"
   },
   {
-   "title": "He Wasn't Better. He Just Started Again.",
-   "channel": "MindFrame Animation ",
-   "views": 12058241,
-   "seconds": 35,
-   "id": "gOFdeyq2BTM"
-  },
-  {
    "title": "Nobody Is Coming To Save You #discipline #motivation #inspiration #foryou #mindset #consistency",
    "channel": "Francis Motivates ",
-   "views": 9443824,
+   "views": 10071884,
    "seconds": 57,
    "id": "6wbR7bYPXtY"
   },
   {
    "title": "Its Just an Old Pistol....",
    "channel": "NEVER STOP",
-   "views": 9351330,
+   "views": 9707786,
    "seconds": 38,
    "id": "HKLYXHDv1Gg"
   },
   {
-   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
-   "channel": "DECONANCE",
-   "views": 8127565,
-   "seconds": 43,
-   "id": "5RD3SvHqHPw"
-  },
-  {
    "title": "DON'T FOLLOW THE CROWD. BE DIFFERENT. 🔥 | #Shorts #motivation #mindset",
    "channel": "MINDFUEL",
-   "views": 7874246,
+   "views": 8318702,
    "seconds": 43,
    "id": "CDxV0pwinxo"
   },
   {
+   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
+   "channel": "DECONANCE",
+   "views": 8133137,
+   "seconds": 43,
+   "id": "5RD3SvHqHPw"
+  },
+  {
+   "title": "Money Buys. Hard Work Builds. 🧱 #money #motivation",
+   "channel": "Worth Race",
+   "views": 7212883,
+   "seconds": 37,
+   "id": "EvQXAzTrab8"
+  },
+  {
    "title": "Don't Blindly Follow the Crowd",
    "channel": "Simply Wordless",
-   "views": 6655506,
+   "views": 7206570,
    "seconds": 61,
    "id": "wRMh-jqy6ws"
   }

@@ -38,31 +38,32 @@
      "views": 188
     },
     {
-     "hook": "Jesus warned that the light inside you can become darkness.",
-     "lift": 0.195,
-     "published_at": "2026-12-17T21:03:30+00:00",
-     "retention_pct": 32.7,
-     "title": "The Nous: The Eye of the Soul in Orthodox Christianity",
+     "hook": "When worry follows you to bed, what can you pray?",
+     "lift": 0.262,
+     "published_at": "2026-12-24T18:04:45+00:00",
+     "retention_pct": 29.0,
+     "title": "When Worry Follows You to Bed, Pray This Way",
      "traits": {
-      "angle": "philosophy",
-      "hook_style": "scripture line",
+      "angle": "reflection",
+      "hook_style": "question",
       "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "name: claim"
+      "slot": "14-20",
+      "title_pattern": "question",
+      "voice": "eren"
      },
-     "video": "2026-12-17-short-4",
-     "views": 146
+     "video": "2026-12-24-short-3",
+     "views": 163
     }
    ],
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 16,
     "pending": 11,
-    "ready": 34,
+    "ready": 39,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 19.9,
+   "median_retention_pct": 19.0,
    "median_views": 128,
    "platform": "instagram",
    "ranked_by": "lift vs the channel's earlier videos",
@@ -70,12 +71,12 @@
    "traits": {
     "angle": {
      "church fathers": {
-      "lift": -0.019,
-      "lift_without_extreme": -0.004,
-      "n": 6,
-      "p": 0.6745,
-      "rest_n": 22,
-      "retention_points": 2.6,
+      "lift": -0.036,
+      "lift_without_extreme": -0.03,
+      "n": 8,
+      "p": 0.3338,
+      "rest_n": 25,
+      "retention_points": 0.0,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -85,23 +86,26 @@
        "2026-12-21-short-3",
        "2026-12-22-short-3",
        "2026-12-23-short-2",
-       "2026-12-23-short-4"
+       "2026-12-23-short-4",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
       ]
      },
      "philosophy": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 26,
+      "rest_n": 30,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4",
-       "2026-12-21-short-4"
+       "2026-12-21-short-4",
+       "2026-12-24-short-2"
       ]
      },
      "practice": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 25,
+      "rest_n": 30,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -110,21 +114,22 @@
       ]
      },
      "reflection": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 26,
+      "rest_n": 30,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-24-short-3"
       ]
      },
      "saint": {
-      "lift": 0.059,
-      "lift_without_extreme": 0.029,
+      "lift": 0.061,
+      "lift_without_extreme": 0.031,
       "n": 5,
-      "p": 0.3077,
-      "rest_n": 23,
+      "p": 0.3274,
+      "rest_n": 28,
       "retention_points": 2.5,
       "robust": false,
       "state": "ready",
@@ -138,11 +143,11 @@
       ]
      },
      "saints": {
-      "lift": -0.004,
-      "lift_without_extreme": 0.004,
-      "n": 5,
-      "p": 0.9283,
-      "rest_n": 23,
+      "lift": -0.009,
+      "lift_without_extreme": -0.004,
+      "n": 6,
+      "p": 0.5439,
+      "rest_n": 27,
       "retention_points": -3.8,
       "robust": false,
       "state": "ready",
@@ -152,13 +157,14 @@
        "2026-12-20-short-2",
        "2026-12-21-short-2",
        "2026-12-22-short-2",
-       "2026-12-23-short-5"
+       "2026-12-23-short-5",
+       "2026-12-24-short-5"
       ]
      },
      "scripture": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 26,
+      "rest_n": 31,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-5",
@@ -168,7 +174,7 @@
      "scripture study": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 25,
+      "rest_n": 30,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-4",
@@ -179,24 +185,30 @@
     },
     "hook_style": {
      "direct address": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 24,
-      "state": "insufficient_data",
+      "lift": -0.044,
+      "lift_without_extreme": 0.031,
+      "n": 5,
+      "p": 0.598,
+      "rest_n": 28,
+      "retention_points": 6.3,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-5",
        "2026-12-19-short-5",
        "2026-12-21-short-5",
-       "2026-12-22-short-5"
+       "2026-12-22-short-5",
+       "2026-12-24-short-5"
       ]
      },
      "question": {
-      "lift": 0.015,
-      "lift_without_extreme": 0.009,
-      "n": 7,
-      "p": 0.2766,
-      "rest_n": 21,
-      "retention_points": -0.2,
+      "lift": 0.052,
+      "lift_without_extreme": 0.03,
+      "n": 8,
+      "p": 0.1057,
+      "rest_n": 25,
+      "retention_points": 1.1,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -207,13 +219,14 @@
        "2026-12-21-short-3",
        "2026-12-22-short-2",
        "2026-12-23-short-1",
-       "2026-12-23-short-4"
+       "2026-12-23-short-4",
+       "2026-12-24-short-3"
       ]
      },
      "scripture line": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 24,
+      "rest_n": 29,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -224,11 +237,11 @@
      },
      "story moment": {
       "lift": -0.034,
-      "lift_without_extreme": -0.029,
-      "n": 8,
-      "p": 0.2524,
-      "rest_n": 20,
-      "retention_points": -0.5,
+      "lift_without_extreme": -0.03,
+      "n": 10,
+      "p": 0.1314,
+      "rest_n": 23,
+      "retention_points": -2.8,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -240,16 +253,18 @@
        "2026-12-21-short-1",
        "2026-12-21-short-4",
        "2026-12-22-short-3",
-       "2026-12-23-short-2"
+       "2026-12-23-short-2",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
       ]
      },
      "surprising fact": {
-      "lift": -0.003,
-      "lift_without_extreme": 0.004,
-      "n": 5,
-      "p": 0.267,
-      "rest_n": 23,
-      "retention_points": -3.9,
+      "lift": 0.008,
+      "lift_without_extreme": 0.0,
+      "n": 6,
+      "p": 0.5913,
+      "rest_n": 27,
+      "retention_points": -1.4,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -258,16 +273,17 @@
        "2026-12-19-short-4",
        "2026-12-21-short-2",
        "2026-12-22-short-4",
-       "2026-12-23-short-3"
+       "2026-12-23-short-3",
+       "2026-12-24-short-2"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 24,
+      "n": 29,
       "reason": "needs 5+ videos on each side",
       "rest_n": 4,
-      "retention_points": 1.6,
+      "retention_points": 1.1,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -293,13 +309,18 @@
        "2026-12-23-short-2",
        "2026-12-23-short-3",
        "2026-12-23-short-4",
-       "2026-12-23-short-5"
+       "2026-12-23-short-5",
+       "2026-12-24-short-1",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3",
+       "2026-12-24-short-4",
+       "2026-12-24-short-5"
       ]
      },
      "60s+": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 24,
+      "rest_n": 29,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -311,12 +332,12 @@
     },
     "slot": {
      "08-14": {
-      "lift": 0.059,
-      "lift_without_extreme": 0.029,
-      "n": 5,
-      "p": 0.3077,
-      "rest_n": 23,
-      "retention_points": 2.5,
+      "lift": 0.029,
+      "lift_without_extreme": 0.0,
+      "n": 6,
+      "p": 0.6574,
+      "rest_n": 27,
+      "retention_points": 1.8,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -325,16 +346,17 @@
        "2026-12-19-short-1",
        "2026-12-20-short-1",
        "2026-12-21-short-1",
-       "2026-12-23-short-1"
+       "2026-12-23-short-1",
+       "2026-12-24-short-1"
       ]
      },
      "14-20": {
-      "lift": -0.048,
-      "lift_without_extreme": -0.042,
-      "n": 11,
-      "p": 0.0631,
-      "rest_n": 17,
-      "retention_points": -3.8,
+      "lift": -0.008,
+      "lift_without_extreme": -0.006,
+      "n": 13,
+      "p": 0.4954,
+      "rest_n": 20,
+      "retention_points": -1.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -349,16 +371,18 @@
        "2026-12-22-short-2",
        "2026-12-22-short-3",
        "2026-12-23-short-2",
-       "2026-12-23-short-3"
+       "2026-12-23-short-3",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3"
       ]
      },
      "20-24": {
-      "lift": 0.026,
-      "lift_without_extreme": 0.015,
-      "n": 12,
-      "p": 0.307,
-      "rest_n": 16,
-      "retention_points": 2.5,
+      "lift": 0.005,
+      "lift_without_extreme": -0.004,
+      "n": 14,
+      "p": 0.7568,
+      "rest_n": 19,
+      "retention_points": 1.6,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -374,18 +398,20 @@
        "2026-12-22-short-4",
        "2026-12-22-short-5",
        "2026-12-23-short-4",
-       "2026-12-23-short-5"
+       "2026-12-23-short-5",
+       "2026-12-24-short-4",
+       "2026-12-24-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": -0.018,
-      "lift_without_extreme": -0.016,
-      "n": 11,
-      "p": 0.4238,
-      "rest_n": 17,
-      "retention_points": -0.2,
+      "lift": -0.026,
+      "lift_without_extreme": -0.022,
+      "n": 13,
+      "p": 0.217,
+      "rest_n": 20,
+      "retention_points": -0.4,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -400,25 +426,27 @@
        "2026-12-20-short-1",
        "2026-12-20-short-4",
        "2026-12-21-short-2",
-       "2026-12-23-short-3"
+       "2026-12-23-short-3",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
       ]
      },
      "number": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 27,
+      "rest_n": 32,
       "state": "insufficient_data",
       "videos": [
        "2026-12-23-short-5"
       ]
      },
      "question": {
-      "lift": -0.034,
-      "lift_without_extreme": -0.032,
-      "n": 6,
-      "p": 0.2396,
-      "rest_n": 22,
-      "retention_points": -1.1,
+      "lift": -0.005,
+      "lift_without_extreme": 0.014,
+      "n": 8,
+      "p": 1.0,
+      "rest_n": 25,
+      "retention_points": 1.7,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -428,16 +456,18 @@
        "2026-12-22-short-3",
        "2026-12-22-short-4",
        "2026-12-23-short-2",
-       "2026-12-23-short-4"
+       "2026-12-23-short-4",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3"
       ]
      },
      "statement": {
-      "lift": 0.034,
-      "lift_without_extreme": 0.023,
-      "n": 10,
-      "p": 0.2305,
-      "rest_n": 18,
-      "retention_points": 4.4,
+      "lift": 0.023,
+      "lift_without_extreme": 0.017,
+      "n": 11,
+      "p": 0.5161,
+      "rest_n": 22,
+      "retention_points": 2.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -451,7 +481,8 @@
        "2026-12-21-short-5",
        "2026-12-22-short-2",
        "2026-12-22-short-5",
-       "2026-12-23-short-1"
+       "2026-12-23-short-1",
+       "2026-12-24-short-5"
       ]
      }
     }
@@ -512,6 +543,23 @@
   {
    "best": [
     {
+     "hook": "When you enter a room, which place do you choose?",
+     "lift": 0.49,
+     "published_at": "2026-12-19T23:02:59+00:00",
+     "retention_pct": 35.1,
+     "title": "The Seat Christ Teaches Us to Choose",
+     "traits": {
+      "angle": "scripture",
+      "hook_style": "direct address",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "statement",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-short-5",
+     "views": 189
+    },
+    {
      "hook": "Jesus said frightening signs are a reason to lift your head.",
      "lift": 0.144,
      "published_at": "2026-12-10T21:03:14+00:00",
@@ -542,55 +590,45 @@
      },
      "video": "2026-12-17-short-4",
      "views": 146
-    },
-    {
-     "hook": "Saint John Cassian fled the Egyptian desert with about three hundred monks.",
-     "lift": 0.098,
-     "published_at": "2026-12-16T18:04:12+00:00",
-     "retention_pct": 100.0,
-     "title": "St. John Cassian: The Eight Bad Thoughts and the Heart",
-     "traits": {
-      "angle": "church fathers",
-      "hook_style": "story moment",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
-     },
-     "video": "2026-12-16-short-3",
-     "views": 144
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
     "pending": 35,
-    "ready": 26,
+    "ready": 31,
     "unavailable": 0
    },
    "format": "short",
    "median_retention_pct": 18.2,
-   "median_views": 129,
+   "median_views": 127,
    "platform": "instagram",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
-      "state": "insufficient_data",
+      "lift": 0.073,
+      "lift_without_extreme": 0.006,
+      "n": 5,
+      "p": 0.6343,
+      "rest_n": 20,
+      "retention_points": -1.4,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-10-short-3",
        "2026-12-16-short-3",
-       "2026-12-17-short-2"
+       "2026-12-17-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
@@ -599,7 +637,7 @@
      "practice": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -610,7 +648,7 @@
      "reflection": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 23,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5",
@@ -618,75 +656,86 @@
       ]
      },
      "saint": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1",
        "2026-12-16-short-1",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "saints": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-10-short-2",
-       "2026-12-16-short-2"
+       "2026-12-16-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-10-short-4",
-       "2026-12-17-short-1"
+       "2026-12-17-short-1",
+       "2026-12-19-short-5"
       ]
      },
      "scripture study": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 23,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-16-short-4"
+       "2026-12-16-short-4",
+       "2026-12-19-short-4"
       ]
      }
     },
     "hook_style": {
      "direct address": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-5"
       ]
      },
      "question": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
-      "state": "insufficient_data",
+      "lift": 0.042,
+      "lift_without_extreme": 0.034,
+      "n": 5,
+      "p": 0.359,
+      "rest_n": 20,
+      "retention_points": -3.6,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-09-short-5",
        "2026-12-10-short-2",
-       "2026-12-16-short-2"
+       "2026-12-16-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture line": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-5",
@@ -695,12 +744,12 @@
       ]
      },
      "story moment": {
-      "lift": -0.061,
-      "lift_without_extreme": -0.04,
-      "n": 6,
-      "p": 0.2834,
-      "rest_n": 14,
-      "retention_points": -1.1,
+      "lift": -0.038,
+      "lift_without_extreme": -0.036,
+      "n": 7,
+      "p": 0.3328,
+      "rest_n": 18,
+      "retention_points": 3.2,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -710,15 +759,16 @@
        "2026-12-16-short-3",
        "2026-12-17-short-1",
        "2026-12-17-short-3",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-3"
       ]
      },
      "surprising fact": {
-      "lift": -0.027,
-      "lift_without_extreme": 0.009,
-      "n": 5,
-      "p": 0.7934,
-      "rest_n": 15,
+      "lift": -0.046,
+      "lift_without_extreme": -0.023,
+      "n": 7,
+      "p": 0.4138,
+      "rest_n": 18,
       "retention_points": -2.0,
       "robust": false,
       "state": "ready",
@@ -728,18 +778,20 @@
        "2026-12-10-short-1",
        "2026-12-10-short-4",
        "2026-12-16-short-1",
-       "2026-12-16-short-4"
+       "2026-12-16-short-4",
+       "2026-12-19-short-1",
+       "2026-12-19-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "lift": 0.076,
-      "lift_without_extreme": 0.058,
-      "n": 12,
-      "p": 0.1648,
+      "lift": 0.074,
+      "lift_without_extreme": 0.07,
+      "n": 17,
+      "p": 0.1028,
       "rest_n": 8,
-      "retention_points": -0.4,
+      "retention_points": 0.3,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -755,15 +807,20 @@
        "2026-12-16-short-4",
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      },
      "60s+": {
-      "lift": -0.102,
-      "lift_without_extreme": -0.086,
+      "lift": -0.093,
+      "lift_without_extreme": -0.078,
       "n": 7,
-      "p": 0.0475,
-      "rest_n": 13,
+      "p": 0.0271,
+      "rest_n": 18,
       "retention_points": -5.4,
       "robust": true,
       "state": "ready",
@@ -781,7 +838,7 @@
      "under 45s": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5"
@@ -790,24 +847,30 @@
     },
     "slot": {
      "08-14": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
-      "state": "insufficient_data",
+      "lift": -0.058,
+      "lift_without_extreme": -0.051,
+      "n": 5,
+      "p": 0.096,
+      "rest_n": 20,
+      "retention_points": -2.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-10-short-1",
        "2026-12-16-short-1",
        "2026-12-17-short-1",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "14-20": {
-      "lift": 0.038,
-      "lift_without_extreme": 0.014,
-      "n": 8,
-      "p": 0.589,
-      "rest_n": 12,
-      "retention_points": -2.8,
+      "lift": 0.05,
+      "lift_without_extreme": 0.04,
+      "n": 10,
+      "p": 0.5056,
+      "rest_n": 15,
+      "retention_points": -2.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -819,15 +882,17 @@
        "2026-12-16-short-2",
        "2026-12-16-short-3",
        "2026-12-17-short-2",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "20-24": {
-      "lift": 0.046,
-      "lift_without_extreme": 0.032,
-      "n": 8,
-      "p": 0.4402,
-      "rest_n": 12,
+      "lift": 0.025,
+      "lift_without_extreme": 0.012,
+      "n": 10,
+      "p": 0.5056,
+      "rest_n": 15,
       "retention_points": 2.8,
       "robust": false,
       "state": "ready",
@@ -840,17 +905,19 @@
        "2026-12-16-short-4",
        "2026-12-16-short-5",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": 0.016,
-      "lift_without_extreme": 0.009,
-      "n": 11,
-      "p": 0.3231,
-      "rest_n": 9,
+      "lift": 0.021,
+      "lift_without_extreme": 0.011,
+      "n": 15,
+      "p": 0.5602,
+      "rest_n": 10,
       "retention_points": -1.4,
       "robust": false,
       "state": "ready",
@@ -866,13 +933,17 @@
        "2026-12-16-short-5",
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4"
       ]
      },
      "number": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-1"
@@ -881,7 +952,7 @@
      "question": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -891,15 +962,21 @@
       ]
      },
      "statement": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
-      "state": "insufficient_data",
+      "lift": -0.03,
+      "lift_without_extreme": -0.0,
+      "n": 5,
+      "p": 0.9188,
+      "rest_n": 20,
+      "retention_points": 0.3,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-4",
        "2026-12-10-short-1",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-5"
       ]
      }
     }
@@ -1011,65 +1088,76 @@
    ],
    "checkpoint": 2,
    "counts": {
-    "insufficient_data": 18,
-    "pending": 15,
-    "ready": 28,
+    "insufficient_data": 20,
+    "pending": 10,
+    "ready": 36,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 8.2,
-   "median_views": 177,
+   "median_retention_pct": 8.9,
+   "median_views": 162,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
-      "state": "insufficient_data",
+      "lift": -0.097,
+      "lift_without_extreme": -0.019,
+      "n": 7,
+      "p": 0.8831,
+      "rest_n": 23,
+      "retention_points": 0.8,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-19-short-3",
        "2026-12-20-short-3",
-       "2026-12-22-short-3"
+       "2026-12-22-short-3",
+       "2026-12-23-short-4",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
       ]
      },
      "philosophy": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 20,
+      "rest_n": 27,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4",
-       "2026-12-21-short-4"
+       "2026-12-21-short-4",
+       "2026-12-24-short-2"
       ]
      },
      "practice": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 20,
+      "rest_n": 27,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-23-short-3"
       ]
      },
      "reflection": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 20,
+      "rest_n": 27,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-24-short-3"
       ]
      },
      "saint": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 26,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-short-1",
@@ -1079,20 +1167,27 @@
       ]
      },
      "saints": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
-      "state": "insufficient_data",
+      "lift": 0.104,
+      "lift_without_extreme": 0.098,
+      "n": 5,
+      "p": 0.3733,
+      "rest_n": 25,
+      "retention_points": 1.3,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-19-short-2",
        "2026-12-20-short-2",
-       "2026-12-22-short-2"
+       "2026-12-22-short-2",
+       "2026-12-23-short-5",
+       "2026-12-24-short-5"
       ]
      },
      "scripture": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 20,
+      "rest_n": 28,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-5",
@@ -1102,7 +1197,7 @@
      "scripture study": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 27,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-4",
@@ -1113,47 +1208,61 @@
     },
     "hook_style": {
      "direct address": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
-      "state": "insufficient_data",
+      "lift": -0.246,
+      "lift_without_extreme": -0.176,
+      "n": 5,
+      "p": 0.1066,
+      "rest_n": 25,
+      "retention_points": 0.1,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-5",
        "2026-12-19-short-5",
        "2026-12-21-short-5",
-       "2026-12-22-short-5"
+       "2026-12-22-short-5",
+       "2026-12-24-short-5"
       ]
      },
      "question": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
-      "state": "insufficient_data",
+      "lift": 0.152,
+      "lift_without_extreme": 0.124,
+      "n": 6,
+      "p": 0.265,
+      "rest_n": 24,
+      "retention_points": 2.9,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-19-short-2",
        "2026-12-20-short-1",
        "2026-12-20-short-4",
-       "2026-12-22-short-2"
+       "2026-12-22-short-2",
+       "2026-12-23-short-4",
+       "2026-12-24-short-3"
       ]
      },
      "scripture line": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 26,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-23-short-5"
       ]
      },
      "story moment": {
-      "lift": 0.004,
-      "lift_without_extreme": -0.039,
-      "n": 6,
-      "p": 0.7964,
-      "rest_n": 16,
-      "retention_points": 0.2,
+      "lift": 0.012,
+      "lift_without_extreme": -0.031,
+      "n": 8,
+      "p": 0.7605,
+      "rest_n": 22,
+      "retention_points": 0.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1163,17 +1272,19 @@
        "2026-12-19-short-3",
        "2026-12-20-short-2",
        "2026-12-21-short-4",
-       "2026-12-22-short-3"
+       "2026-12-22-short-3",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
       ]
      },
      "surprising fact": {
-      "lift": 0.275,
-      "lift_without_extreme": 0.238,
-      "n": 5,
-      "p": 0.1829,
-      "rest_n": 17,
+      "lift": 0.186,
+      "lift_without_extreme": 0.048,
+      "n": 7,
+      "p": 0.4327,
+      "rest_n": 23,
       "retention_points": 0.5,
-      "robust": true,
+      "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -1181,16 +1292,18 @@
        "2026-12-19-short-4",
        "2026-12-20-short-3",
        "2026-12-22-short-1",
-       "2026-12-22-short-4"
+       "2026-12-22-short-4",
+       "2026-12-23-short-3",
+       "2026-12-24-short-2"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 19,
+      "n": 27,
       "reason": "needs 5+ videos on each side",
       "rest_n": 3,
-      "retention_points": 0.1,
+      "retention_points": 0.5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-2",
@@ -1211,13 +1324,21 @@
        "2026-12-22-short-1",
        "2026-12-22-short-3",
        "2026-12-22-short-4",
-       "2026-12-22-short-5"
+       "2026-12-22-short-5",
+       "2026-12-23-short-3",
+       "2026-12-23-short-4",
+       "2026-12-23-short-5",
+       "2026-12-24-short-1",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3",
+       "2026-12-24-short-4",
+       "2026-12-24-short-5"
       ]
      },
      "60s+": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 19,
+      "rest_n": 27,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-3",
@@ -1228,24 +1349,30 @@
     },
     "slot": {
      "08-14": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
-      "state": "insufficient_data",
+      "lift": 0.407,
+      "lift_without_extreme": 0.406,
+      "n": 5,
+      "p": 0.0123,
+      "rest_n": 25,
+      "retention_points": 7.0,
+      "robust": true,
+      "state": "ready",
+      "verdict": "better",
       "videos": [
        "2026-12-18-short-1",
        "2026-12-19-short-1",
        "2026-12-20-short-1",
-       "2026-12-22-short-1"
+       "2026-12-22-short-1",
+       "2026-12-24-short-1"
       ]
      },
      "14-20": {
-      "lift": -0.052,
-      "lift_without_extreme": 0.041,
-      "n": 8,
-      "p": 0.8112,
-      "rest_n": 14,
-      "retention_points": 0.0,
+      "lift": -0.142,
+      "lift_without_extreme": -0.068,
+      "n": 11,
+      "p": 0.5186,
+      "rest_n": 19,
+      "retention_points": -0.4,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1257,19 +1384,22 @@
        "2026-12-20-short-2",
        "2026-12-20-short-3",
        "2026-12-22-short-2",
-       "2026-12-22-short-3"
+       "2026-12-22-short-3",
+       "2026-12-23-short-3",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3"
       ]
      },
      "20-24": {
-      "lift": -0.296,
-      "lift_without_extreme": -0.23,
-      "n": 10,
-      "p": 0.0698,
-      "rest_n": 12,
-      "retention_points": -0.3,
+      "lift": -0.099,
+      "lift_without_extreme": -0.094,
+      "n": 14,
+      "p": 0.2201,
+      "rest_n": 16,
+      "retention_points": 1.2,
       "robust": true,
       "state": "ready",
-      "verdict": "worse",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-17-short-4",
        "2026-12-17-short-5",
@@ -1280,18 +1410,22 @@
        "2026-12-21-short-4",
        "2026-12-21-short-5",
        "2026-12-22-short-4",
-       "2026-12-22-short-5"
+       "2026-12-22-short-5",
+       "2026-12-23-short-4",
+       "2026-12-23-short-5",
+       "2026-12-24-short-4",
+       "2026-12-24-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": 0.528,
-      "lift_without_extreme": 0.456,
-      "n": 10,
-      "p": 0.0272,
-      "rest_n": 12,
-      "retention_points": 1.9,
+      "lift": 0.259,
+      "lift_without_extreme": 0.252,
+      "n": 13,
+      "p": 0.0265,
+      "rest_n": 17,
+      "retention_points": 1.1,
       "robust": true,
       "state": "ready",
       "verdict": "better",
@@ -1305,28 +1439,48 @@
        "2026-12-19-short-4",
        "2026-12-20-short-1",
        "2026-12-20-short-3",
-       "2026-12-20-short-4"
+       "2026-12-20-short-4",
+       "2026-12-23-short-3",
+       "2026-12-24-short-1",
+       "2026-12-24-short-4"
+      ]
+     },
+     "number": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 29,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-23-short-5"
       ]
      },
      "question": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
-      "state": "insufficient_data",
+      "lift": -0.251,
+      "lift_without_extreme": -0.197,
+      "n": 7,
+      "p": 0.0775,
+      "rest_n": 23,
+      "retention_points": -0.4,
+      "robust": true,
+      "state": "ready",
+      "verdict": "worse",
       "videos": [
        "2026-12-17-short-5",
        "2026-12-21-short-4",
        "2026-12-22-short-3",
-       "2026-12-22-short-4"
+       "2026-12-22-short-4",
+       "2026-12-23-short-4",
+       "2026-12-24-short-2",
+       "2026-12-24-short-3"
       ]
      },
      "statement": {
-      "lift": -0.199,
-      "lift_without_extreme": -0.163,
-      "n": 8,
-      "p": 0.2601,
-      "rest_n": 14,
-      "retention_points": 0.7,
+      "lift": -0.116,
+      "lift_without_extreme": -0.076,
+      "n": 9,
+      "p": 0.2774,
+      "rest_n": 21,
+      "retention_points": 1.3,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1338,7 +1492,8 @@
        "2026-12-21-short-5",
        "2026-12-22-short-1",
        "2026-12-22-short-2",
-       "2026-12-22-short-5"
+       "2026-12-22-short-5",
+       "2026-12-24-short-5"
       ]
      }
     }
@@ -1398,6 +1553,23 @@
   {
    "best": [
     {
+     "hook": "Sebastian’s body bristled with arrows; he was left for dead.",
+     "lift": 1.977,
+     "published_at": "2026-12-18T12:02:02+00:00",
+     "retention_pct": 13.7,
+     "title": "Saint Sebastian: Courage That Strengthened Others",
+     "traits": {
+      "angle": "saint",
+      "hook_style": "story moment",
+      "length": "60s+",
+      "slot": "08-14",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-18-short-1",
+     "views": 523
+    },
+    {
      "hook": "Jesus said frightening signs are a reason to lift your head.",
      "lift": 0.823,
      "published_at": "2026-12-10T21:02:15+00:00",
@@ -1428,55 +1600,45 @@
      },
      "video": "2026-12-10-short-5",
      "views": 306
-    },
-    {
-     "hook": "Why did Saint Alexius hide seventeen years under his parents' stairs?",
-     "lift": 0.065,
-     "published_at": "2026-12-10T15:02:45+00:00",
-     "retention_pct": 7.7,
-     "title": "Saint Alexius: The Stranger Under His Parents' Stairs",
-     "traits": {
-      "angle": "saints",
-      "hook_style": "question",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
-     },
-     "video": "2026-12-10-short-2",
-     "views": 197
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 36,
-    "ready": 25,
+    "pending": 35,
+    "ready": 31,
     "unavailable": 0
    },
    "format": "short",
    "median_retention_pct": 8.7,
-   "median_views": 175,
+   "median_views": 184,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 15,
-      "state": "insufficient_data",
+      "lift": -0.162,
+      "lift_without_extreme": -0.068,
+      "n": 5,
+      "p": 0.8651,
+      "rest_n": 20,
+      "retention_points": -4.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-10-short-3",
        "2026-12-16-short-3",
-       "2026-12-17-short-2"
+       "2026-12-17-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
@@ -1485,7 +1647,7 @@
      "practice": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -1496,7 +1658,7 @@
      "reflection": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 23,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5",
@@ -1504,74 +1666,86 @@
       ]
      },
      "saint": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1",
-       "2026-12-16-short-1"
+       "2026-12-16-short-1",
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "saints": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-10-short-2",
-       "2026-12-16-short-2"
+       "2026-12-16-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-10-short-4",
-       "2026-12-17-short-1"
+       "2026-12-17-short-1",
+       "2026-12-19-short-5"
       ]
      },
      "scripture study": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 23,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-16-short-4"
+       "2026-12-16-short-4",
+       "2026-12-19-short-4"
       ]
      }
     },
     "hook_style": {
      "direct address": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 17,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-5"
       ]
      },
      "question": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 15,
-      "state": "insufficient_data",
+      "lift": 0.058,
+      "lift_without_extreme": 0.032,
+      "n": 5,
+      "p": 0.8651,
+      "rest_n": 20,
+      "retention_points": -4.8,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-09-short-5",
        "2026-12-10-short-2",
-       "2026-12-16-short-2"
+       "2026-12-16-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture line": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
+      "rest_n": 22,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-5",
@@ -1580,12 +1754,12 @@
       ]
      },
      "story moment": {
-      "lift": -0.15,
-      "lift_without_extreme": -0.038,
-      "n": 5,
-      "p": 0.3791,
-      "rest_n": 14,
-      "retention_points": -4.0,
+      "lift": 0.028,
+      "lift_without_extreme": -0.092,
+      "n": 7,
+      "p": 1.0,
+      "rest_n": 18,
+      "retention_points": 0.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1594,15 +1768,17 @@
        "2026-12-10-short-3",
        "2026-12-16-short-3",
        "2026-12-17-short-1",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-18-short-1",
+       "2026-12-19-short-3"
       ]
      },
      "surprising fact": {
-      "lift": 0.193,
-      "lift_without_extreme": 0.117,
-      "n": 5,
-      "p": 0.2114,
-      "rest_n": 14,
+      "lift": 0.141,
+      "lift_without_extreme": 0.131,
+      "n": 7,
+      "p": 0.1381,
+      "rest_n": 18,
       "retention_points": -2.4,
       "robust": true,
       "state": "ready",
@@ -1612,18 +1788,20 @@
        "2026-12-10-short-1",
        "2026-12-10-short-4",
        "2026-12-16-short-1",
-       "2026-12-16-short-4"
+       "2026-12-16-short-4",
+       "2026-12-19-short-1",
+       "2026-12-19-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "lift": 0.128,
-      "lift_without_extreme": 0.1,
-      "n": 12,
-      "p": 0.5262,
-      "rest_n": 7,
-      "retention_points": -2.5,
+      "lift": 0.142,
+      "lift_without_extreme": 0.141,
+      "n": 17,
+      "p": 0.7049,
+      "rest_n": 8,
+      "retention_points": -2.7,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1639,16 +1817,21 @@
        "2026-12-16-short-4",
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      },
      "60s+": {
-      "lift": -0.122,
-      "lift_without_extreme": -0.063,
-      "n": 6,
-      "p": 0.5686,
-      "rest_n": 13,
-      "retention_points": -5.5,
+      "lift": -0.11,
+      "lift_without_extreme": -0.05,
+      "n": 7,
+      "p": 0.8322,
+      "rest_n": 18,
+      "retention_points": -4.0,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1658,13 +1841,14 @@
        "2026-12-10-short-5",
        "2026-12-16-short-1",
        "2026-12-17-short-1",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-18-short-1"
       ]
      },
      "under 45s": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-16-short-5"
@@ -1673,23 +1857,30 @@
     },
     "slot": {
      "08-14": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 16,
-      "state": "insufficient_data",
+      "lift": 0.042,
+      "lift_without_extreme": -0.024,
+      "n": 5,
+      "p": 0.5636,
+      "rest_n": 20,
+      "retention_points": -4.0,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-10-short-1",
        "2026-12-16-short-1",
-       "2026-12-17-short-1"
+       "2026-12-17-short-1",
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "14-20": {
-      "lift": 0.028,
-      "lift_without_extreme": -0.059,
-      "n": 8,
-      "p": 0.9014,
-      "rest_n": 11,
-      "retention_points": -4.4,
+      "lift": 0.057,
+      "lift_without_extreme": 0.051,
+      "n": 10,
+      "p": 0.9779,
+      "rest_n": 15,
+      "retention_points": -3.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1701,16 +1892,18 @@
        "2026-12-16-short-2",
        "2026-12-16-short-3",
        "2026-12-17-short-2",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "20-24": {
-      "lift": 0.018,
-      "lift_without_extreme": -0.029,
-      "n": 8,
-      "p": 0.8365,
-      "rest_n": 11,
-      "retention_points": -2.5,
+      "lift": -0.102,
+      "lift_without_extreme": -0.059,
+      "n": 10,
+      "p": 0.6774,
+      "rest_n": 15,
+      "retention_points": -2.7,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1722,18 +1915,20 @@
        "2026-12-16-short-4",
        "2026-12-16-short-5",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": -0.105,
-      "lift_without_extreme": -0.091,
-      "n": 10,
-      "p": 0.7133,
-      "rest_n": 9,
-      "retention_points": -4.0,
+      "lift": 0.097,
+      "lift_without_extreme": 0.092,
+      "n": 15,
+      "p": 0.4212,
+      "rest_n": 10,
+      "retention_points": -2.8,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1747,13 +1942,18 @@
        "2026-12-16-short-4",
        "2026-12-16-short-5",
        "2026-12-17-short-2",
-       "2026-12-17-short-4"
+       "2026-12-17-short-4",
+       "2026-12-18-short-1",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4"
       ]
      },
      "number": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 18,
+      "rest_n": 24,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-1"
@@ -1762,7 +1962,7 @@
      "question": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 15,
+      "rest_n": 21,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -1772,15 +1972,21 @@
       ]
      },
      "statement": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 15,
-      "state": "insufficient_data",
+      "lift": -0.113,
+      "lift_without_extreme": -0.06,
+      "n": 5,
+      "p": 0.2923,
+      "rest_n": 20,
+      "retention_points": -3.1,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-4",
        "2026-12-10-short-1",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-5"
       ]
      }
     }
@@ -1891,23 +2097,23 @@
    "counts": {
     "insufficient_data": 0,
     "pending": 0,
-    "ready": 39,
+    "ready": 44,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 52.8,
-   "median_views": 137,
+   "median_retention_pct": 53.4,
+   "median_views": 152,
    "platform": "youtube",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "youtube_analytics",
    "traits": {
     "angle": {
      "church fathers": {
-      "lift": -0.16,
-      "lift_without_extreme": 0.702,
-      "n": 7,
-      "p": 0.8429,
-      "rest_n": 26,
+      "lift": -0.026,
+      "lift_without_extreme": 0.069,
+      "n": 8,
+      "p": 0.7883,
+      "rest_n": 30,
       "retention_points": -11.4,
       "robust": false,
       "state": "ready",
@@ -1919,13 +2125,14 @@
        "2026-12-17-short-2",
        "2026-12-19-short-3",
        "2026-12-20-short-3",
-       "2026-12-21-short-3"
+       "2026-12-21-short-3",
+       "2026-12-22-short-3"
       ]
      },
      "philosophy": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 31,
+      "rest_n": 36,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4",
@@ -1935,7 +2142,7 @@
      "practice": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 29,
+      "rest_n": 34,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -1947,7 +2154,7 @@
      "reflection": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 31,
+      "rest_n": 36,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
@@ -1955,12 +2162,12 @@
       ]
      },
      "saint": {
-      "lift": -0.213,
-      "lift_without_extreme": 0.015,
-      "n": 6,
-      "p": 0.4985,
-      "rest_n": 27,
-      "retention_points": -25.9,
+      "lift": 0.115,
+      "lift_without_extreme": -0.135,
+      "n": 7,
+      "p": 0.7921,
+      "rest_n": 31,
+      "retention_points": -23.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1970,16 +2177,17 @@
        "2026-12-18-short-1",
        "2026-12-19-short-1",
        "2026-12-20-short-1",
-       "2026-12-21-short-1"
+       "2026-12-21-short-1",
+       "2026-12-22-short-1"
       ]
      },
      "saints": {
-      "lift": -0.629,
-      "lift_without_extreme": -0.58,
-      "n": 6,
-      "p": 0.1834,
-      "rest_n": 27,
-      "retention_points": -23.4,
+      "lift": -0.373,
+      "lift_without_extreme": -0.268,
+      "n": 7,
+      "p": 0.1875,
+      "rest_n": 31,
+      "retention_points": -22.5,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -1989,51 +2197,60 @@
        "2026-12-10-short-2",
        "2026-12-19-short-2",
        "2026-12-20-short-2",
-       "2026-12-21-short-2"
+       "2026-12-21-short-2",
+       "2026-12-22-short-2"
       ]
      },
      "scripture": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 29,
-      "state": "insufficient_data",
+      "lift": -0.163,
+      "lift_without_extreme": 0.217,
+      "n": 5,
+      "p": 0.6043,
+      "rest_n": 33,
+      "retention_points": 5.1,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-10-short-4",
        "2026-12-17-short-1",
-       "2026-12-19-short-5"
+       "2026-12-19-short-5",
+       "2026-12-22-short-4"
       ]
      },
      "scripture study": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 31,
+      "rest_n": 35,
       "state": "insufficient_data",
       "videos": [
        "2026-12-19-short-4",
-       "2026-12-20-short-5"
+       "2026-12-20-short-5",
+       "2026-12-22-short-5"
       ]
      }
     },
     "hook_style": {
      "direct address": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 30,
+      "rest_n": 34,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5",
        "2026-12-19-short-5",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-22-short-5"
       ]
      },
      "question": {
-      "lift": -0.532,
-      "lift_without_extreme": -0.409,
-      "n": 7,
-      "p": 0.2806,
-      "rest_n": 26,
-      "retention_points": -24.4,
+      "lift": -0.273,
+      "lift_without_extreme": -0.143,
+      "n": 8,
+      "p": 0.2908,
+      "rest_n": 30,
+      "retention_points": -20.1,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2044,13 +2261,14 @@
        "2026-12-19-short-2",
        "2026-12-20-short-1",
        "2026-12-20-short-4",
-       "2026-12-21-short-3"
+       "2026-12-21-short-3",
+       "2026-12-22-short-2"
       ]
      },
      "scripture line": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 29,
+      "rest_n": 34,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-5",
@@ -2060,13 +2278,13 @@
       ]
      },
      "story moment": {
-      "lift": -0.314,
-      "lift_without_extreme": -0.249,
-      "n": 11,
-      "p": 1.0,
-      "rest_n": 22,
-      "retention_points": -12.5,
-      "robust": true,
+      "lift": -0.028,
+      "lift_without_extreme": 0.064,
+      "n": 12,
+      "p": 0.9374,
+      "rest_n": 26,
+      "retention_points": -9.2,
+      "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -2080,16 +2298,17 @@
        "2026-12-19-short-3",
        "2026-12-20-short-2",
        "2026-12-21-short-1",
-       "2026-12-21-short-4"
+       "2026-12-21-short-4",
+       "2026-12-22-short-3"
       ]
      },
      "surprising fact": {
-      "lift": 0.113,
-      "lift_without_extreme": -0.311,
-      "n": 8,
-      "p": 0.7848,
-      "rest_n": 25,
-      "retention_points": -23.0,
+      "lift": 0.167,
+      "lift_without_extreme": -0.278,
+      "n": 10,
+      "p": 0.7528,
+      "rest_n": 28,
+      "retention_points": -19.1,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2101,18 +2320,20 @@
        "2026-12-19-short-1",
        "2026-12-19-short-4",
        "2026-12-20-short-3",
-       "2026-12-21-short-2"
+       "2026-12-21-short-2",
+       "2026-12-22-short-1",
+       "2026-12-22-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "lift": -0.747,
-      "lift_without_extreme": -0.738,
-      "n": 26,
-      "p": 0.1524,
-      "rest_n": 7,
-      "retention_points": -19.2,
+      "lift": -0.649,
+      "lift_without_extreme": -0.636,
+      "n": 30,
+      "p": 0.168,
+      "rest_n": 8,
+      "retention_points": -14.1,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2142,16 +2363,20 @@
        "2026-12-21-short-2",
        "2026-12-21-short-3",
        "2026-12-21-short-4",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-22-short-1",
+       "2026-12-22-short-3",
+       "2026-12-22-short-4",
+       "2026-12-22-short-5"
       ]
      },
      "60s+": {
-      "lift": 2.956,
-      "lift_without_extreme": 1.847,
-      "n": 7,
-      "p": 0.1524,
-      "rest_n": 26,
-      "retention_points": -14.8,
+      "lift": 1.847,
+      "lift_without_extreme": 1.048,
+      "n": 8,
+      "p": 0.168,
+      "rest_n": 30,
+      "retention_points": -8.7,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2162,19 +2387,20 @@
        "2026-12-10-short-5",
        "2026-12-17-short-1",
        "2026-12-17-short-3",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-22-short-2"
       ]
      }
     },
     "slot": {
      "08-14": {
-      "lift": 0.064,
-      "lift_without_extreme": -0.175,
-      "n": 7,
-      "p": 1.0,
-      "rest_n": 26,
-      "retention_points": -23.5,
-      "robust": false,
+      "lift": 0.517,
+      "lift_without_extreme": 0.139,
+      "n": 8,
+      "p": 0.7337,
+      "rest_n": 30,
+      "retention_points": -11.8,
+      "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -2184,16 +2410,17 @@
        "2026-12-18-short-1",
        "2026-12-19-short-1",
        "2026-12-20-short-1",
-       "2026-12-21-short-1"
+       "2026-12-21-short-1",
+       "2026-12-22-short-1"
       ]
      },
      "14-20": {
-      "lift": -0.499,
-      "lift_without_extreme": -0.444,
-      "n": 12,
-      "p": 0.5874,
-      "rest_n": 21,
-      "retention_points": -19.2,
+      "lift": -0.309,
+      "lift_without_extreme": -0.299,
+      "n": 14,
+      "p": 0.6176,
+      "rest_n": 24,
+      "retention_points": -15.4,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2209,17 +2436,19 @@
        "2026-12-20-short-2",
        "2026-12-20-short-3",
        "2026-12-21-short-2",
-       "2026-12-21-short-3"
+       "2026-12-21-short-3",
+       "2026-12-22-short-2",
+       "2026-12-22-short-3"
       ]
      },
      "20-24": {
-      "lift": 0.94,
-      "lift_without_extreme": 0.799,
-      "n": 14,
-      "p": 0.5974,
-      "rest_n": 19,
-      "retention_points": -14.1,
-      "robust": true,
+      "lift": 0.261,
+      "lift_without_extreme": -0.025,
+      "n": 16,
+      "p": 0.8476,
+      "rest_n": 22,
+      "retention_points": -12.3,
+      "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -2236,17 +2465,19 @@
        "2026-12-20-short-4",
        "2026-12-20-short-5",
        "2026-12-21-short-4",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-22-short-4",
+       "2026-12-22-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": -0.094,
-      "lift_without_extreme": -0.015,
+      "lift": -0.043,
+      "lift_without_extreme": 0.04,
       "n": 16,
-      "p": 0.8149,
-      "rest_n": 17,
+      "p": 0.7562,
+      "rest_n": 22,
       "retention_points": -15.8,
       "robust": false,
       "state": "ready",
@@ -2273,19 +2504,19 @@
      "number": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 32,
+      "rest_n": 37,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-1"
       ]
      },
      "question": {
-      "lift": 0.596,
-      "lift_without_extreme": -0.741,
-      "n": 5,
-      "p": 0.7065,
-      "rest_n": 28,
-      "retention_points": -16.2,
+      "lift": 0.12,
+      "lift_without_extreme": -0.248,
+      "n": 7,
+      "p": 0.5468,
+      "rest_n": 31,
+      "retention_points": -12.5,
       "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2294,16 +2525,18 @@
        "2026-12-10-short-4",
        "2026-12-10-short-5",
        "2026-12-17-short-5",
-       "2026-12-21-short-4"
+       "2026-12-21-short-4",
+       "2026-12-22-short-3",
+       "2026-12-22-short-4"
       ]
      },
      "statement": {
-      "lift": -0.262,
-      "lift_without_extreme": -0.221,
-      "n": 11,
-      "p": 0.6062,
-      "rest_n": 22,
-      "retention_points": -24.0,
+      "lift": -0.118,
+      "lift_without_extreme": -0.099,
+      "n": 14,
+      "p": 0.7278,
+      "rest_n": 24,
+      "retention_points": -13.1,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2318,7 +2551,10 @@
        "2026-12-20-short-5",
        "2026-12-21-short-1",
        "2026-12-21-short-3",
-       "2026-12-21-short-5"
+       "2026-12-21-short-5",
+       "2026-12-22-short-1",
+       "2026-12-22-short-2",
+       "2026-12-22-short-5"
       ]
      }
     }
@@ -2394,78 +2630,98 @@
      "views": 1089
     },
     {
-     "hook": "One of the Church's great theologians was known for lacking his own brother's skill at running things.",
-     "lift": 10.306,
-     "published_at": "2026-12-08T21:00:30+00:00",
-     "retention_pct": 67.6,
-     "title": "St. Gregory of Nyssa: The Journey into God Never Ends",
+     "hook": "The scribes were questioning his disciples, and a crowd had gathered.",
+     "lift": 20.912,
+     "published_at": "2026-12-17T12:00:04+00:00",
+     "retention_pct": 82.1,
+     "title": "Jesus Walks Into an Argument: Mark 9 Today",
      "traits": {
-      "angle": "church fathers",
-      "hook_style": "surprising fact",
-      "length": "45-60s",
-      "slot": "20-24",
-      "title_pattern": "name: claim"
+      "angle": "scripture",
+      "hook_style": "story moment",
+      "length": "60s+",
+      "slot": "08-14",
+      "title_pattern": "number"
      },
-     "video": "2026-12-08-short-4",
-     "views": 234
+     "video": "2026-12-17-short-1",
+     "views": 1023
     },
     {
-     "hook": "Why did Saint Alexius hide seventeen years under his parents' stairs?",
-     "lift": 6.903,
-     "published_at": "2026-12-10T15:00:15+00:00",
-     "retention_pct": 47.7,
-     "title": "Saint Alexius: The Stranger Under His Parents' Stairs",
+     "hook": "Enter into thy closet, and when thou hast shut thy door.",
+     "lift": 20.308,
+     "published_at": "2026-12-17T15:00:19+00:00",
+     "retention_pct": 81.9,
+     "title": "Russian Saint Theophan: Pray From the Heart, Not Just the Head",
      "traits": {
-      "angle": "saints",
-      "hook_style": "question",
+      "angle": "church fathers",
+      "hook_style": "scripture line",
       "length": "45-60s",
       "slot": "14-20",
       "title_pattern": "name: claim"
      },
-     "video": "2026-12-10-short-2",
-     "views": 270
+     "video": "2026-12-17-short-2",
+     "views": 1107
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
     "pending": 21,
-    "ready": 18,
+    "ready": 23,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 68.5,
-   "median_views": 51,
+   "median_retention_pct": 67.6,
+   "median_views": 68,
    "platform": "youtube",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "youtube_analytics",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-08-short-4",
        "2026-12-09-short-3",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-17-short-2"
+      ]
+     },
+     "philosophy": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 16,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-17-short-4"
       ]
      },
      "practice": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-17-short-3"
+      ]
+     },
+     "reflection": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 16,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-17-short-5"
       ]
      },
      "saint": {
       "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
+      "rest_n": 15,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-1",
@@ -2475,7 +2731,7 @@
      "saints": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-08-short-5",
@@ -2484,21 +2740,31 @@
       ]
      },
      "scripture": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
-       "2026-12-10-short-4"
+       "2026-12-10-short-4",
+       "2026-12-17-short-1"
       ]
      }
     },
     "hook_style": {
+     "direct address": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 16,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-17-short-5"
+      ]
+     },
      "question": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
@@ -2507,30 +2773,39 @@
       ]
      },
      "scripture line": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-17-short-2",
+       "2026-12-17-short-4"
       ]
      },
      "story moment": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
-      "state": "insufficient_data",
+      "lift": 0.128,
+      "lift_without_extreme": -0.409,
+      "n": 6,
+      "p": 0.725,
+      "rest_n": 11,
+      "retention_points": -12.3,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-08-short-5",
        "2026-12-09-short-1",
        "2026-12-09-short-4",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-17-short-1",
+       "2026-12-17-short-3"
       ]
      },
      "surprising fact": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-08-short-4",
@@ -2542,11 +2817,15 @@
     },
     "length": {
      "45-60s": {
-      "n": 8,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 4,
-      "retention_points": -27.2,
-      "state": "insufficient_data",
+      "lift": -0.792,
+      "lift_without_extreme": -0.745,
+      "n": 11,
+      "p": 0.0973,
+      "rest_n": 6,
+      "retention_points": -26.8,
+      "robust": true,
+      "state": "ready",
+      "verdict": "worse",
       "videos": [
        "2026-12-08-short-4",
        "2026-12-09-short-1",
@@ -2555,53 +2834,71 @@
        "2026-12-09-short-4",
        "2026-12-09-short-5",
        "2026-12-10-short-2",
-       "2026-12-10-short-4"
+       "2026-12-10-short-4",
+       "2026-12-17-short-2",
+       "2026-12-17-short-4",
+       "2026-12-17-short-5"
       ]
      },
      "60s+": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
-      "state": "insufficient_data",
+      "lift": 3.811,
+      "lift_without_extreme": 2.644,
+      "n": 6,
+      "p": 0.0973,
+      "rest_n": 11,
+      "retention_points": -10.8,
+      "robust": true,
+      "state": "ready",
+      "verdict": "better",
       "videos": [
        "2026-12-08-short-5",
        "2026-12-10-short-1",
        "2026-12-10-short-3",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-17-short-1",
+       "2026-12-17-short-3"
       ]
      }
     },
     "slot": {
      "08-14": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 10,
+      "rest_n": 14,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-1",
-       "2026-12-10-short-1"
+       "2026-12-10-short-1",
+       "2026-12-17-short-1"
       ]
      },
      "14-20": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
-      "state": "insufficient_data",
+      "lift": 1.526,
+      "lift_without_extreme": 1.429,
+      "n": 6,
+      "p": 0.8016,
+      "rest_n": 11,
+      "retention_points": -27.2,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-3",
        "2026-12-10-short-2",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-17-short-2",
+       "2026-12-17-short-3"
       ]
      },
      "20-24": {
-      "lift": -0.12,
-      "lift_without_extreme": 0.153,
-      "n": 6,
-      "p": 0.9362,
-      "rest_n": 6,
-      "retention_points": -10.4,
-      "robust": false,
+      "lift": -0.686,
+      "lift_without_extreme": -0.588,
+      "n": 8,
+      "p": 0.4705,
+      "rest_n": 9,
+      "retention_points": -16.9,
+      "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -2610,18 +2907,20 @@
        "2026-12-09-short-4",
        "2026-12-09-short-5",
        "2026-12-10-short-4",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-17-short-4",
+       "2026-12-17-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": 2.644,
-      "lift_without_extreme": 0.456,
-      "n": 5,
-      "p": 0.516,
-      "rest_n": 7,
-      "retention_points": -26.8,
+      "lift": 2.217,
+      "lift_without_extreme": 2.094,
+      "n": 7,
+      "p": 0.5259,
+      "rest_n": 10,
+      "retention_points": -20.1,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -2630,30 +2929,48 @@
        "2026-12-08-short-5",
        "2026-12-09-short-3",
        "2026-12-10-short-2",
-       "2026-12-10-short-3"
+       "2026-12-10-short-3",
+       "2026-12-17-short-2",
+       "2026-12-17-short-4"
+      ]
+     },
+     "number": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 16,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-17-short-1"
       ]
      },
      "question": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 9,
+      "rest_n": 13,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
        "2026-12-10-short-4",
-       "2026-12-10-short-5"
+       "2026-12-10-short-5",
+       "2026-12-17-short-5"
       ]
      },
      "statement": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 8,
-      "state": "insufficient_data",
+      "lift": -0.736,
+      "lift_without_extreme": -0.657,
+      "n": 5,
+      "p": 0.5621,
+      "rest_n": 12,
+      "retention_points": -27.7,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-1",
        "2026-12-09-short-2",
        "2026-12-09-short-4",
-       "2026-12-10-short-1"
+       "2026-12-10-short-1",
+       "2026-12-17-short-3"
       ]
      }
     }
@@ -2676,6 +2993,22 @@
      "views": 0
     },
     {
+     "hook": "You keep praying, and God seems to hide His face.",
+     "lift": -0.877,
+     "published_at": "2026-12-17T23:00:31+00:00",
+     "retention_pct": 12.0,
+     "title": "When God Feels Silent: Psalm 13 for Your Hardest Days",
+     "traits": {
+      "angle": "reflection",
+      "hook_style": "direct address",
+      "length": "45-60s",
+      "slot": "20-24",
+      "title_pattern": "question"
+     },
+     "video": "2026-12-17-short-5",
+     "views": 8
+    },
+    {
      "hook": "She once planned to kill Trotsky. Today she is a saint.",
      "lift": -0.714,
      "published_at": "2026-12-09T15:00:39+00:00",
@@ -2690,22 +3023,6 @@
      },
      "video": "2026-12-09-short-2",
      "views": 7
-    },
-    {
-     "hook": "Can you draw near to God but not your neighbor? Abba Dorotheos answered.",
-     "lift": -0.653,
-     "published_at": "2026-12-09T18:00:03+00:00",
-     "retention_pct": 45.8,
-     "title": "Closer to God, Closer to Each Other: Abba Dorotheos",
-     "traits": {
-      "angle": "church fathers",
-      "hook_style": "question",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "name: claim"
-     },
-     "video": "2026-12-09-short-3",
-     "views": 8
     }
    ]
   },
@@ -2802,7 +3119,7 @@
    "checkpoint": 2,
    "counts": {
     "insufficient_data": 17,
-    "pending": 0,
+    "pending": 6,
     "ready": 29,
     "unavailable": 0
    },
@@ -3259,33 +3576,34 @@
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 25,
-    "ready": 21,
+    "pending": 26,
+    "ready": 26,
     "unavailable": 0
    },
    "format": "short",
    "median_retention_pct": null,
-   "median_views": 69,
+   "median_views": 128,
    "platform": "youtube",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "youtube_data",
    "traits": {
     "angle": {
      "church fathers": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-10-short-3",
-       "2026-12-17-short-2"
+       "2026-12-17-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "philosophy": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 14,
+      "rest_n": 19,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-4"
@@ -3294,7 +3612,7 @@
      "practice": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -3305,69 +3623,83 @@
      "reflection": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 14,
+      "rest_n": 19,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-5"
       ]
      },
      "saint": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "saints": {
-      "n": 2,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 13,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-2",
-       "2026-12-10-short-2"
+       "2026-12-10-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-4",
        "2026-12-10-short-4",
-       "2026-12-17-short-1"
+       "2026-12-17-short-1",
+       "2026-12-19-short-5"
+      ]
+     },
+     "scripture study": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 19,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-short-4"
       ]
      }
     },
     "hook_style": {
      "direct address": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 14,
+      "rest_n": 18,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-5"
       ]
      },
      "question": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-3",
        "2026-12-09-short-5",
-       "2026-12-10-short-2"
+       "2026-12-10-short-2",
+       "2026-12-19-short-2"
       ]
      },
      "scripture line": {
       "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 17,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-5",
@@ -3376,12 +3708,12 @@
       ]
      },
      "story moment": {
-      "lift": 1.428,
-      "lift_without_extreme": 0.303,
-      "n": 5,
-      "p": 0.5815,
-      "rest_n": 10,
-      "robust": true,
+      "lift": 0.17,
+      "lift_without_extreme": -0.372,
+      "n": 6,
+      "p": 0.8366,
+      "rest_n": 14,
+      "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -3389,27 +3721,34 @@
        "2026-12-10-short-3",
        "2026-12-17-short-1",
        "2026-12-17-short-3",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-3"
       ]
      },
      "surprising fact": {
-      "n": 3,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
-      "state": "insufficient_data",
+      "lift": -0.184,
+      "lift_without_extreme": 0.461,
+      "n": 5,
+      "p": 0.6005,
+      "rest_n": 15,
+      "robust": false,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-10-short-1",
-       "2026-12-10-short-4"
+       "2026-12-10-short-4",
+       "2026-12-19-short-1",
+       "2026-12-19-short-4"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "lift": -0.776,
-      "lift_without_extreme": -0.733,
-      "n": 9,
-      "p": 0.1116,
+      "lift": -0.733,
+      "lift_without_extreme": -0.682,
+      "n": 14,
+      "p": 0.127,
       "rest_n": 6,
       "robust": true,
       "state": "ready",
@@ -3423,15 +3762,20 @@
        "2026-12-10-short-4",
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      },
      "60s+": {
-      "lift": 3.474,
-      "lift_without_extreme": 2.473,
+      "lift": 2.751,
+      "lift_without_extreme": 1.912,
       "n": 6,
-      "p": 0.1116,
-      "rest_n": 9,
+      "p": 0.127,
+      "rest_n": 14,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -3447,23 +3791,24 @@
     },
     "slot": {
      "08-14": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 12,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-10-short-1",
        "2026-12-17-short-1",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1"
       ]
      },
      "14-20": {
-      "lift": 1.42,
-      "lift_without_extreme": 1.399,
-      "n": 6,
-      "p": 0.5959,
-      "rest_n": 9,
-      "robust": true,
+      "lift": 0.152,
+      "lift_without_extreme": -0.38,
+      "n": 8,
+      "p": 0.9079,
+      "rest_n": 12,
+      "robust": false,
       "state": "ready",
       "verdict": "no clear difference",
       "videos": [
@@ -3472,15 +3817,17 @@
        "2026-12-10-short-2",
        "2026-12-10-short-3",
        "2026-12-17-short-2",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3"
       ]
      },
      "20-24": {
-      "lift": -0.65,
-      "lift_without_extreme": -0.583,
-      "n": 6,
-      "p": 0.5169,
-      "rest_n": 9,
+      "lift": -0.285,
+      "lift_without_extreme": -0.204,
+      "n": 8,
+      "p": 0.8471,
+      "rest_n": 12,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -3490,17 +3837,19 @@
        "2026-12-10-short-4",
        "2026-12-10-short-5",
        "2026-12-17-short-4",
-       "2026-12-17-short-5"
+       "2026-12-17-short-5",
+       "2026-12-19-short-4",
+       "2026-12-19-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "lift": 1.42,
-      "lift_without_extreme": 1.399,
-      "n": 6,
-      "p": 0.7683,
-      "rest_n": 9,
+      "lift": 1.406,
+      "lift_without_extreme": 1.385,
+      "n": 10,
+      "p": 0.7913,
+      "rest_n": 10,
       "robust": true,
       "state": "ready",
       "verdict": "no clear difference",
@@ -3510,13 +3859,17 @@
        "2026-12-10-short-3",
        "2026-12-17-short-2",
        "2026-12-17-short-4",
-       "2026-12-18-short-1"
+       "2026-12-18-short-1",
+       "2026-12-19-short-1",
+       "2026-12-19-short-2",
+       "2026-12-19-short-3",
+       "2026-12-19-short-4"
       ]
      },
      "number": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 14,
+      "rest_n": 19,
       "state": "insufficient_data",
       "videos": [
        "2026-12-17-short-1"
@@ -3525,7 +3878,7 @@
      "question": {
       "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
+      "rest_n": 16,
       "state": "insufficient_data",
       "videos": [
        "2026-12-09-short-5",
@@ -3535,15 +3888,20 @@
       ]
      },
      "statement": {
-      "n": 4,
-      "reason": "needs 5+ videos on each side",
-      "rest_n": 11,
-      "state": "insufficient_data",
+      "lift": -0.578,
+      "lift_without_extreme": -0.533,
+      "n": 5,
+      "p": 0.8614,
+      "rest_n": 15,
+      "robust": true,
+      "state": "ready",
+      "verdict": "no clear difference",
       "videos": [
        "2026-12-09-short-2",
        "2026-12-09-short-4",
        "2026-12-10-short-1",
-       "2026-12-17-short-3"
+       "2026-12-17-short-3",
+       "2026-12-19-short-5"
       ]
      }
     }
@@ -3603,6 +3961,6 @@
  ],
  "mode": "shadow",
  "name": "Lost Sheep Vision",
- "updated": "2026-12-26T05:16:50+00:00",
- "version": "2026-12-26-dbd718e343"
+ "updated": "2026-12-27T05:20:59+00:00",
+ "version": "2026-12-27-34ac602118"
 }

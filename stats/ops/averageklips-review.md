@@ -2,6 +2,39 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-26 (reviewed 05:20 UTC)
+
+**Tomorrow (2026-12-27): 5 posts (full volume).** Average over 2026-12-23..2026-12-25: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 5,413,610 views, median length 43s (most between 38-51s).
+
+- They state a universal lesson as a command or verdict ("Never Draw Back", "Don't Follow the Crowd", "Wake up.") instead of asking a history question.
+- They speak to 'you' and your life ("Nobody Is Coming To Save You", "Who's pulling yours?"), while ours center a named historical figure.
+- They use short punchy contrasts and metaphors ("Money Buys. Hard Work Builds.", "Comfort Grows Weak Roots", "Talent Watered It Twice").
+- They need no prior knowledge. No obscure names like Helvidius, Cleanthes or Demosthenes; anyone gets the idea instantly.
+- They tease a mini-story with an outcome ("They All Walked Over Him", "Everyone marched to the edge. One took off the helmet.", "Its Just an Old Pistol....") instead of a fact.
+- **In the top videos:** Comfort makes you weak; hardship builds strength, Believe in yourself; ignore others' opinions, Self-respect and boundaries, Hard work and persistence over talent, Self-reliance: nobody is coming to save you, Don't follow the crowd / nonconformity, Discipline and consistency, Who controls you: manipulation and independence of mind
+- **Their hashtags:** #mindset #motivation #discipline #foryou #animation #inspiration
+
+Biggest:
+- 57,282,856 views, 51s: Comfort Grows Weak Roots (Never Draw Back)
+- 14,139,456 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
+- 14,090,837 views, 37s: They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts (Unbent Animated)
+- 13,823,450 views, 22s: Talent Watered It Twice… Hard Work Never Stopped 🌱 #shorts (KeepTrying)
+- 10,071,884 views, 57s: Nobody Is Coming To Save You #discipline #motivation #inspiration #foryou #mindset #consistency (Francis Motivates )
+
+
 ## 2026-12-25 (reviewed 05:16 UTC)
 
 **Tomorrow (2026-12-26): 5 posts (full volume).** Average over 2026-12-22..2026-12-24: 0 views a post.
