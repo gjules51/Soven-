@@ -1,13 +1,13 @@
 # Lost Sheep: what's working
 
-Updated 2026-12-27 10:20 UTC from 69 posts with stats (TikTok + Instagram + Facebook, last 30 days, from Buffer).
+Updated 2026-12-28 10:31 UTC from 74 posts with stats (TikTok + Instagram + Facebook, last 30 days, from Buffer).
 
-**Today:** 6 of 5 posted. Daily volume: full volume, 5 a day; views steer what gets made.
-**Voice credits:** 117,258 of 125,169 left, about 45 days at 2,560 a day (posted videos only) (resets 2027-01-26).
+**Today:** 5 of 5 posted. Daily volume: full volume, 5 a day; views steer what gets made.
+**Voice credits:** 108,098 of 125,169 left, about 44 days at 2,420 a day (posted videos only) (resets 2027-01-26).
 
-**Formats (1.00 = average):** Today's scripture 1.01, Saint of the day 1.01, Today's feast, fast or prayer 1.00, Spiritual reflection 1.00, Scripture study 1.00, Christian philosophy 1.00, Lives of the saints 0.99, Church Fathers 0.99
+**Formats (1.00 = average):** Saint of the day 1.01, Scripture study 1.01, Today's feast, fast or prayer 1.00, Today's scripture 1.00, Spiritual reflection 1.00, Church Fathers 1.00, Lives of the saints 0.99, Christian philosophy 0.99
 
-**Average views, last 7 posts: 242** (the 7 before: 276)
+**Average views, last 7 posts: 266** (the 7 before: 250)
 
 ## Best posts
 
@@ -21,7 +21,7 @@ Updated 2026-12-27 10:20 UTC from 69 posts with stats (TikTok + Instagram + Face
 
 ## What works (1.00 = average)
 
-- **Formats:** scripture 1.01, saint 1.01, practice 1.00, reflection 1.00, scripture study 1.00, philosophy 1.00
-- **Kinds of opening:** scripture line 1.06, question 1.00, surprising fact 1.00, direct address 0.99, story moment 0.97
-- **Video length:** 45-60s 1.01, under 45s 1.00, 60s+ 0.96
-- **Posting hour (UTC):** 12 1.03, 23 1.02, 18 1.01, 21 1.00, 15 0.97
+- **Formats:** saint 1.01, scripture study 1.01, practice 1.00, scripture 1.00, reflection 1.00, church fathers 1.00
+- **Kinds of opening:** scripture line 1.04, question 1.00, direct address 0.99, surprising fact 0.99, story moment 0.98
+- **Video length:** 45-60s 1.01, under 45s 1.00, 60s+ 0.97
+- **Posting hour (UTC):** 12 1.02, 23 1.01, 21 1.01, 18 1.00, 15 0.98

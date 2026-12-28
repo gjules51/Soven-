@@ -2,8 +2,13 @@
 
 Each run of this channel's agents, newest first. Written by the operator (soven/studio).
 
+## Needs attention (latest run)
+
+- 2026-12-27-short-1 was on a platform the history didn't know of; added.
+
 | Started (UTC) | Mode | Today: target / before | This run | Made | Rejected | Failed | Why this many |
 |---|---|---|---|---|---|---|---|
+| 2026-12-28 10:25 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-27 09:55 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-26 09:53 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
 | 2026-12-25 19:28 | post | 5 / 0 | 5 | 5 | 0 | 0 | full volume, 5 a day; views steer what gets made |
@@ -23,7 +28,5 @@ Each run of this channel's agents, newest first. Written by the operator (soven/
 
 ## Recent problems
 
-- 2026-12-23 rejected st-vladimir-of-kyiv-a-pagan-prince-with--2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
-- 2026-12-23 rejected st-john-of-damascus-if-god-knows-your-fu-2026-12-23: script failed; Could not get a valid script after 2 attempts: No AI model answered (no details).
 - 2026-12-24 rejected saint-2026-12-24: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.
 - 2026-12-24 rejected st-vladimir-of-kyiv-a-pagan-prince-with--2026-12-24: script failed; Could not get a valid script after 2 attempts: No JSON object found in model response.

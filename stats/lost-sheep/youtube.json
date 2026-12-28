@@ -1,9 +1,171 @@
 {
- "updated": "2026-12-27T10:20:39.733389+00:00",
- "subscribers": 251,
- "watch_hours_365": 62.4,
- "shorts_views_90": 19445,
+ "updated": "2026-12-28T10:31:44.554829+00:00",
+ "subscribers": 258,
+ "watch_hours_365": 62.6,
+ "shorts_views_90": 19541,
  "videos": [
+  {
+   "id": "2026-12-25-short-4",
+   "date": "2026-12-28",
+   "hour": "21",
+   "angle": "scripture",
+   "subject": "Nativity of Christ",
+   "hook_style": "surprising fact",
+   "title": "Joseph Could Have Shamed Mary. He Chose Quiet Mercy Instead",
+   "hook": "Before any angel spoke, Joseph had already chosen mercy.",
+   "seconds": 59.4,
+   "characters": 332,
+   "voice": "eren",
+   "youtube_id": "wx8MsOoCazQ",
+   "posts": {
+    "instagram": "6b2ec6052b0a871074f1d278",
+    "tiktok": "6b2ec605b153ef714d4bb5bb"
+   },
+   "youtube_tried": "2026-12-28",
+   "youtube_tried_at": "2026-12-28T13:30:00Z",
+   "youtube_at": "2026-12-28T13:30:00Z",
+   "youtube_uploaded": "2026-12-28",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-28-short-1",
+   "date": "2026-12-28",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "20,000 Martyrs of Nicomedia",
+   "hook_style": "surprising fact",
+   "title": "The Christmas Liturgy Surrounded by Fire",
+   "hook": "They gathered to celebrate Christmas, and soldiers stacked wood around the church.",
+   "seconds": 35.3,
+   "characters": 226,
+   "voice": "eren",
+   "youtube_id": "352QMCzQoRE",
+   "posts": {
+    "facebook": "6b3239651ba997d516403544",
+    "instagram": "6b323965566862e1b5c0dbbc",
+    "tiktok": "6b323965292e10551fd08906"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-28-short-2",
+   "date": "2026-12-28",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Pelagia: Antioch's Most Famous Dancer Walked Into Church, and a Bishop Started to Weep",
+   "hook_style": "question",
+   "title": "Antioch's Most Famous Actress Fell to the Ground in Church",
+   "hook": "What made Antioch's foremost actress fall to the ground in church?",
+   "seconds": 33.3,
+   "characters": 215,
+   "voice": "eren",
+   "youtube_id": "N8Ffu8RaDdk",
+   "posts": {
+    "facebook": "6b3239aa1ba997d516405200",
+    "instagram": "6b3239abc62895d0de652650",
+    "tiktok": "6b3239abf9cc51f51ece6145"
+   },
+   "writer": "anthropic",
+   "art": "painting",
+   "music": "Ambient - Dreamy Piano.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-28-short-3",
+   "date": "2026-12-28",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Cyprian of Carthage: 'You Cannot Have God as Father Without the Church as Mother'",
+   "hook_style": "story moment",
+   "title": "The Orator Who Thought His Sins Would Never Let Go",
+   "hook": "He was sure his sins held him too tightly to escape.",
+   "seconds": 31.0,
+   "characters": 183,
+   "voice": "eren",
+   "youtube_id": "l4r8aWEBx2U",
+   "posts": {
+    "facebook": "6b3239f05e47106afe6144a0",
+    "instagram": "6b3239f0c62895d0de653b50",
+    "tiktok": "6b3239f1566862e1b5c10d22"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Still Light.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-28-short-4",
+   "date": "2026-12-28",
+   "hour": "21",
+   "angle": "practice",
+   "subject": "20,000 Martyrs of Nicomedia; Our Holy Father Simon the Outpourer of Myrrh, Founder of Simonopetra Monastery, Mt Athos (1287)",
+   "hook_style": "surprising fact",
+   "title": "The Blind Beggar's Prayer Orthodox Christians Still Pray",
+   "hook": "Crowds told a blind beggar to be quiet. He shouted louder.",
+   "seconds": 33.6,
+   "characters": 205,
+   "voice": "eren",
+   "youtube_id": "lZ62POtF8us",
+   "posts": {
+    "facebook": "6b323a39f9cc51f51ece9389",
+    "instagram": "6b323a3a1ba997d516407553",
+    "tiktok": "6b323a3b71989f398812e350"
+   },
+   "writer": "anthropic",
+   "art": "painting",
+   "music": "Ambient - Quiet Mercy.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-28-short-5",
+   "date": "2026-12-28",
+   "hour": "23",
+   "angle": "philosophy",
+   "subject": "Knowing God by unknowing",
+   "hook_style": "direct address",
+   "title": "Why Every Word About God Falls Short",
+   "hook": "Have you ever felt your words about God fall short?",
+   "seconds": 35.2,
+   "characters": 201,
+   "voice": "eren",
+   "youtube_id": "FJC7bCGCYag",
+   "posts": {
+    "facebook": "6b323a84db0813d082c4b85b",
+    "instagram": "6b323a84db0813d082c4b85c",
+    "tiktok": "6b323a84f9cc51f51ecebe2e"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-27-short-1",
    "date": "2026-12-27",
@@ -18,6 +180,7 @@
    "voice": "eren",
    "youtube_id": "D4X6vSmQNYA",
    "posts": {
+    "facebook": "6b317f33ff2c8162da8dae48",
     "instagram": "6b30e146cd21efd2627ea506",
     "tiktok": "6b30e1467ef1858d8508396b"
    },
@@ -25,9 +188,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 53,
+   "likes": 13,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -52,9 +215,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 88,
+   "likes": 13,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -79,9 +242,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 231,
+   "likes": 39,
+   "comments": 2,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -106,9 +269,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 15,
+   "likes": 0,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -133,9 +296,9 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 13,
+   "likes": 1,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -150,9 +313,9 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 2,
+   "likes": 0,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -177,7 +340,7 @@
    "youtube_tried_at": "2026-12-26T13:30:00Z",
    "youtube_at": "2026-12-26T13:30:00Z",
    "youtube_uploaded": "2026-12-26",
-   "views": 288,
+   "views": 290,
    "likes": 39,
    "comments": 0,
    "watch_hours": null,
@@ -204,8 +367,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 224,
-   "likes": 17,
+   "views": 233,
+   "likes": 18,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -231,7 +394,7 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 228,
+   "views": 235,
    "likes": 18,
    "comments": 1,
    "watch_hours": null,
@@ -258,7 +421,7 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 152,
+   "views": 209,
    "likes": 10,
    "comments": 0,
    "watch_hours": null,
@@ -285,8 +448,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 249,
-   "likes": 62,
+   "views": 318,
+   "likes": 69,
    "comments": 1,
    "watch_hours": null,
    "avg_percent": null
@@ -312,7 +475,7 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 5,
+   "views": 9,
    "likes": 2,
    "comments": 0,
    "watch_hours": null,
@@ -335,11 +498,11 @@
     "instagram": "6b2b9dd117fd51e0afced95a",
     "tiktok": "6b2b9dd2b205fc5c2e360171"
    },
-   "views": 146,
+   "views": 151,
    "likes": 27,
    "comments": 1,
    "watch_hours": 0.2,
-   "avg_percent": 32.5
+   "avg_percent": 31.2
   },
   {
    "id": "2026-12-23-short-2",
@@ -362,7 +525,7 @@
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.1,
-   "avg_percent": 76.2
+   "avg_percent": 65.4
   },
   {
    "id": "2026-12-23-short-3",
@@ -407,8 +570,8 @@
    "views": 118,
    "likes": 21,
    "comments": 0,
-   "watch_hours": 0.1,
-   "avg_percent": 58.4
+   "watch_hours": 0.2,
+   "avg_percent": 55.8
   },
   {
    "id": "2026-12-23-short-5",
@@ -431,7 +594,7 @@
    "likes": 41,
    "comments": 0,
    "watch_hours": 0.2,
-   "avg_percent": 41.4
+   "avg_percent": 39.3
   },
   {
    "id": "2026-12-23-long",
@@ -448,7 +611,7 @@
    "likes": 0,
    "comments": 0,
    "watch_hours": 0.0,
-   "avg_percent": 5.8
+   "avg_percent": 3.0
   },
   {
    "id": "2026-12-22-short-1",
@@ -467,11 +630,11 @@
     "instagram": "6b2a4bf8b846f8e2d7881cbb",
     "tiktok": "6b2a4bf83b9bf9dc7086113b"
    },
-   "views": 692,
+   "views": 694,
    "likes": 113,
    "comments": 0,
    "watch_hours": 1.4,
-   "avg_percent": 51.5
+   "avg_percent": 51.3
   },
   {
    "id": "2026-12-22-short-2",
@@ -490,7 +653,7 @@
     "instagram": "6b2a4c633b9bf9dc7086405a",
     "tiktok": "6b2a4c643b9bf9dc70864077"
    },
-   "views": 286,
+   "views": 287,
    "likes": 45,
    "comments": 0,
    "watch_hours": 0.6,
@@ -631,8 +794,8 @@
    "views": 109,
    "likes": 22,
    "comments": 0,
-   "watch_hours": 0.1,
-   "avg_percent": 39.5
+   "watch_hours": 0.2,
+   "avg_percent": 42.5
   },
   {
    "id": "2026-12-21-short-4",
@@ -678,7 +841,7 @@
    "likes": 56,
    "comments": 0,
    "watch_hours": 0.5,
-   "avg_percent": 25.5
+   "avg_percent": 26.6
   },
   {
    "id": "2026-12-20-short-1",
@@ -697,7 +860,7 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 125,
+   "views": 129,
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.2,
@@ -747,7 +910,7 @@
    "likes": 15,
    "comments": 0,
    "watch_hours": 0.3,
-   "avg_percent": 43.1
+   "avg_percent": 44.4
   },
   {
    "id": "2026-12-20-short-4",
@@ -766,7 +929,7 @@
     "instagram": "6b27a6e1cdca2b4c2a75f9db",
     "tiktok": "6b27a6e2ba690c34a136f9c9"
    },
-   "views": 164,
+   "views": 165,
    "likes": 21,
    "comments": 0,
    "watch_hours": 0.2,
@@ -829,11 +992,11 @@
     "instagram": "6b26546a4d1fecd24a9f857a",
     "tiktok": "6b26546aa35e6e409db5fcea"
    },
-   "views": 610,
+   "views": 611,
    "likes": 128,
    "comments": 2,
    "watch_hours": 0.7,
-   "avg_percent": 43.2
+   "avg_percent": 44.0
   },
   {
    "id": "2026-12-19-short-2",
@@ -879,7 +1042,7 @@
    "likes": 34,
    "comments": 0,
    "watch_hours": 0.3,
-   "avg_percent": 55.6
+   "avg_percent": 57.4
   },
   {
    "id": "2026-12-19-short-4",
@@ -969,7 +1132,7 @@
    "likes": 59,
    "comments": 1,
    "watch_hours": 4.7,
-   "avg_percent": 82.1
+   "avg_percent": 82.2
   },
   {
    "id": "2026-12-17-short-2",
@@ -986,7 +1149,7 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1108,
+   "views": 1109,
    "likes": 58,
    "comments": 0,
    "watch_hours": 6.0,
@@ -1007,7 +1170,7 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 762,
+   "views": 763,
    "likes": 52,
    "comments": 0,
    "watch_hours": 2.0,
@@ -1028,7 +1191,7 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 616,
+   "views": 617,
    "likes": 26,
    "comments": 1,
    "watch_hours": 2.4,
@@ -1112,8 +1275,8 @@
     "instagram": "6b1a889ee894d1ceb36e7e2c",
     "tiktok": "6b1a889e82ad3202d45a56c7"
    },
-   "views": 307,
-   "likes": 15,
+   "views": 311,
+   "likes": 16,
    "comments": 0,
    "watch_hours": 0.3,
    "avg_percent": 30.1
@@ -1280,7 +1443,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 81,
+   "views": 82,
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.5,
@@ -1343,7 +1506,7 @@
     "instagram": "6b17decaf8ddceb224c25dc3",
     "tiktok": "6b17deca1c781cfeae6d6935"
    },
-   "views": 238,
+   "views": 240,
    "likes": 20,
    "comments": 0,
    "watch_hours": 1.3,
@@ -1364,7 +1527,7 @@
     "instagram": "6b17df868962363c25ffc568",
     "tiktok": "6b17df861c781cfeae6dbbff"
    },
-   "views": 33,
+   "views": 34,
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.2,

@@ -19,3 +19,9 @@
 {"at": "2026-12-27T10:03:00+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 6318, "output_tokens": 2489, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.075052}
 {"at": "2026-12-27T10:05:00+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 3607, "output_tokens": 1950, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.053428}
 {"at": "2026-12-27T10:08:14+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 4830, "output_tokens": 8403, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.18738}
+{"at": "2026-12-28T10:25:29+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 2513, "output_tokens": 1214, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.034332}
+{"at": "2026-12-28T10:25:49+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 4546, "output_tokens": 1954, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.057264}
+{"at": "2026-12-28T10:27:05+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 3948, "output_tokens": 1814, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.052072}
+{"at": "2026-12-28T10:28:12+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 3951, "output_tokens": 1762, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.051044}
+{"at": "2026-12-28T10:29:24+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 4787, "output_tokens": 1803, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.055208}
+{"at": "2026-12-28T10:30:37+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 3869, "output_tokens": 1571, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.046896}
