@@ -222,26 +222,21 @@ def _motes(path, width=270, height=480):
 
 
 def living_clip(image, out, seconds, layout: Layout, workdir):
-    """One picture for a whole Short, moving slowly and calmly: it breathes
-    in and out, the candlelight swells a little and motes of light drift up."""
+    """One still picture for a whole Short: it never zooms or pans. Only the
+    candlelight swells a little and motes of light drift up."""
 
     w, h = layout.width, layout.height
-    up = ZOOM_SUPERSAMPLE
     frames = max(1, int(seconds * FPS))
     motes = Path(workdir) / "motes.png"
     _motes(motes)
-    breath = f"(1-cos(2*PI*on/{FPS * 12}))/2"      # one slow breath in 12 s
     graph = (
         f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
-        f"scale={w * up}:{h * up}:flags=lanczos,"
-        f"zoompan=z='1.02+0.08*{breath}':d={frames}"
-        f":x='(iw-iw/zoom)*(0.5+0.35*sin(2*PI*on/{FPS * 23}))'"
-        f":y='ih/2-(ih/zoom/2)':s={w}x{h}:fps={FPS},"
         f"eq=brightness='0.018*sin(2*PI*t/5)':eval=frame[base];"
         f"[1:v]scale={w}:{h * 2}[motes];"
         f"[base][motes]overlay=x=0:y='-mod(t*26,{h})':shortest=1,format=yuv420p[v]"
     )
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(Path(image).resolve()),
+    run(["ffmpeg", "-y", "-loglevel", "error",
+         "-loop", "1", "-framerate", str(FPS), "-i", str(Path(image).resolve()),
          "-loop", "1", "-framerate", str(FPS), "-i", str(motes.resolve()),
          "-filter_complex", graph, "-map", "[v]", "-frames:v", str(frames),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
