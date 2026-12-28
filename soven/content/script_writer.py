@@ -94,6 +94,7 @@ class Script:
     icon_subject: str = ""
     scenes: list = field(default_factory=list)
     thumbnail_text: str = ""
+    mood: str = ""          # picks the music (soven/content/audio.py)
     format: str = "short"
     angle: str = ""
     hook_style: str = ""
@@ -246,11 +247,14 @@ RULES
   For a practice, show people doing it (for example "a family praying
   before an icon corner lit by a vigil lamp").
   No text, letters or words in the pictures.
+- mood: the music this needs, one of: solemn (repentance, suffering,
+  martyrs), tender (mercy, love, comfort), hopeful (encouragement, new
+  beginnings), majestic (feasts, glory, victory).
 
 {insights if fmt == "short" else ""}
 Reply with ONLY a JSON object with keys:
 title, hook, narration, scripture_quote, scripture_reference,
-description, tags, icon_subject, visual_keywords, scenes{", thumbnail_text" if fmt == "long" else ""}
+description, tags, icon_subject, visual_keywords, scenes, mood{", thumbnail_text" if fmt == "long" else ""}
 """
 
 
@@ -296,6 +300,7 @@ def parse_script(text: str) -> Script:
         icon_subject=str(data.get("icon_subject") or "").strip(),
         scenes=_str_list(data.get("scenes"))[:20],
         thumbnail_text=str(data.get("thumbnail_text") or "").strip()[:40],
+        mood=str(data.get("mood") or "").strip().lower()[:20],
     )
 
 

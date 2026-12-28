@@ -22,6 +22,12 @@ Library (studio.youtube.com > Audio library).
 The "Ambient - ..." files were made with ElevenLabs Music for Lost Sheep
 (looped once, so they outlast a Short). They play without the effect above.
 
+## Choosing by mood
+
+`catalog.json` lists each track's mood, source and licence per platform. A
+video gets a track matching its script's mood; anything not listed still
+plays in the old rotation. Add an entry when you add a track.
+
 ## Free tracks already picked
 
 `tracks.txt` lists free Orthodox choir recordings (plus one Bach organ
