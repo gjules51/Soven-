@@ -16,6 +16,11 @@ Settings (environment variables):
                          cathedral reverb, like "slowed + reverb" organ
                          edits. "none" plays tracks as they are. Tracks named
                          "Ambient - ..." always play as they are.
+    SOVEN_MUSIC_LEVEL    a loudness in LUFS, for example "-23". Every track
+                         is brought to it (quiet and loud ones alike) and
+                         dips only gently under the voice. Used instead of
+                         the volume above when set (volume 0 still means no
+                         music).
 """
 
 import hashlib
@@ -34,6 +39,13 @@ def music_volume() -> float:
         return float(os.getenv("SOVEN_MUSIC_VOLUME") or DEFAULT_VOLUME)
     except ValueError:
         return DEFAULT_VOLUME
+
+
+def music_level():
+    try:
+        return float(os.getenv("SOVEN_MUSIC_LEVEL") or "")
+    except ValueError:
+        return None
 
 
 def music_effect() -> str:
@@ -93,12 +105,18 @@ def mix_filter(duration: float, volume: float, track="") -> str:
 
     fade_out = max(0.0, duration - 3)
     effect = music_effect() == "heavenly" and not made_as_is(track)
+    level = music_level()
+    if level is None:
+        loudness, duck = f"volume={volume:.3f}", "threshold=0.03:ratio=4"
+    else:  # one even level for every track, dipping only gently
+        loudness = f"loudnorm=I={level:.1f}:TP=-3:LRA=11,aresample=44100"
+        duck = "threshold=0.06:ratio=2"
     return (
         "[1:a]asplit=2[voice][key];"
         f"[2:a]aresample=44100,{HEAVENLY if effect else ''}"
-        f"volume={volume:.3f},afade=t=in:d=2,"
+        f"{loudness},afade=t=in:d=1,"
         f"afade=t=out:st={fade_out:.2f}:d=3[bed];"
-        "[bed][key]sidechaincompress=threshold=0.03:ratio=4"
+        f"[bed][key]sidechaincompress={duck}"
         ":attack=20:release=500[ducked];"
         "[voice][ducked]amix=inputs=2:duration=first:normalize=0[a]"
     )

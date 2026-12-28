@@ -83,3 +83,11 @@ def test_ambient_tracks_play_without_the_echo(monkeypatch):
     monkeypatch.delenv("SOVEN_MUSIC_EFFECT", raising=False)
     assert "aecho" in music.mix_filter(30, 0.1, "music/Byzantine Hymn 1.ogg")
     assert "aecho" not in music.mix_filter(30, 0.1, "music/Ambient - Grace Choir.mp3")
+
+
+def test_a_music_level_evens_out_tracks_and_ducks_gently(monkeypatch):
+    monkeypatch.delenv("SOVEN_MUSIC_LEVEL", raising=False)
+    assert "loudnorm" not in music.mix_filter(30, 0.1)
+    monkeypatch.setenv("SOVEN_MUSIC_LEVEL", "-23")
+    graph = music.mix_filter(30, 0.1)
+    assert "loudnorm=I=-23.0" in graph and "ratio=2" in graph
