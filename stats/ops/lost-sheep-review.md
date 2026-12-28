@@ -2,6 +2,57 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-27 (reviewed 05:37 UTC)
+
+**Tomorrow (2026-12-28): 5 posts (full volume).** Average over 2026-12-24..2026-12-26: 267 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-27 | 5 | 593 views / 5 posts | 689 views / 5 posts | - |
+| 2026-12-26 | 5 | 492 views / 5 posts | 688 views / 5 posts | - |
+| 2026-12-25 | 5 | 716 views / 5 posts | 655 views / 5 posts | - |
+| 2026-12-24 | 5 | 766 views / 5 posts | 687 views / 5 posts | - |
+| 2026-12-23 | 5 | 729 views / 5 posts | 1,051 views / 5 posts | - |
+| 2026-12-22 | 5 | 735 views / 5 posts | 683 views / 5 posts | - |
+| 2026-12-21 | 5 | 817 views / 5 posts | 653 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 43,830 views, median length 38s (most between 16-87s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2026-12-28 05:37 2c26aa60).
+- They lead with the most widely known figure or story (Jesus, the Nativity, Mary, Lucifer, the Wise Men). Our titles often lead with lesser-known names, and those were our weakest (Basil 89, Aglaida 92, Rome to Corinth 105).
+- They voice a doubt or puzzle the viewer already has ('If Christianity Is Right, Why Does a Criminal Get In?', 'If Jesus Died on Friday, How Is Sunday Three Days?'). Our similar titles ('Before you call it unfair…' 456, 'Who then can be saved?' 203) beat most of our plain statements.
+- They speak straight to the viewer ('Christians, wait for it…', 'this one's for you'). Our most direct, personal title, 'When you see their name, the hurt can return', is our best at 645.
+- They tie the video to the current feast or season. Christmas and Nativity themes fill this week's list, while none of our recent titles mention the season.
+- They name a concrete place or a visible sign of God's protection ('Lord Protected this Church | Mosul', 'Christianity in Russia'). Ours rarely say where something happened or what was seen.
+- **In the top videos:** The Nativity of Christ, The journey of the Three Wise Men, The thief on the cross entering Paradise, Christ's death and Resurrection on the third day, The Virgin Mary, full of grace, The fall of Lucifer, A church protected by God (Mosul), The five ancient patriarchates (Pentarchy)
+- **Their hashtags:** #jesus #christianity #christian #bible #orthodox #jesuschrist
+
+Biggest:
+- 1,759,105 views, 150s: The Birth of Jesus: Full Nativity Story 🙏 (Alt Take Films)
+- 547,141 views, 57s: Lord Protected this Church | Mosul (Syrian Orthodoxy)
+- 240,983 views, 59s: What If Jesus Was a Taho Vendor? (TheoLogic)
+- 221,960 views, 16s: Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic (Triune Watch Official)
+- 214,264 views, 110s: How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated (ForestFilms)
+
+
+Best:
+- 342 views: scripture study - "Before Abraham was, I am."
+- 326 views: reflection - "When worry follows you to bed, what can you pray?"
+- 325 views: scripture - "Before any angel spoke, Joseph had already chosen mercy."
+
+Worst:
+- 217 views: saint - "The star that led the Magi was not a star."
+- 129 views: reflection - "Someone near you was blessed, and your heart sank."
+- 128 views: saints - "Aglaius stood guard as forty soldiers froze on the ice."
+
 ## 2026-12-26 (reviewed 05:20 UTC)
 
 **Tomorrow (2026-12-27): 5 posts (full volume).** Average over 2026-12-23..2026-12-25: 306 views a post.

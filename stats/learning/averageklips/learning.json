@@ -998,6 +998,40 @@
   {
    "best": [
     {
+     "hook": "I am not terrified by death.",
+     "lift": 1.4,
+     "published_at": "2026-12-19T13:01:41+00:00",
+     "retention_pct": 16.3,
+     "title": "Machiavelli’s Night in the Court of the Ancients",
+     "traits": {
+      "angle": "story",
+      "hook_style": "quote first",
+      "length": "45-60s",
+      "slot": "08-14",
+      "title_pattern": "statement",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-ak-short-2",
+     "views": 167
+    },
+    {
+     "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
+     "lift": 0.401,
+     "published_at": "2026-12-19T22:02:36+00:00",
+     "retention_pct": 5.7,
+     "title": "Helvidius Priscus: Refusing to Recognize Vespasian",
+     "traits": {
+      "angle": "stoic",
+      "hook_style": "surprising fact",
+      "length": "60s+",
+      "slot": "20-24",
+      "title_pattern": "name: claim",
+      "voice": "eren"
+     },
+     "video": "2026-12-19-ak-short-5",
+     "views": 104
+    },
+    {
      "hook": "Marcus Aurelius wrote his private notes in Greek.",
      "lift": 0.243,
      "published_at": "2026-12-18T22:03:16+00:00",
@@ -1013,195 +1047,204 @@
      },
      "video": "2026-12-18-ak-short-5",
      "views": 86
-    },
-    {
-     "hook": "An honored Roman was exiled among the people he supposedly robbed.",
-     "lift": -0.066,
-     "published_at": "2026-12-18T13:02:17+00:00",
-     "retention_pct": 11.2,
-     "title": "Rutilius Rufus: Exiled Among Those He Governed",
-     "traits": {
-      "angle": "story",
-      "hook_style": "quote first",
-      "length": "60s+",
-      "slot": "08-14",
-      "title_pattern": "name: claim",
-      "voice": "eren"
-     },
-     "video": "2026-12-18-ak-short-2",
-     "views": 69
-    },
-    {
-     "hook": "How did Cleanthes study while earning his bread?",
-     "lift": -0.097,
-     "published_at": "2026-12-18T16:03:20+00:00",
-     "retention_pct": 8.3,
-     "title": "Cleanthes’ Night Work, Day Study",
-     "traits": {
-      "angle": "discipline",
-      "hook_style": "question",
-      "length": "45-60s",
-      "slot": "14-20",
-      "title_pattern": "statement",
-      "voice": "eren"
-     },
-     "video": "2026-12-18-ak-short-3",
-     "views": 64
     }
    ],
    "checkpoint": 7,
    "counts": {
     "insufficient_data": 0,
-    "pending": 5,
-    "ready": 10,
+    "pending": 0,
+    "ready": 15,
     "unavailable": 0
    },
    "format": "short",
-   "median_retention_pct": 10.9,
-   "median_views": 71,
+   "median_retention_pct": 10.0,
+   "median_views": 77,
    "platform": "tiktok",
    "ranked_by": "lift vs the channel's earlier videos",
    "source": "buffer",
    "traits": {
     "angle": {
      "discipline": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-3"
+       "2026-12-18-ak-short-3",
+       "2026-12-19-ak-short-3"
+      ]
+     },
+     "idea": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 8,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-ak-short-4"
       ]
      },
      "ruler": {
       "n": 1,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 8,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-4"
       ]
      },
      "stoic": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      },
      "story": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-2"
+       "2026-12-18-ak-short-2",
+       "2026-12-19-ak-short-2"
+      ]
+     },
+     "thinker": {
+      "n": 1,
+      "reason": "needs 5+ videos on each side",
+      "rest_n": 8,
+      "state": "insufficient_data",
+      "videos": [
+       "2026-12-19-ak-short-1"
       ]
      }
     },
     "hook_style": {
      "question": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-3"
+       "2026-12-18-ak-short-3",
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-3"
       ]
      },
      "quote first": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
-       "2026-12-18-ak-short-4"
+       "2026-12-18-ak-short-4",
+       "2026-12-19-ak-short-2",
+       "2026-12-19-ak-short-4"
       ]
      },
      "surprising fact": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
     "length": {
      "45-60s": {
-      "n": 2,
+      "n": 5,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 4,
+      "retention_points": -1.0,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
-       "2026-12-18-ak-short-4"
+       "2026-12-18-ak-short-4",
+       "2026-12-19-ak-short-2",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4"
       ]
      },
      "60s+": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-2",
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
     "slot": {
      "08-14": {
-      "n": 1,
+      "n": 3,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 6,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-2"
+       "2026-12-18-ak-short-2",
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-2"
       ]
      },
      "14-20": {
-      "n": 2,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 2,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
-       "2026-12-18-ak-short-4"
+       "2026-12-18-ak-short-4",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4"
       ]
      },
      "20-24": {
-      "n": 1,
+      "n": 2,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 7,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-5"
       ]
      }
     },
     "title_pattern": {
      "name: claim": {
-      "n": 1,
+      "n": 5,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 3,
+      "rest_n": 4,
+      "retention_points": -1.0,
       "state": "insufficient_data",
       "videos": [
-       "2026-12-18-ak-short-2"
+       "2026-12-18-ak-short-2",
+       "2026-12-19-ak-short-1",
+       "2026-12-19-ak-short-3",
+       "2026-12-19-ak-short-4",
+       "2026-12-19-ak-short-5"
       ]
      },
      "statement": {
-      "n": 3,
+      "n": 4,
       "reason": "needs 5+ videos on each side",
-      "rest_n": 1,
+      "rest_n": 5,
       "state": "insufficient_data",
       "videos": [
        "2026-12-18-ak-short-3",
        "2026-12-18-ak-short-4",
-       "2026-12-18-ak-short-5"
+       "2026-12-18-ak-short-5",
+       "2026-12-19-ak-short-2"
       ]
      }
     }
@@ -1945,6 +1988,6 @@
  ],
  "mode": "shadow",
  "name": "YourDailyMindEater",
- "updated": "2026-12-27T05:20:59+00:00",
- "version": "2026-12-27-8f99e9b92c"
+ "updated": "2026-12-28T05:37:39+00:00",
+ "version": "2026-12-28-d109892221"
 }

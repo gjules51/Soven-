@@ -2,6 +2,170 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2026-12-28 (shadow mode, 05:37 UTC)
+
+### 1. Videos published (2026-12-27)
+
+- Told to Curse Christ, Old Polycarp Said: 86 Years I Served Him (instagram, tiktok, youtube)
+- Still Angry at Someone? Don't Let the Sun Go Down on It (instagram, tiktok, youtube)
+- The Flight into Egypt and the First Martyr: Sunday after Nativity Gospel Explained (youtube)
+- Too Grief-Stricken to See Jesus, Until He Said Her Name (instagram, tiktok, youtube)
+- Stoned by a Crowd, St. Stephen Knelt and Prayed for Them (instagram, tiktok, youtube)
+- God Became Man So You Could Become Like God? (instagram, tiktok, youtube)
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| God Became Man So You Could Become Like God? | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| God Became Man So You Could Become Like God? | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| God Became Man So You Could Become Like God? | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Stoned by a Crowd, St. Stephen Knelt and Prayed fo | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Stoned by a Crowd, St. Stephen Knelt and Prayed fo | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Stoned by a Crowd, St. Stephen Knelt and Prayed fo | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Too Grief-Stricken to See Jesus, Until He Said Her | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| Too Grief-Stricken to See Jesus, Until He Said Her | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| Too Grief-Stricken to See Jesus, Until He Said Her | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| The Flight into Egypt and the First Martyr: Sunday | youtube (youtube data) | 7d | pending: 7-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Still Angry at Someone? Don't Let the Sun Go Down  | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Still Angry at Someone? Don't Let the Sun Go Down  | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Still Angry at Someone? Don't Let the Sun Go Down  | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| Told to Curse Christ, Old Polycarp Said: 86 Years  | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Told to Curse Christ, Old Polycarp Said: 86 Years  | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Told to Curse Christ, Old Polycarp Said: 86 Years  | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| A Runaway Slave Walked Back to the Master He Fled | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| A Runaway Slave Walked Back to the Master He Fled | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| A Runaway Slave Walked Back to the Master He Fled | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Why the Day After Christmas Belongs to His Mother | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Why the Day After Christmas Belongs to His Mother | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Why the Day After Christmas Belongs to His Mother | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| A Guard Watched Forty Men Freeze. Then He Joined T | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| A Guard Watched Forty Men Freeze. Then He Joined T | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| A Guard Watched Forty Men Freeze. Then He Joined T | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Envy at the Door: Why Cain's Face Fell Before He K | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Envy at the Door: Why Cain's Face Fell Before He K | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Envy at the Door: Why Cain's Face Fell Before He K | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Peter Compared His Road to Another's. Christ Said: | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| He Said 'Before Abraham Was, I AM' and They Picked | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| He Said 'Before Abraham Was, I AM' and They Picked | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| He Said 'Before Abraham Was, I AM' and They Picked | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Peter Compared His Road to Another's. Christ Said: | instagram (buffer) | 2d | ready | 133 | 17.8% | 12 | 0 | 0 | n/a | +1% |
+| Peter Compared His Road to Another's. Christ Said: | tiktok (buffer) | 2d | ready | 152 | 7.1% | 26 | 1 | n/a | n/a | -8% |
+| Joseph Could Have Shamed Mary. He Chose Quiet Merc | instagram (buffer) | 2d | ready | 150 | 24.9% | 13 | 0 | 1 | n/a | +14% |
+| Joseph Could Have Shamed Mary. He Chose Quiet Merc | tiktok (buffer) | 2d | ready | 175 | 11.8% | 27 | 0 | n/a | n/a | +7% |
+| Falsely Accused of Fathering a Child, St. Macarius | instagram (buffer) | 2d | ready | 130 | 15.5% | 5 | 0 | 1 | n/a | -1% |
+| Falsely Accused of Fathering a Child, St. Macarius | tiktok (buffer) | 2d | ready | 165 | 10.0% | 8 | 0 | n/a | n/a | +2% |
+| A Pagan Warlord Seized a Throne. Then He Baptized  | tiktok (buffer) | 2d | ready | 127 | 8.5% | 7 | 0 | n/a | n/a | -21% |
+| A Pagan Warlord Seized a Throne. Then He Baptized  | instagram (buffer) | 2d | ready | 122 | 14.2% | 5 | 0 | 0 | n/a | -7% |
+| The Star That Led the Magi Was Not a Star | instagram (buffer) | 2d | ready | 120 | 15.5% | 16 | 0 | 0 | n/a | -8% |
+| The Star That Led the Magi Was Not a Star | tiktok (buffer) | 2d | ready | 97 | 9.0% | 9 | 0 | n/a | n/a | -40% |
+| At Eight, St. Sabbas Entered a Monastery | instagram (buffer) | 2d | ready | 122 | 12.4% | 6 | 0 | 0 | n/a | -8% |
+| At Eight, St. Sabbas Entered a Monastery | tiktok (buffer) | 2d | ready | 161 | 10.2% | 13 | 1 | n/a | n/a | +0% |
+| Ignatius on the Road to Rome: Writing for the Chur | instagram (buffer) | 2d | ready | 132 | 12.2% | 10 | 0 | 0 | n/a | +1% |
+| Ignatius on the Road to Rome: Writing for the Chur | tiktok (buffer) | 2d | ready | 170 | 15.9% | 19 | 1 | n/a | n/a | +6% |
+| When Worry Follows You to Bed, Pray This Way | instagram (buffer) | 2d | ready | 163 | 29.0% | 19 | 0 | 6 | n/a | +26% |
+| When Worry Follows You to Bed, Pray This Way | tiktok (buffer) | 2d | ready | 160 | 7.8% | 27 | 2 | n/a | n/a | +4% |
+| If God Knows Your Choice, Is It Still Yours? | instagram (buffer) | 2d | ready | 146 | 22.9% | 17 | 0 | 2 | n/a | +14% |
+| If God Knows Your Choice, Is It Still Yours? | tiktok (buffer) | 2d | ready | 122 | 6.9% | 14 | 0 | n/a | n/a | -24% |
+| Not Secret Wisdom: Irenaeus and God’s Glory | instagram (buffer) | 2d | ready | 124 | 17.2% | 10 | 0 | 1 | n/a | -4% |
+| Not Secret Wisdom: Irenaeus and God’s Glory | tiktok (buffer) | 2d | ready | 148 | 9.0% | 17 | 0 | n/a | n/a | -10% |
+| Married at 14, Melania Gave Rome’s Wealth Away | instagram (buffer) | 2d | ready | 502 | 44.6% | 49 | 30 | 4 | n/a | +290% |
+| Married at 14, Melania Gave Rome’s Wealth Away | tiktok (buffer) | 2d | ready | 183 | 11.0% | 15 | 0 | n/a | n/a | +12% |
+| Married at 14, Melania Gave Rome’s Wealth Away | youtube (youtube analytics) | 2d | ready | 202 | 39.3% | 41 | 0 | n/a | 1 | +1% |
+| Married at 14, Melania Gave Rome’s Wealth Away | youtube (youtube data) | 2d | ready | 203 | pending | 41 | pending | n/a | pending | +29% |
+| Why the Creator Came Near to Us | instagram (buffer) | 2d | ready | 146 | 21.6% | 14 | 0 | 1 | n/a | +14% |
+| Why the Creator Came Near to Us | tiktok (buffer) | 2d | ready | 145 | 15.8% | 19 | 0 | n/a | n/a | -13% |
+| Why the Creator Came Near to Us | youtube (youtube analytics) | 2d | ready | 117 | 55.8% | 21 | 0 | n/a | 0 | -53% |
+| Why the Creator Came Near to Us | youtube (youtube data) | 2d | ready | 117 | pending | 21 | pending | n/a | pending | -28% |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Married at 14, Melania Gave Rome’s Wealth Away" - 502 views, +290% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "The Seat Christ Teaches Us to Choose" - 189 views, +49% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "Saint Sebastian: Courage That Strengthened Others" - 514 views, +594% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Saint Sebastian: Courage That Strengthened Others" - 523 views, +198% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube analytics):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,066 views, +2440% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube analytics):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2495% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube longs, 7 days (youtube data):** "From Abraham to Emmanuel: The Genealogy of Christ" - 2 views (ranked by views (no baseline yet))
+- **youtube shorts, 2 days (youtube data):** "The Mercy You Can Choose to Give" - 645 views, +309% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2232% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 53 views, -57% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 59 views, -54% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "The Nous: The Eye of the Soul in Orthodox Christianity" - 1 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Jesus Walks Into an Argument: Mark 9 Today" - 3 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube analytics):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube analytics):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "Ignatius: Carrying Christ Through Hardship" - 119 views, -80% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- tiktok shorts at 2 days (buffer): topic / format "saint" got +40% views vs the channel's other videos (n=5 vs 30, p=0.0284), retention +7.0 points
+- tiktok shorts at 2 days (buffer): opening style "direct address" got -24% views vs the channel's other videos (n=5 vs 30, p=0.0942), retention +0.1 points
+- tiktok shorts at 2 days (buffer): publish time (utc) "08-14" got +40% views vs the channel's other videos (n=5 vs 30, p=0.0102), retention +7.0 points
+- tiktok shorts at 2 days (buffer): title shape "name: claim" got +25% views vs the channel's other videos (n=14 vs 21, p=0.023), retention +0.8 points
+- tiktok shorts at 2 days (buffer): title shape "question" got -25% views vs the channel's other videos (n=7 vs 28, p=0.0797), retention -0.4 points
+- youtube shorts at 2 days (youtube analytics): opening style "scripture line" got +418% views vs the channel's other videos (n=5 vs 38, p=0.0719), retention -11.8 points
+- youtube shorts at 2 days (youtube data): opening style "question" got -31% views vs the channel's other videos (n=6 vs 17, p=0.0999)
+- youtube shorts at 2 days (youtube data): publish time (utc) "14-20" got -55% views vs the channel's other videos (n=9 vs 14, p=0.0298)
+- youtube shorts at 2 days (youtube data): publish time (utc) "20-24" got +144% views vs the channel's other videos (n=10 vs 13, p=0.0039)
+- youtube shorts at 2 days (youtube data): title shape "name: claim" got -40% views vs the channel's other videos (n=9 vs 14, p=0.0832)
+- youtube shorts at 7 days (youtube data): length "45-60s" got -78% views vs the channel's other videos (n=19 vs 6, p=0.0698)
+- youtube shorts at 7 days (youtube data): length "60s+" got +353% views vs the channel's other videos (n=6 vs 19, p=0.0698)
+
+Brief version brief-2026-12-28-4c7984845c (shadow: not used by production).
+
+### 6. What should change
+
+- `d-a7656335` (proposed, waiting for your approval): angle "saint" beat the channel's other videos: tiktok +40% (n=5, p=0.0284)
+- `d-7a96024b` (proposed, waiting for your approval): hook_style "direct address" trailed the channel's other videos: tiktok -24% (n=5, p=0.0942)
+- `d-fe51f234` (proposed, waiting for your approval): hook_style "scripture line" beat the channel's other videos: youtube +418% (n=5, p=0.0719)
+
+### 7. What should remain unchanged
+
+- instagram shorts, 2 days (buffer): topic / format "church fathers" (n=9): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "saint" (n=6): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "saints" (n=7): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): opening style "scripture line" (n=5): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): opening style "story moment" (n=11): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): opening style "direct address" (n=5): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): opening style "surprising fact" (n=8): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): opening style "question" (n=9): no clear difference, so no reason to change it
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-baa339` (observational) on hook_style: story moment, surprising fact, question, scripture line.
+    - instagram/buffer/2: provisional (needs 8 judged videos per arm); story moment 13 judged, surprising fact 10 judged, question 10 judged, scripture line 5 judged
+    - tiktok/buffer/2: provisional (needs 8 judged videos per arm); story moment 11 judged, surprising fact 11 judged, question 8 judged, scripture line 5 judged
+    - youtube/youtube_analytics/2: provisional (needs 8 judged videos per arm); story moment 13 judged, surprising fact 11 judged, question 11 judged, scripture line 6 judged
+    - youtube/youtube_data/2: provisional (needs 8 judged videos per arm); story moment 9 judged, surprising fact 6 judged, question 6 judged, scripture line 4 judged
+- Watch: tiktok shorts at 2 days (buffer): opening style "surprising fact" got +16% views vs the channel's other videos (n=9 vs 26, p=0.5089), retention +0.6 points - not yet supported, keep testing
+- Watch: tiktok shorts at 2 days (buffer): publish time (utc) "14-20" got -15% views vs the channel's other videos (n=14 vs 21, p=0.3372), retention +0.1 points - not yet supported, keep testing
+- Watch: tiktok shorts at 7 days (buffer): length "45-60s" got +15% views vs the channel's other videos (n=22 vs 8, p=0.4965), retention -1.6 points - not yet supported, keep testing
+- Watch: youtube shorts at 2 days (youtube analytics): topic / format "saints" got -38% views vs the channel's other videos (n=8 vs 35, p=0.3256), retention -19.2 points - not yet supported, keep testing
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 44 | 11 | 0 | 16 |
+| instagram shorts at 7d (buffer) | 35 | 36 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 41 | 10 | 0 | 20 |
+| tiktok shorts at 7d (buffer) | 36 | 35 | 0 | 0 |
+| youtube shorts at 2d (youtube analytics) | 49 | 0 | 0 | 0 |
+| youtube shorts at 7d (youtube analytics) | 24 | 25 | 0 | 0 |
+| youtube longs at 7d (youtube data) | 1 | 2 | 0 | 0 |
+| youtube longs at 28d (youtube data) | 0 | 3 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 29 | 11 | 0 | 17 |
+| youtube shorts at 7d (youtube data) | 31 | 26 | 0 | 0 |
+
+Collection: buffer ok (92 posts measured); youtube analytics ok (6 checkpoint windows measured); youtube data ok (40 videos measured)
+
 ## 2026-12-27 (shadow mode, 05:20 UTC)
 
 ### 1. Videos published (2026-12-26)

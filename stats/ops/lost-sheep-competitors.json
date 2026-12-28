@@ -1,6 +1,6 @@
 {
- "id": "2026-12-27 05:20 32b8e086",
- "at": "2026-12-27 05:20",
+ "id": "2026-12-28 05:37 2c26aa60",
+ "at": "2026-12-28 05:37",
  "searched": [
   "orthodox christian",
   "orthodox saint life",
@@ -9,123 +9,123 @@
   "jesus parable explained",
   "bible story explained"
  ],
- "median_seconds": 49,
+ "median_seconds": 38,
  "seconds_range": [
-  17,
-  110
+  16,
+  87
  ],
  "hashtags": [
-  "orthodox",
-  "christian",
-  "christianity",
-  "christmas",
-  "jesuschrist",
   "jesus",
+  "christianity",
+  "christian",
   "bible",
-  "jesuslovesyou"
+  "orthodox",
+  "jesuschrist",
+  "christmas",
+  "faith"
  ],
- "median_views": 39338,
+ "median_views": 43830,
  "analysis": "ok",
  "patterns": [
-  "They lead with stories viewers already know (the Nativity, Susanna, the Wise Men, Lucifer's fall). Our weakest titles lead with unfamiliar names like Aglaida, Boniface and Basil.",
-  "They use a two-beat cliffhanger that withholds the payoff ('No one knew who he was. Until a coffin passed his gate'). Ours state the whole situation up front.",
-  "They address the viewer directly ('Christians, wait till the end', 'Things you shouldn't wear'). Our own 'you' titles (645, 456) beat our third-person biographies.",
-  "They tie titles to the current season. Christmas and Orthodox Christmas dominate this week, and none of our titles is seasonal.",
-  "They name a concrete place or visible miracle ('Lord Protected this Church | Mosul') or promise a clear answer ('Explained'). Ours often pose abstract 'Why did...' questions."
+  "They lead with the most widely known figure or story (Jesus, the Nativity, Mary, Lucifer, the Wise Men). Our titles often lead with lesser-known names, and those were our weakest (Basil 89, Aglaida 92, Rome to Corinth 105).",
+  "They voice a doubt or puzzle the viewer already has ('If Christianity Is Right, Why Does a Criminal Get In?', 'If Jesus Died on Friday, How Is Sunday Three Days?'). Our similar titles ('Before you call it unfair…' 456, 'Who then can be saved?' 203) beat most of our plain statements.",
+  "They speak straight to the viewer ('Christians, wait for it…', 'this one's for you'). Our most direct, personal title, 'When you see their name, the hurt can return', is our best at 645.",
+  "They tie the video to the current feast or season. Christmas and Nativity themes fill this week's list, while none of our recent titles mention the season.",
+  "They name a concrete place or a visible sign of God's protection ('Lord Protected this Church | Mosul', 'Christianity in Russia'). Ours rarely say where something happened or what was seen."
  ],
  "example_hooks": [
-  "He squeezed a brick, and fire, water and clay appeared.",
-  "Herod killed fourteen thousand children. The Church calls them martyrs.",
-  "Susanna chose death over sin. Then a young man spoke.",
-  "The Magi followed a star. Then God warned them in a dream.",
-  "He lived seventeen years under his father's stairs. No one knew.",
-  "When you can't forgive, remember Christ prayed for those crucifying Him."
+  "The thief beside Christ asked one thing, and received Paradise.",
+  "Christians, notice who first heard of Christ's birth: shepherds.",
+  "Why did wise men from the East follow a star?",
+  "If Christ died Friday, how was Sunday the third day?",
+  "Saint Spyridon squeezed a brick: fire rose, water ran, clay remained.",
+  "Why do Orthodox Christians call Mary the Theotokos?"
  ],
  "subjects": [
   "The Nativity of Christ",
   "The journey of the Three Wise Men",
-  "Susanna falsely accused (Daniel 13)",
+  "The thief on the cross entering Paradise",
+  "Christ's death and Resurrection on the third day",
+  "The Virgin Mary, full of grace",
   "The fall of Lucifer",
-  "The seven seals of Revelation",
   "A church protected by God (Mosul)",
-  "The date of Orthodox Christmas",
-  "Marriage or the monastery as roads to heaven",
-  "King David dancing before the Lord",
-  "The Antichrist"
+  "The five ancient patriarchates (Pentarchy)",
+  "Marriage or the monastery as paths to salvation",
+  "Psalm 150: Let everything that has breath praise the Lord"
  ],
  "notes": [
-  "Test length. Top performers cluster at 11–20s or 150–180s, so compare a very short single-moment Short with a fuller story version.",
-  "For lesser-known saints, lead with the striking deed or situation and reveal the name later. Name-first titles were our lowest (89–119 views).",
-  "Lean on what already works for us. Pastoral, second-person titles tied to a viewer's struggle (hurt, fairness, forgiveness) got roughly 4–7 times the views of biographical openings. Try pairing that framing with saints' lives."
+  "Test length. Many top videos are 11–25 seconds and others are 100–180 seconds. Try very short single-moment Shorts next to fuller 'whole story' ones, such as a complete Nativity narration.",
+  "Test adding a ☦️ and a few relevant hashtags (#orthodox, #christmas, #saints) to titles or descriptions, as most Orthodox channels on the list do.",
+  "Test multi-part series, such as 'Part 1' of a longer saint's life or a feast explained step by step, to bring viewers back for the next video."
  ],
  "top": [
   {
    "title": "The Birth of Jesus: Full Nativity Story 🙏",
    "channel": "Alt Take Films",
-   "views": 1678453,
+   "views": 1759105,
    "seconds": 150,
    "id": "Umun5PeLyY4"
   },
   {
    "title": "Lord Protected this Church | Mosul",
    "channel": "Syrian Orthodoxy",
-   "views": 502656,
+   "views": 547141,
    "seconds": 57,
    "id": "UQBRxQNxufY"
   },
   {
+   "title": "What If Jesus Was a Taho Vendor?",
+   "channel": "TheoLogic",
+   "views": 240983,
+   "seconds": 59,
+   "id": "nejZs1xvWpU"
+  },
+  {
    "title": "Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic",
    "channel": "Triune Watch Official",
-   "views": 218463,
+   "views": 221960,
    "seconds": 16,
    "id": "K-y6vFgRX_8"
   },
   {
-   "title": "pray for Jesus 🙏😭 #jesus #faith #jesussaves",
-   "channel": "Visu Blox",
-   "views": 192045,
-   "seconds": 12,
-   "id": "hcif-OXyBqI"
-  },
-  {
    "title": "How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated",
    "channel": "ForestFilms",
-   "views": 133635,
+   "views": 214264,
    "seconds": 110,
    "id": "sLUPVaftAWo"
   },
   {
-   "title": "Christians, wait till the end..✝️☦️🙏 #christian #jesuslovesyou #christmas  #orthodox #catholic",
-   "channel": "Triune Watch Official",
-   "views": 120725,
-   "seconds": 16,
-   "id": "miaw4oxT_Zw"
+   "title": "If Christianity Is Right, Why Does a Criminal Get In? ✝️",
+   "channel": "His Untold Story",
+   "views": 193206,
+   "seconds": 87,
+   "id": "H_K7Qt1_TXo"
+  },
+  {
+   "title": "pray for Jesus 🙏😭 #jesus #faith #jesussaves",
+   "channel": "Visu Blox",
+   "views": 192979,
+   "seconds": 12,
+   "id": "hcif-OXyBqI"
   },
   {
    "title": "Let everything that has breath praise the Lord!”",
    "channel": "The Great Schema",
-   "views": 92633,
+   "views": 99289,
    "seconds": 17,
    "id": "e1iGnIvYo9s"
   },
   {
-   "title": "Why Would God Ask for 10%? Tithing in the Bible Explained",
-   "channel": "Pinetown SDA Church",
-   "views": 71161,
-   "seconds": 58,
-   "id": "uVDx0Nw3TLM"
-  },
-  {
-   "title": "SUSANNA – The Woman Falsely Accused | A Powerful Bible Story of Faith, Courage & Justice | Daniel 13",
-   "channel": "His Word, My Light",
-   "views": 55753,
-   "seconds": 165,
-   "id": "uRCO069rxPA"
+   "title": "#Shorts #ChristianShorts #JesusChrist #ChristIsKing #orthodoxchristian",
+   "channel": "AUZIE ",
+   "views": 93390,
+   "seconds": 23,
+   "id": "klw_D416xys"
   },
   {
    "title": "Evangelicals are PANICKING about Orthodoxy…",
    "channel": "MaximosPTO",
-   "views": 46562,
+   "views": 53445,
    "seconds": 124,
    "id": "3vl6JIIfB8I"
   }

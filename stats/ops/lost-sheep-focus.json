@@ -1,17 +1,13 @@
 {
- "for": "2026-12-27",
+ "for": "2026-12-28",
  "judged": [
+  "2026-12-26",
   "2026-12-25",
-  "2026-12-24",
-  "2026-12-23"
+  "2026-12-24"
  ],
- "average": 306,
+ "average": 267,
  "streamers": [],
- "angle": [
-  "saints"
- ],
- "hook_style": [
-  "scripture line"
- ],
+ "angle": [],
+ "hook_style": [],
  "length": []
 }

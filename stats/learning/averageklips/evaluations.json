@@ -6826,15 +6826,88 @@
   "video": "2026-12-19-ak-short-1"
  },
  {
+  "age_days": 7.837,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "What did Spinoza do after his community cast him out?",
+  "lift": {
+   "baseline_n": 10,
+   "baseline_views": 70,
+   "log": -0.0061,
+   "retention_points": -3.4,
+   "state": "ready",
+   "value": -0.014
+  },
+  "measured_at": "2026-12-27T07:14:34+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 4.49
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 4
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 7.0
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 69
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-19T11:08:36+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity",
   "traits": {
    "angle": "thinker",
@@ -7116,12 +7189,12 @@
   "video": "2026-12-19-ak-short-2"
  },
  {
-  "age_days": 7.681,
+  "age_days": 8.693,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "I am not terrified by death.",
-  "measured_at": "2026-12-27T05:20:59+00:00",
+  "measured_at": "2026-12-28T05:37:39+00:00",
   "metrics": {
    "avg_watch_seconds": {
     "reason": "Buffer hasn't returned this post yet",
@@ -7295,15 +7368,88 @@
   "video": "2026-12-19-ak-short-2"
  },
  {
+  "age_days": 7.759,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "I am not terrified by death.",
+  "lift": {
+   "baseline_n": 11,
+   "baseline_views": 69,
+   "log": 0.3802,
+   "retention_points": 6.3,
+   "state": "ready",
+   "value": 1.4
+  },
+  "measured_at": "2026-12-27T07:14:34+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 9.03
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 8
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 16.3
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 167
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-19T13:01:41+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Machiavelli’s Night in the Court of the Ancients",
   "traits": {
    "angle": "story",
@@ -7782,15 +7928,88 @@
   "video": "2026-12-19-ak-short-3"
  },
  {
+  "age_days": 7.633,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Why did Demosthenes shave half his head?",
+  "lift": {
+   "baseline_n": 12,
+   "baseline_views": 70,
+   "log": 0.0679,
+   "retention_points": 9.4,
+   "state": "ready",
+   "value": 0.169
+  },
+  "measured_at": "2026-12-27T07:14:34+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 10.73
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 4
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 19.8
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 82
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-19T16:02:29+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Demosthenes’ Half-Shaved Head: Discipline by Design",
   "traits": {
    "angle": "discipline",
@@ -8269,15 +8488,88 @@
   "video": "2026-12-19-ak-short-4"
  },
  {
+  "age_days": 7.509,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Here the ways of men part:",
+  "lift": {
+   "baseline_n": 13,
+   "baseline_views": 71,
+   "log": 0.0772,
+   "retention_points": -1.0,
+   "state": "ready",
+   "value": 0.194
+  },
+  "measured_at": "2026-12-27T07:14:34+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 5.45
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 1
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 9.9
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 85
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-19T19:02:08+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Nietzsche’s Last Man: When Comfort Becomes the Goal",
   "traits": {
    "angle": "idea",
@@ -8756,15 +9048,88 @@
   "video": "2026-12-19-ak-short-5"
  },
  {
+  "age_days": 7.383,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "Helvidius refused to recognize Vespasian as emperor in his edicts.",
+  "lift": {
+   "baseline_n": 14,
+   "baseline_views": 74,
+   "log": 0.1465,
+   "retention_points": -4.7,
+   "state": "ready",
+   "value": 0.401
+  },
+  "measured_at": "2026-12-27T07:14:34+00:00",
+  "metrics": {
+   "avg_watch_seconds": {
+    "state": "ready",
+    "value": 3.7
+   },
+   "comments": {
+    "state": "ready",
+    "value": 0
+   },
+   "completion_rate": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "ctr": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "followers_gained": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "impressions": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "likes": {
+    "state": "ready",
+    "value": 1
+   },
+   "profile_visits": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "retention_pct": {
+    "reason": "average watch time / video length",
+    "state": "ready",
+    "value": 5.7
+   },
+   "returning_viewers": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "saves": {
+    "reason": "Buffer doesn't report this for tiktok",
+    "state": "unavailable"
+   },
+   "shares": {
+    "state": "ready",
+    "value": 0
+   },
+   "subscribers_gained": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   },
+   "views": {
+    "state": "ready",
+    "value": 104
+   },
+   "watch_hours": {
+    "reason": "tiktok doesn't report this",
+    "state": "unavailable"
+   }
+  },
   "platform": "tiktok",
   "published_at": "2026-12-19T22:02:36+00:00",
-  "reason": "waiting for a measurement between 7 and 10 days",
+  "reason": "",
   "source": "buffer",
-  "state": "pending",
+  "state": "ready",
   "title": "Helvidius Priscus: Refusing to Recognize Vespasian",
   "traits": {
    "angle": "stoic",

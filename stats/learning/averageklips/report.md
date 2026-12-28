@@ -2,6 +2,100 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2026-12-28 (shadow mode, 05:37 UTC)
+
+**Data problems today - no conclusions are drawn from these:**
+
+- youtube analytics: not configured (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (get_youtube_token.py --stats --c)
+
+### 1. Videos published (2026-12-27)
+
+- None recorded for this day.
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Helvidius Priscus: Refusing to Recognize Vespasian | tiktok (buffer) | 7d | ready | 104 | 5.7% | 1 | 0 | n/a | n/a | +40% |
+| Helvidius Priscus: Refusing to Recognize Vespasian | instagram (buffer) | 7d | ready | 10 | 3.0% | 0 | 0 | 0 | n/a | +101% |
+| Helvidius Priscus: Refusing to Recognize Vespasian | youtube (youtube data) | 7d | ready | 7 | pending | 0 | pending | n/a | pending | +167% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | instagram (buffer) | 7d | ready | 2 | 4.7% | 1 | 0 | 0 | n/a | -50% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | tiktok (buffer) | 7d | ready | 85 | 9.9% | 1 | 0 | n/a | n/a | +19% |
+| Nietzsche’s Last Man: When Comfort Becomes the Goa | youtube (youtube data) | 7d | ready | 2 | pending | 0 | pending | n/a | pending | +0% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | tiktok (buffer) | 7d | ready | 82 | 19.8% | 4 | 0 | n/a | n/a | +17% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | instagram (buffer) | 7d | ready | 45 | 16.6% | 0 | 0 | 0 | n/a | +740% |
+| Demosthenes’ Half-Shaved Head: Discipline by Desig | youtube (youtube data) | 7d | ready | 0 | pending | 0 | pending | n/a | pending | -71% |
+| Machiavelli’s Night in the Court of the Ancients | tiktok (buffer) | 7d | ready | 167 | 16.3% | 8 | 0 | n/a | n/a | +140% |
+| Machiavelli’s Night in the Court of the Ancients | youtube (youtube data) | 7d | ready | 12 | pending | 1 | pending | n/a | pending | +333% |
+| Machiavelli’s Night in the Court of the Ancients | instagram (buffer) | 2d | pending: Buffer hasn't returned this post yet | pending | pending | pending | pending | pending | pending | - |
+| Spinoza After Excommunication: Grinding Lenses, Se | instagram (buffer) | 7d | ready | 26 | 11.3% | 1 | 0 | 0 | n/a | +440% |
+| Spinoza After Excommunication: Grinding Lenses, Se | tiktok (buffer) | 7d | ready | 69 | 7.0% | 4 | 0 | n/a | n/a | -1% |
+| Spinoza After Excommunication: Grinding Lenses, Se | youtube (youtube data) | 7d | ready | 16 | pending | 0 | pending | n/a | pending | +467% |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Hypatia: Reason Belongs to Everyone, Not One Team" - 70 views, +1675% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Hypatia: Reason Belongs to Everyone, Not One Team" - 70 views, +1675% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "Machiavelli’s Night in the Court of the Ancients" - 161 views, +131% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Machiavelli’s Night in the Court of the Ancients" - 167 views, +140% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (buffer):** "Emperor Taizong Kept the Man Who Told Him He Was Wrong" - 3 views (ranked by views (no baseline yet))
+- **youtube shorts, 7 days (buffer):** "Emperor Taizong Kept the Man Who Told Him He Was Wrong" - 5 views (ranked by views (no baseline yet))
+- **youtube shorts, 2 days (youtube data):** "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity" - 9 views, +308% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** "Spinoza After Excommunication: Grinding Lenses, Seeking Clarity" - 16 views, +467% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Nietzsche’s Last Man: When Comfort Becomes the Goal" - 2 views, -50% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Nietzsche’s Last Man: When Comfort Becomes the Goal" - 2 views, -50% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "Marcus Aurelius and the Unverified Letters" - 63 views, -10% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Marcus Aurelius and the Unverified Letters" - 63 views, -10% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "Demosthenes’ Half-Shaved Head: Discipline by Design" - 0 views, -67% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** "Demosthenes’ Half-Shaved Head: Discipline by Design" - 0 views, -71% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- instagram shorts at 2 days (buffer): opening style "question" got +221% views vs the channel's other videos (n=6 vs 7, p=0.0741), retention +6.0 points
+- instagram shorts at 7 days (buffer): opening style "question" got +221% views vs the channel's other videos (n=6 vs 7, p=0.0741), retention +6.0 points
+
+Brief version brief-2026-12-27-bcc2c22459 (shadow: not used by production).
+
+### 6. What should change
+
+- No new change proposed today.
+
+### 7. What should remain unchanged
+
+- instagram shorts, 2 days (buffer): publish time (utc) "14-20" (n=6): no clear difference, so no reason to change it
+- instagram shorts, 7 days (buffer): publish time (utc) "14-20" (n=6): no clear difference, so no reason to change it
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-7b5d9b` (observational) on hook_style: question, story moment, quote first, bold truth.
+    - instagram/buffer/2: provisional (needs 8 judged videos per arm); bold truth 2 judged, question 8 judged, quote first 4 judged, story moment 3 judged
+    - tiktok/buffer/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 7 judged, quote first 5 judged, story moment 1 judged
+    - youtube/buffer/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 0 judged, quote first 0 judged, story moment 1 judged
+    - youtube/youtube_data/2: provisional (needs 8 judged videos per arm); bold truth 0 judged, question 7 judged, quote first 5 judged, story moment 1 judged
+- Watch: instagram shorts at 2 days (buffer): publish time (utc) "14-20" got -33% views vs the channel's other videos (n=6 vs 7, p=0.6171), retention +2.6 points - not yet supported, keep testing
+- Watch: instagram shorts at 7 days (buffer): publish time (utc) "14-20" got -33% views vs the channel's other videos (n=6 vs 7, p=0.6171), retention +2.6 points - not yet supported, keep testing
+- Fix: YourDailyMindEater: YouTube watch time and retention can't be collected (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected )
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 19 | 1 | 0 | 0 |
+| instagram shorts at 7d (buffer) | 19 | 1 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 15 | 0 | 0 | 0 |
+| tiktok shorts at 7d (buffer) | 15 | 0 | 0 | 0 |
+| youtube shorts at 2d (buffer) | 1 | 0 | 0 | 0 |
+| youtube shorts at 7d (buffer) | 1 | 0 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 15 | 0 | 0 | 0 |
+| youtube shorts at 7d (youtube data) | 15 | 0 | 0 | 0 |
+
+Collection: buffer ok (20 posts measured); youtube analytics not_configured (read-only stats login not connected (CLIPS_YOUTUBE_STATS_REFRESH_TOKEN): No CLIPS_YOUTUBE_STATS_REFRESH_TOKEN secret: the read-only stats login isn't connected (get_youtube_token.py --stats --c); youtube data ok (10 videos measured)
+
 ## 2026-12-27 (shadow mode, 05:20 UTC)
 
 **Data problems today - no conclusions are drawn from these:**

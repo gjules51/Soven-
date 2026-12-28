@@ -2,6 +2,39 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-27 (reviewed 05:37 UTC)
+
+**Tomorrow (2026-12-28): 5 posts (full volume).** Average over 2026-12-24..2026-12-26: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 5,562,183 views, median length 43s (most between 38-51s).
+
+- The title is the lesson itself, a blunt command or verdict aimed at the viewer ('Nobody Is Coming To Save You', 'Comfort Grows Weak Roots', 'Don't Follow The Crowd'), while ours are trivia questions about history.
+- They use no names or dates. The hero is 'he', 'everyone' or 'the only one', so anyone can project onto it. Ours lead with Spinoza, Helvidius and Cleanthes, names most viewers don't know and won't click.
+- They describe a relatable underdog moment in plain words (being walked over, a teacher's zero, being the only one who woke up), not an obscure historical episode.
+- They set up a contrast or showdown in the title (adaptation vs never give up, 'Money Buys. Hard Work Builds.', 5 Mindsets vs The Guard Dog, everyone vs one).
+- They're very short, usually 2 to 6 words, often a two-part setup and payoff ('His Teacher Gave Him A Zero. Now It Always Finishes First.'). Ours are long, full sentences that tell the story without promising a payoff.
+- **In the top videos:** Comfort makes you weak / hardship builds strength, Self-respect and not letting people walk over you, Believing in yourself when others doubt you, Self-reliance and discipline ('nobody is coming to save you'), Proving doubters wrong (underdog to winner), Not following the crowd, Persistence vs adaptation, Taking risks for freedom
+- **Their hashtags:** #mindset #motivation #discipline #animation #foryou #selfimprovement
+
+Biggest:
+- 64,129,352 views, 51s: Comfort Grows Weak Roots (Never Draw Back)
+- 27,563,384 views, 37s: They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts (Unbent Animated)
+- 19,130,225 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
+- 10,803,785 views, 57s: Nobody Is Coming To Save You #discipline #motivation #inspiration #foryou #mindset #consistency (Francis Motivates )
+- 10,711,744 views, 50s: His Teacher Gave Him A Zero. Now It Always Finishes First. #shorts #story (SilentFrames)
+
+
 ## 2026-12-26 (reviewed 05:20 UTC)
 
 **Tomorrow (2026-12-27): 5 posts (full volume).** Average over 2026-12-23..2026-12-25: 0 views a post.
