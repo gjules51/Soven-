@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 
+from soven.content import music
 from soven.content.music import pick_track, track_credit, tracks
 from soven.content.visuals import Visual
 
@@ -76,3 +77,9 @@ def test_heavenly_effect_is_default_and_can_be_turned_off(monkeypatch):
     assert "aecho" in mix_filter(30, 0.12)
     monkeypatch.setenv("SOVEN_MUSIC_EFFECT", "none")
     assert "aecho" not in mix_filter(30, 0.12)
+
+
+def test_ambient_tracks_play_without_the_echo(monkeypatch):
+    monkeypatch.delenv("SOVEN_MUSIC_EFFECT", raising=False)
+    assert "aecho" in music.mix_filter(30, 0.1, "music/Byzantine Hymn 1.ogg")
+    assert "aecho" not in music.mix_filter(30, 0.1, "music/Ambient - Grace Choir.mp3")

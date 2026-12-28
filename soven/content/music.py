@@ -14,7 +14,8 @@ Settings (environment variables):
                          (0 = no music, 0.2 = louder)
     SOVEN_MUSIC_EFFECT   "heavenly" (default): slowed down with a big
                          cathedral reverb, like "slowed + reverb" organ
-                         edits. "none" plays tracks as they are.
+                         edits. "none" plays tracks as they are. Tracks named
+                         "Ambient - ..." always play as they are.
 """
 
 import hashlib
@@ -80,14 +81,21 @@ def track_credit(track) -> str:
     return note.read_text().strip() if note.exists() else ""
 
 
-def mix_filter(duration: float, volume: float) -> str:
+def made_as_is(track) -> bool:
+    """"Ambient - ..." tracks were made slow and echoing already."""
+
+    return Path(track).name.startswith("Ambient - ")
+
+
+def mix_filter(duration: float, volume: float, track="") -> str:
     """ffmpeg graph: voice is input 1, music input 2. The music fades in
     and out and dips further whenever the narrator speaks."""
 
     fade_out = max(0.0, duration - 3)
+    effect = music_effect() == "heavenly" and not made_as_is(track)
     return (
         "[1:a]asplit=2[voice][key];"
-        f"[2:a]aresample=44100,{HEAVENLY if music_effect() == 'heavenly' else ''}"
+        f"[2:a]aresample=44100,{HEAVENLY if effect else ''}"
         f"volume={volume:.3f},afade=t=in:d=2,"
         f"afade=t=out:st={fade_out:.2f}:d=3[bed];"
         "[bed][key]sidechaincompress=threshold=0.03:ratio=4"

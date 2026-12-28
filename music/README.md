@@ -17,6 +17,11 @@ narrator speaks. With no files here, videos have no music.
 Only use music you are allowed to use on YouTube, e.g. the YouTube Audio
 Library (studio.youtube.com > Audio library).
 
+## Ambient tracks
+
+The "Ambient - ..." files were made with ElevenLabs Music for Lost Sheep
+(looped once, so they outlast a Short). They play without the effect above.
+
 ## Free tracks already picked
 
 `tracks.txt` lists free Orthodox choir recordings (plus one Bach organ
