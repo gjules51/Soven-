@@ -139,7 +139,7 @@ def test_prompt_asks_for_scenes_matching_saint_and_scripture():
     day = fake_calendar().get_day(date(2026, 12, 6))
     prompt = build_prompt(day, fmt="short", angle="saint")
 
-    assert "scenes: 5-6 picture descriptions" in prompt
+    assert "scenes: 1 picture descriptions" in prompt
     assert "doing what they are known for" in prompt
     assert "event or teaching of the passage" in prompt
     assert build_prompt(day, fmt="long").count("12-16") == 1

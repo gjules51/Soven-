@@ -12,7 +12,7 @@ from soven.content.script_writer import Script
 
 # (min, max) narration words per format.
 WORD_LIMITS = {
-    "short": (60, 220),
+    "short": (40, 150),
     "long": (1000, 2100),
 }
 MAX_TITLE_CHARS = 100
@@ -68,11 +68,16 @@ def _normalize(text: str) -> str:
 
 class ContentSafety:
 
+    def __init__(self, short_limits=None):
+        self.short_limits = short_limits  # another channel's Short length
+
     def review(self, script: Script, day: CalendarDay) -> SafetyResult:
         problems = []
 
         words = len(script.narration.split())
         min_words, max_words = WORD_LIMITS.get(script.format, WORD_LIMITS["short"])
+        if self.short_limits and script.format != "long":
+            min_words, max_words = self.short_limits
 
         if words < min_words:
             problems.append(f"Narration too short ({words} words).")

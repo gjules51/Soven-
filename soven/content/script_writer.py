@@ -58,14 +58,25 @@ LONG_RULES = (
     "  the conflict (for example \"Bishop vs Emperor\"), no punctuation.\n"
 )
 
+SHORT_RULES = (
+    "- This Short is brief: tell ONE moment and leave the viewer ONE point.\n"
+    "  Leave out the rest of the story.\n"
+    "- The hook is at most 12 words and starts at the most striking moment,\n"
+    "  holding the answer back. Never open with a name, a date, a place or an\n"
+    "  introduction.\n"
+    "- No sentence that only sets the scene: every sentence moves it forward.\n"
+    "- The one picture stays on screen the whole video: describe the single\n"
+    "  most moving image of the story, calm and still, with one clear subject.\n"
+)
+
 WORD_TARGETS = {
-    "short": "110-160 words",
+    "short": "55-75 words",
     "long": "1300-1700 words",
 }
 
 # How many pictures each video gets (shown in order with the narration).
 SCENE_COUNTS = {
-    "short": "5-6",
+    "short": "1",
     "long": "12-16",
 }
 
@@ -150,7 +161,7 @@ def build_prompt(day: CalendarDay, fmt: str = "short", angle: str = "saint",
         title_rule = "title: under 90 characters, compelling, no clickbait."
     else:
         brief = (
-            "Write one 45-60 second vertical video script. "
+            "Write one 25-30 second vertical video script. "
             + (brief or SHORT_ANGLES[angle])
         )
         story_limit = MAX_STORY_CHARS
@@ -205,7 +216,7 @@ RULES
 - hook: one short opening line that makes people keep watching.
 {style_note(hook_style) if fmt == "short" else ""}- narration: {WORD_TARGETS[fmt]}, spoken aloud, simple and warm.
   Plain sentences only: no headings, stage directions, or brackets.
-{LONG_RULES if fmt == "long" else ""}- The hook is spoken first and the narration carries straight on from it,
+{LONG_RULES if fmt == "long" else SHORT_RULES}- The hook is spoken first and the narration carries straight on from it,
   so the narration must NOT repeat or restate the hook. Never say the same
   sentence, or the same point in other words, twice.
 - Questions (including "imagine..." or "what if..." questions): ask each

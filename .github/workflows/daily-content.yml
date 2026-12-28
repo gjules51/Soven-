@@ -101,7 +101,7 @@ jobs:
           SOVEN_VISUAL_STYLE: ${{ vars.SOVEN_VISUAL_STYLE }}
           SOVEN_IMAGE_MODEL: ${{ vars.SOVEN_IMAGE_MODEL }}
           SOVEN_IMAGE_QUALITY: ${{ vars.SOVEN_IMAGE_QUALITY || 'high' }}  # Lost Sheep only
-          SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME }}
+          SOVEN_MUSIC_VOLUME: ${{ vars.SOVEN_MUSIC_VOLUME || '0.3' }}  # Lost Sheep only
           SOVEN_MUSIC_EFFECT: ${{ vars.SOVEN_MUSIC_EFFECT }}
           LOST_SHEEP_DAILY_MIN: ${{ vars.LOST_SHEEP_DAILY_MIN }}
           LOST_SHEEP_DAILY_MAX: ${{ vars.LOST_SHEEP_DAILY_MAX }}
