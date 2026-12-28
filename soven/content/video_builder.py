@@ -145,6 +145,7 @@ def build_ass(text: str, duration: float, layout: Layout, words=None) -> str:
 # ---------- clips ----------
 
 ZOOM_SUPERSAMPLE = 4
+STILL_BRIGHTNESS = -0.08     # a Short's single picture, slightly darkened
 
 
 def image_clip(image, out, seconds, layout: Layout, zoom_step=0.0007):
@@ -189,58 +190,17 @@ def color_clip(out, seconds, layout: Layout):
          str(out)])
 
 
-def _motes(path, width=270, height=480):
-    """A small see-through picture of soft points of light, twice as tall as
-    the video's shape, repeating itself so it can drift up without a seam."""
-
-    import random
-    import struct
-    import zlib
-
-    pixels = bytearray(bytes((255, 236, 200, 0)) * (width * height))
-    spots = random.Random(7)
-    for _ in range(70):
-        x, y = spots.randrange(width), spots.randrange(3, height - 3)
-        radius, strength = spots.uniform(1.0, 2.2), spots.randrange(70, 180)
-        for dy in range(-2, 3):
-            for dx in range(-2, 3):
-                fade = 1 - (dx * dx + dy * dy) ** 0.5 / (radius + 0.6)
-                if fade > 0 and 0 <= x + dx < width:
-                    alpha = ((y + dy) * width + x + dx) * 4 + 3
-                    pixels[alpha] = max(pixels[alpha], int(strength * fade))
-
-    def chunk(kind, data):
-        return (struct.pack(">I", len(data)) + kind + data
-                + struct.pack(">I", zlib.crc32(kind + data)))
-
-    row = width * 4
-    rows = b"".join(b"\0" + bytes(pixels[y * row:(y + 1) * row]) for y in range(height))
-    Path(path).write_bytes(
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height * 2, 8, 6, 0, 0, 0))
-        + chunk(b"IDAT", zlib.compress(rows * 2)) + chunk(b"IEND", b""))
-
-
-def living_clip(image, out, seconds, layout: Layout, workdir):
-    """One still picture for a whole Short: it never zooms or pans. Only the
-    candlelight swells a little and motes of light drift up."""
+def still_clip(image, out, seconds, layout: Layout):
+    """One picture for a whole Short, completely still and a little darker."""
 
     w, h = layout.width, layout.height
     frames = max(1, int(seconds * FPS))
-    motes = Path(workdir) / "motes.png"
-    _motes(motes)
-    graph = (
-        f"[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
-        f"eq=brightness='0.018*sin(2*PI*t/5)':eval=frame[base];"
-        f"[1:v]scale={w}:{h * 2}[motes];"
-        f"[base][motes]overlay=x=0:y='-mod(t*26,{h})':shortest=1,format=yuv420p[v]"
-    )
     run(["ffmpeg", "-y", "-loglevel", "error",
          "-loop", "1", "-framerate", str(FPS), "-i", str(Path(image).resolve()),
-         "-loop", "1", "-framerate", str(FPS), "-i", str(motes.resolve()),
-         "-filter_complex", graph, "-map", "[v]", "-frames:v", str(frames),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-         "-r", str(FPS), str(out)])
+         "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},"
+                f"eq=brightness={STILL_BRIGHTNESS},format=yuv420p",
+         "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "20", "-r", str(FPS), str(out)])
 
 
 # ---------- assembly ----------
@@ -290,7 +250,7 @@ def build_video(audio, visuals, narration, out_path, layout: Layout, workdir,
             if visual.kind == "video":
                 video_clip(visual.path, clip, padded, layout)
             elif in_order and len(visuals) == 1 and layout.height > layout.width:
-                living_clip(visual.path, clip, padded, layout, workdir)
+                still_clip(visual.path, clip, padded, layout)
             elif in_order:
                 # Spread the zoom over the whole scene so it keeps moving.
                 frames = max(1, int(padded * FPS))

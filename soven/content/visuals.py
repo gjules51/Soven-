@@ -127,6 +127,13 @@ class VisualFinder:
         self.style = style            # painted-scene look (pixel_art.STYLE by default)
         self.icon_query = icon_query  # Wikimedia Commons search for the subject's pictures
 
+    def use_style(self, style: str) -> None:
+        """Paint the next video's scenes in this look."""
+
+        self.style = style
+        if self._painter is not None:
+            self._painter.style = style
+
     @property
     def painter(self):
         if self._painter is None:

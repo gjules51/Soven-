@@ -101,9 +101,10 @@ def produce(package: dict, voice, finder, workroot: Path, music_dir=None) -> Pat
     out = VIDEO_DIR / f"{package['id']}.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    from soven.content.music import MUSIC_DIR, pick_track, track_credit
+    from soven.content.audio import pick
+    from soven.content.music import MUSIC_DIR, track_credit
 
-    music = pick_track(package["id"], music_dir or MUSIC_DIR)
+    music = pick(package["id"], script.get("mood", ""), music_dir or MUSIC_DIR)
     if music:
         package["music"] = music.name
         if track_credit(music):
