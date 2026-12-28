@@ -28,7 +28,7 @@ from statistics import median
 from soven.learning import analyze, collect, store
 from soven.learning.store import PENDING, READY
 
-ENABLED = True
+ENABLED = False           # ended 2026-12-28 by the owner: Shorts became shorter
 TAG = "content-14d"
 DAYS = 14                 # posting days
 COMPLETE = 0.8            # share of the videos that must be measured for a final verdict

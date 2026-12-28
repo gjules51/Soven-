@@ -21,6 +21,13 @@ QUIET = {"publishing": SimpleNamespace(buffer=None, uploader=None),
 TAGS = {"experiments": {ex.TAG: "yes"}}
 
 
+
+@pytest.fixture(autouse=True)
+def switched_on(monkeypatch):
+    """The experiment ended; its rules are still tested."""
+
+    monkeypatch.setattr(ex, "ENABLED", True)
+
 def videos(days, per_day=5, start=DAY):
     return [{"id": f"v{n}-{i}", "date": (start + timedelta(days=n)).isoformat(),
              "angle": ex.PLAN[(n * per_day + i) % 14][0], **TAGS}

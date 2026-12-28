@@ -824,7 +824,7 @@ class MindsetSafety:
 
     def review(self, script, day):
         from soven.content.safety import ContentSafety, SafetyResult
-        result = ContentSafety().review(script, day)
+        result = ContentSafety(short_limits=(60, 220)).review(script, day)
         problems = list(result.problems)
         text = " ".join([script.title, script.hook, script.narration, script.description])
         for pattern, why in BLOCKED:
