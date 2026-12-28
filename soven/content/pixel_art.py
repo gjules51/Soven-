@@ -29,6 +29,35 @@ STYLE = (
 )
 
 
+_SHARED = (
+    "Reverent Eastern Orthodox Christian mood; saints and Christ have "
+    "halos and traditional robes. Respectful and peaceful, no gore. No "
+    "text, letters, words, speech bubbles or watermarks anywhere in the image."
+)
+
+# Lost Sheep's two looks, chosen by the owner. Videos take turns.
+ART_STYLES = {
+    "painting": (
+        "Dark classical oil painting in the manner of 19th-century sacred "
+        "art, fine brushwork like an old master, muted sepia, umber and gold, "
+        "one soft source of light with deep shadows around it. " + _SHARED),
+    "stained glass": (
+        "Antique stained glass church window: bold black lead lines, deep "
+        "jewel colours with pale gold glass, finely hand-painted faces and "
+        "folds, soft daylight shining through. " + _SHARED),
+}
+
+
+def art_for(date: str, slot: str) -> str:
+    """The two looks alternate through a day, and each slot swaps from one
+    day to the next."""
+
+    names = list(ART_STYLES)
+    number = slot.rsplit("-", 1)[-1]
+    day = sum(int(part) for part in date.split("-") if part.isdigit())
+    return names[(day + (int(number) if number.isdigit() else 0)) % len(names)]
+
+
 DEFAULT_MODELS = ("gpt-image-2.5-flare", "gpt-image-2", "gpt-image-1.5")
 
 
