@@ -2,6 +2,57 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-29 (reviewed 06:08 UTC)
+
+**Tomorrow (2026-12-30): 5 posts (full volume).** Average over 2026-12-26..2026-12-28: 253 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Formats:** saint (318 views a post, 2 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-28 | 5 | 355 views / 5 posts | 651 views / 5 posts | - |
+| 2026-12-27 | 5 | 903 views / 5 posts | 708 views / 5 posts | - |
+| 2026-12-26 | 5 | 492 views / 5 posts | 692 views / 5 posts | - |
+| 2026-12-25 | 5 | 719 views / 5 posts | 655 views / 5 posts | - |
+| 2026-12-24 | 5 | 766 views / 5 posts | 687 views / 5 posts | - |
+| 2026-12-23 | 5 | 731 views / 5 posts | 1,053 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 40,365 views, median length 46s (most between 24-87s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2026-12-29 06:08 4caf16f2).
+- They name a famous story or figure up front (Nativity, Lucifer, the Wise Men, Gethsemane). Our weakest titles open on lesser-known names like Aglaida, Boniface or Basil with no stakes attached.
+- They frame a question as a puzzle or apparent unfairness ('If Christianity Is Right, Why Does a Criminal Get In?'). Our own best performers do this too: 'Before you call it unfair…' (456) and 'When you see their name…' (645) speak to the viewer's own struggle.
+- They put numbers and structure in the title ('3 Major Branches', '5 Powerful Leaders', '7 Seals… in 60 Seconds', 'Full Nativity Story'). That promises a complete, bounded payoff.
+- They tie the video to the current feast or season (Christmas, Orthodox Christmas date, the Magi). None of our recent titles are seasonal.
+- They promise an origin or hidden meaning ('How Lucifer Became the Devil', 'The Shocking Meaning of Gethsemane Most Missed'). Our titles mostly state an event without saying what the viewer will learn.
+- **In the top videos:** The Nativity of Christ, Joseph's faith (Matthew 1:18–25), The Journey of the Magi, The good thief on the cross, The fall of Lucifer, The Great Schism and the five ancient patriarchates, Gethsemane, The Seven Seals of Revelation
+- **Their hashtags:** #jesus #bible #christianity #christian #orthodox #christmas
+
+Biggest:
+- 1,769,862 views, 150s: The Birth of Jesus: Full Nativity Story 🙏 (Alt Take Films)
+- 257,576 views, 59s: What If Jesus Was a Taho Vendor? (TheoLogic)
+- 256,929 views, 87s: If Christianity Is Right, Why Does a Criminal Get In? ✝️ (His Untold Story)
+- 252,157 views, 110s: How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated (ForestFilms)
+- 250,861 views, 87s: Why Christianity Split Into 3 Major Branches (Geo Explain)
+
+
+Best:
+- 419 views: saint - "Saint Stephen knelt as the stones came down on him."
+- 342 views: scripture study - "Before Abraham was, I am."
+- 342 views: philosophy - "Saint Athanasius wrote: "He was incarnate that we might be made god.""
+
+Worst:
+- 185 views: practice - "Crowds told a blind beggar to be quiet. He shouted louder."
+- 130 views: reflection - "Someone near you was blessed, and your heart sank."
+- 129 views: saints - "Aglaius stood guard as forty soldiers froze on the ice."
+
 ## 2026-12-27 (reviewed 05:37 UTC)
 
 **Tomorrow (2026-12-28): 5 posts (full volume).** Average over 2026-12-24..2026-12-26: 267 views a post.

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28 05:36",
+ "at": "2026-12-29 06:08",
  "searched": [
   "stoicism",
   "marcus aurelius",
@@ -10,126 +10,126 @@
   "musashi",
   "ancient leaders lessons"
  ],
- "median_seconds": 43,
+ "median_seconds": 38,
  "seconds_range": [
-  38,
-  51
+  36,
+  45
  ],
  "hashtags": [
   "mindset",
   "motivation",
   "discipline",
-  "animation",
-  "foryou",
-  "selfimprovement",
   "inspiration",
+  "animation",
+  "selfimprovement",
+  "foryou",
   "consistency"
  ],
- "median_views": 5562183,
+ "median_views": 5336312,
  "patterns": [
-  "The title is the lesson itself, a blunt command or verdict aimed at the viewer ('Nobody Is Coming To Save You', 'Comfort Grows Weak Roots', 'Don't Follow The Crowd'), while ours are trivia questions about history.",
-  "They use no names or dates. The hero is 'he', 'everyone' or 'the only one', so anyone can project onto it. Ours lead with Spinoza, Helvidius and Cleanthes, names most viewers don't know and won't click.",
-  "They describe a relatable underdog moment in plain words (being walked over, a teacher's zero, being the only one who woke up), not an obscure historical episode.",
-  "They set up a contrast or showdown in the title (adaptation vs never give up, 'Money Buys. Hard Work Builds.', 5 Mindsets vs The Guard Dog, everyone vs one).",
-  "They're very short, usually 2 to 6 words, often a two-part setup and payoff ('His Teacher Gave Him A Zero. Now It Always Finishes First.'). Ours are long, full sentences that tell the story without promising a payoff."
+  "They state a universal life lesson or command ('Don't Follow the Crowd', 'Never Listen To Anyone') instead of opening with a historical name or event.",
+  "They need no background knowledge. There are no obscure names like Helvidius, Cleanthes or Demosthenes, so any viewer instantly gets the stakes.",
+  "They compress an underdog arc into the title: humiliation, then triumph ('His Teacher Gave Him A Zero. Now It Always Finishes First').",
+  "They frame a clear contrast or versus ('Money Buys. Hard Work Builds.', 'adaptation vs Never give up', 'Talent… Hard Work').",
+  "They address the viewer directly with 'you' or 'your' ('You Only Need 1 Friend Like This', 'They Put Your Fire Out') or tease a payoff ('Who Escapes?')."
  ],
  "example_hooks": [
-  "Comfort makes you weak. Seneca practiced being poor.",
-  "His own student ordered him to die.",
-  "He shaved half his head so he couldn't quit.",
-  "They cast him out. He kept grinding lenses.",
-  "He hauled water all night to study by day.",
-  "The emperor said obey. He said no.",
-  "Stop reacting. Marcus Aurelius wrote this to himself.",
-  "Nobody is coming to save you. Epictetus knew it."
+  "His own community cursed him. He kept thinking anyway.",
+  "He hauled water at night so he could study by day.",
+  "His student became emperor. Then ordered him to die.",
+  "Avoid crowds, Seneca told his friend. Here's why.",
+  "Epictetus was enslaved. No one could own his mind.",
+  "Seneca was rich, yet practiced being poor. Here's why.",
+  "The most powerful man alive wrote this only to himself.",
+  "Ancient tradition says he practiced speeches with pebbles in his mouth."
  ],
  "subjects": [
-  "Comfort makes you weak / hardship builds strength",
-  "Self-respect and not letting people walk over you",
+  "Self-respect and boundaries (being walked over)",
   "Believing in yourself when others doubt you",
-  "Self-reliance and discipline ('nobody is coming to save you')",
-  "Proving doubters wrong (underdog to winner)",
-  "Not following the crowd",
-  "Persistence vs adaptation",
-  "Taking risks for freedom",
-  "Stoicism applied to everyday fears (old age, not reacting)",
-  "Miyamoto Musashi and samurai discipline"
+  "Persistence after rejection or failure",
+  "Adapting vs never giving up",
+  "Not following the crowd / nonconformity",
+  "Discipline and consistency",
+  "Hard work vs money and talent",
+  "The value of one loyal friend",
+  "Comfort makes you weak / embracing hardship",
+  "Miyamoto Musashi and Stoicism on old age"
  ],
  "notes": [
-  "Keep it to 37–57 seconds and make it a simple animated allegory with one clear moral that lands at the end. Several hits are nearly wordless. Open on the conflict, end on the lesson, and let the real quote be the final line rather than the setup.",
-  "Repeat proven themes. 'Comfort Grows Weak Roots' appears twice in the top list from different channels, and 'don't follow the crowd' appears three times. Make your own versions of these morals, using a thinker's real quote or deed as the backbone.",
-  "Use a recurring anonymous character or visual format (lone figure vs crowd, 'everyone did X, one did Y', 'vs' matchups). Viewers recognize the format instantly, and you can turn one idea into a series."
+  "Keep Shorts at 30–50 seconds with one protagonist and one visual struggle-to-triumph arc. Tell the story first and reveal the thinker's name and real quote as the payoff at the end, not in the title.",
+  "Reuse proven evergreen themes (crowd, discipline, comfort vs hardship, friendship) and attach a real Stoic quote to each. 'Don't Follow the Crowd' alone hit over 7M, 8M, 4M and 3.7M views across different channels.",
+  "Historical figures can work when framed as action or conflict ('He Brought a Boat Oar to a Sword Fight'). Lead with the dramatic deed, not the person's name or the era."
  ],
  "top": [
   {
-   "title": "Comfort Grows Weak Roots",
-   "channel": "Never Draw Back",
-   "views": 64129352,
-   "seconds": 51,
-   "id": "Z7eSDKnpw8I"
-  },
-  {
    "title": "They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts",
    "channel": "Unbent Animated",
-   "views": 27563384,
+   "views": 30395114,
    "seconds": 37,
    "id": "vwNZPPng43s"
   },
   {
    "title": "Never Listen To Anyone. Always Believe in Yourself...",
    "channel": "Prime Obstacle",
-   "views": 19130225,
+   "views": 21915897,
    "seconds": 48,
    "id": "UUTauYFGJ-A"
   },
   {
-   "title": "Nobody Is Coming To Save You #discipline #motivation #inspiration #foryou #mindset #consistency",
-   "channel": "Francis Motivates ",
-   "views": 10803785,
-   "seconds": 57,
-   "id": "6wbR7bYPXtY"
-  },
-  {
    "title": "His Teacher Gave Him A Zero. Now It Always Finishes First. #shorts #story",
    "channel": "SilentFrames",
-   "views": 10711744,
+   "views": 11301590,
    "seconds": 50,
    "id": "Kh3rouDiqWk"
   },
   {
    "title": "Its Just an Old Pistol....",
    "channel": "NEVER STOP",
-   "views": 9923688,
+   "views": 10058049,
    "seconds": 38,
    "id": "HKLYXHDv1Gg"
   },
   {
-   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
-   "channel": "DECONANCE",
-   "views": 8141753,
-   "seconds": 43,
-   "id": "5RD3SvHqHPw"
-  },
-  {
    "title": "adaptation vs Never give up #fyp #blowup #Discipline #Next_Dimension #mindset",
    "channel": "Anthony Rodriguez",
-   "views": 7681048,
+   "views": 9056424,
    "seconds": 13,
    "id": "Re2l8p9owj4"
   },
   {
+   "title": "Don't Follow The Crowd #shorts #discipline #consistency #motivation #inspiration #foryou #mindset",
+   "channel": "DECONANCE",
+   "views": 8148532,
+   "seconds": 43,
+   "id": "5RD3SvHqHPw"
+  },
+  {
+   "title": "Discipline Keeps the Fire Alive",
+   "channel": "Low Mode Films",
+   "views": 7668549,
+   "seconds": 41,
+   "id": "orihZcYP0PA"
+  },
+  {
    "title": "Money Buys. Hard Work Builds. 🧱 #money #motivation",
    "channel": "Worth Race",
-   "views": 7465458,
+   "views": 7542338,
    "seconds": 37,
    "id": "EvQXAzTrab8"
   },
   {
-   "title": "Don't Blindly Follow the Crowd",
-   "channel": "Simply Wordless",
-   "views": 7451503,
-   "seconds": 61,
-   "id": "wRMh-jqy6ws"
+   "title": "Don't Follow the Crowd...",
+   "channel": "Prime Obstacle",
+   "views": 7118655,
+   "seconds": 45,
+   "id": "VH2XmyMU-tU"
+  },
+  {
+   "title": "You Only Need 1 Friend Like This. 💪#motivation #mindset #inspiration #animation #shorts",
+   "channel": "Scarfed Hero",
+   "views": 7021487,
+   "seconds": 38,
+   "id": "byg1ypVSvj0"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
- "id": "2026-12-28 05:37 2c26aa60",
- "at": "2026-12-28 05:37",
+ "id": "2026-12-29 06:08 4caf16f2",
+ "at": "2026-12-29 06:08",
  "searched": [
   "orthodox christian",
   "orthodox saint life",
@@ -9,125 +9,125 @@
   "jesus parable explained",
   "bible story explained"
  ],
- "median_seconds": 38,
+ "median_seconds": 46,
  "seconds_range": [
-  16,
+  24,
   87
  ],
  "hashtags": [
   "jesus",
+  "bible",
   "christianity",
   "christian",
-  "bible",
   "orthodox",
-  "jesuschrist",
   "christmas",
-  "faith"
+  "jesuschrist",
+  "christianshorts"
  ],
- "median_views": 43830,
+ "median_views": 40365,
  "analysis": "ok",
  "patterns": [
-  "They lead with the most widely known figure or story (Jesus, the Nativity, Mary, Lucifer, the Wise Men). Our titles often lead with lesser-known names, and those were our weakest (Basil 89, Aglaida 92, Rome to Corinth 105).",
-  "They voice a doubt or puzzle the viewer already has ('If Christianity Is Right, Why Does a Criminal Get In?', 'If Jesus Died on Friday, How Is Sunday Three Days?'). Our similar titles ('Before you call it unfair…' 456, 'Who then can be saved?' 203) beat most of our plain statements.",
-  "They speak straight to the viewer ('Christians, wait for it…', 'this one's for you'). Our most direct, personal title, 'When you see their name, the hurt can return', is our best at 645.",
-  "They tie the video to the current feast or season. Christmas and Nativity themes fill this week's list, while none of our recent titles mention the season.",
-  "They name a concrete place or a visible sign of God's protection ('Lord Protected this Church | Mosul', 'Christianity in Russia'). Ours rarely say where something happened or what was seen."
+  "They name a famous story or figure up front (Nativity, Lucifer, the Wise Men, Gethsemane). Our weakest titles open on lesser-known names like Aglaida, Boniface or Basil with no stakes attached.",
+  "They frame a question as a puzzle or apparent unfairness ('If Christianity Is Right, Why Does a Criminal Get In?'). Our own best performers do this too: 'Before you call it unfair…' (456) and 'When you see their name…' (645) speak to the viewer's own struggle.",
+  "They put numbers and structure in the title ('3 Major Branches', '5 Powerful Leaders', '7 Seals… in 60 Seconds', 'Full Nativity Story'). That promises a complete, bounded payoff.",
+  "They tie the video to the current feast or season (Christmas, Orthodox Christmas date, the Magi). None of our recent titles are seasonal.",
+  "They promise an origin or hidden meaning ('How Lucifer Became the Devil', 'The Shocking Meaning of Gethsemane Most Missed'). Our titles mostly state an event without saying what the viewer will learn."
  ],
  "example_hooks": [
-  "The thief beside Christ asked one thing, and received Paradise.",
-  "Christians, notice who first heard of Christ's birth: shepherds.",
-  "Why did wise men from the East follow a star?",
-  "If Christ died Friday, how was Sunday the third day?",
-  "Saint Spyridon squeezed a brick: fire rose, water ran, clay remained.",
-  "Why do Orthodox Christians call Mary the Theotokos?"
+  "A thief on a cross heard words no one expected.",
+  "Joseph planned to quietly send Mary away. Then an angel spoke.",
+  "Why do many Orthodox Christians celebrate Christmas on January seventh?",
+  "Does God get tired of forgiving you? Peter once asked.",
+  "Gethsemane means oil press. There, Christ prayed in agony.",
+  "The Magi found the Child, then went home another way."
  ],
  "subjects": [
   "The Nativity of Christ",
-  "The journey of the Three Wise Men",
-  "The thief on the cross entering Paradise",
-  "Christ's death and Resurrection on the third day",
-  "The Virgin Mary, full of grace",
+  "Joseph's faith (Matthew 1:18–25)",
+  "The Journey of the Magi",
+  "The good thief on the cross",
   "The fall of Lucifer",
-  "A church protected by God (Mosul)",
-  "The five ancient patriarchates (Pentarchy)",
-  "Marriage or the monastery as paths to salvation",
-  "Psalm 150: Let everything that has breath praise the Lord"
+  "The Great Schism and the five ancient patriarchates",
+  "Gethsemane",
+  "The Seven Seals of Revelation",
+  "God's forgiveness",
+  "The prayer rope (komboskini) and marriage or monasticism"
  ],
  "notes": [
-  "Test length. Many top videos are 11–25 seconds and others are 100–180 seconds. Try very short single-moment Shorts next to fuller 'whole story' ones, such as a complete Nativity narration.",
-  "Test adding a ☦️ and a few relevant hashtags (#orthodox, #christmas, #saints) to titles or descriptions, as most Orthodox channels on the list do.",
-  "Test multi-part series, such as 'Part 1' of a longer saint's life or a feast explained step by step, to bring viewers back for the next video."
+  "Test seasonal Nativity and Theophany Shorts during the Old Calendar feasts in January. Christmas content dominates the list right now.",
+  "Test saint titles that lead with the human stake or the viewer's struggle before the name. For example: 'Would you forgive the man who betrayed you?' then reveal the saint. Compare against name-first titles like 'Juliana stood before the prefect…'.",
+  "Test shorter cuts (20–45s) against fuller 'complete story' versions (90–150s). Also test a numbered or multi-part series for longer lives, such as Spyridon in two parts."
  ],
  "top": [
   {
    "title": "The Birth of Jesus: Full Nativity Story 🙏",
    "channel": "Alt Take Films",
-   "views": 1759105,
+   "views": 1769862,
    "seconds": 150,
    "id": "Umun5PeLyY4"
   },
   {
-   "title": "Lord Protected this Church | Mosul",
-   "channel": "Syrian Orthodoxy",
-   "views": 547141,
-   "seconds": 57,
-   "id": "UQBRxQNxufY"
-  },
-  {
    "title": "What If Jesus Was a Taho Vendor?",
    "channel": "TheoLogic",
-   "views": 240983,
+   "views": 257576,
    "seconds": 59,
    "id": "nejZs1xvWpU"
   },
   {
-   "title": "Christians, wait for it…☦️✝️🙏 #christmas #christian #jesuslovesyou #orthodox #catholic",
-   "channel": "Triune Watch Official",
-   "views": 221960,
-   "seconds": 16,
-   "id": "K-y6vFgRX_8"
-  },
-  {
-   "title": "How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated",
-   "channel": "ForestFilms",
-   "views": 214264,
-   "seconds": 110,
-   "id": "sLUPVaftAWo"
-  },
-  {
    "title": "If Christianity Is Right, Why Does a Criminal Get In? ✝️",
    "channel": "His Untold Story",
-   "views": 193206,
+   "views": 256929,
    "seconds": 87,
    "id": "H_K7Qt1_TXo"
   },
   {
-   "title": "pray for Jesus 🙏😭 #jesus #faith #jesussaves",
-   "channel": "Visu Blox",
-   "views": 192979,
-   "seconds": 12,
-   "id": "hcif-OXyBqI"
+   "title": "How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated",
+   "channel": "ForestFilms",
+   "views": 252157,
+   "seconds": 110,
+   "id": "sLUPVaftAWo"
   },
   {
-   "title": "Let everything that has breath praise the Lord!”",
-   "channel": "The Great Schema",
-   "views": 99289,
-   "seconds": 17,
-   "id": "e1iGnIvYo9s"
+   "title": "Why Christianity Split Into 3 Major Branches",
+   "channel": "Geo Explain",
+   "views": 250861,
+   "seconds": 87,
+   "id": "NZJMfH65rDI"
   },
   {
    "title": "#Shorts #ChristianShorts #JesusChrist #ChristIsKing #orthodoxchristian",
    "channel": "AUZIE ",
-   "views": 93390,
+   "views": 174541,
    "seconds": 23,
    "id": "klw_D416xys"
   },
   {
+   "title": "How to Make a Greek Orthodox Prayer Rope Knot | Komboskini Tutorial ✝️",
+   "channel": "St.matrona Workshop",
+   "views": 107391,
+   "seconds": 24,
+   "id": "oWuIoiMGv60"
+  },
+  {
    "title": "Evangelicals are PANICKING about Orthodoxy…",
    "channel": "MaximosPTO",
-   "views": 53445,
+   "views": 58765,
    "seconds": 124,
    "id": "3vl6JIIfB8I"
+  },
+  {
+   "title": "Matthew 1:18–25 | Joseph's Faith: The Birth of a Divine Promise",
+   "channel": "GloryVerse",
+   "views": 44406,
+   "seconds": 151,
+   "id": "MptwJI6E7W0"
+  },
+  {
+   "title": "🔔 Christmas Mass at a Persian Orthodox Church",
+   "channel": "ബൈബിൾ വിശേഷങ്ങൾ",
+   "views": 43962,
+   "seconds": 11,
+   "id": "QtZhhor4C-M"
   }
  ]
 }

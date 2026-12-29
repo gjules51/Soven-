@@ -7189,12 +7189,12 @@
   "video": "2026-12-19-ak-short-2"
  },
  {
-  "age_days": 8.693,
+  "age_days": 9.715,
   "channel": "averageklips",
   "checkpoint": 7,
   "format": "short",
   "hook": "I am not terrified by death.",
-  "measured_at": "2026-12-28T05:37:39+00:00",
+  "measured_at": "2026-12-29T06:08:59+00:00",
   "metrics": {
    "avg_watch_seconds": {
     "reason": "Buffer hasn't returned this post yet",

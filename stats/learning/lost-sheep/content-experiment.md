@@ -1,19 +1,19 @@
 # Lost Sheep Vision: 14-day content experiment
 
-Updated 2026-12-28 05:37 UTC. Posting ended: 10 videos on 2 days.
+Updated 2026-12-29 06:08 UTC. Posting ended: 10 videos on 2 days.
 
 Typical views (median), with the number of videos measured in brackets. Each platform is compared only with itself. A verdict needs 5+ videos on each side, and must hold without the experiment's most extreme video. The result that counts is YouTube Analytics at 2 days (the day of posting and the 2 calendar days after it); the others are cross-checks, because with this many rows one can look good by luck.
 
 | Platform | Age | Before | Experiment | Verdict |
 |---|---|---|---|---|
-| instagram (buffer) | 2 days | 129 (44) | - (0) | too early (0 measured) |
-| instagram (buffer) | 7 days | 128 (35) | - (0) | too early (0 measured) |
-| tiktok (buffer) | 2 days | 161 (41) | - (0) | too early (0 measured) |
-| tiktok (buffer) | 7 days | 184 (36) | - (0) | too early (0 measured) |
+| instagram (buffer) | 2 days | 129 (44) | 129 (5) | waiting for 5 more; so far: no clear difference, +0% |
+| instagram (buffer) | 7 days | 128 (40) | - (0) | too early (0 measured) |
+| tiktok (buffer) | 2 days | 161 (41) | 133 (5) | waiting for 5 more; so far: no clear difference, -17% |
+| tiktok (buffer) | 7 days | 182 (41) | - (0) | too early (0 measured) |
 | youtube (youtube analytics) | 2 days | 146 (49) | - (0) | too early (0 measured) **(main)** |
-| youtube (youtube analytics) | 7 days | 60 (24) | - (0) | too early (0 measured) |
-| youtube (youtube data) | 2 days | 162 (29) | - (0) | too early (0 measured) |
-| youtube (youtube data) | 7 days | 137 (31) | - (0) | too early (0 measured) |
+| youtube (youtube analytics) | 7 days | 94 (29) | - (0) | too early (0 measured) |
+| youtube (youtube data) | 2 days | 162 (29) | 233 (5) | waiting for 5 more; so far: no clear difference, +44% |
+| youtube (youtube data) | 7 days | 138 (36) | - (0) | too early (0 measured) |
 
 ## By theme
 
@@ -21,30 +21,30 @@ Few videos per theme: read as hints, not proof.
 
 | Platform | Age | Theme | Before | Experiment |
 |---|---|---|---|---|
-| instagram (buffer) | 2 days | Scripture, teaching and prayer | 133 (19) | - (0) |
-| instagram (buffer) | 2 days | Saint stories | 126 (15) | - (0) |
+| instagram (buffer) | 2 days | Scripture, teaching and prayer | 133 (19) | 134 (4) |
+| instagram (buffer) | 2 days | Saint stories | 126 (15) | 128 (1) |
 | instagram (buffer) | 2 days | Church Fathers | 130 (10) | - (0) |
-| instagram (buffer) | 7 days | Scripture, teaching and prayer | 130 (16) | - (0) |
-| instagram (buffer) | 7 days | Saint stories | 127 (13) | - (0) |
-| instagram (buffer) | 7 days | Church Fathers | 127 (6) | - (0) |
-| tiktok (buffer) | 2 days | Scripture, teaching and prayer | 147 (19) | - (0) |
-| tiktok (buffer) | 2 days | Saint stories | 179 (13) | - (0) |
+| instagram (buffer) | 7 days | Scripture, teaching and prayer | 130 (18) | - (0) |
+| instagram (buffer) | 7 days | Saint stories | 127 (15) | - (0) |
+| instagram (buffer) | 7 days | Church Fathers | 130 (7) | - (0) |
+| tiktok (buffer) | 2 days | Scripture, teaching and prayer | 147 (19) | 154 (4) |
+| tiktok (buffer) | 2 days | Saint stories | 179 (13) | 1 (1) |
 | tiktok (buffer) | 2 days | Church Fathers | 165 (9) | - (0) |
-| tiktok (buffer) | 7 days | Scripture, teaching and prayer | 178 (16) | - (0) |
-| tiktok (buffer) | 7 days | Saint stories | 187 (13) | - (0) |
-| tiktok (buffer) | 7 days | Church Fathers | 175 (7) | - (0) |
+| tiktok (buffer) | 7 days | Scripture, teaching and prayer | 170 (18) | - (0) |
+| tiktok (buffer) | 7 days | Saint stories | 187 (15) | - (0) |
+| tiktok (buffer) | 7 days | Church Fathers | 167 (8) | - (0) |
 | youtube (youtube analytics) | 2 days | Scripture, teaching and prayer | 250 (21) | - (0) |
 | youtube (youtube analytics) | 2 days | Saint stories | 137 (18) | - (0) |
 | youtube (youtube analytics) | 2 days | Church Fathers | 139 (10) | - (0) |
-| youtube (youtube analytics) | 7 days | Scripture, teaching and prayer | 32 (12) | - (0) |
-| youtube (youtube analytics) | 7 days | Saint stories | 60 (8) | - (0) |
-| youtube (youtube analytics) | 7 days | Church Fathers | 270 (4) | - (0) |
-| youtube (youtube data) | 2 days | Scripture, teaching and prayer | 456 (13) | - (0) |
-| youtube (youtube data) | 2 days | Saint stories | 137 (9) | - (0) |
+| youtube (youtube analytics) | 7 days | Scripture, teaching and prayer | 59 (14) | - (0) |
+| youtube (youtube analytics) | 7 days | Saint stories | 81 (10) | - (0) |
+| youtube (youtube analytics) | 7 days | Church Fathers | 234 (5) | - (0) |
+| youtube (youtube data) | 2 days | Scripture, teaching and prayer | 456 (13) | 235 (4) |
+| youtube (youtube data) | 2 days | Saint stories | 137 (9) | 213 (1) |
 | youtube (youtube data) | 2 days | Church Fathers | 126 (7) | - (0) |
-| youtube (youtube data) | 7 days | Scripture, teaching and prayer | 208 (14) | - (0) |
-| youtube (youtube data) | 7 days | Saint stories | 94 (11) | - (0) |
-| youtube (youtube data) | 7 days | Church Fathers | 196 (6) | - (0) |
+| youtube (youtube data) | 7 days | Scripture, teaching and prayer | 284 (16) | - (0) |
+| youtube (youtube data) | 7 days | Saint stories | 94 (13) | - (0) |
+| youtube (youtube data) | 7 days | Church Fathers | 156 (7) | - (0) |
 
 ## Planned and posted
 
