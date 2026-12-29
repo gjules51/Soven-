@@ -174,9 +174,8 @@ def test_video_without_pictures_is_not_built(tmp_path):
         daily_run.produce(package, Voice(), NoPictures(), tmp_path)
 
 
-def test_lost_sheeps_two_looks_take_turns():
-    from soven.content.pixel_art import ART_STYLES, art_for
+def test_lost_sheeps_look_is_a_painting_without_stained_glass():
+    from soven.content.pixel_art import PAINTING
 
-    day = [art_for("2026-12-28", f"2026-12-28-short-{n}") for n in range(1, 6)]
-    assert set(day) == set(ART_STYLES) and day[0] != day[1]
-    assert art_for("2026-12-29", "2026-12-29-short-1") != day[0]
+    assert "oil painting" in PAINTING and "glass" not in PAINTING
+    assert "No text" in PAINTING
