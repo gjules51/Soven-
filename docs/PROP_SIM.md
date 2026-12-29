@@ -19,3 +19,15 @@ $1,000 daily cap, best day under 50% of profit, $2.50/contract round trip, $50/m
 - Caveats: only end-of-day balances are checked (firms with intraday trailing limits are harder);
   the daily cap is applied exactly; 2023-26 is weaker than 2018-22; many cells were compared, so the
   best ones are somewhat lucky. Automated trading rules differ by firm and must be checked.
+
+## Size that shrinks as losses grow (tested, not adopted)
+
+Noise, both sides: 3 MNQ, then 2 after -$500 and 1 after -$1,000, against a fixed 3 MNQ.
+
+| | pass % all / 2023-26 | funded blown % all / 2023-26 | funded 3-month kept, all / 2023-26 | fees per pass |
+|---|---|---|---|---|
+| fixed 3 | 69 / 55 | 34 / 22 | $2,439 / $4,388 | $294 |
+| shrinking | 76 / 55 | 8 / 26 | $1,351 / $1,559 | $564 |
+
+No improvement in 2023-2026, so the rules are unchanged. Confluence with shrinking size passed
+more often in 2023-26 (67-71% against 56%) but kept much less; it is one of many cells compared.
