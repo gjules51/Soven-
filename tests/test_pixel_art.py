@@ -174,8 +174,8 @@ def test_video_without_pictures_is_not_built(tmp_path):
         daily_run.produce(package, Voice(), NoPictures(), tmp_path)
 
 
-def test_lost_sheeps_look_is_a_painting_without_stained_glass():
-    from soven.content.pixel_art import PAINTING
+def test_lost_sheeps_two_looks():
+    from soven.content.pixel_art import PAINTING, STAINED_GLASS
 
-    assert "oil painting" in PAINTING and "glass" not in PAINTING
-    assert "No text" in PAINTING
+    assert "stained glass" in STAINED_GLASS and "oil painting" in PAINTING
+    assert "No text" in STAINED_GLASS and "No text" in PAINTING
