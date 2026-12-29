@@ -1,0 +1,23 @@
+# Your limits. Only a person edits this file: no code in soven/trading writes it.
+# If it is missing or doesn't make sense, the desk refuses to trade.
+
+account_size: 10000          # paper dollars; used once, when the paper account opens
+risk_per_trade: 0.005        # lose at most 0.5% of the account if the stop is hit (costs included)
+daily_loss_stop: 0.02        # no new trades after losing 2% in a day (UTC)
+max_drawdown: 0.15           # 15% below the peak writes desk/KILL
+max_position: 0.25           # no single position above 25% of the account
+max_exposure: 0.95           # all positions together; below 1.0 means no borrowing
+stop_atr: 3.0                # stop distance, in 20-day average true ranges
+
+# Cost of ONE side of a trade (fee + spread + slippage). Backtests double it.
+# Assumptions: replace them with your own broker's numbers.
+cost_per_side:
+  crypto: 0.0050             # about 0.40% fee + 0.10% spread and slippage
+  etf: 0.0003                # no commission, 0.03% spread and slippage
+
+max_leads_per_night: 10
+
+# Long only. Add a market here to have it researched; remove it to stop new trades.
+markets:
+  crypto: [BTC-USD, ETH-USD, SOL-USD, LTC-USD, LINK-USD]
+  etf: [SPY, QQQ, IWM, EFA, TLT, GLD, XLE]

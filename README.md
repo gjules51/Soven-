@@ -152,3 +152,10 @@ Add `CLIPS_YOUTUBE_CLIENT_ID`, `CLIPS_YOUTUBE_CLIENT_SECRET` and
 `CLIPS_YOUTUBE_REFRESH_TOKEN` as repository secrets (browser-only steps:
 [docs/averageklips-youtube.md](docs/averageklips-youtube.md)) and every video
 goes straight to YouTube.
+
+## Trading desk (paper only)
+
+`soven/trading/` researches markets every night, tests trading rules and
+trades the survivors with pretend money. It has no broker connection. Limits:
+`desk/risk.yaml`. Morning brief: `desk/brief.md`. Stop it: add `desk/KILL`.
+Guide: [docs/trading-desk.md](docs/trading-desk.md).

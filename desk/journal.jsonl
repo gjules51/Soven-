@@ -1,0 +1,3 @@
+{"time": "2026-12-29T22:02:16Z", "event": "open", "cash": 10000, "paper": true}
+{"time": "2026-12-29T22:02:29Z", "event": "mark", "equity": 10000, "cash": 10000, "prices": {}}
+{"time": "2026-12-29T22:02:29Z", "event": "mark", "equity": 10000, "cash": 10000, "prices": {}}
