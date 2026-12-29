@@ -1,9 +1,171 @@
 {
- "updated": "2026-12-28T10:31:44.554829+00:00",
- "subscribers": 258,
- "watch_hours_365": 62.6,
- "shorts_views_90": 19541,
+ "updated": "2026-12-29T10:14:19.770850+00:00",
+ "subscribers": 268,
+ "watch_hours_365": 64.0,
+ "shorts_views_90": 20696,
  "videos": [
+  {
+   "id": "2026-12-25-short-3",
+   "date": "2026-12-29",
+   "hour": "",
+   "angle": "church fathers",
+   "subject": "St. Macarius the Great Was Falsely Accused of Fathering a Child, and He Didn't Defend Himself",
+   "hook_style": "story moment",
+   "title": "Falsely Accused of Fathering a Child, St. Macarius Stayed Silent",
+   "hook": "A pregnant woman accused the young hermit of fathering her child.",
+   "seconds": 58.0,
+   "characters": 353,
+   "voice": "eren",
+   "youtube_id": "by6Bb8J0JE8",
+   "posts": {
+    "instagram": "6b2ec57e2b0a871074f1a358",
+    "tiktok": "6b2ec588b153ef714d4b7f45"
+   },
+   "youtube_tried": "2026-12-29",
+   "youtube_tried_at": "2026-12-29T13:30:00Z",
+   "youtube_at": "2026-12-29T13:30:00Z",
+   "youtube_uploaded": "2026-12-29",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-29-short-1",
+   "date": "2026-12-29",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Holy Innocents Slain by Herod",
+   "hook_style": "question",
+   "title": "The Slave Who Taught a Future Abbot to Pray",
+   "hook": "Who taught a rich young man to pray through the night?",
+   "seconds": 27.2,
+   "characters": 200,
+   "voice": "eren",
+   "youtube_id": "DLIJ7a6SmSc",
+   "posts": {
+    "facebook": "6b3386be5a6ad1030a3cfe9e",
+    "instagram": "6b3386c05a6ad1030a3cfe9f",
+    "tiktok": "6b3386c12e0f5d2fa070f62d"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Dreamy Piano.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-29-short-2",
+   "date": "2026-12-29",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Simeon the Stylite: Why Did a Man Live 37 Years on Top of a Pillar?",
+   "hook_style": "story moment",
+   "title": "Why Did Saint Simeon Live 36 Years on a Pillar?",
+   "hook": "He stands praying on a pillar, and will not come down.",
+   "seconds": 33.0,
+   "characters": 207,
+   "voice": "eren",
+   "youtube_id": "CREay5M8JCA",
+   "posts": {
+    "facebook": "6b33871013c76ae06238e791",
+    "instagram": "6b33871013c76ae06238e7a4",
+    "tiktok": "6b3387102e0f5d2fa071159c"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Still Light.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-29-short-3",
+   "date": "2026-12-29",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Gregory Palamas and the uncreated light",
+   "hook_style": "surprising fact",
+   "title": "The Light That Shone From Christ Was Never Created",
+   "hook": "The emperor himself helped raise him, hoping for a statesman.",
+   "seconds": 35.4,
+   "characters": 213,
+   "voice": "eren",
+   "youtube_id": "X_WT9KR4sWc",
+   "posts": {
+    "facebook": "6b33875af01cea63a0f0dc35",
+    "instagram": "6b33875b2e0f5d2fa0712a48",
+    "tiktok": "6b33875b7cf40506c893e058"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Magnification - Obikhod - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-29-short-4",
+   "date": "2026-12-29",
+   "hour": "21",
+   "angle": "scripture",
+   "subject": "Holy Innocents Slain by Herod; Our Venerable Father Marcellus, Abbot of the Monastery of the Unsleeping Ones (485); Our Righteous Father Thaddeus the Confessor",
+   "hook_style": "question",
+   "title": "Why Did Jesus Curse a Fig Tree Full of Leaves?",
+   "hook": "Why did Jesus curse a tree that only had leaves?",
+   "seconds": 32.3,
+   "characters": 186,
+   "voice": "eren",
+   "youtube_id": "3XIzr7gN5C4",
+   "posts": {
+    "facebook": "6b3387a67ea0379e22338315",
+    "instagram": "6b3387a67ea0379e22338317",
+    "tiktok": "6b3387a613c76ae06239173b"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-29-short-5",
+   "date": "2026-12-29",
+   "hour": "23",
+   "angle": "scripture study",
+   "subject": "Ruth: A Widowed Foreigner With Nothing Became the Great-Grandmother of King David",
+   "hook_style": "scripture line",
+   "title": "Why Ruth Refused to Go Home and Followed a Widow",
+   "hook": "Why will you go with me?",
+   "seconds": 27.4,
+   "characters": 195,
+   "voice": "eren",
+   "youtube_id": "rKL7imVcrXU",
+   "posts": {
+    "facebook": "6b3387f1540cfa94439bf6ed",
+    "instagram": "6b3387f1540cfa94439bf6ef",
+    "tiktok": "6b3387f15a6ad1030a3d6de2"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Dreamy Piano.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-25-short-4",
    "date": "2026-12-28",
@@ -25,9 +187,9 @@
    "youtube_tried_at": "2026-12-28T13:30:00Z",
    "youtube_at": "2026-12-28T13:30:00Z",
    "youtube_uploaded": "2026-12-28",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 198,
+   "likes": 43,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -52,9 +214,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 88,
+   "likes": 19,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -79,9 +241,9 @@
    "writer": "anthropic",
    "art": "painting",
    "music": "Ambient - Dreamy Piano.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 24,
+   "likes": 5,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -106,9 +268,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Ambient - Still Light.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 21,
+   "likes": 3,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -133,9 +295,9 @@
    "writer": "anthropic",
    "art": "painting",
    "music": "Ambient - Quiet Mercy.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 14,
+   "likes": 0,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -160,9 +322,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 16,
+   "likes": 1,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -188,7 +350,7 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 53,
+   "views": 57,
    "likes": 13,
    "comments": 0,
    "watch_hours": null,
@@ -215,8 +377,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 88,
-   "likes": 13,
+   "views": 94,
+   "likes": 15,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -242,8 +404,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 231,
-   "likes": 39,
+   "views": 275,
+   "likes": 43,
    "comments": 2,
    "watch_hours": null,
    "avg_percent": null
@@ -269,8 +431,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 15,
-   "likes": 0,
+   "views": 26,
+   "likes": 2,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -296,8 +458,8 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 13,
-   "likes": 1,
+   "views": 34,
+   "likes": 5,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -313,7 +475,7 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": 2,
+   "views": 1,
    "likes": 0,
    "comments": 0,
    "watch_hours": null,
@@ -343,8 +505,8 @@
    "views": 290,
    "likes": 39,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 38.2
   },
   {
    "id": "2026-12-26-short-1",
@@ -370,8 +532,8 @@
    "views": 233,
    "likes": 18,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 56.6
   },
   {
    "id": "2026-12-26-short-2",
@@ -394,11 +556,11 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 235,
+   "views": 237,
    "likes": 18,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 32.1
   },
   {
    "id": "2026-12-26-short-3",
@@ -421,11 +583,11 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 209,
+   "views": 213,
    "likes": 10,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.2,
+   "avg_percent": 43.0
   },
   {
    "id": "2026-12-26-short-4",
@@ -448,11 +610,11 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 318,
-   "likes": 69,
+   "views": 339,
+   "likes": 74,
    "comments": 1,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.3,
+   "avg_percent": 36.0
   },
   {
    "id": "2026-12-26-short-5",
@@ -478,8 +640,8 @@
    "views": 9,
    "likes": 2,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 0.0
   },
   {
    "id": "2026-12-23-short-1",
@@ -498,7 +660,7 @@
     "instagram": "6b2b9dd117fd51e0afced95a",
     "tiktok": "6b2b9dd2b205fc5c2e360171"
    },
-   "views": 151,
+   "views": 152,
    "likes": 27,
    "comments": 1,
    "watch_hours": 0.2,
@@ -726,7 +888,7 @@
    "likes": 75,
    "comments": 0,
    "watch_hours": 0.7,
-   "avg_percent": 56.9
+   "avg_percent": 56.3
   },
   {
    "id": "2026-12-21-short-1",
@@ -745,7 +907,7 @@
     "instagram": "6b28fd722e8f3e01e01576f0",
     "tiktok": "6b28fd72e7cca698b2133efe"
    },
-   "views": 137,
+   "views": 139,
    "likes": 26,
    "comments": 0,
    "watch_hours": 0.1,
@@ -791,7 +953,7 @@
     "instagram": "6b28fe5785f7f806491d9831",
     "tiktok": "6b28fe58d1bdf9ff23b753cd"
    },
-   "views": 109,
+   "views": 111,
    "likes": 22,
    "comments": 0,
    "watch_hours": 0.2,
@@ -860,7 +1022,7 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 129,
+   "views": 131,
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.2,
@@ -883,7 +1045,7 @@
     "instagram": "6b27a604544619e160fab9fb",
     "tiktok": "6b27a604c7a6e541bd26f219"
    },
-   "views": 146,
+   "views": 147,
    "likes": 23,
    "comments": 0,
    "watch_hours": 0.2,
@@ -906,7 +1068,7 @@
     "instagram": "6b27a670c7a6e541bd270bcb",
     "tiktok": "6b27a671cdca2b4c2a75bfdc"
    },
-   "views": 156,
+   "views": 157,
    "likes": 15,
    "comments": 0,
    "watch_hours": 0.3,
@@ -969,7 +1131,7 @@
    "thumbnail": true,
    "playlist": "",
    "format": "long",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "comments": 0,
    "watch_hours": 0.1,
@@ -1061,7 +1223,7 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 909,
+   "views": 910,
    "likes": 93,
    "comments": 0,
    "watch_hours": 3.0,
@@ -1084,7 +1246,7 @@
     "instagram": "6b2656594d1fecd24aa06250",
     "tiktok": "6b26565aa35e6e409db6ce4d"
    },
-   "views": 316,
+   "views": 321,
    "likes": 44,
    "comments": 0,
    "watch_hours": 1.7,
@@ -1128,8 +1290,8 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1025,
-   "likes": 59,
+   "views": 1026,
+   "likes": 60,
    "comments": 1,
    "watch_hours": 4.7,
    "avg_percent": 82.2
@@ -1149,7 +1311,7 @@
     "instagram": "6b23b46a048c522fefc3fe8a",
     "tiktok": "6b23b46b573435cf3379ea6f"
    },
-   "views": 1109,
+   "views": 1111,
    "likes": 58,
    "comments": 0,
    "watch_hours": 6.0,
@@ -1191,11 +1353,11 @@
     "instagram": "6b23b568e686150189d50700",
     "tiktok": "6b23b568e686150189d50702"
    },
-   "views": 617,
+   "views": 623,
    "likes": 26,
    "comments": 1,
    "watch_hours": 2.4,
-   "avg_percent": 54.8
+   "avg_percent": 55.0
   },
   {
    "id": "2026-12-17-short-5",
@@ -1275,7 +1437,7 @@
     "instagram": "6b1a889ee894d1ceb36e7e2c",
     "tiktok": "6b1a889e82ad3202d45a56c7"
    },
-   "views": 311,
+   "views": 312,
    "likes": 16,
    "comments": 0,
    "watch_hours": 0.3,
@@ -1443,7 +1605,7 @@
     "instagram": "6b17dcc21c781cfeae6c69bd",
     "tiktok": "6b17dcc2f8ddceb224c15b03"
    },
-   "views": 82,
+   "views": 83,
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.5,
