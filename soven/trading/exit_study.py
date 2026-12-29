@@ -35,6 +35,9 @@ VARIANTS = {
     "stop 0.5% + target 1.0%": (0.005, 0.010, None),
     "stop 0.5% + target 1.5%": (0.005, 0.015, None),
     "stop 1.0% + target 2.0%": (0.010, 0.020, None),
+    "4:1 stop 1.0% + target 4.0%": (0.010, 0.040, None),
+    "4:1 stop 0.5% + target 2.0%": (0.005, 0.020, None),
+    "4:1 stop 0.25% + target 1.0%": (0.0025, 0.010, None),
 }
 
 
