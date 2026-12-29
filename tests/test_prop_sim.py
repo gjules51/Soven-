@@ -34,3 +34,14 @@ def test_funded_phase():
     assert prop_sim.funded(days([100, 100, 100]), 0, rules) == ("alive", 270.0)
     assert prop_sim.funded(days([-2100, 0, 0]), 0, rules) == ("blown", 0.0)
     assert prop_sim.funded(days([100]), 0, rules)[0] == "short"
+
+
+def test_brake_shrinks_size_after_losses():
+    rules = Rules()
+    size = prop_sim.BRAKES["3, then 1 after -$1000"]
+    # -$6 of QQQ: the first day at 3 MNQ, the second at 1 once the account is $1000 down
+    rows = [("a", -6.0, 0), ("b", -6.0, 0)]
+    assert prop_sim.day_pnl(rows[0], size, 0, rules) == -1000.0              # daily cap
+    assert prop_sim.day_pnl(rows[1], size, 1000, rules) == -6.0 * 82
+    assert prop_sim.evaluate(rows, 0, rules, size)[0] == "open"
+    assert prop_sim.evaluate(rows, 0, rules, lambda dd: 3)[0] == "fail"

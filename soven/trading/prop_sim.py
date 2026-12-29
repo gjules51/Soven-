@@ -89,12 +89,26 @@ def dollars(days, contracts: int, rules: Rules) -> list[tuple[str, float]]:
     return out
 
 
-def evaluate(pnl: list[tuple[str, float]], start: int, rules: Rules):
+# Size that shrinks as the account falls from its best end-of-day balance:
+# name -> contracts for a given drawdown in dollars
+BRAKES = {
+    "3, then 2 after -$500, 1 after -$1000": lambda dd: 1 if dd >= 1000 else 2 if dd >= 500 else 3,
+    "3, then 1 after -$1000": lambda dd: 1 if dd >= 1000 else 3,
+    "5, then 3 after -$500, 1 after -$1000": lambda dd: 1 if dd >= 1000 else 3 if dd >= 500 else 5,
+}
+
+
+def day_pnl(row, size, drawdown: float, rules: Rules) -> float:
+    """row is (day, dollars), or (day, points, trades) when `size` picks the contracts."""
+    return row[1] if size is None else dollars([row], size(drawdown), rules)[0][1]
+
+
+def evaluate(pnl: list, start: int, rules: Rules, size=None):
     """Run one evaluation from index start: ('pass'|'fail'|'open', trading days used, end index)."""
     balance = peak = 0.0
     best = 0.0
     for i in range(start, len(pnl)):
-        p = pnl[i][1]
+        p = day_pnl(pnl[i], size, peak - balance, rules)
         balance += p
         best = max(best, p)
         used = i - start + 1
@@ -107,12 +121,12 @@ def evaluate(pnl: list[tuple[str, float]], start: int, rules: Rules):
     return "open", len(pnl) - start, len(pnl) - 1
 
 
-def funded(pnl, start: int, rules: Rules):
+def funded(pnl, start: int, rules: Rules, size=None):
     """After a pass: ('blown'|'alive'|'short', profit kept)."""
     balance = peak = 0.0
     end = min(len(pnl), start + rules.funded_days)
     for i in range(start, end):
-        balance += pnl[i][1]
+        balance += day_pnl(pnl[i], size, peak - balance, rules)
         if balance <= min(peak - rules.max_loss, 0.0):
             return "blown", 0.0
         peak = max(peak, balance)
@@ -121,11 +135,11 @@ def funded(pnl, start: int, rules: Rules):
     return "alive", max(balance, 0.0) * rules.split
 
 
-def simulate(pnl, rules: Rules, step: int = 5) -> dict:
+def simulate(pnl, rules: Rules, step: int = 5, size=None) -> dict:
     rows = []
     for s in range(0, len(pnl) - 21, step):
-        result, used, end = evaluate(pnl, s, rules)
-        f = funded(pnl, end + 1, rules) if result == "pass" else None
+        result, used, end = evaluate(pnl, s, rules, size)
+        f = funded(pnl, end + 1, rules, size) if result == "pass" else None
         rows.append((pnl[s][0], result, used, f))
     out = {}
     for label, sel in (("all", rows), ("IS", [r for r in rows if r[0] < SPLIT]),
@@ -183,7 +197,10 @@ def main(argv=None):
     points = daily_points(args.csv)
     results = {name: {c: simulate(dollars(days, c, rules), rules) for c in contract_list}
                for name, days in points.items()}
-    text = markdown(Path(args.csv).stem, results, rules, contract_list)
+    for name, days in points.items():
+        for label, size in BRAKES.items():
+            results[name][label] = simulate(days, rules, size=size)
+    text = markdown(Path(args.csv).stem, results, rules, contract_list + list(BRAKES))
     Path(args.out).write_text(text)
     print(text)
 
