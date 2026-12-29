@@ -134,3 +134,99 @@ def test_ledger_pairs_buys_and_sells():
             ]
     text = noise_paper.ledger(Orders(), 40.0)
     assert "Round trips: 1, winners: 1, total P&L $+0.20" in text and "AAPL" not in text
+
+
+class Book(FakeAlpaca):
+    """A fake that keeps orders and positions, filling at the last price."""
+
+    def __init__(self, clock, days):
+        super().__init__(clock, days)
+        self.book, self.pos = [], {}
+
+    def orders(self, status="open", after=None, limit=500):
+        return self.book
+
+    def all_orders(self, status="closed", after=None, page=500):
+        return self.book
+
+    def positions(self):
+        return [{"symbol": s, "qty": str(q), "avg_entry_price": str(p)} for s, (q, p) in self.pos.items()]
+
+    def submit_order(self, payload):
+        price = self.bars("x", datetime.combine(TODAY, time(9, 30), NEW_YORK), self.clock_.now())[-1].close
+        symbol, side = payload["symbol"], payload["side"]
+        if side == "buy":
+            qty = float(payload["notional"]) / price
+            self.pos[symbol] = (qty, price)
+        else:
+            qty = self.pos.pop(symbol)[0]
+        self.book.append(dict(payload, status="filled", filled_qty=str(qty), filled_avg_price=str(price),
+                              submitted_at=self.clock_.now().isoformat()))
+        return {"status": "filled"}
+
+
+def crash_day():
+    """Breaks out, then falls 2% from 10:40."""
+    bars = []
+    for m in breakout_day():
+        k = m.t.hour * 60 + m.t.minute - 570
+        if k >= 70:
+            price = bars[59].c * 0.98
+            m = type(m)(m.t, price, price, price, price, m.v)
+        bars.append(m)
+    return bars
+
+
+def book_trader(monkeypatch, day, kill=None, budget=40.0):
+    clock = Clock(datetime.combine(TODAY, time(9, 50), NEW_YORK))
+    monkeypatch.setattr(noise_paper.time_module, "sleep", clock.sleep)
+    data = Book(clock, [d.reg for d in history_days()] + [day])
+    trader = noise_paper.Trader(["QQQ"], budget, send=True, client=data, live_data=data, now=clock.now,
+                                kill=kill or (lambda: False))
+    return trader, data, clock
+
+
+def test_hard_stop_sells_between_checks(monkeypatch):
+    trader, data, _ = book_trader(monkeypatch, crash_day())
+    trader.run()
+    assert [o["side"] for o in data.book] == ["buy", "sell"]
+    assert "stop hit" in "\n".join(trader.log)
+    assert data.book[1]["submitted_at"][11:16] < "10:45"            # not waiting for 11:00
+    trips, open_buys = noise_paper.round_trips(data.book)
+    assert len(trips) == 1 and not open_buys and trips[0]["slip"] is not None
+
+
+def test_kill_switch_closes_and_blocks(monkeypatch):
+    clock_box = {}
+    trader, data, clock = book_trader(monkeypatch, breakout_day(),
+                                      kill=lambda: clock_box["c"].now().time() >= time(10, 35))
+    clock_box["c"] = clock
+    trader.run()
+    assert [o["side"] for o in data.book] == ["buy", "sell"]
+    assert "STOP TRADING" in "\n".join(trader.log)
+
+
+def test_daily_loss_limit_blocks_new_entries(monkeypatch):
+    trader, data, _ = book_trader(monkeypatch, breakout_day())
+    day = TODAY.isoformat()
+    data.book += [{"symbol": "SPY", "side": side, "status": "filled", "filled_qty": "1",
+                   "filled_avg_price": price, "submitted_at": f"{day}T09:3{i}:00",
+                   "client_order_id": f"noise-{day}-SPY-{side}-{i}"}
+                  for i, (side, price) in enumerate([("buy", "100"), ("sell", "99")])]
+    trader.run()
+    assert len(data.book) == 2 and "daily loss limit" in "\n".join(trader.log)
+
+
+def test_one_failed_request_does_not_end_the_day(monkeypatch):
+    trader, data, _ = book_trader(monkeypatch, breakout_day())
+    real, calls = data.positions, []
+
+    def flaky():
+        calls.append(1)
+        if len(calls) == 20:
+            raise RuntimeError("boom")
+        return real()
+
+    data.positions = flaky
+    trader.run()
+    assert trader.errors == 1 and [o["side"] for o in data.book][-1] == "sell" and not data.pos
