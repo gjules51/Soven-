@@ -35,7 +35,13 @@ _SHARED = (
     "text, letters, words, speech bubbles or watermarks anywhere in the image."
 )
 
-# Lost Sheep's look, chosen by the owner, for Shorts and long videos alike.
+# Lost Sheep's looks, chosen by the owner: stained glass for Shorts and Reels,
+# oil painting for the long YouTube videos.
+STAINED_GLASS = (
+    "Antique stained glass church window: bold black lead lines, deep jewel "
+    "colours with pale gold glass, finely hand-painted faces and folds, soft "
+    "daylight shining through. " + _SHARED)
+
 PAINTING = (
     "Dark classical oil painting in the manner of 19th-century sacred art, "
     "fine brushwork like an old master, muted sepia, umber and gold, one soft "

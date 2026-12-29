@@ -367,11 +367,12 @@ class SermonMaker(ProductionAgent):
             self.finder = VisualFinder()
         from soven.content import daily_run
         workroot = self.workroot or daily_run.OUTPUT_DIR.parent / "work"
-        from soven.content.pixel_art import PAINTING
-        package["art"] = "painting"
+        from soven.content.pixel_art import PAINTING, STAINED_GLASS
+        long_video = package.get("format") == "long"
+        package["art"] = "painting" if long_video else "stained glass"
         use_style = getattr(self.finder, "use_style", None)  # test stand-ins have none
         if use_style:
-            use_style(PAINTING)
+            use_style(PAINTING if long_video else STAINED_GLASS)
         pictures = SeenPictures(self.finder)
         video = daily_run.produce(package, self.voice, pictures, workroot)
         if package.get("format") == "short" and not pictures.painted:
