@@ -1,9 +1,161 @@
 {
- "updated": "2026-12-29T10:14:19.770850+00:00",
- "subscribers": 268,
- "watch_hours_365": 64.0,
- "shorts_views_90": 20696,
+ "updated": "2026-12-30T10:20:51.921547+00:00",
+ "subscribers": 275,
+ "watch_hours_365": 65.5,
+ "shorts_views_90": 21309,
  "videos": [
+  {
+   "id": "2026-12-30-short-1",
+   "date": "2026-12-30",
+   "hour": "12",
+   "angle": "saint",
+   "subject": "Virgin Martyr Anysia at Thessalonica",
+   "hook_style": "story moment",
+   "title": "She Gave Away Everything, Then Gave Her Life | Saint Anysia",
+   "hook": "On her way to church, a soldier stopped her and demanded answers.",
+   "seconds": 29.0,
+   "characters": 207,
+   "voice": "eren",
+   "youtube_id": "2oEHcyOu_sg",
+   "posts": {
+    "facebook": "6b34d710f4fbbd13cc3ec61e",
+    "instagram": "6b34d710f825697b22b41186",
+    "tiktok": "6b34d710f4fbbd13cc3ec642"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Behold the Bridegroom - Znamenny chant - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-30-short-2",
+   "date": "2026-12-30",
+   "hour": "15",
+   "angle": "saints",
+   "subject": "St. Matrona of Moscow: Born Blind, She Saw More Than Anyone Around Her",
+   "hook_style": "surprising fact",
+   "title": "Born Blind, She Saw More Than Anyone | St. Matrona of Moscow",
+   "hook": "She was born without eyes, and a cross upon her chest.",
+   "seconds": 30.1,
+   "characters": 208,
+   "voice": "eren",
+   "youtube_id": "yiEhBq9DynA",
+   "posts": {
+    "facebook": "6b34d74f929979eff7b7a8e2",
+    "instagram": "6b34d75083506ddadd33ee75",
+    "tiktok": "6b34d750ea7c68aecb10b16a"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Quiet Mercy.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-30-short-3",
+   "date": "2026-12-30",
+   "hour": "18",
+   "angle": "church fathers",
+   "subject": "St. Maximus the Confessor on love",
+   "hook_style": "question",
+   "title": "He Gave Up the Emperor's Court for Christ | St. Maximus the Confessor",
+   "hook": "Would you give up a seat beside the emperor for Christ?",
+   "seconds": 33.3,
+   "characters": 194,
+   "voice": "eren",
+   "youtube_id": "eeK9TJz5xYU",
+   "posts": {
+    "facebook": "6b34d79583506ddadd340a91",
+    "instagram": "6b34d795ea7c68aecb10d7e8",
+    "tiktok": "6b34d796f825697b22b44f0f"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Rejoice O Virgin Theotokos - Znamenny chant - Moscow Patriarchal Choir.ogg",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-30-short-4",
+   "date": "2026-12-30",
+   "hour": "21",
+   "angle": "practice",
+   "subject": "Virgin Martyr Anysia at Thessalonica; Our Holy Father Macarius, Metropolitan of Moscow and All Russia (1563); Gideon the New Martyr of Mount Athos",
+   "hook_style": "story moment",
+   "title": "Pray This When Someone's Face Comes to Mind",
+   "hook": "You stand to pray, and suddenly you remember who hurt you.",
+   "seconds": 29.7,
+   "characters": 192,
+   "voice": "eren",
+   "youtube_id": "HeQZ8bjZsNM",
+   "posts": {
+    "facebook": "6b34d7d383506ddadd343f9f",
+    "instagram": "6b34d7d3f4fbbd13cc3f3d5c",
+    "tiktok": "6b34d7d3ee76f8b08e6a7110"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Dreamy Piano.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-30-short-5",
+   "date": "2026-12-30",
+   "hour": "23",
+   "angle": "philosophy",
+   "subject": "Hesychasm: the prayer of stillness",
+   "hook_style": "scripture line",
+   "title": "Be Still: The Orthodox Prayer of Stillness Explained",
+   "hook": "Be still, and know that I am God.",
+   "seconds": 32.5,
+   "characters": 198,
+   "voice": "eren",
+   "youtube_id": "Wr_Ug9FtYUk",
+   "posts": {
+    "facebook": "6b34d80fee76f8b08e6a7def",
+    "instagram": "6b34d810ea7c68aecb111da5",
+    "tiktok": "6b34d810f825697b22b49183"
+   },
+   "writer": "anthropic",
+   "art": "stained glass",
+   "music": "Ambient - Grace Choir.mp3",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
+  {
+   "id": "2026-12-30-long",
+   "date": "2026-12-30",
+   "kind": "life",
+   "title": "Saint Macarius of Moscow: The Metropolitan Who Gave the Tsar a Funeral Book",
+   "youtube_id": "WhTIAFVzMjQ",
+   "characters": 3388,
+   "voice": "eren",
+   "thumbnail": true,
+   "playlist": "Lives of the Saints",
+   "format": "long",
+   "views": null,
+   "likes": null,
+   "comments": null,
+   "watch_hours": null,
+   "avg_percent": null
+  },
   {
    "id": "2026-12-25-short-3",
    "date": "2026-12-29",
@@ -25,9 +177,9 @@
    "youtube_tried_at": "2026-12-29T13:30:00Z",
    "youtube_at": "2026-12-29T13:30:00Z",
    "youtube_uploaded": "2026-12-29",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 8,
+   "likes": 1,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -52,9 +204,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Ambient - Dreamy Piano.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 18,
+   "likes": 3,
+   "comments": 1,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -79,9 +231,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Ambient - Still Light.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 73,
+   "likes": 14,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -106,9 +258,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Magnification - Obikhod - Moscow Patriarchal Choir.ogg",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 119,
+   "likes": 28,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -133,9 +285,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 44,
+   "likes": 15,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -160,9 +312,9 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Ambient - Dreamy Piano.mp3",
-   "views": null,
-   "likes": null,
-   "comments": null,
+   "views": 57,
+   "likes": 16,
+   "comments": 0,
    "watch_hours": null,
    "avg_percent": null
   },
@@ -187,8 +339,8 @@
    "youtube_tried_at": "2026-12-28T13:30:00Z",
    "youtube_at": "2026-12-28T13:30:00Z",
    "youtube_uploaded": "2026-12-28",
-   "views": 198,
-   "likes": 43,
+   "views": 238,
+   "likes": 42,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -214,8 +366,8 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
-   "views": 88,
-   "likes": 19,
+   "views": 103,
+   "likes": 22,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -241,8 +393,8 @@
    "writer": "anthropic",
    "art": "painting",
    "music": "Ambient - Dreamy Piano.mp3",
-   "views": 24,
-   "likes": 5,
+   "views": 44,
+   "likes": 7,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -268,7 +420,7 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Ambient - Still Light.mp3",
-   "views": 21,
+   "views": 29,
    "likes": 3,
    "comments": 0,
    "watch_hours": null,
@@ -295,8 +447,8 @@
    "writer": "anthropic",
    "art": "painting",
    "music": "Ambient - Quiet Mercy.mp3",
-   "views": 14,
-   "likes": 0,
+   "views": 45,
+   "likes": 6,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -322,8 +474,8 @@
    "writer": "anthropic",
    "art": "stained glass",
    "music": "Thou Hast Given Thy Church - Moscow Patriarchal Choir.ogg",
-   "views": 16,
-   "likes": 1,
+   "views": 37,
+   "likes": 4,
    "comments": 0,
    "watch_hours": null,
    "avg_percent": null
@@ -353,8 +505,8 @@
    "views": 57,
    "likes": 13,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 65.0
   },
   {
    "id": "2026-12-27-short-2",
@@ -380,8 +532,8 @@
    "views": 94,
    "likes": 15,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.1,
+   "avg_percent": 37.9
   },
   {
    "id": "2026-12-27-short-3",
@@ -407,8 +559,8 @@
    "views": 275,
    "likes": 43,
    "comments": 2,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.8,
+   "avg_percent": 139.4
   },
   {
    "id": "2026-12-27-short-4",
@@ -434,8 +586,8 @@
    "views": 26,
    "likes": 2,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 55.5
   },
   {
    "id": "2026-12-27-short-5",
@@ -458,11 +610,11 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 34,
+   "views": 35,
    "likes": 5,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 106.5
   },
   {
    "id": "2026-12-27-long",
@@ -478,8 +630,8 @@
    "views": 1,
    "likes": 0,
    "comments": 0,
-   "watch_hours": null,
-   "avg_percent": null
+   "watch_hours": 0.0,
+   "avg_percent": 3.9
   },
   {
    "id": "2026-12-25-short-5",
@@ -559,7 +711,7 @@
    "views": 237,
    "likes": 18,
    "comments": 1,
-   "watch_hours": 0.2,
+   "watch_hours": 0.3,
    "avg_percent": 32.1
   },
   {
@@ -584,10 +736,10 @@
    },
    "writer": "anthropic",
    "views": 213,
-   "likes": 10,
+   "likes": 11,
    "comments": 0,
-   "watch_hours": 0.2,
-   "avg_percent": 43.0
+   "watch_hours": 0.3,
+   "avg_percent": 42.9
   },
   {
    "id": "2026-12-26-short-4",
@@ -610,11 +762,11 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 339,
+   "views": 340,
    "likes": 74,
    "comments": 1,
    "watch_hours": 0.3,
-   "avg_percent": 36.0
+   "avg_percent": 34.6
   },
   {
    "id": "2026-12-26-short-5",
@@ -637,7 +789,7 @@
     "content-14d": "yes"
    },
    "writer": "anthropic",
-   "views": 9,
+   "views": 13,
    "likes": 2,
    "comments": 0,
    "watch_hours": 0.0,
@@ -664,7 +816,7 @@
    "likes": 27,
    "comments": 1,
    "watch_hours": 0.2,
-   "avg_percent": 31.2
+   "avg_percent": 35.0
   },
   {
    "id": "2026-12-23-short-2",
@@ -796,7 +948,7 @@
    "likes": 113,
    "comments": 0,
    "watch_hours": 1.4,
-   "avg_percent": 51.3
+   "avg_percent": 51.6
   },
   {
    "id": "2026-12-22-short-2",
@@ -815,7 +967,7 @@
     "instagram": "6b2a4c633b9bf9dc7086405a",
     "tiktok": "6b2a4c643b9bf9dc70864077"
    },
-   "views": 287,
+   "views": 288,
    "likes": 45,
    "comments": 0,
    "watch_hours": 0.6,
@@ -907,7 +1059,7 @@
     "instagram": "6b28fd722e8f3e01e01576f0",
     "tiktok": "6b28fd72e7cca698b2133efe"
    },
-   "views": 139,
+   "views": 140,
    "likes": 26,
    "comments": 0,
    "watch_hours": 0.1,
@@ -953,7 +1105,7 @@
     "instagram": "6b28fe5785f7f806491d9831",
     "tiktok": "6b28fe58d1bdf9ff23b753cd"
    },
-   "views": 111,
+   "views": 112,
    "likes": 22,
    "comments": 0,
    "watch_hours": 0.2,
@@ -1022,7 +1174,7 @@
     "instagram": "6b27a59eba690c34a1369502",
     "tiktok": "6b27a59ec7a6e541bd26d5a0"
    },
-   "views": 131,
+   "views": 134,
    "likes": 18,
    "comments": 0,
    "watch_hours": 0.2,
@@ -1223,7 +1375,7 @@
     "instagram": "6b2655ddd0c4ec9f2a50c50b",
     "tiktok": "6b2655dda35e6e409db695d9"
    },
-   "views": 910,
+   "views": 912,
    "likes": 93,
    "comments": 0,
    "watch_hours": 3.0,
@@ -1269,7 +1421,7 @@
     "instagram": "6b2504efd38ef6b539309533",
     "tiktok": "6b2504f0528dc8e768446465"
    },
-   "views": 10,
+   "views": 15,
    "likes": 0,
    "comments": 0,
    "watch_hours": 0.1,
@@ -1290,7 +1442,7 @@
     "instagram": "6b23b3eebb8cf39572ff9c03",
     "tiktok": "6b23b3ee573435cf3379a792"
    },
-   "views": 1026,
+   "views": 1033,
    "likes": 60,
    "comments": 1,
    "watch_hours": 4.7,
@@ -1332,7 +1484,7 @@
     "instagram": "6b23b4eebb8cf395720013bd",
     "tiktok": "6b23b4eff4c0163f439b6743"
    },
-   "views": 763,
+   "views": 765,
    "likes": 52,
    "comments": 0,
    "watch_hours": 2.0,
@@ -1357,7 +1509,7 @@
    "likes": 26,
    "comments": 1,
    "watch_hours": 2.4,
-   "avg_percent": 55.0
+   "avg_percent": 54.9
   },
   {
    "id": "2026-12-17-short-5",
@@ -1440,8 +1592,8 @@
    "views": 312,
    "likes": 16,
    "comments": 0,
-   "watch_hours": 0.3,
-   "avg_percent": 30.1
+   "watch_hours": 0.4,
+   "avg_percent": 32.6
   },
   {
    "id": "2026-12-10-short-4",
@@ -1479,7 +1631,7 @@
     "instagram": "6b1a89fee56097bf2e2a6d94",
     "tiktok": "6b1a89ff188e09a40a217fa8"
    },
-   "views": 1095,
+   "views": 1096,
    "likes": 27,
    "comments": 0,
    "watch_hours": 4.2,
@@ -1609,7 +1761,7 @@
    "likes": 4,
    "comments": 0,
    "watch_hours": 0.5,
-   "avg_percent": 88.6
+   "avg_percent": 86.3
   },
   {
    "id": "2026-12-08-short-2",
@@ -1668,11 +1820,11 @@
     "instagram": "6b17decaf8ddceb224c25dc3",
     "tiktok": "6b17deca1c781cfeae6d6935"
    },
-   "views": 240,
+   "views": 242,
    "likes": 20,
    "comments": 0,
    "watch_hours": 1.3,
-   "avg_percent": 67.6
+   "avg_percent": 68.0
   },
   {
    "id": "2026-12-08-short-5",
