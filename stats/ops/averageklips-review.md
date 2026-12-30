@@ -2,7 +2,7 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
-## 2026-12-29 (reviewed 06:08 UTC)
+## 2026-12-29 (reviewed 05:28 UTC)
 
 **Tomorrow (2026-12-30): 5 posts (full volume).** Average over 2026-12-26..2026-12-28: 0 views a post.
 
@@ -17,22 +17,22 @@ Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes re
 
 ### What bigger channels like this are doing (YouTube Shorts, last 7 days)
 
-Top 10 similar Shorts: median 5,336,312 views, median length 38s (most between 36-45s).
+Top 10 similar Shorts: median 5,120,768 views, median length 37s (most between 31-41s).
 
-- They state a universal life lesson or command ('Don't Follow the Crowd', 'Never Listen To Anyone') instead of opening with a historical name or event.
-- They need no background knowledge. There are no obscure names like Helvidius, Cleanthes or Demosthenes, so any viewer instantly gets the stakes.
-- They compress an underdog arc into the title: humiliation, then triumph ('His Teacher Gave Him A Zero. Now It Always Finishes First').
-- They frame a clear contrast or versus ('Money Buys. Hard Work Builds.', 'adaptation vs Never give up', 'Talent… Hard Work').
-- They address the viewer directly with 'you' or 'your' ('You Only Need 1 Friend Like This', 'They Put Your Fire Out') or tease a payoff ('Who Escapes?').
-- **In the top videos:** Self-respect and boundaries (being walked over), Believing in yourself when others doubt you, Persistence after rejection or failure, Adapting vs never giving up, Not following the crowd / nonconformity, Discipline and consistency, Hard work vs money and talent, The value of one loyal friend
-- **Their hashtags:** #mindset #motivation #discipline #inspiration #animation #selfimprovement
+- They state a life lesson or command in 3-6 words ('Comfort Grows Weak Roots', 'Don't Follow the Crowd'), while ours open with a historical question about a named figure.
+- They speak to the viewer ('You Only Need 1 Friend Like This', 'They Put Your Fire Out. Light It Again'), while ours describe a stranger from the past.
+- They lead with a universal emotional situation (mocked, walked over, doubted, alone) rather than an obscure name like Helvidius, Cleanthes or Demosthenes that most viewers don't know.
+- They use a two-beat setback-then-triumph or X-vs-Y contrast ('His Teacher Gave Him An F. It Took Him To The Moon', 'Speed vs Patience', 'Same Storm. Different Roots').
+- They use concrete metaphor images (roots, fire, storm, carving) and share triggers ('Send this to that one bro'), while ours read like lecture or trivia prompts.
+- **In the top videos:** Self-respect and not letting people walk over you, Believing in yourself and ignoring others' opinions, Loyal friendship, Discipline over motivation, Not following the crowd, Proving doubters wrong, Comfort vs struggle (weak roots, strong roots), Risk and freedom
+- **Their hashtags:** #mindset #motivation #discipline #animation #selfimprovement #inspiration
 
 Biggest:
-- 30,395,114 views, 37s: They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts (Unbent Animated)
-- 21,915,897 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
-- 11,301,590 views, 50s: His Teacher Gave Him A Zero. Now It Always Finishes First. #shorts #story (SilentFrames)
-- 10,058,049 views, 38s: Its Just an Old Pistol.... (NEVER STOP)
-- 9,056,424 views, 13s: adaptation vs Never give up #fyp #blowup #Discipline #Next_Dimension #mindset (Anthony Rodriguez)
+- 31,701,742 views, 37s: They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts (Unbent Animated)
+- 22,722,049 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
+- 9,400,073 views, 38s: You Only Need 1 Friend Like This. 💪#motivation #mindset #inspiration #animation #shorts (Scarfed Hero)
+- 8,423,659 views, 41s: Discipline Keeps the Fire Alive (Low Mode Films)
+- 7,449,977 views, 45s: Don't Follow the Crowd... (Prime Obstacle)
 
 
 ## 2026-12-27 (reviewed 05:37 UTC)
