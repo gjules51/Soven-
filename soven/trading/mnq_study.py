@@ -26,6 +26,7 @@ class Rules:
     last_entry: int = CLOSE_OUT
     stop: float | None = None
     vwap_entry: bool = False
+    target: float | None = None
 
 
 VARIANTS = {
@@ -66,6 +67,11 @@ def trades(a, vw, sigma, prior_close, rules: Rules) -> list[tuple]:
                 gapped = (a.o[m] - level) * side < 0 and m > since
                 out.append((side, entry, a.o[m] if gapped else level, since, m))
                 side = 0
+        if side and rules.target is not None:     # after the stop: a bar hitting both counts as a loss
+            level = entry * (1 + side * rules.target)
+            if (a.h[m] >= level) if side > 0 else (a.l[m] <= level):
+                out.append((side, entry, level, since, m))
+                side = 0
     if side:
         out.append((side, entry, a.o[CLOSE_OUT], since, CLOSE_OUT))
     return out
@@ -100,12 +106,51 @@ def markdown(data: dict) -> str:
     return "\n".join(head + rows) + "\n"
 
 
+NOTIONAL = 54_800.0     # dollar value of 1 MNQ at today's level (about 82 x QQQ)
+COST = 2.50             # per contract, round trip
+FLOOR = 100.0           # assumed smallest balance a broker lets you trade 1 MNQ with
+
+
+def small_account(data: dict, start: float = 250.0, months: int = 126) -> str:
+    """1 MNQ on a small account: dollar stop and target per trade."""
+    lines = ["", f"## 1 MNQ on a ${start:g} account", "",
+             f"Stop and target in dollars per trade, ${COST} cost. 'stuck' = balance fell under ${FLOOR:g} "
+             f"within {months} trading days, over every possible start day.", "",
+             "| rules | wins % | avg $ per trade | $ per year since 2023 | stuck % all / 2023 on |", "|---|---|---|---|---|"]
+    for name, stop, target in (("no stop, no target", None, None), ("$50 stop, $150 target", 50, 150),
+                               ("$100 stop, $300 target", 100, 300)):
+        rules = Rules(stop=stop and stop / NOTIONAL, target=target and target / NOTIONAL)
+        days = []
+        for day, (a, vw, sigma, prior) in sorted(data.items()):
+            days.append((day, [(t[2] / t[1] - 1) * t[0] * NOTIONAL - COST for t in trades(a, vw, sigma, prior, rules)]))
+        flat = [x for _, d in days for x in d]
+        recent = [sum(d) for day, d in days if day >= SPLIT]
+        stuck = []
+        for first in (days, [d for d in days if d[0] >= SPLIT]):
+            hits = total = 0
+            for i in range(len(first) - months):
+                balance, total = start, total + 1
+                for _, found in first[i:i + months]:
+                    for x in found:
+                        balance += x
+                        if balance < FLOOR:
+                            break
+                    if balance < FLOOR:
+                        hits += 1
+                        break
+            stuck.append(round(100 * hits / max(total, 1)))
+        lines.append(f"| {name} | {100 * sum(x > 0 for x in flat) / len(flat):.0f} | {sum(flat) / len(flat):+.2f} | "
+                     f"{252 * sum(recent) / len(recent):+.0f} | {stuck[0]} / {stuck[1]} |")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("files", nargs="+")
     p.add_argument("--out", default="mnq.md")
     args = p.parse_args(argv)
-    text = markdown(improve.prepare(args.files[0]))
+    data = improve.prepare(args.files[0])
+    text = markdown(data) + small_account(data)
     Path(args.out).write_text(text)
     print(text)
 
