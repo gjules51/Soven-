@@ -2,6 +2,58 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-30 (reviewed 05:29 UTC)
+
+**Tomorrow (2026-12-31): 5 posts (full volume).** Average over 2026-12-27..2026-12-29: 290 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **Opening kinds:** story moment (368 views a post, 4 posts)
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-30 | 5 | 218 views / 5 posts | 745 views / 5 posts | - |
+| 2026-12-29 | 5 | 720 views / 5 posts | 645 views / 5 posts | - |
+| 2026-12-28 | 5 | 687 views / 5 posts | 666 views / 5 posts | - |
+| 2026-12-27 | 5 | 913 views / 5 posts | 713 views / 5 posts | - |
+| 2026-12-26 | 5 | 493 views / 5 posts | 693 views / 5 posts | - |
+| 2026-12-25 | 5 | 722 views / 5 posts | 656 views / 5 posts | - |
+| 2026-12-24 | 5 | 769 views / 5 posts | 690 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 64,735 views, median length 56s (most between 26-118s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2026-12-31 05:28 d935b8f5).
+- They open with a 'Why…?' question about a puzzling act ('Why Did Jesus Curse a Fig Tree Out of Season?'). Our name-first statements did worst (Onesimus 9, Stephen 26, Athanasius 35), while our question and teaser titles did best (290, 339, 275).
+- They name a paradox or surprise in the title ('He Wrestled God All Night… and Won?', 'Why Does a Criminal Get In?'). Ours often just state the setting and leave the tension for the video.
+- They put the viewer inside the story with 'you' or 'what if' ('What If the Judge Was Your Own Father?', 'Does God get tired of forgiving you'). Our two second-person titles (275, 237) beat every saint title except the Christmas one.
+- They hold back the key name or reveal ('The Birth of Jesus', 'How Lucifer Became the Devil'). Our best video, 'the Church honors someone else' (339), did the same, while titles that lead with an unfamiliar name ('Aglaius', 'Onesimus', 'Basil') mostly lagged.
+- They tie the title to the current season and use explainer framing ('Explained', 'Full Nativity Story', 'Part 1'). Christmas content dominates their list, and our one Christmas-timed title was our top performer.
+- **In the top videos:** The Nativity of Christ, Joseph's faith (Matthew 1:18–25), The journey of the Three Wise Men, The Mother of God (Mother Mary), Jacob wrestling with God, Jesus cursing the fig tree, A criminal entering paradise (the thief on the cross), God's forgiveness and grace (the judge as father)
+- **Their hashtags:** #jesus #christianity #bible #christian #faith #jesuschrist
+
+Biggest:
+- 3,783,483 views, 24s: Miss you jesus 😭😭|| #Jesus #JesusChrist #God #jesuslovesyou (GoluBlox07)
+- 1,786,177 views, 150s: The Birth of Jesus: Full Nativity Story 🙏 (Alt Take Films)
+- 412,776 views, 67s: Orthodox Priest asks a Protestant Pastor about Mother Mary. (The Way with Brian Davila)
+- 313,626 views, 87s: If Christianity Is Right, Why Does a Criminal Get In? ✝️ (Snowy Knows Why)
+- 298,115 views, 87s: Why Christianity Split Into 3 Major Branches (Geo Explain)
+
+
+Best:
+- 430 views: saint - "Saint Stephen knelt as the stones came down on him."
+- 409 views: saints - "He stands praying on a pillar, and will not come down."
+- 344 views: philosophy - "Saint Athanasius wrote: "He was incarnate that we might be made god.""
+
+Worst:
+- 215 views: scripture - "Why did Jesus curse a tree that only had leaves?"
+- 198 views: practice - "Crowds told a blind beggar to be quiet. He shouted louder."
+- 196 views: scripture study - "Why will you go with me?"
+
 ## 2026-12-29 (reviewed 05:29 UTC)
 
 **Tomorrow (2026-12-30): 5 posts (full volume).** Average over 2026-12-26..2026-12-28: 277 views a post.

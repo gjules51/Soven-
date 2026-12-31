@@ -2,6 +2,39 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-30 (reviewed 05:28 UTC)
+
+**Tomorrow (2026-12-31): 5 posts (full volume).** Average over 2026-12-27..2026-12-29: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 5,558,484 views, median length 38s (most between 34-41s).
+
+- They put a nameless person ('He', 'Him', 'You') in an everyday situation viewers recognize. Ours lead with obscure names like Helvidius, Cleanthes and Vespasian that most viewers don't know.
+- They state the stakes and a twist in the title itself ('He Got 98%. His Dad Only Saw The Missing 2.'). Ours ask a history question whose answer viewers have no reason to care about yet.
+- They use simple head-to-head contrasts ('Speed vs Patience', 'Talent vs Hard Work', 'Same Storm. Different Roots.') that make viewers guess who wins.
+- They give a short, punchy lesson as a metaphor or command ('Comfort Grows Weak Roots', 'You'll Never Be Ready', 'You Can't Turn Your Own Key'). Ours state facts or fragments.
+- They speak to the viewer's own life and promise a payoff ('Watch What He Did With It', 'You Only Need 1 Friend Like This'). Ours are about the past and rarely say 'you'.
+- **In the top videos:** Self-respect and boundaries (letting people walk over you), Believing in yourself when others doubt you, Personal responsibility (no one else can change you), Perfectionism and parental expectations, What you do with money or opportunity, Loyal friendship, Discipline as a daily habit, Patience vs speed, talent vs hard work
+- **Their hashtags:** #mindset #motivation #discipline #selfimprovement #animation #consistency
+
+Biggest:
+- 32,312,673 views, 37s: They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts (Unbent Animated)
+- 23,106,759 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
+- 22,222,053 views, 47s: You Can’t Turn Your Own Key #motivation #discipline (Crownd Mentality)
+- 18,623,930 views, 47s: He Got 98%. His Dad Only Saw The Missing 2. (SilentFrames)
+- 13,285,149 views, 38s: He Took The Money. Watch What He Did With It. (Willpower Animated)
+
+
 ## 2026-12-29 (reviewed 05:28 UTC)
 
 **Tomorrow (2026-12-30): 5 posts (full volume).** Average over 2026-12-26..2026-12-28: 0 views a post.

@@ -1,6 +1,6 @@
 {
- "id": "2026-12-30 05:28 75ccbc81",
- "at": "2026-12-30 05:28",
+ "id": "2026-12-31 05:28 d935b8f5",
+ "at": "2026-12-31 05:28",
  "searched": [
   "orthodox christian",
   "orthodox saint life",
@@ -9,125 +9,125 @@
   "jesus parable explained",
   "bible story explained"
  ],
- "median_seconds": 59,
+ "median_seconds": 56,
  "seconds_range": [
   26,
-  110
+  118
  ],
  "hashtags": [
   "jesus",
   "christianity",
-  "jesuschrist",
-  "christian",
   "bible",
-  "christianshorts",
-  "jesuslovesyou",
-  "faith"
+  "christian",
+  "faith",
+  "jesuschrist",
+  "god",
+  "jesuslovesyou"
  ],
- "median_views": 43021,
+ "median_views": 64735,
  "analysis": "ok",
  "patterns": [
-  "They pose a moral puzzle aimed at the viewer ('If Christianity Is Right, Why Does a Criminal Get In?', 'Does God get tired of forgiving you'). Our closest equivalents were our two best: 456 ('Before you call it unfair…') and 433. Plain narrative openings like 'Onesimus was walking back…' (9) and 'Basil was founding…' (89) were our weakest.",
-  "They name a figure everyone recognizes in the first words: Jesus, Mother Mary, Lucifer, Noah, Joseph, the Wise Men. Our titles often open with a lesser-known name (Aglaius, Onesimus, Juliana) and don't say who they were.",
-  "They tie the title to the current season. Many top Shorts are about Christmas and the Nativity, and our timely 'The day after Christmas, the Church honors someone else' (339) beat most of our titles.",
-  "They promise a complete or explained story: 'Full Nativity Story', 'Explained', 'How Lucifer Became the Devil', 'When the Devil Appeared to St. Anthony'. Ours rarely signal what the viewer will learn.",
-  "They use dramatic conflict between good and evil: the devil, a judge, a criminal, a split. Our martyr titles describe suffering ('endured thirty days of torment') but not the confrontation or its outcome."
+  "They open with a 'Why…?' question about a puzzling act ('Why Did Jesus Curse a Fig Tree Out of Season?'). Our name-first statements did worst (Onesimus 9, Stephen 26, Athanasius 35), while our question and teaser titles did best (290, 339, 275).",
+  "They name a paradox or surprise in the title ('He Wrestled God All Night… and Won?', 'Why Does a Criminal Get In?'). Ours often just state the setting and leave the tension for the video.",
+  "They put the viewer inside the story with 'you' or 'what if' ('What If the Judge Was Your Own Father?', 'Does God get tired of forgiving you'). Our two second-person titles (275, 237) beat every saint title except the Christmas one.",
+  "They hold back the key name or reveal ('The Birth of Jesus', 'How Lucifer Became the Devil'). Our best video, 'the Church honors someone else' (339), did the same, while titles that lead with an unfamiliar name ('Aglaius', 'Onesimus', 'Basil') mostly lagged.",
+  "They tie the title to the current season and use explainer framing ('Explained', 'Full Nativity Story', 'Part 1'). Christmas content dominates their list, and our one Christmas-timed title was our top performer."
  ],
  "example_hooks": [
-  "A dying thief heard: Today you shall be with Me in Paradise.",
-  "Joseph planned to quietly send Mary away. Then an angel spoke.",
-  "Demons beat Anthony nearly to death. He went back for more.",
-  "How often must you forgive? Christ answered: seventy times seven.",
-  "Wise men crossed deserts, following a star to a Child.",
-  "Christ said: I saw Satan fall like lightning from heaven."
+  "Why did Stephen pray for the men stoning him?",
+  "Would you walk back to the master you ran from?",
+  "Why would an old bishop refuse to save his own life?",
+  "Joseph could have quietly sent Mary away. Why didn't he?",
+  "Why did Jacob refuse to let God go until dawn?",
+  "Forty soldiers froze on the ice. Why did their guard join them?"
  ],
  "subjects": [
   "The Nativity of Christ",
   "Joseph's faith (Matthew 1:18–25)",
-  "The Three Wise Men",
-  "The Theotokos / Mother Mary",
-  "The thief on the cross (a criminal entering Paradise)",
-  "The fall of Lucifer",
-  "St. Anthony and the devil (Desert Fathers)",
-  "Gethsemane",
-  "Noah's Ark and God's promise",
-  "God's forgiveness and judgment (God as Judge and Father)"
+  "The journey of the Three Wise Men",
+  "The Mother of God (Mother Mary)",
+  "Jacob wrestling with God",
+  "Jesus cursing the fig tree",
+  "A criminal entering paradise (the thief on the cross)",
+  "God's forgiveness and grace (the judge as father)",
+  "The prayer rope (komboskini)",
+  "Why the churches split (Great Schism, Kerala's many churches)"
  ],
  "notes": [
-  "Test lengths of 45–90 seconds. Several strong performers in our genre (87s, 68s, 67s, 45s) fall in that range, while very short clips mostly succeed on music or trends rather than story.",
-  "Plan around the feast calendar and publish just before the day: the Synaxis of the Theotokos, the Holy Innocents and Theophany. Name the feast or season in the title, as with our Day-after-Christmas Short.",
-  "When covering a lesser-known saint, open with the familiar thing they connect to, such as 'Paul's runaway slave' instead of 'Onesimus', or the emperor rather than the bishop's name. Then test a few relevant hashtags (#orthodox, #saints, #bible), since many top titles use them."
+  "Test feast-day timing: publish a saint or feast just before or on its day, and put the date or season in the hook (as in 'The day after Christmas…'). Then compare against off-season saint videos.",
+  "A/B test the same saint story with two openings, one naming the saint first and one that opens with the dilemma and reveals the name later. That isolates whether the name-first format causes the low views.",
+  "Test length deliberately, for example 20–30s versus 60–90s, since top performers cluster at both ends. Our sample is only 15 videos, so judge on several uploads per variant rather than one."
  ],
  "top": [
   {
    "title": "Miss you jesus 😭😭|| #Jesus #JesusChrist #God #jesuslovesyou",
    "channel": "GoluBlox07",
-   "views": 3764781,
+   "views": 3783483,
    "seconds": 24,
    "id": "JaZLxvRK_WY"
   },
   {
    "title": "The Birth of Jesus: Full Nativity Story 🙏",
    "channel": "Alt Take Films",
-   "views": 1778420,
+   "views": 1786177,
    "seconds": 150,
    "id": "Umun5PeLyY4"
   },
   {
+   "title": "Orthodox Priest asks a Protestant Pastor about Mother Mary.",
+   "channel": "The Way with Brian Davila",
+   "views": 412776,
+   "seconds": 67,
+   "id": "Wh5mURfow5A"
+  },
+  {
    "title": "If Christianity Is Right, Why Does a Criminal Get In? ✝️",
    "channel": "Snowy Knows Why",
-   "views": 302424,
+   "views": 313626,
    "seconds": 87,
    "id": "H_K7Qt1_TXo"
   },
   {
    "title": "Why Christianity Split Into 3 Major Branches",
    "channel": "Geo Explain",
-   "views": 284301,
+   "views": 298115,
    "seconds": 87,
    "id": "NZJMfH65rDI"
   },
   {
-   "title": "How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated",
-   "channel": "ForestFilms",
-   "views": 259459,
-   "seconds": 110,
-   "id": "sLUPVaftAWo"
-  },
-  {
    "title": "#Shorts #ChristianShorts #JesusChrist #ChristIsKing #orthodoxchristian",
    "channel": "AUZIE ",
-   "views": 217163,
+   "views": 271290,
    "seconds": 23,
    "id": "klw_D416xys"
   },
   {
+   "title": "How Lucifer Became the Devil (Part 1) #bible #animation #jesus #god #lucifer  #animated",
+   "channel": "ForestFilms",
+   "views": 264034,
+   "seconds": 110,
+   "id": "sLUPVaftAWo"
+  },
+  {
    "title": "What If the Judge Was Your Own Father? #Shorts #grace",
    "channel": "Christ First Way",
-   "views": 200389,
+   "views": 211639,
    "seconds": 68,
    "id": "nLL8LBcW6U8"
   },
   {
-   "title": "Orthodox Priest asks a Protestant Pastor about Mother Mary.",
-   "channel": "The Way with Brian Davila",
-   "views": 191735,
-   "seconds": 67,
-   "id": "Wh5mURfow5A"
+   "title": "Jacobite, Orthodox, Marthoma, Catholic: Why So Many Churches in Kerala?",
+   "channel": "Syrian Orthodoxy",
+   "views": 121170,
+   "seconds": 119,
+   "id": "IUmgYQKSJWw"
   },
   {
-   "title": "Why a Russian Orthodox Mom Raised Her Children Catholic ☦️✝",
-   "channel": "Casually Russian",
-   "views": 86820,
-   "seconds": 127,
-   "id": "zmFN4S7cR3s"
-  },
-  {
-   "title": "The Holy Mother ❤️ #bishopmarmariemmanuel #virginmary #theotokos #christianity #christianshorts",
-   "channel": "Holy Aesthetic",
-   "views": 52531,
-   "seconds": 59,
-   "id": "lhbMI1c99B8"
+   "title": "How to Make a Greek Orthodox Prayer Rope Knot | Komboskini Tutorial ✝️",
+   "channel": "St.matrona Workshop",
+   "views": 110603,
+   "seconds": 24,
+   "id": "oWuIoiMGv60"
   }
  ]
 }

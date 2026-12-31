@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30 05:28",
+ "at": "2026-12-31 05:28",
  "searched": [
   "stoicism",
   "marcus aurelius",
@@ -10,126 +10,126 @@
   "musashi",
   "ancient leaders lessons"
  ],
- "median_seconds": 37,
+ "median_seconds": 38,
  "seconds_range": [
-  31,
+  34,
   41
  ],
  "hashtags": [
   "mindset",
   "motivation",
   "discipline",
-  "animation",
   "selfimprovement",
-  "inspiration",
+  "animation",
   "consistency",
-  "foryou"
+  "inspiration",
+  "stickman"
  ],
- "median_views": 5120768,
+ "median_views": 5558484,
  "patterns": [
-  "They state a life lesson or command in 3-6 words ('Comfort Grows Weak Roots', 'Don't Follow the Crowd'), while ours open with a historical question about a named figure.",
-  "They speak to the viewer ('You Only Need 1 Friend Like This', 'They Put Your Fire Out. Light It Again'), while ours describe a stranger from the past.",
-  "They lead with a universal emotional situation (mocked, walked over, doubted, alone) rather than an obscure name like Helvidius, Cleanthes or Demosthenes that most viewers don't know.",
-  "They use a two-beat setback-then-triumph or X-vs-Y contrast ('His Teacher Gave Him An F. It Took Him To The Moon', 'Speed vs Patience', 'Same Storm. Different Roots').",
-  "They use concrete metaphor images (roots, fire, storm, carving) and share triggers ('Send this to that one bro'), while ours read like lecture or trivia prompts."
+  "They put a nameless person ('He', 'Him', 'You') in an everyday situation viewers recognize. Ours lead with obscure names like Helvidius, Cleanthes and Vespasian that most viewers don't know.",
+  "They state the stakes and a twist in the title itself ('He Got 98%. His Dad Only Saw The Missing 2.'). Ours ask a history question whose answer viewers have no reason to care about yet.",
+  "They use simple head-to-head contrasts ('Speed vs Patience', 'Talent vs Hard Work', 'Same Storm. Different Roots.') that make viewers guess who wins.",
+  "They give a short, punchy lesson as a metaphor or command ('Comfort Grows Weak Roots', 'You'll Never Be Ready', 'You Can't Turn Your Own Key'). Ours state facts or fragments.",
+  "They speak to the viewer's own life and promise a payoff ('Watch What He Did With It', 'You Only Need 1 Friend Like This'). Ours are about the past and rarely say 'you'."
  ],
  "example_hooks": [
-  "We Suffer More In Imagination Than In Reality.",
-  "What Stands In The Way Becomes The Way.",
-  "He Was A Slave. Nobody Could Own His Mind.",
-  "Diogenes Told Alexander: Stand Out Of My Sunlight.",
-  "The Emperor Who Struggled To Get Out Of Bed.",
-  "He Carried Water By Night To Study By Day.",
-  "You Can't Control Them. You Can Control This.",
-  "Seneca Practiced Being Poor On Purpose."
+  "He Carried Water All Night So He Could Study",
+  "His Student Became Emperor. Then Ordered Him To Die.",
+  "He Stuttered. He Became Athens' Greatest Speaker.",
+  "They Cast Him Out. He Spent His Life Grinding Lenses.",
+  "He Was A Slave. An Emperor Studied His Words.",
+  "He Quit Public Life At 38 To Live In A Tower",
+  "Comfort vs Hardship: What Seneca Actually Said",
+  "Why Epicurus Said Death Is Nothing To You"
  ],
  "subjects": [
-  "Self-respect and not letting people walk over you",
-  "Believing in yourself and ignoring others' opinions",
+  "Self-respect and boundaries (letting people walk over you)",
+  "Believing in yourself when others doubt you",
+  "Personal responsibility (no one else can change you)",
+  "Perfectionism and parental expectations",
+  "What you do with money or opportunity",
   "Loyal friendship",
-  "Discipline over motivation",
-  "Not following the crowd",
-  "Proving doubters wrong",
-  "Comfort vs struggle (weak roots, strong roots)",
-  "Risk and freedom",
-  "Patience vs speed, consistency over talent",
-  "Miyamoto Musashi"
+  "Discipline as a daily habit",
+  "Patience vs speed, talent vs hard work",
+  "Comfort makes you weak, struggle makes you strong (roots and storms)",
+  "Taking risks and acting before you feel ready"
  ],
  "notes": [
-  "Length sits at 22-53s, mostly 30-40s. Aim for about 35s with the lesson spoken in the first 2 seconds and one visual metaphor carried to a payoff at the end.",
-  "Top videos are animated allegories with a single sympathetic character facing an obstacle. Frame each thinker's story the same way: a person in trouble, then a turning point, then the real quote as the payoff, instead of opening with the name and the history.",
-  "Pick topics by the viewer's problem (anxiety, criticism, laziness, loneliness, comfort) and attach the thinker second. Contrast titles ('Stoic vs Crowd') and 'send this to someone who...' endings are cheap to copy."
+  "Keep videos 30–50 seconds and build them as a mini story: setup, conflict, twist, then a one-line lesson at the end. Tell the thinker's story as a human drama first and reveal the name late or only in the closing quote.",
+  "Use recurring visual metaphors and two-character contrasts (two trees in a storm, two people facing the same setback). These work well with your painted cinematic scenes and let you pair a real Stoic quote with a universal modern problem.",
+  "Make videos shareable. Titles like 'Send this to that one bro' and 'You Only Need 1 Friend Like This' invite people to send them to a friend. Try endings like 'Send this to someone who needs it' and topics about friendship, family pressure and self-worth rather than political or legal episodes from history."
  ],
  "top": [
   {
    "title": "They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts",
    "channel": "Unbent Animated",
-   "views": 31701742,
+   "views": 32312673,
    "seconds": 37,
    "id": "vwNZPPng43s"
   },
   {
    "title": "Never Listen To Anyone. Always Believe in Yourself...",
    "channel": "Prime Obstacle",
-   "views": 22722049,
+   "views": 23106759,
    "seconds": 48,
    "id": "UUTauYFGJ-A"
   },
   {
+   "title": "You Can’t Turn Your Own Key #motivation #discipline",
+   "channel": "Crownd Mentality",
+   "views": 22222053,
+   "seconds": 47,
+   "id": "eO_nExzT7Vc"
+  },
+  {
+   "title": "He Got 98%. His Dad Only Saw The Missing 2.",
+   "channel": "SilentFrames",
+   "views": 18623930,
+   "seconds": 47,
+   "id": "jzXPT79UGhw"
+  },
+  {
+   "title": "He Took The Money. Watch What He Did With It.",
+   "channel": "Willpower Animated",
+   "views": 13285149,
+   "seconds": 38,
+   "id": "YF8AG2EvlTw"
+  },
+  {
    "title": "You Only Need 1 Friend Like This. 💪#motivation #mindset #inspiration #animation #shorts",
    "channel": "Scarfed Hero",
-   "views": 9400073,
+   "views": 10767756,
    "seconds": 38,
    "id": "byg1ypVSvj0"
   },
   {
-   "title": "Discipline Keeps the Fire Alive",
-   "channel": "Low Mode Films",
-   "views": 8423659,
-   "seconds": 41,
-   "id": "orihZcYP0PA"
-  },
-  {
-   "title": "Don't Follow the Crowd...",
-   "channel": "Prime Obstacle",
-   "views": 7449977,
-   "seconds": 45,
-   "id": "VH2XmyMU-tU"
-  },
-  {
-   "title": "His Teacher Gave Him An F. It Took Him To The Moon. 🚀",
-   "channel": "SilentFrames",
-   "views": 7412621,
-   "seconds": 53,
-   "id": "W1omjjekKPM"
-  },
-  {
    "title": "only few people can understand #shorts",
    "channel": "Nʏxᴏʀᴀ",
-   "views": 7192106,
+   "views": 9169494,
    "seconds": 30,
    "id": "9VlKT4AQ0Sc"
   },
   {
-   "title": "5 Mindsets vs The Guard Dog: Who Escapes? #shorts",
-   "channel": "Five Mindsets",
-   "views": 6287422,
-   "seconds": 38,
-   "id": "xRlVwGcVv1w"
+   "title": "Discipline Keeps the Fire Alive",
+   "channel": "Low Mode Films",
+   "views": 9118824,
+   "seconds": 41,
+   "id": "orihZcYP0PA"
   },
   {
-   "title": "Comfort Grows Weak Roots",
-   "channel": "ZODETT",
-   "views": 6085984,
-   "seconds": 51,
-   "id": "MVjDW8NfbCQ"
+   "title": "His Teacher Gave Him An F. It Took Him To The Moon. 🚀",
+   "channel": "SilentFrames",
+   "views": 8439711,
+   "seconds": 53,
+   "id": "W1omjjekKPM"
   },
   {
-   "title": "No Risk, No Freedom #motivation #mindset #growth",
-   "channel": "EverEmber",
-   "views": 5366625,
+   "title": "Speed vs Patience 🧠 Who Wins in the End? #shorts",
+   "channel": "Grit in Motion",
+   "views": 6935689,
    "seconds": 22,
-   "id": "oDd5tWsKqCU"
+   "id": "PBmUAdhG4zI"
   }
  ]
 }
