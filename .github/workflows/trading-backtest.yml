@@ -25,6 +25,7 @@ name: Trading backtest
 #                  (soven/trading/mnq_signals.py); contracts input. No orders.
 #   mode replay: the paper trader's current rules replayed on past data (soven/trading/replay.py).
 #   mode improve: one-change-at-a-time challengers to the paper rules (soven/trading/improve.py).
+#   mode mnq-study: challengers to the MNQ alert rule (soven/trading/mnq_study.py).
 #   mode prop-sim: prop-firm evaluation simulation, noise breakout on MNQ (soven/trading/prop_sim.py).
 #   mode daytrade-paper: the noise-breakout day trader (soven/trading/noise_paper.py)
 #                  on the PAPER account with a small virtual budget (account input),
@@ -42,7 +43,7 @@ on:
       mode:
         description: "intraday (5-minute bars) or swing (daily bars)"
         type: choice
-        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab, daytrade-paper, daytrade-exits, prop-sim, mnq-signals, replay, improve]
+        options: [intraday, swing, swing-research, paper-api-check, paper-dry-run, reversal, daytrade-lab, daytrade-paper, daytrade-exits, prop-sim, mnq-signals, replay, improve, mnq-study]
         default: intraday
       universe:
         description: "Stock list from soven/trading/universes (blank = use symbols only)"
@@ -177,12 +178,14 @@ jobs:
           fi
           gh api -X POST "repos/$repo/issues/$n/comments" -f body="$body$footer" > /dev/null
       - name: Morning reversal research / day-trading lab
-        if: inputs.mode == 'reversal' || inputs.mode == 'daytrade-lab' || inputs.mode == 'daytrade-exits' || inputs.mode == 'prop-sim' || inputs.mode == 'replay' || inputs.mode == 'improve'
+        if: inputs.mode == 'reversal' || inputs.mode == 'daytrade-lab' || inputs.mode == 'daytrade-exits' || inputs.mode == 'prop-sim' || inputs.mode == 'replay' || inputs.mode == 'improve' || inputs.mode == 'mnq-study'
         run: |
           start=2018-01-01
           if [ -n "${{ inputs.days }}" ]; then start=$(date -u -d "-${{ inputs.days }} days" +%F); fi
           python -m soven.trading.reversal fetch ${{ inputs.symbols || 'QQQ SPY TQQQ' }} --start "$start" --out data/minute
-          if [ "${{ inputs.mode }}" = "improve" ]; then
+          if [ "${{ inputs.mode }}" = "mnq-study" ]; then
+            python -m soven.trading.mnq_study data/minute/QQQ.csv --out research.md > /dev/null
+          elif [ "${{ inputs.mode }}" = "improve" ]; then
             files=""; for s in ${{ inputs.symbols || 'QQQ SPY' }}; do files="$files data/minute/$s.csv"; done
             python -m soven.trading.improve $files --out research.md > /dev/null
           elif [ "${{ inputs.mode }}" = "replay" ]; then
@@ -203,7 +206,7 @@ jobs:
           cat research.md
           cat research.md >> "$GITHUB_STEP_SUMMARY"
       - name: Download bars
-        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab' && inputs.mode != 'daytrade-paper' && inputs.mode != 'daytrade-exits' && inputs.mode != 'prop-sim' && inputs.mode != 'mnq-signals' && inputs.mode != 'replay' && inputs.mode != 'improve'
+        if: inputs.mode != 'paper-api-check' && inputs.mode != 'paper-dry-run' && inputs.mode != 'reversal' && inputs.mode != 'daytrade-lab' && inputs.mode != 'daytrade-paper' && inputs.mode != 'daytrade-exits' && inputs.mode != 'prop-sim' && inputs.mode != 'mnq-signals' && inputs.mode != 'replay' && inputs.mode != 'improve' && inputs.mode != 'mnq-study'
         run: |
           if [ -n "$SWING" ]; then
             python -m soven.trading.fetch SPY ${{ inputs.symbols }} $UNIVERSE \
