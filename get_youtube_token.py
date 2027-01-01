@@ -3,6 +3,7 @@
 
 - Publishing (default): uploads, playlists, thumbnails -> YOUTUBE_REFRESH_TOKEN
 - --stats: the separate read-only stats login -> YOUTUBE_STATS_REFRESH_TOKEN
+- --comments: the separate comment-reply login -> YOUTUBE_COMMENTS_REFRESH_TOKEN
 - --clips: the other channel's logins (the same names starting with CLIPS_)
 - Requests offline access and forces the consent screen so Google returns a
   refresh token (even if this app was authorized before).
@@ -36,6 +37,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube",
 ]  # same as soven/content/youtube_uploader.py
 STATS_SCOPES = ["https://www.googleapis.com/auth/yt-analytics.readonly"]
+COMMENT_SCOPES = ["https://www.googleapis.com/auth/youtube.force-ssl"]
 TOKEN_KEY = "YOUTUBE_REFRESH_TOKEN"
 DEFAULT_ENV = Path(__file__).resolve().parent / ".env"
 
@@ -110,13 +112,18 @@ def main() -> int:
                         help="Local callback port (default: any free port)")
     parser.add_argument("--stats", action="store_true",
                         help="the read-only stats login instead of the publishing one")
+    parser.add_argument("--comments", action="store_true",
+                        help="the login that can reply to comments")
     parser.add_argument("--clips", action="store_true", help="the clips channel's login")
     args = parser.parse_args()
 
     _silence_logging()
     prefix = "CLIPS_" if args.clips else ""
-    token_key = prefix + ("YOUTUBE_STATS_REFRESH_TOKEN" if args.stats else TOKEN_KEY)
-    flow = _build_flow(args.env_file, STATS_SCOPES if args.stats else SCOPES, prefix)
+    name, scopes = (("YOUTUBE_COMMENTS_REFRESH_TOKEN", COMMENT_SCOPES) if args.comments
+                    else ("YOUTUBE_STATS_REFRESH_TOKEN", STATS_SCOPES) if args.stats
+                    else (TOKEN_KEY, SCOPES))
+    token_key = prefix + name
+    flow = _build_flow(args.env_file, scopes, prefix)
 
     print("Opening your browser for Google sign-in...")
     try:

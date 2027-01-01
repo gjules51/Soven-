@@ -48,8 +48,14 @@ SCOPES = [
 STATS_SCOPES = [
     "https://www.googleapis.com/auth/yt-analytics.readonly",
 ]
+# The comments login, also separate: Google requires this permission to reply
+# to comments. Secret: YOUTUBE_COMMENTS_REFRESH_TOKEN.
+COMMENT_SCOPES = [
+    "https://www.googleapis.com/auth/youtube.force-ssl",
+]
 ACCESS = {"publishing": ("YOUTUBE_REFRESH_TOKEN", SCOPES),
-          "stats": ("YOUTUBE_STATS_REFRESH_TOKEN", STATS_SCOPES)}
+          "stats": ("YOUTUBE_STATS_REFRESH_TOKEN", STATS_SCOPES),
+          "comments": ("YOUTUBE_COMMENTS_REFRESH_TOKEN", COMMENT_SCOPES)}
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 
 # 27 = Education. Change to 22 (People & Blogs) if you prefer.
@@ -182,8 +188,9 @@ def load_credentials(prefix: str = "", token: str = "YOUTUBE_REFRESH_TOKEN"):
     saved = token_file(prefix)
 
     if not refresh_token and token != "YOUTUBE_REFRESH_TOKEN":
-        raise RuntimeError(f"No {prefix}{token} secret: the read-only stats login "
-                           f"isn't connected (get_youtube_token.py --stats{' --clips' if prefix else ''}).")
+        flag = "--comments" if "COMMENTS" in token else "--stats"
+        raise RuntimeError(f"No {prefix}{token} secret: that login isn't connected "
+                           f"(get_youtube_token.py {flag}{' --clips' if prefix else ''}).")
     if refresh_token:
         creds = Credentials(
             token=None,
