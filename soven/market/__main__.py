@@ -8,9 +8,11 @@
 """
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
-from soven.market import monitor, report
+from soven.market import monitor, report, shortlist
 from soven.market.sources import default_adapters
 from soven.market.sources.exports import COLUMNS
 from soven.market.store import MarketStore
@@ -22,6 +24,9 @@ def main(argv=None) -> int:
     commands.add_parser("sources")
     commands.add_parser("template")
     commands.add_parser("tracked")
+    short = commands.add_parser("shortlist", help="free: filter stored records")
+    short.add_argument("--market", default="US")
+    short.add_argument("--review", help='review file: {"exclude": {name: reason}, "brands": {name: brand}}')
     weekly = commands.add_parser("weekly")
     weekly.add_argument("--market", default="US")
     run = commands.add_parser("research")
@@ -45,6 +50,12 @@ def main(argv=None) -> int:
     elif args.command == "tracked":
         for row in monitor.tracked(MarketStore()):
             print(f"{row['total']:5} {row['confidence']['level']:7} {row['status']:32} {row['name']}")
+    elif args.command == "shortlist":
+        store = MarketStore()
+        review = json.loads(Path(args.review).read_text(encoding="utf-8")) if args.review else {}
+        print(shortlist.markdown(shortlist.build(
+            store.load_catalog(), store.observations(), args.market.upper(),
+            exclude=review.get("exclude", {}), brands=review.get("brands", {}))))
     elif args.command == "weekly":
         print(report.markdown(monitor.weekly_report(MarketStore(), args.market)))
     else:

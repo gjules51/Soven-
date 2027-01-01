@@ -1,6 +1,6 @@
 """Structured research reports (JSON) and their readable form (Markdown)."""
 
-from soven.market import analysis
+from soven.market import analysis, shortlist
 from soven.market.models import DEMAND_METRICS, SALES_METRICS
 
 NEXT_STEPS = {
@@ -95,6 +95,8 @@ def markdown(data: dict) -> str:
                 + ", ".join(f"{k} ${v:.4f}" for k, v in spend["by_purpose"].items())]
         if spend["stopped"]:
             out.append(f"- Stopped: {_line(spend['stopped'])}")
+    if data.get("shortlist", {}).get("entries"):
+        out += ["", shortlist.markdown(data["shortlist"])]
     if data.get("product_types"):
         out += _types(data["product_types"])
     if data.get("consulted"):

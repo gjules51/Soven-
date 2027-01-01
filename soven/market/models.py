@@ -46,6 +46,8 @@ class Product:
     description: str = ""
     mentions: list = field(default_factory=list)      # where it was discovered
     product_type: str = ""       # generic type, used to group near-identical items
+    brand: str = ""              # as written in the name
+    own_category: str = ""       # the model's reading of the item, checked against `category`
 
     def to_dict(self) -> dict:
         return asdict(self)

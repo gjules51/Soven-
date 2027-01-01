@@ -14,6 +14,7 @@ from itertools import zip_longest
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
+from soven.market import quality
 from soven.market.limits import BudgetExceeded, SourceError
 from soven.market.sources.base import Document, SourceAdapter, SourceResult
 from soven.web import USER_AGENT, html_to_text, web_off
@@ -22,19 +23,18 @@ NOT_READ = ("amazon.", "ebay.", "walmart.", "tiktok.", "aliexpress.", "temu.", "
             "youtube.", "facebook.", "instagram.", "reddit.", "pinterest.")
 BLOCKED = re.compile(r"captcha|are you a (robot|human)|access denied|verify you are", re.I)
 ANGLES = (
-    "Find recent articles listing the best-selling {c} products US shoppers are buying. "
+    "Find pages on US retailer sites listing current best-selling or top-rated {c}. "
     "Search, then reply with one short sentence.",
-    "Find recent retailer or trade reports on trending and fast-selling {c} consumer "
-    "products in the US. Search, then reply with one short sentence.",
+    "Find recent consumer reviews or buying guides that name specific {c} models by brand. "
+    "Search, then reply with one short sentence.",
 )
-
-
-def publisher(url: str) -> str:
-    """The site that published a page, ignoring subdomains."""
-
-    parts = (urlsplit(url).hostname or "").lower().split(".")
-    keep = 3 if len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in ("co", "com") else 2
-    return ".".join(parts[-keep:])
+SEARCH_FOR = {
+    "home": "kitchen, cleaning and home goods",
+    "electronics": "consumer electronics",
+    "beauty": "skincare, makeup and hair care products",
+    "automotive": "car accessories and car care products (not vehicles)",
+    "hobbies": "craft, game and hobby supplies",
+}
 
 
 def _open(url: str, limit: int = 2_000_000) -> tuple:
@@ -65,6 +65,8 @@ def read_page(url: str, open_url=_open) -> tuple:
     if urlsplit(url).scheme not in ("http", "https") or "." not in host \
             or host.replace(".", "").isdigit():
         return "", "not a public web address"
+    if quality.source_class(url) in ("encyclopedia", "seller_marketing"):
+        return "", "encyclopedia or seller-marketing page"
     if any(host.startswith(s) or f".{s}" in host for s in NOT_READ):
         return "", "site not read by policy"
     if not robots_allows(url, open_url):
@@ -102,14 +104,19 @@ class WebPagesAdapter(SourceAdapter):
         links = {}
         for angle in ANGLES:
             try:
-                for url, title in self.claude.search(angle.format(c=category)):
+                for url, title in self.claude.search(
+                        angle.format(c=SEARCH_FOR.get(category.lower(), category))):
                     links.setdefault(url, title)
             except BudgetExceeded as error:
                 result.errors.append(str(error))
                 break
             except SourceError as error:
                 result.errors.append(f"{category}: {error}")
-        return list(links.items())
+        # retailers first, then marketplace data, then consumer publications
+        order = quality.SOURCE_ORDER
+        return sorted(((u, t) for u, t in links.items()
+                       if quality.source_class(u) in order),
+                      key=lambda item: order.index(quality.source_class(item[0])))
 
     def collect(self, query):
         result, seen, by_category = SourceResult(), set(), []
@@ -118,7 +125,7 @@ class WebPagesAdapter(SourceAdapter):
             for url, title in self._links(category, result):
                 if len(documents) >= self.per_category:
                     break
-                site = publisher(url)
+                site = quality.site(url)
                 if url in seen or site in publishers:      # one page per publisher
                     continue
                 seen.add(url)

@@ -77,3 +77,13 @@ counted from token usage, not from Anthropic's invoice.
 - Firecrawl is asked for its basic proxy only. Check their current docs: the
   setting is described as deprecated on some pages.
 - Names are merged only on exact normalized match or shared identifier.
+
+## Shortlist and quality filters
+
+`SOVEN_MARKET_DIR=stats/market python -m soven.market shortlist --review stats/market/shortlist-review.json`
+is free: it filters stored records and changes none of them. `quality.py` rejects
+generic or unbranded names, items that do not fit their category, whole vehicles,
+near-duplicates, and evidence that comes only from seller marketing or
+encyclopedias. The category and brand rules are word lists, so read the list
+before using it. The review file records what was removed by hand, and brands
+confirmed on the source page. Its entries are candidates, not proven sellers.

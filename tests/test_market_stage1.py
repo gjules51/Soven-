@@ -10,7 +10,8 @@ from soven.market import scoring
 from soven.market.claude import MeteredClaude, READ_MODEL
 from soven.market.department import MarketIntelligence
 from soven.market.limits import BudgetExceeded, SourceError
-from soven.market.sources.web_pages import WebPagesAdapter, publisher, read_page
+from soven.market.quality import site
+from soven.market.sources.web_pages import WebPagesAdapter, read_page
 from soven.market.store import MarketStore
 from soven.runtime import create_runtime
 
@@ -95,7 +96,7 @@ def test_pages_are_read_only_where_allowed():
     assert "robots" in read_page("https://closed.example.com/a", open_url)[1]
     assert "policy" in read_page("https://www.amazon.com/dp/1", open_url)[1]
     assert "public" in read_page("http://127.0.0.1/", open_url)[1]
-    assert publisher("https://www.news.example.co.uk/x") == "example.co.uk"
+    assert site("https://www.news.example.co.uk/x") == "example.co.uk"
 
 
 def test_run_cites_each_page_groups_by_type_and_caps_unverified(tmp_path, monkeypatch):
