@@ -27,7 +27,12 @@ def product_entry(product, observations, result) -> dict:
         "category": product.category or "uncategorized",
         "description": product.description,
         "status": result.status,
+        "product_type": product.product_type,
         "opportunity_score": result.total,
+        "score_range": [result.low, result.high],
+        "data_completeness": result.completeness,
+        "strong": result.strong,
+        "why": result.why,
         "score_components": result.components,
         "evidence_confidence": {"score": result.confidence.score,
                                 "level": result.confidence.level,
@@ -60,6 +65,20 @@ def _rows(items) -> list:
             f"{_line(r['ref'])}" for r in items]
 
 
+def _types(groups) -> list:
+    out = ["", "## Product types, ranked within each category"]
+    for category in dict.fromkeys(g["category"] for g in groups):
+        out += ["", f"### {_line(category)}", "",
+                "| Type | Score (range) | Confidence | Data | Publications | Items |",
+                "| --- | --- | --- | --- | --- | --- |"]
+        for g in [g for g in groups if g["category"] == category]:
+            out.append(f"| {_line(g['type'])} | {g['total']:g} ({g['low']:g} to {g['high']:g}) "
+                       f"| {g['confidence']['score']} | {g['completeness']}% "
+                       f"| {_line(', '.join(g['publishers']))} "
+                       f"| {_line('; '.join(g['members']))} |")
+    return out
+
+
 def markdown(data: dict) -> str:
     out = [f"# Market Intelligence: {_line(data['title'])}", "",
            f"Market: {data['market']}. Generated: {data['generated_at']}.", ""]
@@ -69,6 +88,19 @@ def markdown(data: dict) -> str:
         out += ["", "## Alerts", *(f"- {_line(a)}" for a in data["alerts"])]
     if data.get("errors"):
         out += ["", "## Problems", *(f"- {_line(e)}" for e in data["errors"])]
+    spend = data.get("spending")
+    if spend:
+        out += ["", "## Claude usage", f"- ${spend['spent_usd']:.4f} of a ${spend['limit_usd']:.2f} "
+                f"limit, {spend['calls']} calls: "
+                + ", ".join(f"{k} ${v:.4f}" for k, v in spend["by_purpose"].items())]
+        if spend["stopped"]:
+            out.append(f"- Stopped: {_line(spend['stopped'])}")
+    if data.get("product_types"):
+        out += _types(data["product_types"])
+    if data.get("consulted"):
+        out += ["", "## Pages consulted",
+                *(f"- [{_line(c['category'])}] {_line(c['outcome'])}: {_line(c['url'])}"
+                  for c in data["consulted"])]
     if not data["products"]:
         out += ["", "No products with evidence or mentions were found."]
     for item in data["products"]:
@@ -76,10 +108,13 @@ def markdown(data: dict) -> str:
         label = item["status"].replace("_", " ")
         out += ["", f"## {_line(item['name'])}", "",
                 f"**{label}.** Opportunity {item['opportunity_score']}/100, "
-                f"confidence {conf['score']}/100 ({conf['level']}). "
+                f"confidence {conf['score']}/100 ({conf['level']}), "
+                f"data completeness {item.get('data_completeness', 0)}%. "
                 f"Category: {_line(item['category'])}.", ""]
         if item["description"]:
             out += [_line(item["description"]), ""]
+        if item.get("why"):
+            out.append(f"- Why: {_line(item['why'])}")
         out.append("- Score: " + ", ".join(
             f"{n.replace('_', ' ')} {c['points']}/{c['max']}" + ("" if c["has_data"] else " (no data)")
             for n, c in item["score_components"].items()))

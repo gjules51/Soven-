@@ -31,6 +31,9 @@ def main(argv=None) -> int:
     run.add_argument("--source", action="append", help="limit to these sources")
     run.add_argument("--approve-paid", action="store_true",
                      help="allow paid lookups, within the spending limits")
+    run.add_argument("--categories", default="", help="comma-separated categories")
+    run.add_argument("--limit-usd", type=float, default=2.0,
+                     help="hard Claude spending limit for this run")
     args = parser.parse_args(argv)
 
     if args.command == "template":
@@ -45,13 +48,20 @@ def main(argv=None) -> int:
     elif args.command == "weekly":
         print(report.markdown(monitor.weekly_report(MarketStore(), args.market)))
     else:
+        from soven.market.claude import MeteredClaude
         from soven.market.department import MarketIntelligence
+        from soven.market.limits import Budget
         from soven.runtime import create_runtime
 
-        # Without approval the runtime stays offline, so nothing can be billed.
-        runtime = create_runtime(mock_only=not args.approve_paid)
-        data = MarketIntelligence(runtime).research(
-            args.question, args.market, args.category, args.source, args.approve_paid)
+        store = MarketStore()
+        budget = Budget(store.folder / "spend.jsonl")
+        claude = MeteredClaude(limit_usd=args.limit_usd, budget=budget) \
+            if args.approve_paid else None
+        # The runtime stays offline: every billable call goes through the meter.
+        data = MarketIntelligence(create_runtime(mock_only=True), store, budget=budget,
+                                  claude=claude).research(
+            args.question, args.market, args.category, args.source, args.approve_paid,
+            args.categories.split(","))
         print(report.markdown(data))
     return 0
 

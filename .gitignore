@@ -11,3 +11,6 @@ data/
 logs/
 client_secret*.json
 youtube_token*.json
+# licensed or private market data, and provider exports
+stats/market/imports/
+stats/market/private/

@@ -15,6 +15,13 @@ on:
         description: Allow paid lookups for this run
         type: boolean
         default: false
+      categories:
+        description: Comma-separated categories
+        required: false
+      limit_usd:
+        description: Hard Claude spending limit for the run (USD)
+        required: false
+        default: "2"
   # schedule:
   #   - cron: "17 10 * * *"   # daily discovery
   #   - cron: "47 11 * * 1"   # weekly report, Mondays
@@ -49,13 +56,15 @@ jobs:
         env:
           QUESTION: ${{ inputs.question || vars.MARKET_QUESTION }}
           APPROVED: ${{ inputs.approve_paid || vars.MARKET_PAID_APPROVED == '1' }}
+          CATEGORIES: ${{ inputs.categories }}
+          LIMIT_USD: ${{ inputs.limit_usd || '2' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: |
           if [ -z "$QUESTION" ]; then echo "No research question given."; exit 1; fi
           flag=""
           if [ "$APPROVED" = "true" ]; then flag="--approve-paid"; fi
-          python -m soven.market research $flag -- "$QUESTION"
+          python -m soven.market research $flag --categories "$CATEGORIES" --limit-usd "$LIMIT_USD" -- "$QUESTION"
 
       - name: Weekly report
         if: github.event.schedule == '47 11 * * 1'

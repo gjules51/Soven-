@@ -29,6 +29,7 @@ class RunState:
     touched: set = field(default_factory=set)
     saved: int = 0
     report: dict = field(default_factory=dict)
+    consulted: list = field(default_factory=list)
 
     def fail(self, message: str) -> None:
         self.session.errors.append(message)
@@ -38,14 +39,33 @@ class RunState:
 class MarketIntelligence:
 
     def __init__(self, runtime, store=None, adapters=None, budget=None,
-                 extraction_cost=0.05):
+                 extraction_cost=0.05, claude=None):
         self.runtime = runtime
         self.store = store or MarketStore()
         self.budget = budget or Budget(self.store.folder / "spend.jsonl")
-        self.adapters = adapters if adapters is not None else default_adapters(self.budget)
+        self.claude = claude      # metered; the only paid model path when given
+        self.adapters = adapters if adapters is not None else \
+            default_adapters(self.budget, claude=claude)
         self.extraction_cost = extraction_cost
         self.run_state = None
         self.agents = self._register()
+
+    def ask(self, runtime, prompt: str) -> str:
+        if self.claude:
+            return self.claude.complete(prompt)
+        self.budget.spend("model_extraction", self.extraction_cost)
+        return runtime.ask("research", prompt, use_memory=False)
+
+    def spending(self) -> dict:
+        if not self.claude:
+            return {}
+        by_purpose = {}
+        for call in self.claude.calls:
+            by_purpose[call["purpose"]] = by_purpose.get(call["purpose"], 0) + call["usd"]
+        return {"limit_usd": round(self.claude.limit, 2),
+                "spent_usd": round(self.claude.spent, 4), "calls": len(self.claude.calls),
+                "by_purpose": {k: round(v, 4) for k, v in by_purpose.items()},
+                "stopped": self.claude.stopped}
 
     def _register(self) -> dict:
         orchestrator = self.runtime.agent_orchestrator
@@ -66,7 +86,7 @@ class MarketIntelligence:
         return agents
 
     def research(self, text: str, market: str = "US", category: str = "",
-                 sources=None, approve_paid: bool = False) -> dict:
+                 sources=None, approve_paid: bool = False, categories=()) -> dict:
         """One research run. Paid sources run only with approve_paid=True."""
 
         if not str(text or "").strip():
@@ -79,7 +99,8 @@ class MarketIntelligence:
         session = ResearchSession(uuid.uuid4().hex[:12], " ".join(text.split()),
                                   market.upper(), now_utc().isoformat(timespec="seconds"),
                                   category)
-        self.run_state = RunState(session, Query(session.query, session.market, category),
+        self.run_state = RunState(session, Query(session.query, session.market, category,
+                                        categories=[c.strip() for c in categories if c.strip()]),
                                   self.store.load_catalog(), selected, bool(approve_paid))
         self.budget.start_run()
         before = monitor.latest_scores(self.store)

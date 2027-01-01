@@ -2,10 +2,10 @@
 
 from soven.market.sources.exports import SOURCES, ExportAdapter
 from soven.market.sources.firecrawl import FirecrawlAdapter
-from soven.market.sources.web_research import WebResearchAdapter
+from soven.market.sources.web_pages import WebPagesAdapter
 
 
-def default_adapters(budget=None, imports=None) -> dict:
-    adapters = [FirecrawlAdapter(budget=budget), WebResearchAdapter(budget=budget),
+def default_adapters(budget=None, imports=None, claude=None) -> dict:
+    adapters = [FirecrawlAdapter(budget=budget), WebPagesAdapter(claude),
                 *(ExportAdapter(name, imports) for name in SOURCES)]
     return {a.name: a for a in adapters}

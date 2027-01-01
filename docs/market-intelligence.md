@@ -8,10 +8,15 @@ and reports only: it never buys, lists or publishes anything.
     python -m soven.market sources        # what is connected
     python -m soven.market research "kitchen storage"                  # free: your imports only
     python -m soven.market research "kitchen storage" --approve-paid   # adds web research
+    python -m soven.market research "consumer products" --approve-paid \
+        --categories home,electronics,beauty,automotive,hobbies --limit-usd 2
     python -m soven.market weekly         # rescore stored history, free
     python -m soven.market tracked
 
 Results go to `data/market/` (ignored by git). `SOVEN_MARKET_DIR` changes it.
+Figures from exports or paid providers, and any score or report built on them,
+go to `data/market-private/` instead and are never committed. Keys belong in
+environment variables or repository secrets.
 
 ## Flow
 
@@ -24,7 +29,7 @@ through the tool registry, so each use is permission-checked and audited.
 | Source | How it connects | Needs |
 |---|---|---|
 | Firecrawl | API, discovery only | `FIRECRAWL_API_KEY`, `--approve-paid` |
-| Web research (`soven.web`) | Claude web search, else Wikipedia; discovery only | `--approve-paid` |
+| Web pages | Claude web search for links, then each public page is read; discovery only | `--approve-paid` |
 | Google Trends | CSV you fill in | your own export |
 | Amazon Product Opportunity Explorer | CSV you fill in | seller account with access |
 | eBay Product Research | CSV you fill in | seller account |
@@ -40,20 +45,33 @@ Google Trends, give every row from one export the same `source_ref`.
 
 ## Score
 
-Sales 30, demand growth 20, marketplace performance 15, cross-source 15,
-competition 10, consistency 10. Missing data scores 0. Search demand is never
-sales. Evidence confidence is scored separately. Rules are in `scoring.py`.
+Three separate numbers:
+
+- **Opportunity:** points earned out of the points that could be measured, with
+  the range if missing items turned out worst or best. Unverified: at most 50.
+- **Evidence confidence:** how independent, direct and recent the evidence is.
+- **Data completeness:** share of the 100 points that had data.
+
+Weights: sales 30, demand growth 20, marketplace performance 15, cross-source
+15, competition 10, consistency 10. "Strong" needs two independent origins,
+including sales or a sales estimate. Publications naming a product give at most
+10 points and never count as sales. Products are grouped by a generic type that
+the model assigns; that label is a classification, not a measured fact.
 
 ## Limits on spending
 
-`SOVEN_MARKET_MAX_REQUESTS_PER_RUN` (20), `SOVEN_MARKET_MAX_REQUESTS_PER_DAY`
-(100), `SOVEN_MARKET_MAX_USD_PER_DAY` (2). Costs are estimates, not invoices.
+`--limit-usd` (default 2) is a hard ceiling for a run's Claude calls: each call
+reserves its worst-case cost first and is not made if that would not fit. The
+reserve for a web search call is an allowance, because search result size is not
+capped by the API. `SOVEN_MARKET_MAX_USD_PER_DAY` (2) also applies. Cost is
+counted from token usage, not from Anthropic's invoice.
 
 ## Known limitations
 
-- No live connector has been run against a real service yet.
+- Web pages is the only source that has run against a real service.
 - The marketplace sources have no API client; figures are copied into the CSV.
 - "verified" is what the CSV says. The system cannot check it.
+- Marketplace sites and pages that refuse robots are not read.
 - Web research finds names only, so those products stay unverified until
   figures are imported for the same name or identifier.
 - Firecrawl is asked for its basic proxy only. Check their current docs: the

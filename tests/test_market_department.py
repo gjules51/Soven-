@@ -56,7 +56,10 @@ def test_full_run_uses_handoffs_and_saves_a_report(tmp_path, runtime):
     assert item["status"] == "verified_sales"
     assert item["competition"]["prices"]["USD"]["median"] == 12.5
     assert len(runtime.get_all_handoff_history()) == 4
-    assert (tmp_path / "store" / f"report-{data['session']}.md").exists()
+    # built on licensed exports, so nothing of it lands in the results folder
+    assert (tmp_path / "store" / "private" / f"report-{data['session']}.md").exists()
+    assert not (tmp_path / "store" / f"report-{data['session']}.md").exists()
+    assert not (tmp_path / "store" / "observations.jsonl").exists()
     assert monitor.tracked(department.store)[0]["name"] == "Bamboo Drawer Divider"
     assert monitor.weekly_report(department.store)["products"]
 
@@ -87,4 +90,5 @@ def test_discovered_names_must_appear_in_the_page(tmp_path, runtime, monkeypatch
     item, = data["products"]
     assert item["name"] == "Bamboo Drawer Divider"
     assert item["status"] == "unverified_discovery_candidate"
-    assert item["opportunity_score"] == 0
+    assert item["opportunity_score"] == 20
+    assert item["data_completeness"] == 10 and item["evidence_confidence"]["level"] == "low"

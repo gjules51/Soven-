@@ -60,6 +60,14 @@ class Budget:
     def start_run(self) -> None:
         self.run_requests = 0
 
+    def record(self, source: str, usd: float) -> None:
+        """Log money already spent (measured, not estimated)."""
+
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps({"day": now_utc().date().isoformat(),
+                                     "source": source, "usd": usd}) + "\n")
+
     def spend(self, source: str, usd: float) -> None:
         count, cost = self.today()
         if self.run_requests >= self.limits.max_requests_per_run:
@@ -69,10 +77,7 @@ class Budget:
         if cost + usd > self.limits.max_usd_per_day + 1e-9:
             raise BudgetExceeded(f"{source}: daily spending limit reached")
         self.run_requests += 1
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.path, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps({"day": now_utc().date().isoformat(),
-                                     "source": source, "usd": usd}) + "\n")
+        self.record(source, usd)
 
 
 def with_retries(call, attempts: int = 3, sleep=time.sleep):

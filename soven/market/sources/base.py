@@ -15,6 +15,7 @@ class Query:
     market: str = "US"
     category: str = ""
     limit: int = 5
+    categories: list = field(default_factory=list)
 
 
 @dataclass
@@ -30,6 +31,7 @@ class Document:
     url: str
     title: str
     text: str
+    category: str = ""
 
 
 @dataclass
@@ -37,6 +39,7 @@ class SourceResult:
     records: list = field(default_factory=list)
     documents: list = field(default_factory=list)
     errors: list = field(default_factory=list)
+    consulted: list = field(default_factory=list)   # pages tried and what happened
 
 
 class SourceAdapter(ABC):

@@ -45,6 +45,7 @@ class Product:
     identifiers: dict = field(default_factory=dict)   # gtin, asin, ebay_epid
     description: str = ""
     mentions: list = field(default_factory=list)      # where it was discovered
+    product_type: str = ""       # generic type, used to group near-identical items
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -65,6 +66,7 @@ class Observation:
     unit: str = ""            # currency code for money, otherwise free text
     listing_id: str = ""
     seller: str = ""
+    origin: str = ""          # where the figure first came from, if not `source`
 
     def __post_init__(self):
         for name in ("product_key", "source", "source_ref", "market", "collected_at"):
@@ -152,6 +154,11 @@ class OpportunityScore:
     confidence: EvidenceConfidence
     missing: list = field(default_factory=list)
     risks: list = field(default_factory=list)
+    low: float = 0.0          # score range if unmeasured items were worst / best
+    high: float = 100.0
+    completeness: int = 0     # share of the 100 points that had data
+    strong: bool = False
+    why: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
