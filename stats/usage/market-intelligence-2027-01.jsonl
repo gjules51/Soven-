@@ -1,0 +1,2 @@
+{"at": "2027-01-01T02:52:01+00:00", "purpose": "web_search", "model": "claude-opus-5-5", "input_tokens": 49794, "output_tokens": 3103, "cache_read": 0, "cache_write": 0, "web_searches": 3, "cost_usd": 0.291236}
+{"at": "2027-01-01T02:52:18+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 2098, "output_tokens": 2503, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.058452}

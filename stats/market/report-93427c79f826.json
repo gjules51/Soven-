@@ -1,0 +1,2121 @@
+{
+ "title": "household organizers: drawer, closet, under-bed, kitchen and bathroom storage",
+ "market": "US",
+ "session": "93427c79f826",
+ "generated_at": "2027-01-01T02:52:18+00:00",
+ "source_notes": {
+  "firecrawl": "not used: set FIRECRAWL_API_KEY",
+  "web_research": "0 records, 1 pages",
+  "amazon_poe": "not used: add amazon_poe*.csv to stats/market/imports",
+  "ebay_research": "not used: add ebay_research*.csv to stats/market/imports",
+  "merchant_center": "not used: add merchant_center*.csv to stats/market/imports",
+  "tiktok_shop": "not used: add tiktok_shop*.csv to stats/market/imports",
+  "public_research": "not used: add public_research*.csv to stats/market/imports",
+  "google_trends": "not used: add google_trends*.csv to stats/market/imports"
+ },
+ "errors": [],
+ "products": [
+  {
+   "key": "p-b92628f699f0",
+   "name": "Adjustable Cabinet Door Organizer, 6-Tier Over the Door Spice rack",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-f6e1a00b106b",
+   "name": "HBlife 6-pack",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-fbb7478b6cb9",
+   "name": "Budding Joy 95L under-bed storage bags (4-pack)",
+   "category": "under-bed",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-06763c08fea0",
+   "name": "SPACEKEEPER divider",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-74577b6f5d68",
+   "name": "Yecaye Under Bed Storage with Wheels, 2 Pack",
+   "category": "under-bed",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-68378c60f081",
+   "name": "YIHONG 6-packs",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-65b0724a3313",
+   "name": "Amazon Basics Collapsible Fabric Storage Cubes",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-1786903a26f3",
+   "name": "Whitmor 6-Section Clear Drawer Organizer",
+   "category": "drawer organizers",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-c95f5e375bcd",
+   "name": "Copco 3-Tier Spice Rack Organizer",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-7ad42f7dd235",
+   "name": "Sevenblue 3-pack",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-cde46262f725",
+   "name": "ClearSpace bins",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-5652150e590e",
+   "name": "Amazon Basics Extra Wide Fabric 5-Drawer Storage Unit",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-cf9e48e69aac",
+   "name": "Amazon Basics bags",
+   "category": "under-bed",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-7deb9145bf99",
+   "name": "Vtopmart 24-piece airtight pantry canisters",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-d4d0b43aa8e3",
+   "name": "Vtopmart 25-piece clear plastic drawer organizer set",
+   "category": "drawer organizers",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-32ae921ab9f2",
+   "name": "ukeetap 8-pack extra large under-bed storage bags",
+   "category": "under-bed",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-f928f5b78e4c",
+   "name": "REALINN Under Sink Organizer, L-Shaped 2 Tier Pull Out",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-112dda4a9781",
+   "name": "Vtopmart 4-pack pull-out under-sink organizers",
+   "category": "bathroom",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-76e324becb5c",
+   "name": "Tiawudi 12-packs",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-a65408d69ed8",
+   "name": "YouCopia StoraLid food container lid organizer",
+   "category": "kitchen",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-3f2fac520a24",
+   "name": "Vtopmart 4-pack clear stackable closet drawers (15 qt)",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-559354cf1657",
+   "name": "BiCINE's 4-pack of 95L foldable bins",
+   "category": "under-bed",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-4a1752bcd8b9",
+   "name": "SNSLXH 5-pack",
+   "category": "closet",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-d3514aad9dea",
+   "name": "WOWBOX 25-piece clear drawer organizer set",
+   "category": "drawer organizers",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  },
+  {
+   "key": "p-01ebb7d7503c",
+   "name": "Royal Craft Wood expandable bamboo drawer organizer",
+   "category": "drawer organizers",
+   "description": "",
+   "status": "unverified_discovery_candidate",
+   "opportunity_score": 0,
+   "score_components": {
+    "sales_evidence": {
+     "points": 0,
+     "max": 30,
+     "has_data": false
+    },
+    "demand_growth": {
+     "points": 0,
+     "max": 20,
+     "has_data": false
+    },
+    "marketplace_performance": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "cross_source_confirmation": {
+     "points": 0,
+     "max": 15,
+     "has_data": false
+    },
+    "competition_saturation": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    },
+    "seasonality_consistency": {
+     "points": 0,
+     "max": 10,
+     "has_data": false
+    }
+   },
+   "evidence_confidence": {
+    "score": 0,
+    "level": "low",
+    "parts": {
+     "independent_sources": 0,
+     "verified_share": 0,
+     "freshness": 0,
+     "completeness": 0
+    }
+   },
+   "verified_sales": [],
+   "estimated_sales": [],
+   "search_demand": [],
+   "trends": [],
+   "price_history": [],
+   "competition": {
+    "listings_observed": 0,
+    "prices": {},
+    "reported_count": null,
+    "saturation": "unknown"
+   },
+   "sources": [],
+   "discovered_in": [
+    "claude-web-search summary citing https://www.apartmenttherapy.com/best-home-organizational-finds-organization-awards-2026-37685809, https://www.vnhomepro.com/wholesale-oem/best-selling-home-organization-categories.html, https://iacontecer.com/blog/best-home-organization-products, https://shopping.yahoo.com/home-garden/home-improvement/articles/40-organizational-products-buy-want-200000509.html, https://livingsorted.com/best-home-organization-products/"
+   ],
+   "risks": [
+    "No verified sales evidence."
+   ],
+   "missing": [
+    "sales_evidence",
+    "demand_growth",
+    "marketplace_performance",
+    "cross_source_confirmation",
+    "competition_saturation",
+    "seasonality_consistency"
+   ],
+   "next_steps": [
+    "Add sales figures from an authorized source (eBay Product Research, Amazon Product Opportunity Explorer, TikTok Shop).",
+    "Add at least two periods of search interest (Google Trends export).",
+    "Record sales rank, sell-through or rating with review count.",
+    "Confirm with a second independent source.",
+    "Record the competing listing or seller count.",
+    "Collect four or more periods, ideally twelve months."
+   ]
+  }
+ ],
+ "possible_duplicates": [],
+ "alerts": []
+}
