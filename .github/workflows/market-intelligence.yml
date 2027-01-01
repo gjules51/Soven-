@@ -1,0 +1,75 @@
+name: Market Intelligence
+
+# Manual only. Paid lookups run only when "approve_paid" is ticked, inside the
+# spending limits below. To automate later, uncomment the schedule and set the
+# repository variables MARKET_PAID_APPROVED=1 and MARKET_QUESTION.
+# Only web research runs here: private seller exports stay on your computer.
+
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: What to research
+        required: false
+      approve_paid:
+        description: Allow paid lookups for this run
+        type: boolean
+        default: false
+  # schedule:
+  #   - cron: "17 10 * * *"   # daily discovery
+  #   - cron: "47 11 * * 1"   # weekly report, Mondays
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-intelligence
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SOVEN_MARKET_DIR: stats/market
+      SOVEN_MARKET_MAX_USD_PER_DAY: ${{ vars.SOVEN_MARKET_MAX_USD_PER_DAY || '2' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Research
+        if: github.event.schedule != '47 11 * * 1'
+        env:
+          QUESTION: ${{ inputs.question || vars.MARKET_QUESTION }}
+          APPROVED: ${{ inputs.approve_paid || vars.MARKET_PAID_APPROVED == '1' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          if [ -z "$QUESTION" ]; then echo "No research question given."; exit 1; fi
+          flag=""
+          if [ "$APPROVED" = "true" ]; then flag="--approve-paid"; fi
+          python -m soven.market research $flag -- "$QUESTION"
+
+      - name: Weekly report
+        if: github.event.schedule == '47 11 * * 1'
+        run: python -m soven.market weekly
+
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in stats/market stats/usage; do
+            if [ -e "$path" ]; then git add -A "$path"; fi
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Market research $(date -u +%F)"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
