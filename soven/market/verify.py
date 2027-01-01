@@ -5,6 +5,8 @@ period and record. Figures from different marketplaces are never added
 together, and one marketplace is never presented as the whole market.
 """
 
+from datetime import date
+
 from soven.market import analysis, imports, quarantine, scoring
 from soven.market.models import SALES_METRICS, now_utc
 
@@ -28,6 +30,7 @@ def section_of(o) -> str:
         return "estimated_sales"
     return {"search_volume": "search_interest", "search_interest": "search_interest",
             "price": "price_history", "availability": "price_history",
+            "avg_sold_price": "price_history",
             "competitor_listing_count": "competition", "seller_count": "competition",
             "sales_rank": "marketplace_rankings", "sell_through_rate": "marketplace_rankings",
             "rating": "marketplace_rankings", "review_count": "marketplace_rankings",
@@ -65,6 +68,49 @@ def product_report(product, observations, market="US", withheld_pages=()) -> dic
             "discovered_in": [u for u in product.mentions if u not in withheld_pages]}
 
 
+def comparison(products) -> list:
+    """eBay only, side by side. A blank means the figure was not supplied."""
+
+    rows = []
+    for item in products:
+        latest = {}
+        for figures in item["sections"].values():      # each is oldest first
+            for r in figures:
+                if r["source"] == "ebay_research" and r["status"] == "verified":
+                    latest[r["metric"]] = r
+        sold = latest.get("units_sold")
+        days = sold and (date.fromisoformat(sold["period"][1])
+                         - date.fromisoformat(sold["period"][0])).days + 1
+        value = lambda m: latest[m]["value"] if m in latest else None
+        rows.append({"name": item["name"], "category": item["category"],
+                     "units_sold": value("units_sold"), "days": days,
+                     "per_30_days": round(sold["value"] * 30 / days, 1) if sold else None,
+                     "avg_sold_price": value("avg_sold_price"),
+                     "sell_through": value("sell_through_rate"),
+                     "active_listings": value("competitor_listing_count"),
+                     "periods": sorted({f"{r['period'][0]} to {r['period'][1]}"
+                                        for r in latest.values()}),
+                     "score": item["opportunity_score"],
+                     "confidence": item["evidence_confidence"],
+                     "completeness": item["data_completeness"]})
+    return sorted(rows, key=lambda r: (r["per_30_days"] is None, -(r["per_30_days"] or 0)))
+
+
+def _comparison_table(rows) -> list:
+    show = lambda v: "not supplied" if v is None else f"{v:g}"
+    out = ["", "## Comparison: eBay only, not total market demand", "",
+           "| Product | Sold | Days | Per 30 days | Avg sold price | Sell-through % "
+           "| Active listings | Score | Confidence | Data |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in rows:
+        out.append(f"| {r['name']} | " + " | ".join(show(r[k]) for k in (
+            "units_sold", "days", "per_30_days", "avg_sold_price", "sell_through",
+            "active_listings", "score", "confidence")) + f" | {r['completeness']}% |")
+    if len({r["days"] for r in rows if r["days"]}) > 1:
+        out += ["", "Date ranges differ in length: compare the per-30-days column with care."]
+    return out
+
+
 def build(store, names, market="US") -> dict:
     catalog, history = store.load_catalog(), store.observations()
     pages, withheld = quarantine.load(store.folder)
@@ -79,13 +125,16 @@ def build(store, names, market="US") -> dict:
             products.append(product_report(product, history, market, pages))
     return {"title": "Product verification", "market": market.upper(),
             "generated_at": now_utc().isoformat(timespec="seconds"),
-            "products": products, "problems": problems}
+            "products": products, "comparison": comparison(products),
+            "problems": problems}
 
 
 def markdown(data: dict) -> str:
     clean = lambda v: " ".join(str(v).split()).replace("|", "/")
     out = [f"# {data['title']}", "", f"Market: {data['market']}. {data['generated_at']}.",
            *(f"- Problem: {clean(p)}" for p in data["problems"])]
+    if data["comparison"]:
+        out += _comparison_table(data["comparison"])
     for item in data["products"]:
         out += ["", f"## {clean(item['name'])}", "", item["coverage"], "",
                 f"Opportunity {item['opportunity_score']:g}, confidence "

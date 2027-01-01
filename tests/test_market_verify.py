@@ -121,3 +121,20 @@ def test_a_quarantined_page_alone_is_ignored(tmp_path):
     data = shortlist.build(store.load_catalog(), [], withheld=({BAD}, set()))
     assert [s["url"] for s in data["entries"][0]["sources"]] == [PAGE]
     assert store.load_catalog().products[product.key].mentions == [BAD, PAGE]
+
+
+def test_comparison_uses_ebay_figures_and_leaves_gaps_blank(tmp_path):
+    store, _ = make(tmp_path)
+    folder = tmp_path / "in"
+    write(folder, "ebay_research.csv",
+          {"metric": "units_sold", "value": 90, "period_start": "2026-10-03",
+           "period_end": "2026-12-31"},
+          {"metric": "avg_sold_price", "value": 21.5, "unit": "USD"},
+          {"metric": "sell_through_rate", "value": 130})
+    write(folder, "retailer.csv", {"metric": "price", "value": 99, "unit": "USD"})
+    assert imports.run(store, folder)["errors"] == []
+    data = verify.build(store, [NAME])
+    row = data["comparison"][0]
+    assert (row["days"], row["per_30_days"], row["avg_sold_price"]) == (90, 30, 21.5)
+    assert row["active_listings"] is None
+    assert "not supplied" in verify.markdown(data)

@@ -10,12 +10,13 @@ DEMAND_METRICS = ("search_volume", "search_interest")   # never sales
 MARKETPLACE_METRICS = ("sales_rank", "sell_through_rate", "rating", "review_count")
 COMPETITION_METRICS = ("competitor_listing_count", "seller_count")
 PRICE_METRICS = ("price",)
+SOLD_PRICE_METRICS = ("avg_sold_price",)    # what buyers paid, not an asking price
 # availability: 1 in stock, 0 not. purchase_indicator: a marketplace's own
 # "N+ bought" badge, a rounded floor that is never counted as sold units.
 OFFER_METRICS = ("availability", "purchase_indicator")
 METRICS = (SALES_METRICS + DEMAND_METRICS + MARKETPLACE_METRICS
-           + COMPETITION_METRICS + PRICE_METRICS + OFFER_METRICS)
-MONEY_METRICS = ("sales_revenue", "price")
+           + COMPETITION_METRICS + PRICE_METRICS + SOLD_PRICE_METRICS + OFFER_METRICS)
+MONEY_METRICS = ("sales_revenue", "price", "avg_sold_price")
 
 STATUSES = ("verified", "estimated", "inferred")
 FRESH_DAYS, AGING_DAYS = 30, 90
@@ -92,7 +93,7 @@ class Observation:
             raise ValueError("sales_rank starts at 1")
         if self.metric == "rating" and self.value > 5:
             raise ValueError("rating must be on a 5-point scale")
-        if self.metric == "sell_through_rate" and self.value > 100:
+        if self.metric == "sell_through_rate" and self.value > 10_000:
             raise ValueError("sell_through_rate is a percentage")
         self.unit = str(self.unit or "").strip()
         if self.metric in MONEY_METRICS:
