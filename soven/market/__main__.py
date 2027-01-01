@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from soven.market import monitor, report, shortlist
+from soven.market import imports, monitor, quarantine, report, shortlist, verify
 from soven.market.sources import default_adapters
 from soven.market.sources.exports import COLUMNS
 from soven.market.store import MarketStore
@@ -27,6 +27,13 @@ def main(argv=None) -> int:
     short = commands.add_parser("shortlist", help="free: filter stored records")
     short.add_argument("--market", default="US")
     short.add_argument("--review", help='review file: {"exclude": {name: reason}, "brands": {name: brand}}')
+    short.add_argument("--run", help="a saved report .json: list only what that run found")
+    load = commands.add_parser("import", help="free: read your CSV exports")
+    load.add_argument("--market", default="US")
+    load.add_argument("--folder", help="where the CSV files are")
+    check = commands.add_parser("verify", help="free: evidence report for chosen products")
+    check.add_argument("product", nargs="+", help="exact catalogued names")
+    check.add_argument("--market", default="US")
     weekly = commands.add_parser("weekly")
     weekly.add_argument("--market", default="US")
     run = commands.add_parser("research")
@@ -53,9 +60,23 @@ def main(argv=None) -> int:
     elif args.command == "shortlist":
         store = MarketStore()
         review = json.loads(Path(args.review).read_text(encoding="utf-8")) if args.review else {}
+        only = None
+        if args.run:
+            saved = json.loads(Path(args.run).read_text(encoding="utf-8"))
+            only = {c["url"] for c in saved["consulted"] if c["outcome"] == "read"}
         print(shortlist.markdown(shortlist.build(
             store.load_catalog(), store.observations(), args.market.upper(),
-            exclude=review.get("exclude", {}), brands=review.get("brands", {}))))
+            exclude=review.get("exclude", {}), brands=review.get("brands", {}),
+            withheld=quarantine.load(store.folder), only_pages=only)))
+    elif args.command == "import":
+        print(json.dumps(imports.run(MarketStore(), args.folder, args.market.upper()), indent=2))
+    elif args.command == "verify":
+        store = MarketStore()
+        data = verify.build(store, args.product, args.market)
+        text = verify.markdown(data)
+        store.observations()                  # marks the store if it holds licensed data
+        print(f"saved: {store.save_report('verification', text, data)}\n")
+        print(text)
     elif args.command == "weekly":
         print(report.markdown(monitor.weekly_report(MarketStore(), args.market)))
     else:

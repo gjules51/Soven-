@@ -6,7 +6,8 @@ range if it turned out worst or best. Unverified products are capped at 50.
 Inferred values never score. Search demand is never sales.
 
     sales evidence            30  units (else USD revenue) per 30 days, log scale
-                                  to 10,000 units or $250,000; estimates count half
+                                  to 10,000 units or $250,000; estimates count half;
+                                  at most 20 when only one source has sales
     demand growth             20  median growth across series; +100% or more is full
     marketplace performance   15  average of sales rank, sell-through, reviews
     cross-source confirmation 15  independent origins with data: 2 = 8, 3 = 12,
@@ -30,6 +31,7 @@ WEIGHTS = {"sales_evidence": 30, "demand_growth": 20, "marketplace_performance":
            "cross_source_confirmation": 15, "competition_saturation": 10,
            "seasonality_consistency": 10}
 UNVERIFIED_CAP = 50.0
+ONE_MARKET_SHARE = 2 / 3     # at most 20 of the 30 sales points from one marketplace
 MENTION_POINTS = {0: 0, 1: 3, 2: 6}      # 3 or more publications: 10
 
 
@@ -133,6 +135,11 @@ def score(product_key: str, observations: list, market: str = "US",
         values = [measure([o for o in rows if o.product_key == k]) for k in keys]
         return max((v for v in values if v is not None), default=None)
     sales = best(_sales)
+    # one marketplace is not the market
+    sold_in = {o.origin or o.source for o in rows
+               if o.metric in SALES_METRICS and o.status != "inferred"}
+    if sales is not None and len(sold_in) == 1:
+        sales = min(sales, ONE_MARKET_SHARE)
     measured = {
         "sales_evidence": sales,
         "demand_growth": best(_demand),
@@ -159,6 +166,8 @@ def score(product_key: str, observations: list, market: str = "US",
         risks.append("No verified sales evidence.")
     if len(sources) == 1:
         risks.append("Only one source has data.")
+    if len(sold_in) == 1:
+        risks.append("Sales figures cover one source only, not the market.")
     if rows and all(o.freshness(today) == "stale" for o in rows):
         risks.append("All evidence is older than 90 days.")
     if measured["demand_growth"] == 0:
@@ -177,7 +186,7 @@ def score(product_key: str, observations: list, market: str = "US",
     high = round(min(cap, earned + 100 - possible), 1)
     # mentions alone fill only part of the confirmation component
     completeness = possible - (5 if publishers and not sources else 0)
-    strong = len(sources) >= 2 and sales is not None and total >= 60
+    strong = len(sources) >= 2 and len(sold_in) >= 2 and total >= 60
 
     if not possible:
         why = "Nothing could be measured."

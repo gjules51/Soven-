@@ -1,5 +1,7 @@
 """A short, reviewable list of identifiable products from stored records."""
 
+from dataclasses import replace
+
 from soven.market import quality, scoring
 from soven.market.identity import normalize_name
 
@@ -14,12 +16,23 @@ def _page_names(products) -> dict:
     return out
 
 
-def build(catalog, observations, market="US", total=TOTAL, exclude=(), brands=()) -> dict:
+def build(catalog, observations, market="US", total=TOTAL, exclude=(), brands=(),
+          withheld=(set(), set()), only_pages=None) -> dict:
     """Hand review against the source page: `exclude` maps a name to why it was
     removed, `brands` maps a name to the brand that page gives."""
 
-    products = [p for p in catalog.products.values()
-                if any(u.startswith("http") for u in p.mentions)]
+    pages_out, keys_out = withheld
+
+    def active(p):
+        urls = [u for u in p.mentions if u not in pages_out
+                and (only_pages is None or u in only_pages)]
+        return replace(p, mentions=urls)
+
+    # copies: the catalogue keeps every mention
+    products = [active(p) for p in catalog.products.values() if p.key not in keys_out]
+    products = [p for p in products if any(u.startswith("http") for u in p.mentions)]
+    observations = [o for o in observations
+                    if o.product_key not in keys_out and o.source_ref not in pages_out]
     pages = _page_names(products)
     exclude = {normalize_name(k): v for k, v in dict(exclude).items()}
     brands = {normalize_name(k): v for k, v in dict(brands).items()}

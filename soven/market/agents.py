@@ -5,7 +5,7 @@ import json
 import re
 
 from soven.base_agent import BaseAgent
-from soven.market import analysis, quality, report, scoring, shortlist
+from soven.market import analysis, quality, quarantine, report, scoring, shortlist
 from soven.market.identity import normalize_name
 from soven.market.limits import BudgetExceeded, SourceError
 from soven.market.models import Observation, now_utc
@@ -231,20 +231,23 @@ class ResearchAnalystAgent(MarketAgent):
         market = state.query.market.upper()
         products_by_key = state.catalog.products
 
+        pages_out, keys_out = quarantine.load(store.folder)
+        active = state.touched - keys_out
         page_names = shortlist._page_names(products_by_key.values())
 
         def sites(key):
-            return quality.independent_publishers(products_by_key[key].mentions, page_names)
+            return quality.independent_publishers(
+                [u for u in products_by_key[key].mentions if u not in pages_out], page_names)
 
         results = [scoring.score(key, history, market, publishers=sites(key))
-                   for key in state.touched]
+                   for key in active]
         order = lambda r: (-r.total, -r.confidence.score, -r.completeness, r.product_key)
         results.sort(key=order)
         products = [report.product_entry(products_by_key[r.product_key], history, r)
                     for r in results]
 
         groups = {}
-        for key in sorted(state.touched):
+        for key in sorted(active):
             item = products_by_key[key]
             kind = item.product_type or item.name
             groups.setdefault((item.category or "uncategorized", type_key(kind)),
@@ -269,7 +272,8 @@ class ResearchAnalystAgent(MarketAgent):
             "generated_at": now_utc().isoformat(timespec="seconds"),
             "source_notes": session.sources, "errors": session.errors, "products": products,
             "product_types": types, "consulted": state.consulted,
-            "shortlist": shortlist.build(state.catalog, history, market),
+            "shortlist": shortlist.build(state.catalog, history, market,
+                                         withheld=(pages_out, keys_out)),
             "spending": self.department.spending(),
             "possible_duplicates": [(names[a].name, names[b].name)
                                     for a, b in state.catalog.possible_duplicates()

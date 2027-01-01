@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "reason": "Read from an Amazon page through amzn.com; Amazon pages are not to be read.",
+      "date": "2026-12-31",
+      "pages": [
+        "https://www.amzn.com/Best-Sellers-Car-Care/zgbs/automotive/15718271"
+      ],
+      "products": {
+        "p-6b50124dea58": "USANOOKS Microfiber Cleaning Cloth",
+        "p-78323a8a1b77": "Chemical Guys Total Interior Cleaner & Protectant",
+        "p-d85d1f44cbe3": "Amazon Basics Microfiber Cleaning Cloths",
+        "p-5723f05d224f": "PULIDIKI Car Cleaning Gel",
+        "p-74c33deb12b1": "AstroAI 27\" 2-in-1 Detachable Snow Brush & Ice Scrapers",
+        "p-0a5a1bc5237e": "AstroAI 21\" Extra-Long Windshield Cleaner Tool",
+        "p-24f1bbd68986": "XINDELL Windshield Cleaner Tool",
+        "p-3cce9e36a98c": "KMM Handheld Car Vacuum Cleaner",
+        "p-9a7fda40a15c": "Armor All Car Detailing Kit",
+        "p-4000c7109292": "Loctite Threadlocker Blue 242",
+        "p-04c8caef34a9": "Invisible Glass Auto Glass Cleaner Foaming Spray",
+        "p-dd429bc1aa56": "Permatex 82180 Ultra Black Maximum Oil Resistance RTV Silicone Gasket Maker",
+        "p-2ca3d520ce59": "Leather Honey Leather Conditioner",
+        "p-7f6527c9c9c7": "Meguiar's Ultimate Compound",
+        "p-324d396d4ca2": "AIDEA Microfiber Cleaning Cloth-50PK",
+        "p-0dfb00afd897": "AstroAI 46\" Extendable 2-in-1 Snow Brush & Ice Scrapers",
+        "p-ed5b9bfd3684": "EcoNour 27\" Ice Scrapers",
+        "p-dd47da8a0acc": "FAOGO Cordless Handheld Vacuum Cleaner",
+        "p-90a15f0d4211": "TICARVE Car Cleaning Gel",
+        "p-8008374a5ee1": "Nikwax Down Wash",
+        "p-c1dbb1b13aac": "Evapo-Rust CRC Heavy Duty Rust Remover",
+        "p-ac1bd2d4230a": "Blackline Reset Interior Car Cleaner & Deodorizer Spray",
+        "p-0514e8f360a5": "Rain-x 2 in 1 All Season ( 0°F) Washer Fluid",
+        "p-5253014e6019": "Gard-More Water & Stain Repellent",
+        "p-5c7f44d9599d": "FONAROLL Microfiber Wax Applicator Pads"
+      },
+      "also_in_saved_reports": [
+        "report-365c7a4c5bbd.json",
+        "report-365c7a4c5bbd.md"
+      ]
+    }
+  ]
+}

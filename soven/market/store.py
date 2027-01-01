@@ -18,7 +18,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 # Figures from these are licensed or private: never written to the results folder.
 LICENSED = ("amazon_poe", "ebay_research", "google_trends", "merchant_center",
-            "tiktok_shop", "public_research", "keepa", "dataforseo")
+            "tiktok_shop", "public_research",
+            "amazon_public", "retailer", "keepa", "dataforseo")
 
 
 def private_folder() -> Path:

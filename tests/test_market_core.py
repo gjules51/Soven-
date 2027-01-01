@@ -74,7 +74,7 @@ def test_estimates_count_half_and_inferred_counts_nothing():
     points = {status: scoring.score("p1", [obs(value=10_000, status=status)],
                                     today=TODAY).components["sales_evidence"]["points"]
               for status in ("verified", "estimated", "inferred")}
-    assert points == {"verified": 30, "estimated": 15, "inferred": 0}
+    assert points == {"verified": 20, "estimated": 15, "inferred": 0}   # one source: capped at 20
 
 
 def test_full_score_and_separate_confidence():

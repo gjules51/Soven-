@@ -10,8 +10,11 @@ DEMAND_METRICS = ("search_volume", "search_interest")   # never sales
 MARKETPLACE_METRICS = ("sales_rank", "sell_through_rate", "rating", "review_count")
 COMPETITION_METRICS = ("competitor_listing_count", "seller_count")
 PRICE_METRICS = ("price",)
+# availability: 1 in stock, 0 not. purchase_indicator: a marketplace's own
+# "N+ bought" badge, a rounded floor that is never counted as sold units.
+OFFER_METRICS = ("availability", "purchase_indicator")
 METRICS = (SALES_METRICS + DEMAND_METRICS + MARKETPLACE_METRICS
-           + COMPETITION_METRICS + PRICE_METRICS)
+           + COMPETITION_METRICS + PRICE_METRICS + OFFER_METRICS)
 MONEY_METRICS = ("sales_revenue", "price")
 
 STATUSES = ("verified", "estimated", "inferred")
@@ -83,6 +86,8 @@ class Observation:
         self.value = float(self.value)
         if not math.isfinite(self.value) or self.value < 0:
             raise ValueError("value must be a finite number of zero or more")
+        if self.metric == "availability" and self.value not in (0, 1):
+            raise ValueError("availability is 1 (in stock) or 0")
         if self.metric == "sales_rank" and self.value < 1:
             raise ValueError("sales_rank starts at 1")
         if self.metric == "rating" and self.value > 5:

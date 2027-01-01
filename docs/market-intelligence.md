@@ -87,3 +87,23 @@ near-duplicates, and evidence that comes only from seller marketing or
 encyclopedias. The category and brand rules are word lists, so read the list
 before using it. The review file records what was removed by hand, and brands
 confirmed on the source page. Its entries are candidates, not proven sellers.
+
+## Product verification (free: no model calls)
+
+1. Put CSV files in `data/market/imports/` (or `$SOVEN_MARKET_DIR/imports`), in the
+   layout printed by `python -m soven.market template`. The file name starts with the
+   source: `ebay_research`, `amazon_poe`, `amazon_public`, `retailer`,
+   `public_research`, or `google_trends__<exact product name>.csv` (the native
+   Trends download).
+2. `python -m soven.market import` attaches rows to catalogued products only.
+3. `python -m soven.market verify "Exact product name" ...` writes the report.
+
+eBay Product Research and Amazon pages are read by you, not by this code. Use
+`verified` only for figures the source itself measured; `units_sold` counts as
+actual only when verified. An Amazon "N+ bought" badge is a `purchase_indicator`,
+never sold units. Figures from one marketplace are labelled as that marketplace
+only, are never summed, and earn at most 20 of the 30 sales points.
+Imported figures and the reports built on them stay in the private folder.
+
+`quarantine.json` in the results folder withholds pages and products from active
+scores and shortlists. Nothing is deleted.
