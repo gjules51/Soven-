@@ -19,7 +19,7 @@ from soven.market.limits import BudgetExceeded, SourceError
 from soven.market.sources.base import Document, SourceAdapter, SourceResult
 from soven.web import USER_AGENT, html_to_text, web_off
 
-NOT_READ = ("amazon.", "ebay.", "walmart.", "tiktok.", "aliexpress.", "temu.", "etsy.",
+NOT_READ = ("amazon.", "amzn.", "ebay.", "walmart.", "tiktok.", "aliexpress.", "temu.", "etsy.",
             "youtube.", "facebook.", "instagram.", "reddit.", "pinterest.")
 AFFILIATE = re.compile(r"(earn|receive|get)s? (a |an )?(small )?(affiliate )?commission|"
                        r"affiliate (links?|commission|partner)|as an amazon associate", re.I)
@@ -51,9 +51,16 @@ SEARCH_FOR = {
 }
 
 
+def _not_read(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").lower()
+    return any(host.startswith(s) or f".{s}" in host for s in NOT_READ)
+
+
 def _open(url: str, limit: int = 2_000_000) -> tuple:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=20) as response:
+        if _not_read(response.geturl()):        # a short link can redirect there
+            raise SourceError("redirected to a site not read by policy")
         charset = response.headers.get_content_charset() or "utf-8"
         return (response.headers.get_content_type(),
                 response.read(limit).decode(charset, errors="replace"))
@@ -79,9 +86,11 @@ def read_page(url: str, open_url=_open) -> tuple:
     if urlsplit(url).scheme not in ("http", "https") or "." not in host \
             or host.replace(".", "").isdigit():
         return "", "not a public web address"
+    if _not_read(url):
+        return "", "site not read by policy"
     if quality.source_class(url) in ("encyclopedia", "seller_marketing"):
         return "", "encyclopedia or seller-marketing page"
-    if any(host.startswith(s) or f".{s}" in host for s in NOT_READ):
+    if _not_read(url):
         return "", "site not read by policy"
     if not robots_allows(url, open_url):
         return "", "robots.txt does not allow it"
@@ -146,7 +155,8 @@ class WebPagesAdapter(SourceAdapter):
                     continue
                 seen.add(url)
                 text, why = self.reader(url)
-                affiliate = bool(text and AFFILIATE.search(text))
+                affiliate = bool(text and (AFFILIATE.search(text)
+                                          or quality.TEMPLATE_PATH in url))
                 cap = AFFILIATE_CAP.get(category.lower())
                 if affiliate and cap is not None and affiliates >= cap:
                     text, why = "", "affiliate roundup beyond this category's cap"

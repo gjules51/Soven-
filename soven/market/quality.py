@@ -11,13 +11,14 @@ from soven.market.identity import normalize_name
 
 RETAILERS = {"target.com", "bestbuy.com", "homedepot.com", "lowes.com", "ulta.com",
              "sephora.com", "autozone.com", "advanceautoparts.com", "michaels.com",
-             "costco.com", "kohls.com", "rei.com"}
+             "costco.com", "kohls.com", "rei.com",
+             "dermstore.com", "credobeauty.com", "bluemercury.com"}
 MARKETPLACE_DATA = {"asinsight.com"}          # names taken from marketplace listings
 CONSUMER = {"beautymatter.com", "beingbeautifulandpretty.com", "yahoo.com", "aol.com",
             "substack.com", "savzen.com", "dealz.plus", "abc17news.com", "wsoctv.com",
             "theautowire.com", "nytimes.com", "cnet.com", "goodhousekeeping.com",
             "caranddriver.com", "thespruce.com", "allure.com", "tomsguide.com",
-            "popularmechanics.com", "rtings.com"}
+            "popularmechanics.com", "rtings.com", "whowhatwear.com", "nbcnews.com"}
 SELLER_MARKETING = {"printify.com", "hostinger.com", "cartcoders.com", "sellthetrend.com",
                     "hopatoo.com", "netpeak.us", "insightagent.app", "productlair.com",
                     "selfnamed.com", "businessnes.com", "channelengine.com", "eufymake.com",
@@ -25,7 +26,12 @@ SELLER_MARKETING = {"printify.com", "hostinger.com", "cartcoders.com", "sellthet
                     "petra.com"}
 ENCYCLOPEDIA = {"wikipedia.org", "britannica.com", "fandom.com", "wikihow.com"}
 SELLER_PATH = re.compile(r"to-sell|dropship|winning-products|business-ideas|print-on-demand", re.I)
+NOT_EVIDENCE = ("seller_marketing", "encyclopedia", "excluded")
 SAME_OWNER = {"aol.com": "yahoo.com", "wsoctv.com": "stacker", "abc17news.com": "stacker"}
+# marketplace domains that are never read, so pages from them are not evidence
+EXCLUDED = {"amzn.com", "amzn.to", "amazon.com"}
+# same URL and title template on unrelated-looking domains: counted as one owner
+TEMPLATE_PATH = "/vetted/"
 SOURCE_ORDER = ("retailer", "marketplace", "consumer", "other", "seller_marketing")
 
 
@@ -37,6 +43,8 @@ def site(url: str) -> str:
 
 def source_class(url: str) -> str:
     name = site(url)
+    if name in EXCLUDED:
+        return "excluded"
     if name in ENCYCLOPEDIA:
         return "encyclopedia"
     if name in SELLER_MARKETING or SELLER_PATH.search(urlsplit(url).path):
@@ -56,9 +64,10 @@ def independent_publishers(urls, names_by_url=None) -> set:
     names_by_url = names_by_url or {}
     kept = {}
     for url in sorted(urls):
-        if not url.startswith("http") or source_class(url) in ("seller_marketing", "encyclopedia"):
+        if not url.startswith("http") or source_class(url) in NOT_EVIDENCE:
             continue
-        owner = SAME_OWNER.get(site(url), site(url))
+        owner = ("affiliate template network" if TEMPLATE_PATH in urlsplit(url).path
+                 else SAME_OWNER.get(site(url), site(url)))
         mine = names_by_url.get(url, set())
         copied = len(mine) >= 5 and any(
             len(mine & names_by_url.get(other, set())) / len(mine) >= 0.6

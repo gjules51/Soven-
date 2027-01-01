@@ -41,7 +41,8 @@ def build(catalog, observations, market="US", total=TOTAL, exclude=(), brands=()
     def rank(item):
         p, result, sites = item
         best = min(quality.SOURCE_ORDER.index(quality.source_class(u))
-                   for u in p.mentions if u.startswith("http"))
+                   for u in p.mentions if u.startswith("http")
+                   and quality.source_class(u) in quality.SOURCE_ORDER)
         return (-result.total, -result.confidence.score, best, len(p.name), p.name)
 
     unique = []
@@ -75,7 +76,7 @@ def build(catalog, observations, market="US", total=TOTAL, exclude=(), brands=()
     for p, result, sites in sorted(chosen, key=lambda i: (i[0].category, -i[1].total, i[0].name)):
         urls = sorted(u for u in p.mentions if u.startswith("http"))
         counted = [u for u in urls
-                   if quality.source_class(u) not in ("seller_marketing", "encyclopedia")]
+                   if quality.source_class(u) not in quality.NOT_EVIDENCE]
         entries.append({
             "name": p.name, "type": p.product_type, "category": p.category,
             "brand": brands.get(normalize_name(p.name), p.brand),

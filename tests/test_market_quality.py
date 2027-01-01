@@ -5,7 +5,7 @@ import pytest
 from soven.market import quality, shortlist
 from soven.market.identity import Catalog
 from soven.market.sources.base import Query
-from soven.market.sources.web_pages import WebPagesAdapter
+from soven.market.sources.web_pages import WebPagesAdapter, read_page
 
 PAGE = "https://www.target.com/p/best"
 
@@ -104,3 +104,14 @@ def test_affiliate_roundups_are_capped_for_beauty():
 @pytest.mark.parametrize("kind", ["toaster oven", "dutch oven", "dishwasher", "skillet"])
 def test_common_home_goods_pass_the_home_check(kind):
     assert quality.category_problem("Acme Z4", kind, "home") == ""
+
+
+def test_amazon_short_domain_is_neither_read_nor_counted():
+    url = "https://www.amzn.com/Best-Sellers/zgbs"
+    assert read_page(url, open_url=lambda u: pytest.fail("fetched"))[1]
+    assert quality.independent_publishers([url]) == set()
+
+
+def test_template_sites_count_as_one_publisher():
+    urls = ["https://one.com/vetted/15-best-a/", "https://two.com/vetted/15-best-b/"]
+    assert len(quality.independent_publishers(urls)) == 1
