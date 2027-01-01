@@ -151,7 +151,10 @@ def name_problem(name: str, product_type: str = "", brand: str = "") -> str:
 CATEGORY_TERMS = {
     "home": r"kitchen|cook|pan\b|pot\b|air fryer|coffee|blender|vacuum|mop|storage|organi[sz]|"
             r"bedding|pillow|blanket|towel|lamp|furniture|clean|laundry|bath|shower|"
-            r"purifier|humidifier|candle|decor|garden|cookware|knife|container|bottle|tumbler",
+            r"purifier|humidifier|candle|decor|garden|cookware|knife|container|bottle|tumbler|"
+            r"skillet|dutch oven|toaster|mixer|grill|dishwasher|washer|dryer|refrigerator|"
+            r"freezer|microwave|\boven|kettle|espresso|cooker|mattress|steamer|dehumidifier|"
+            r"\bfan\b|heater|faucet|shelf|shelving|rug\b",
     "electronics": r"tv\b|television|laptop|notebook|smartphone|phone|headphone|earbud|speaker|"
                    r"camera|projector|monitor|console|tablet|router|smartwatch|watch|charger|"
                    r"power bank|keyboard|mouse|computer|drone|soundbar|e-?reader|streaming",

@@ -4,6 +4,8 @@ import pytest
 
 from soven.market import quality, shortlist
 from soven.market.identity import Catalog
+from soven.market.sources.base import Query
+from soven.market.sources.web_pages import WebPagesAdapter
 
 PAGE = "https://www.target.com/p/best"
 
@@ -86,3 +88,19 @@ def test_hand_review_can_add_a_checked_brand_or_remove_an_entry():
     data = shortlist.build(catalog, [], brands={"Tubing Mascara": "Acme"},
                            exclude={"Caviar on Ice Eyeshadow": "reviewed out"})
     assert [(e["name"], e["brand"]) for e in data["entries"]] == [("Tubing Mascara", "Acme")]
+
+
+def test_affiliate_roundups_are_capped_for_beauty():
+    class Search:
+        def search(self, question):
+            return [(f"https://site{i}.com/review", "t") for i in range(5)]
+
+    adapter = WebPagesAdapter(Search(), reader=lambda url: ("We may earn a commission. x", ""))
+    result = adapter.collect(Query("q", categories=("beauty",)))
+    assert len(result.documents) == 2
+    assert sum(c["affiliate"] for c in result.consulted) == 5
+
+
+@pytest.mark.parametrize("kind", ["toaster oven", "dutch oven", "dishwasher", "skillet"])
+def test_common_home_goods_pass_the_home_check(kind):
+    assert quality.category_problem("Acme Z4", kind, "home") == ""

@@ -21,6 +21,11 @@ from soven.web import USER_AGENT, html_to_text, web_off
 
 NOT_READ = ("amazon.", "ebay.", "walmart.", "tiktok.", "aliexpress.", "temu.", "etsy.",
             "youtube.", "facebook.", "instagram.", "reddit.", "pinterest.")
+AFFILIATE = re.compile(r"(earn|receive|get)s? (a |an )?(small )?(affiliate )?commission|"
+                       r"affiliate (links?|commission|partner)|as an amazon associate", re.I)
+# categories where affiliate roundups would otherwise fill the list
+AFFILIATE_CAP = {"beauty": 2}
+PAGES = {"home": 8, "electronics": 8, "automotive": 6, "beauty": 5, "hobbies": 5}
 BLOCKED = re.compile(r"captcha|are you a (robot|human)|access denied|verify you are", re.I)
 ANGLES = (
     "Find pages on US retailer sites listing current best-selling or top-rated {c}. "
@@ -28,6 +33,15 @@ ANGLES = (
     "Find recent consumer reviews or buying guides that name specific {c} models by brand. "
     "Search, then reply with one short sentence.",
 )
+# a further search where earlier runs found nothing usable
+EXTRA = {
+    "home": "Find tested product reviews of specific models by brand and model name: robot "
+            "and cordless vacuums, air fryers, coffee makers, cookware, air purifiers. "
+            "Search, then reply with one short sentence.",
+    "electronics": "Find tested product reviews of specific models by brand and model number: "
+                   "headphones, earbuds, TVs, laptops, monitors, speakers, cameras. "
+                   "Search, then reply with one short sentence.",
+}
 SEARCH_FOR = {
     "home": "kitchen, cleaning and home goods",
     "electronics": "consumer electronics",
@@ -88,7 +102,7 @@ class WebPagesAdapter(SourceAdapter):
     access = "web"
     paid = True
 
-    def __init__(self, claude=None, reader=read_page, pages_per_category: int = 6):
+    def __init__(self, claude=None, reader=read_page, pages_per_category: int = 0):
         self.claude = claude
         self.reader = reader
         self.per_category = pages_per_category
@@ -102,7 +116,8 @@ class WebPagesAdapter(SourceAdapter):
 
     def _links(self, category, result) -> list:
         links = {}
-        for angle in ANGLES:
+        extra = EXTRA.get(category.lower())
+        for angle in ANGLES + ((extra,) if extra else ()):
             try:
                 for url, title in self.claude.search(
                         angle.format(c=SEARCH_FOR.get(category.lower(), category))):
@@ -121,17 +136,23 @@ class WebPagesAdapter(SourceAdapter):
     def collect(self, query):
         result, seen, by_category = SourceResult(), set(), []
         for category in query.categories or [query.category or query.text]:
-            documents, publishers = [], set()
+            documents, publishers, affiliates = [], set(), 0
+            wanted = self.per_category or PAGES.get(category.lower(), 6)
             for url, title in self._links(category, result):
-                if len(documents) >= self.per_category:
+                if len(documents) >= wanted:
                     break
                 site = quality.site(url)
                 if url in seen or site in publishers:      # one page per publisher
                     continue
                 seen.add(url)
                 text, why = self.reader(url)
-                result.consulted.append({"url": url, "publisher": site,
-                                         "category": category, "outcome": why or "read"})
+                affiliate = bool(text and AFFILIATE.search(text))
+                cap = AFFILIATE_CAP.get(category.lower())
+                if affiliate and cap is not None and affiliates >= cap:
+                    text, why = "", "affiliate roundup beyond this category's cap"
+                affiliates += bool(text) and affiliate
+                result.consulted.append({"url": url, "publisher": site, "category": category,
+                                         "affiliate": affiliate, "outcome": why or "read"})
                 if text:
                     publishers.add(site)
                     documents.append(Document(url, title, text, category))
