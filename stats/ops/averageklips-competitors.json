@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31 05:28",
+ "at": "2027-01-01 05:29",
  "searched": [
   "stoicism",
   "marcus aurelius",
@@ -10,126 +10,126 @@
   "musashi",
   "ancient leaders lessons"
  ],
- "median_seconds": 38,
+ "median_seconds": 39,
  "seconds_range": [
-  34,
-  41
+  33,
+  47
  ],
  "hashtags": [
   "mindset",
   "motivation",
   "discipline",
   "selfimprovement",
-  "animation",
   "consistency",
+  "animation",
   "inspiration",
-  "stickman"
+  "success"
  ],
- "median_views": 5558484,
+ "median_views": 5306598,
  "patterns": [
-  "They put a nameless person ('He', 'Him', 'You') in an everyday situation viewers recognize. Ours lead with obscure names like Helvidius, Cleanthes and Vespasian that most viewers don't know.",
-  "They state the stakes and a twist in the title itself ('He Got 98%. His Dad Only Saw The Missing 2.'). Ours ask a history question whose answer viewers have no reason to care about yet.",
-  "They use simple head-to-head contrasts ('Speed vs Patience', 'Talent vs Hard Work', 'Same Storm. Different Roots.') that make viewers guess who wins.",
-  "They give a short, punchy lesson as a metaphor or command ('Comfort Grows Weak Roots', 'You'll Never Be Ready', 'You Can't Turn Your Own Key'). Ours state facts or fragments.",
-  "They speak to the viewer's own life and promise a payoff ('Watch What He Did With It', 'You Only Need 1 Friend Like This'). Ours are about the past and rarely say 'you'."
+  "They speak to the viewer in the second person ('You Can't Turn Your Own Key', 'You'll Never Be Ready'), while ours are mostly about a historical figure in the third person.",
+  "They are short commands or verdicts of 3-6 words ('Don't Follow the Crowd', 'Go And Prove Them Wrong'), not questions about obscure events.",
+  "They pack the idea into one concrete metaphor: a key, roots, a storm, a box, carving.",
+  "They use a contrast or versus frame ('Talent vs Hard Work', 'Same Storm. Different Roots.', 'Comfort Grows Weak Roots') that promises a clear winner.",
+  "They lead with the universal life lesson or underdog payoff ('His Teacher Gave Him An F. It Took Him To The Moon'), not with a name most viewers don't know (Helvidius, Cleanthes, Demosthenes)."
  ],
  "example_hooks": [
-  "He Carried Water All Night So He Could Study",
-  "His Student Became Emperor. Then Ordered Him To Die.",
-  "He Stuttered. He Became Athens' Greatest Speaker.",
-  "They Cast Him Out. He Spent His Life Grinding Lenses.",
-  "He Was A Slave. An Emperor Studied His Words.",
-  "He Quit Public Life At 38 To Live In A Tower",
-  "Comfort vs Hardship: What Seneca Actually Said",
-  "Why Epicurus Said Death Is Nothing To You"
+  "An emperor had to argue himself out of bed.",
+  "Comfort weakens you. Seneca practiced poverty on purpose.",
+  "Seneca's advice on what to avoid most: the crowd.",
+  "You're not too busy. Cleanthes hauled water nightly to study.",
+  "They exiled Diogenes. He sentenced them to stay home.",
+  "Born enslaved, Epictetus became Rome's teacher of inner freedom.",
+  "Same insult. Two reactions. Only one is Stoic.",
+  "Life isn't short. You're wasting it, Seneca says."
  ],
  "subjects": [
-  "Self-respect and boundaries (letting people walk over you)",
-  "Believing in yourself when others doubt you",
-  "Personal responsibility (no one else can change you)",
-  "Perfectionism and parental expectations",
-  "What you do with money or opportunity",
-  "Loyal friendship",
-  "Discipline as a daily habit",
-  "Patience vs speed, talent vs hard work",
-  "Comfort makes you weak, struggle makes you strong (roots and storms)",
-  "Taking risks and acting before you feel ready"
+  "Self-reliance: no one else can unlock you",
+  "Believing in yourself and ignoring others' opinions",
+  "Comfort vs struggle (weak roots vs strong roots)",
+  "Succeeding after a teacher or authority doubted you",
+  "Talent vs hard work",
+  "Discipline that protects or saves others",
+  "Not following the crowd",
+  "Refusing to fit the box others put you in",
+  "Nobody is coming to save you",
+  "You'll never feel ready, so start now"
  ],
  "notes": [
-  "Keep videos 30–50 seconds and build them as a mini story: setup, conflict, twist, then a one-line lesson at the end. Tell the thinker's story as a human drama first and reveal the name late or only in the closing quote.",
-  "Use recurring visual metaphors and two-character contrasts (two trees in a storm, two people facing the same setback). These work well with your painted cinematic scenes and let you pair a real Stoic quote with a universal modern problem.",
-  "Make videos shareable. Titles like 'Send this to that one bro' and 'You Only Need 1 Friend Like This' invite people to send them to a friend. Try endings like 'Send this to someone who needs it' and topics about friendship, family pressure and self-worth rather than political or legal episodes from history."
+  "Length: nearly all top videos run 30-50 seconds. Aim for about 35-45s with one idea, one metaphor, and a fast payoff.",
+  "Proven themes get remade across channels ('Don't Follow the Crowd' hit 6M, 5.9M and 3.4M for different creators). Take a winning theme and back it with a real Stoic quote and story, instead of picking a novel obscure event.",
+  "Use share bait and broad hashtags: 'Send this to that one bro' style prompts, plus #discipline #motivation #mindset, which nearly all top videos use. Animated visual metaphors (two paths, trees in a storm) suit your painted cinematic scenes."
  ],
  "top": [
   {
-   "title": "They All Walked Over Him #motivation #mindset #boundaries #selfrespect #selfimprovement #shorts",
-   "channel": "Unbent Animated",
-   "views": 32312673,
-   "seconds": 37,
-   "id": "vwNZPPng43s"
-  },
-  {
-   "title": "Never Listen To Anyone. Always Believe in Yourself...",
-   "channel": "Prime Obstacle",
-   "views": 23106759,
-   "seconds": 48,
-   "id": "UUTauYFGJ-A"
-  },
-  {
    "title": "You Can’t Turn Your Own Key #motivation #discipline",
    "channel": "Crownd Mentality",
-   "views": 22222053,
+   "views": 32028011,
    "seconds": 47,
    "id": "eO_nExzT7Vc"
   },
   {
-   "title": "He Got 98%. His Dad Only Saw The Missing 2.",
-   "channel": "SilentFrames",
-   "views": 18623930,
-   "seconds": 47,
-   "id": "jzXPT79UGhw"
-  },
-  {
-   "title": "He Took The Money. Watch What He Did With It.",
-   "channel": "Willpower Animated",
-   "views": 13285149,
-   "seconds": 38,
-   "id": "YF8AG2EvlTw"
-  },
-  {
-   "title": "You Only Need 1 Friend Like This. 💪#motivation #mindset #inspiration #animation #shorts",
-   "channel": "Scarfed Hero",
-   "views": 10767756,
-   "seconds": 38,
-   "id": "byg1ypVSvj0"
+   "title": "Never Listen To Anyone. Always Believe in Yourself...",
+   "channel": "Prime Obstacle",
+   "views": 23716866,
+   "seconds": 48,
+   "id": "UUTauYFGJ-A"
   },
   {
    "title": "only few people can understand #shorts",
    "channel": "Nʏxᴏʀᴀ",
-   "views": 9169494,
+   "views": 10203405,
    "seconds": 30,
    "id": "9VlKT4AQ0Sc"
   },
   {
-   "title": "Discipline Keeps the Fire Alive",
-   "channel": "Low Mode Films",
-   "views": 9118824,
-   "seconds": 41,
-   "id": "orihZcYP0PA"
+   "title": "Comfort Grows Weak Roots #discipline #animation #motivation",
+   "channel": "Two Paths",
+   "views": 9920513,
+   "seconds": 51,
+   "id": "ChfgVSCWap8"
   },
   {
    "title": "His Teacher Gave Him An F. It Took Him To The Moon. 🚀",
    "channel": "SilentFrames",
-   "views": 8439711,
+   "views": 9126807,
    "seconds": 53,
    "id": "W1omjjekKPM"
   },
   {
-   "title": "Speed vs Patience 🧠 Who Wins in the End? #shorts",
+   "title": "#selfimprovement #mindsetmatters #mindsetminute #mindset #grind #discipline",
+   "channel": "DARK EDITZ XP",
+   "views": 8818888,
+   "seconds": 41,
+   "id": "STNAc7IKUbU"
+  },
+  {
+   "title": "Talent vs Hard Work 💪 Who Really Wins? #shorts",
    "channel": "Grit in Motion",
-   "views": 6935689,
+   "views": 7816000,
    "seconds": 22,
-   "id": "PBmUAdhG4zI"
+   "id": "JcPbVZ07wL0"
+  },
+  {
+   "title": "His Discipline Saved Everyone",
+   "channel": "Stickivator",
+   "views": 6289994,
+   "seconds": 41,
+   "id": "1g5wiJGnqsU"
+  },
+  {
+   "title": "Don’t Follow the Crowd",
+   "channel": "Thought Splice",
+   "views": 6050513,
+   "seconds": 44,
+   "id": "olovZhQebyo"
+  },
+  {
+   "title": "Don't Follow the Crowd",
+   "channel": "SetMindsetVisuals",
+   "views": 5947064,
+   "seconds": 33,
+   "id": "8crGkyd4QbQ"
   }
  ]
 }

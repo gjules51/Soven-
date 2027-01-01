@@ -1,0 +1,3 @@
+{"at": "2027-01-01T05:29:41+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 1804, "output_tokens": 2156, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.050336}
+{"at": "2027-01-01T05:30:07+00:00", "purpose": "router", "model": "claude-opus-5-5", "input_tokens": 2136, "output_tokens": 2231, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.053164}
+{"at": "2027-01-01T05:30:17+00:00", "purpose": "learning_summary", "model": "claude-sonnet-5-5", "input_tokens": 6980, "output_tokens": 800, "cache_read": 0, "cache_write": 0, "web_searches": 0, "cost_usd": 0.02196}

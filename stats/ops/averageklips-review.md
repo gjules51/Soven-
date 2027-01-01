@@ -2,6 +2,39 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-31 (reviewed 05:29 UTC)
+
+**Tomorrow (2027-01-01): 5 posts (full volume).** Average over 2026-12-28..2026-12-30: 0 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: story, ruler, stoic, idea; lengths: under 45s; opening kinds: bold truth, story moment, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 5,306,598 views, median length 39s (most between 33-47s).
+
+- They speak to the viewer in the second person ('You Can't Turn Your Own Key', 'You'll Never Be Ready'), while ours are mostly about a historical figure in the third person.
+- They are short commands or verdicts of 3-6 words ('Don't Follow the Crowd', 'Go And Prove Them Wrong'), not questions about obscure events.
+- They pack the idea into one concrete metaphor: a key, roots, a storm, a box, carving.
+- They use a contrast or versus frame ('Talent vs Hard Work', 'Same Storm. Different Roots.', 'Comfort Grows Weak Roots') that promises a clear winner.
+- They lead with the universal life lesson or underdog payoff ('His Teacher Gave Him An F. It Took Him To The Moon'), not with a name most viewers don't know (Helvidius, Cleanthes, Demosthenes).
+- **In the top videos:** Self-reliance: no one else can unlock you, Believing in yourself and ignoring others' opinions, Comfort vs struggle (weak roots vs strong roots), Succeeding after a teacher or authority doubted you, Talent vs hard work, Discipline that protects or saves others, Not following the crowd, Refusing to fit the box others put you in
+- **Their hashtags:** #mindset #motivation #discipline #selfimprovement #consistency #animation
+
+Biggest:
+- 32,028,011 views, 47s: You Can’t Turn Your Own Key #motivation #discipline (Crownd Mentality)
+- 23,716,866 views, 48s: Never Listen To Anyone. Always Believe in Yourself... (Prime Obstacle)
+- 10,203,405 views, 30s: only few people can understand #shorts (Nʏxᴏʀᴀ)
+- 9,920,513 views, 51s: Comfort Grows Weak Roots #discipline #animation #motivation (Two Paths)
+- 9,126,807 views, 53s: His Teacher Gave Him An F. It Took Him To The Moon. 🚀 (SilentFrames)
+
+
 ## 2026-12-30 (reviewed 05:28 UTC)
 
 **Tomorrow (2026-12-31): 5 posts (full volume).** Average over 2026-12-27..2026-12-29: 0 views a post.

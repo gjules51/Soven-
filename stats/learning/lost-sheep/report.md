@@ -2,6 +2,173 @@
 
 Newest first. Each platform is judged on its own; missing data is shown as pending or n/a, never as zero (soven/learning).
 
+## 2027-01-01 (shadow mode, 05:30 UTC)
+
+### 1. Videos published (2026-12-31)
+
+- She Freed 8,000 Slaves: Saint Melania the Younger (instagram, tiktok, youtube)
+- A Pagan Warlord Seized a Throne. Then He Baptized a Nation (instagram, tiktok, youtube)
+- The Surgeon Who Became an Archbishop: Saint Luke of Crimea (instagram, tiktok, youtube)
+- The Letter Found Wrapping Fish: Strangers in Every Land (instagram, tiktok, youtube)
+- Don't Forget Your Own Face: One Thing to Do After Christmas (instagram, tiktok, youtube)
+- Naaman: Why a Great General Refused a Simple Command (instagram, tiktok, youtube)
+
+### 2. Performance of each video
+
+Judged only at fixed ages (Shorts 2 and 7 days, long videos 7 and 28). Each platform is compared only with itself.
+
+| Video | Platform (source) | Age | State | Views | % watched | Likes | Shares | Saves | Subs | vs usual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Naaman: Why a Great General Refused a Simple Comma | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Naaman: Why a Great General Refused a Simple Comma | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Naaman: Why a Great General Refused a Simple Comma | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.3 days) | - | - | - | - | - | - | - |
+| Don't Forget Your Own Face: One Thing to Do After  | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Don't Forget Your Own Face: One Thing to Do After  | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| Don't Forget Your Own Face: One Thing to Do After  | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.4 days) | - | - | - | - | - | - | - |
+| The Letter Found Wrapping Fish: Strangers in Every | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| The Letter Found Wrapping Fish: Strangers in Every | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| The Letter Found Wrapping Fish: Strangers in Every | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.5 days) | - | - | - | - | - | - | - |
+| The Surgeon Who Became an Archbishop: Saint Luke o | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| The Surgeon Who Became an Archbishop: Saint Luke o | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| The Surgeon Who Became an Archbishop: Saint Luke o | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.6 days) | - | - | - | - | - | - | - |
+| A Pagan Warlord Seized a Throne. Then He Baptized  | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| She Freed 8,000 Slaves: Saint Melania the Younger | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| She Freed 8,000 Slaves: Saint Melania the Younger | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| She Freed 8,000 Slaves: Saint Melania the Younger | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 0.7 days) | - | - | - | - | - | - | - |
+| Be Still: The Orthodox Prayer of Stillness Explain | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Be Still: The Orthodox Prayer of Stillness Explain | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Be Still: The Orthodox Prayer of Stillness Explain | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.3 days) | - | - | - | - | - | - | - |
+| Pray This When Someone's Face Comes to Mind | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Pray This When Someone's Face Comes to Mind | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| Pray This When Someone's Face Comes to Mind | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.4 days) | - | - | - | - | - | - | - |
+| He Gave Up the Emperor's Court for Christ / St. Ma | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| He Gave Up the Emperor's Court for Christ / St. Ma | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| He Gave Up the Emperor's Court for Christ / St. Ma | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.5 days) | - | - | - | - | - | - | - |
+| Saint Macarius of Moscow: The Metropolitan Who Gav | youtube (youtube data) | 7d | pending: 7-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Born Blind, She Saw More Than Anyone / St. Matrona | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Born Blind, She Saw More Than Anyone / St. Matrona | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| Born Blind, She Saw More Than Anyone / St. Matrona | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.6 days) | - | - | - | - | - | - | - |
+| She Gave Away Everything, Then Gave Her Life / Sai | tiktok (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| She Gave Away Everything, Then Gave Her Life / Sai | instagram (buffer) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| She Gave Away Everything, Then Gave Her Life / Sai | youtube (youtube data) | 2d | pending: 2-day checkpoint not reached (age 1.7 days) | - | - | - | - | - | - | - |
+| Why Ruth Refused to Go Home and Followed a Widow | instagram (buffer) | 2d | ready | 128 | 18.2% | 14 | 0 | 1 | n/a | -3% |
+| Why Ruth Refused to Go Home and Followed a Widow | tiktok (buffer) | 2d | ready | 69 | 11.9% | 3 | 0 | n/a | n/a | -56% |
+| Why Ruth Refused to Go Home and Followed a Widow | youtube (youtube data) | 2d | ready | 112 | pending | 27 | pending | n/a | pending | +2% |
+| Why Did Jesus Curse a Fig Tree Full of Leaves? | instagram (buffer) | 2d | ready | 129 | 24.5% | 17 | 2 | 1 | n/a | -4% |
+| Why Did Jesus Curse a Fig Tree Full of Leaves? | tiktok (buffer) | 2d | ready | 86 | 14.6% | 8 | 0 | n/a | n/a | -46% |
+| Why Did Jesus Curse a Fig Tree Full of Leaves? | youtube (youtube data) | 2d | ready | 69 | pending | 24 | pending | n/a | pending | -47% |
+| The Light That Shone From Christ Was Never Created | instagram (buffer) | 2d | ready | 144 | 27.8% | 15 | 0 | 2 | n/a | +8% |
+| The Light That Shone From Christ Was Never Created | tiktok (buffer) | 2d | ready | 185 | 13.1% | 21 | 1 | n/a | n/a | +19% |
+| The Light That Shone From Christ Was Never Created | youtube (youtube data) | 2d | ready | 145 | pending | 31 | pending | n/a | pending | +11% |
+| Why Did Saint Simeon Live 36 Years on a Pillar? | instagram (buffer) | 2d | ready | 128 | 19.4% | 15 | 0 | 0 | n/a | -4% |
+| Why Did Saint Simeon Live 36 Years on a Pillar? | tiktok (buffer) | 2d | ready | 282 | 14.8% | 51 | 0 | n/a | n/a | +81% |
+| Why Did Saint Simeon Live 36 Years on a Pillar? | youtube (youtube data) | 2d | ready | 97 | pending | 16 | pending | n/a | pending | -26% |
+| Falsely Accused of Fathering a Child, St. Macarius | youtube (youtube data) | 2d | ready | 16 | pending | 0 | pending | n/a | pending | -87% |
+| The Slave Who Taught a Future Abbot to Pray | instagram (buffer) | 2d | ready | 117 | 20.0% | 8 | 0 | 1 | n/a | -14% |
+| The Slave Who Taught a Future Abbot to Pray | tiktok (buffer) | 2d | ready | 99 | 12.5% | 11 | 0 | n/a | n/a | -36% |
+| The Slave Who Taught a Future Abbot to Pray | youtube (youtube data) | 2d | ready | 18 | pending | 3 | pending | n/a | pending | -87% |
+| Why Every Word About God Falls Short | instagram (buffer) | 2d | ready | 122 | 19.9% | 12 | 0 | 0 | n/a | -10% |
+| Why Every Word About God Falls Short | tiktok (buffer) | 2d | ready | 167 | 13.6% | 20 | 0 | n/a | n/a | +10% |
+| Why Every Word About God Falls Short | youtube (youtube data) | 2d | ready | 39 | pending | 4 | pending | n/a | pending | -73% |
+| The Blind Beggar's Prayer Orthodox Christians Stil | instagram (buffer) | 2d | ready | 132 | 24.9% | 11 | 0 | 1 | n/a | -3% |
+| The Blind Beggar's Prayer Orthodox Christians Stil | tiktok (buffer) | 2d | ready | 66 | 9.0% | 3 | 0 | n/a | n/a | -56% |
+| The Blind Beggar's Prayer Orthodox Christians Stil | youtube (youtube data) | 2d | ready | 46 | pending | 6 | pending | n/a | pending | -70% |
+| The Orator Who Thought His Sins Would Never Let Go | instagram (buffer) | 2d | ready | 122 | 18.9% | 8 | 0 | 0 | n/a | -10% |
+| The Orator Who Thought His Sins Would Never Let Go | tiktok (buffer) | 2d | ready | 189 | 11.5% | 20 | 0 | n/a | n/a | +25% |
+| The Orator Who Thought His Sins Would Never Let Go | youtube (youtube data) | 2d | ready | 29 | pending | 3 | pending | n/a | pending | -81% |
+| Antioch's Most Famous Actress Fell to the Ground i | instagram (buffer) | 2d | ready | 146 | 31.1% | 8 | 0 | 2 | n/a | +9% |
+| Antioch's Most Famous Actress Fell to the Ground i | tiktok (buffer) | 2d | ready | 158 | 11.9% | 14 | 0 | n/a | n/a | +5% |
+| Antioch's Most Famous Actress Fell to the Ground i | youtube (youtube data) | 2d | ready | 45 | pending | 7 | pending | n/a | pending | -71% |
+
+### 3. Best-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "Married at 14, Melania Gave Rome’s Wealth Away" - 502 views, +290% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "Married at 14, Melania Gave Rome’s Wealth Away" - 504 views, +288% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "Saint Sebastian: Courage That Strengthened Others" - 514 views, +594% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Saint Sebastian: Courage That Strengthened Others" - 523 views, +198% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube longs, 7 days (youtube analytics):** "From Abraham to Emmanuel: The Genealogy of Christ" - 2 views (ranked by views (no baseline yet))
+- **youtube shorts, 2 days (youtube analytics):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,066 views, +2440% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube analytics):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2495% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube longs, 7 days (youtube data):** "Saint Paul of Neocaesarea: The Bishop Who Bore His Wounds" - 6 views (ranked by views (no baseline yet))
+- **youtube shorts, 2 days (youtube data):** "The Mercy You Can Choose to Give" - 645 views, +309% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** ""Unto the Pure All Things Are Pure." So Why Do Orthodox Fast?" - 1,089 views, +2232% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 4. Worst-performing videos (per platform)
+
+- **instagram shorts, 2 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 53 views, -57% vs usual (ranked by lift vs the channel's earlier videos)
+- **instagram shorts, 7 days (buffer):** "When God Feels Silent: Psalm 13 for Your Hardest Days" - 59 views, -54% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 2 days (buffer):** "A Guard Watched Forty Men Freeze. Then He Joined Them" - 1 views, -99% vs usual (ranked by lift vs the channel's earlier videos)
+- **tiktok shorts, 7 days (buffer):** "Jesus Walks Into an Argument: Mark 9 Today" - 3 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube analytics):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube analytics):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 2 days (youtube data):** "A Runaway Slave Walked Back to the Master He Fled" - 9 views, -94% vs usual (ranked by lift vs the channel's earlier videos)
+- **youtube shorts, 7 days (youtube data):** "Why Jesus Said: When the World Shakes, Look Up" - 0 views, -98% vs usual (ranked by lift vs the channel's earlier videos)
+
+### 5. What SOVEN learned
+
+- tiktok shorts at 2 days (buffer): topic / format "saint" got +39% views vs the channel's other videos (n=8 vs 47, p=0.0715), retention +3.5 points
+- tiktok shorts at 2 days (buffer): topic / format "scripture" got -46% views vs the channel's other videos (n=5 vs 50, p=0.061), retention +2.9 points
+- tiktok shorts at 2 days (buffer): opening style "direct address" got -32% views vs the channel's other videos (n=8 vs 47, p=0.0517), retention +1.2 points
+- tiktok shorts at 2 days (buffer): publish time (utc) "08-14" got +23% views vs the channel's other videos (n=9 vs 46, p=0.0531), retention +3.3 points
+- tiktok shorts at 7 days (buffer): opening style "direct address" got -19% views vs the channel's other videos (n=6 vs 44, p=0.0505), retention -0.1 points
+- youtube shorts at 2 days (youtube data): topic / format "saint" got -21% views vs the channel's other videos (n=7 vs 39, p=0.0987)
+- youtube shorts at 2 days (youtube data): opening style "question" got -29% views vs the channel's other videos (n=9 vs 37, p=0.0636)
+- youtube shorts at 2 days (youtube data): opening style "story moment" got -56% views vs the channel's other videos (n=13 vs 33, p=0.0833)
+- youtube shorts at 2 days (youtube data): opening style "direct address" got +128% views vs the channel's other videos (n=6 vs 40, p=0.0995)
+- youtube shorts at 2 days (youtube data): opening style "scripture line" got +120% views vs the channel's other videos (n=6 vs 40, p=0.081)
+- youtube shorts at 2 days (youtube data): length "45-60s" got +86% views vs the channel's other videos (n=32 vs 14, p=0.0367)
+- youtube shorts at 2 days (youtube data): length "under 45s" got -45% views vs the channel's other videos (n=10 vs 36, p=0.0858)
+- youtube shorts at 7 days (youtube data): opening style "scripture line" got +403% views vs the channel's other videos (n=5 vs 35, p=0.0599)
+
+Brief version brief-2027-01-01-e4761aead6 (shadow: not used by production).
+
+### 6. What should change
+
+- `d-849c3494` (proposed, waiting for your approval): angle "scripture" trailed the channel's other videos: tiktok -46% (n=5, p=0.061)
+- `d-bafcd250` (proposed, waiting for your approval): hook_style "story moment" trailed the channel's other videos: youtube -56% (n=13, p=0.0833)
+
+### 7. What should remain unchanged
+
+- instagram shorts, 2 days (buffer): topic / format "church fathers" (n=12): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "practice" (n=5): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "philosophy" (n=5): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "reflection" (n=6): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "saint" (n=9): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "saints" (n=10): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "scripture study" (n=6): no clear difference, so no reason to change it
+- instagram shorts, 2 days (buffer): topic / format "scripture" (n=5): no clear difference, so no reason to change it
+
+### 8. Recommendations for the next publishing cycle
+
+- Experiment `x-20261217-baa339` (observational) on hook_style: story moment, surprising fact, question, scripture line.
+    - instagram/buffer/2: provisional (too many results still pending: no verdict on incomplete data); story moment 19 judged, surprising fact 15 judged, question 13 judged, scripture line 8 judged
+    - tiktok/buffer/2: provisional (too many results still pending: no verdict on incomplete data); story moment 17 judged, surprising fact 16 judged, question 11 judged, scripture line 8 judged
+    - youtube/youtube_analytics/2: provisional; story moment 17 judged, surprising fact 13 judged, question 11 judged, scripture line 9 judged
+    - youtube/youtube_data/2: provisional (too many results still pending: no verdict on incomplete data); story moment 16 judged, surprising fact 12 judged, question 9 judged, scripture line 8 judged
+- Watch: tiktok shorts at 2 days (buffer): topic / format "church fathers" got +15% views vs the channel's other videos (n=11 vs 44, p=0.3176), retention +2.3 points - not yet supported, keep testing
+- Watch: tiktok shorts at 2 days (buffer): topic / format "reflection" got -17% views vs the channel's other videos (n=6 vs 49, p=0.1644), retention -0.8 points - not yet supported, keep testing
+- Watch: tiktok shorts at 2 days (buffer): opening style "surprising fact" got +17% views vs the channel's other videos (n=14 vs 41, p=0.3537), retention +0.7 points - not yet supported, keep testing
+- Watch: tiktok shorts at 2 days (buffer): length "45-60s" got +16% views vs the channel's other videos (n=38 vs 17, p=0.8913), retention +0.6 points - not yet supported, keep testing
+
+### Data quality
+
+| Platform (source) | Ready | Pending | Unavailable | Too little data |
+|---|---|---|---|---|
+| instagram shorts at 2d (buffer) | 64 | 11 | 0 | 16 |
+| instagram shorts at 7d (buffer) | 55 | 36 | 0 | 0 |
+| tiktok shorts at 2d (buffer) | 61 | 10 | 0 | 20 |
+| tiktok shorts at 7d (buffer) | 56 | 35 | 0 | 0 |
+| youtube longs at 7d (youtube analytics) | 1 | 0 | 0 | 0 |
+| youtube longs at 28d (youtube analytics) | 0 | 1 | 0 | 0 |
+| youtube shorts at 2d (youtube analytics) | 60 | 0 | 0 | 0 |
+| youtube shorts at 7d (youtube analytics) | 44 | 16 | 0 | 0 |
+| youtube longs at 7d (youtube data) | 2 | 2 | 0 | 0 |
+| youtube longs at 28d (youtube data) | 0 | 4 | 0 | 0 |
+| youtube shorts at 2d (youtube data) | 52 | 11 | 0 | 17 |
+| youtube shorts at 7d (youtube data) | 46 | 34 | 0 | 0 |
+
+Collection: buffer ok (100 posts measured); youtube analytics ok (10 checkpoint windows measured); youtube data ok (48 videos measured)
+
 ## 2026-12-31 (shadow mode, 05:29 UTC)
 
 ### 1. Videos published (2026-12-30)

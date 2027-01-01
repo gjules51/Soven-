@@ -2,6 +2,57 @@
 
 Newest first. Each night the channel looks at which posts got views and follows what's working the next day, at full volume (soven/studio/review.py).
 
+## 2026-12-31 (reviewed 05:30 UTC)
+
+**Tomorrow (2027-01-01): 5 posts (full volume).** Average over 2026-12-28..2026-12-30: 285 views a post.
+
+Following tomorrow (beat the average by 25% or more):
+
+- **No clear winner yet, so following the proven recipe** (soven/content/recipes.py): formats: saint, saints, church fathers; lengths: under 45s; opening kinds: story moment, surprising fact, question
+
+Views from Buffer (YouTube direct uploads aren't counted; Instagram sometimes reports 0 views through Buffer, so check the app for it).
+
+| Day | Posts | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 2026-12-31 | 5 | 4 views / 5 posts | 554 views / 5 posts | - |
+| 2026-12-30 | 5 | 736 views / 5 posts | 820 views / 5 posts | - |
+| 2026-12-29 | 5 | 721 views / 5 posts | 646 views / 5 posts | - |
+| 2026-12-28 | 5 | 691 views / 5 posts | 666 views / 5 posts | - |
+| 2026-12-27 | 5 | 914 views / 5 posts | 714 views / 5 posts | - |
+| 2026-12-26 | 5 | 494 views / 5 posts | 693 views / 5 posts | - |
+| 2026-12-25 | 5 | 722 views / 5 posts | 656 views / 5 posts | - |
+
+### What bigger channels like this are doing (YouTube Shorts, last 7 days)
+
+Top 10 similar Shorts: median 48,897 views, median length 57s (most between 26-118s).
+
+- For you to read. None of this is used in the videos until you approve it (findings 2027-01-01 05:29 d64fc76d).
+- They put the viewer inside the story with 'What if you were...' (Barabbas, the judge as your father). Our second-person titles (275, 237) were among our best; our name-first martyr titles (Stephen 26, Polycarp 57) were among our weakest.
+- They ask 'Why did...?' about a puzzling Bible moment (the fig tree cursed out of season) or flag a paradox with a question mark ('Wrestled God All Night… and Won?'). Ours usually state the scene and leave the puzzle unspoken.
+- They tie a story to something you can still see today, such as the right hand of John the Baptist kept in Montenegro. Ours stay entirely in the past.
+- They tie into the current feast: several top titles are Christmas-themed (Joseph's faith in Matthew 1, 'He is born'). Our Joseph Short did well, which fits this.
+- They name a clear question or payoff in plain words ('What is the Orthodox Church all about?', 'Does God get tired of forgiving you'). Ours often open on a quote or an abstract line, like the Athanasius quote (35) or 'Have you ever felt your words about God fall short?' (39).
+- **In the top videos:** The Theotokos (Mother Mary), Joseph's faith and the Nativity (Matthew 1:18–25), Christmas / the Nativity of Christ, Jonah and the great fish, Jacob wrestling with God, The cursed fig tree, Barabbas, Gethsemane
+- **Their hashtags:** #jesus #faith #christian #christianity #orthodox #jesuschrist
+
+Biggest:
+- 459,092 views, 67s: Orthodox Priest asks a Protestant Pastor about Mother Mary. (The Way with Brian Davila)
+- 317,936 views, 23s: #Shorts #ChristianShorts #JesusChrist #ChristIsKing #orthodoxchristian (AUZIE )
+- 226,213 views, 68s: What If the Judge Was Your Own Father? #Shorts #grace (Christ First Way)
+- 125,567 views, 119s: Jacobite, Orthodox, Marthoma, Catholic: Why So Many Churches in Kerala? (Syrian Orthodoxy)
+- 112,101 views, 24s: How to Make a Greek Orthodox Prayer Rope Knot | Komboskini Tutorial ✝️ (St.matrona Workshop)
+
+
+Best:
+- 410 views: saints - "He stands praying on a pillar, and will not come down."
+- 393 views: saint - "On her way to church, a soldier stopped her and demanded answers."
+- 337 views: saints - "She was born without eyes, and a cross upon her chest."
+
+Worst:
+- 215 views: scripture - "Why did Jesus curse a tree that only had leaves?"
+- 198 views: practice - "Crowds told a blind beggar to be quiet. He shouted louder."
+- 197 views: scripture study - "Why will you go with me?"
+
 ## 2026-12-30 (reviewed 05:29 UTC)
 
 **Tomorrow (2026-12-31): 5 posts (full volume).** Average over 2026-12-27..2026-12-29: 290 views a post.
