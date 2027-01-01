@@ -1,7 +1,7 @@
 name: Comment replies
 
-# Lost Sheep Vision only. The scheduled runs send nothing unless the
-# repository variable COMMENT_REPLIES is set to "on".
+# Lost Sheep Vision only. The scheduled runs reply and like. To stop them,
+# set the repository variable COMMENT_REPLIES to "off".
 on:
   schedule:
     - cron: "41 13,19,1 * * *"
@@ -23,7 +23,7 @@ jobs:
   reply:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name == 'workflow_dispatch' || vars.COMMENT_REPLIES == 'on'
+    if: github.event_name == 'workflow_dispatch' || vars.COMMENT_REPLIES != 'off'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
